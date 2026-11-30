@@ -19,7 +19,7 @@ scripts/extract-german.sh       # OBKD service books (PDF) -> var/german/*.xml (
 scripts/extract-st-sergius.sh   # st-sergius.org books (PDF) -> var/st-sergius (optional: civil script)
 var/liturgy import -v           # Slavonic corpus (readings if PONOMAR_DIR); English if ENGLISH_MD_DIR / coverdale.txt; German if var/german exists
 var/liturgy plan   -date 2026-11-12 -service first_hour      # JSON plan
-var/liturgy render -date 2026-11-12 -service third_hour -mode kliros -o terce.html
+var/liturgy render -date 2026-11-12 -service third_hour -mode kliros -o var/2026-11-12-cu-hour_third-kliros.html
 var/liturgy serve                                   # http://127.0.0.1:8080/?date=2026-11-12&service=sixth_hour&mode=laity
 ```
 

@@ -23,7 +23,7 @@ scripts/extract-german.sh       # богослужебные книги OBKD (PD
 scripts/extract-st-sergius.sh   # книги st-sergius.org (PDF) -> var/st-sergius (необязательно: гражданский шрифт)
 var/liturgy import -v           # церковнославянский корпус (чтения — если задан PONOMAR_DIR); английский — если ENGLISH_MD_DIR / coverdale.txt; немецкий — если есть var/german
 var/liturgy plan   -date 2026-11-12 -service first_hour      # план службы в JSON
-var/liturgy render -date 2026-11-18 -service third_hour -mode kliros -o var/third_hour-2026-11-18-kliros.html
+var/liturgy render -date 2026-11-18 -service third_hour -mode kliros -o var/2026-11-18-cu-hour_third-kliros.html
 var/liturgy serve                                   # http://127.0.0.1:8080/?date=2026-11-12&service=sixth_hour&mode=laity
 var/liturgy temples                                 # список посвящений храмов для -temple
 ```
