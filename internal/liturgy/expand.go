@@ -12,6 +12,7 @@ import (
 	"cel.dev/cel-go/cel"
 	"gopkg.in/yaml.v3"
 
+	civilscript "github.com/n0where3an/orthodoxy-liturgical-service/internal/civil"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
 )
@@ -52,8 +53,12 @@ type Lang struct {
 	Code string `yaml:"lang"`
 	Name string `yaml:"name"`
 	// Fallback: languages to take a text from when it is not translated.
-	Fallback   []string             `yaml:"fallback"`
-	HIP        bool                 `yaml:"hip"`
+	Fallback []string `yaml:"fallback"`
+	HIP      bool     `yaml:"hip"`
+	// From: take every string from another language's file; Script
+	// "civil" writes them in the civil script (cu-civil from cu).
+	From       string               `yaml:"from"`
+	Script     string               `yaml:"script"`
 	Performers map[Performer]string `yaml:"performers"`
 	Repeat     map[int]string       `yaml:"repeat"`
 	Rubrics    map[string]string    `yaml:"rubrics"`
@@ -77,7 +82,10 @@ func (l *Lang) Placeholder(title, during string) string {
 	}
 	s := strings.ReplaceAll(tpl, "TITLE", t)
 	if l.HIP {
-		return hip.ToUnicode(s)
+		s = hip.ToUnicode(s)
+	}
+	if l.Script == "civil" {
+		s = civilscript.Text(s)
 	}
 	return s
 }
@@ -92,6 +100,9 @@ func LoadLang(dataDir, code string) (*Lang, error) {
 	var l Lang
 	if err := yaml.Unmarshal(b, &l); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	if l.From != "" {
+		return derivedLang(dataDir, &l)
 	}
 	if l.HIP {
 		conv := func(m map[string]string) {
@@ -108,6 +119,45 @@ func LoadLang(dataDir, code string) (*Lang, error) {
 		}
 	}
 	return &l, nil
+}
+
+// derivedLang builds a language from the strings of another (l.From),
+// rewritten in l.Script.
+func derivedLang(dataDir string, l *Lang) (*Lang, error) {
+	base, err := LoadLang(dataDir, l.From)
+	if err != nil {
+		return nil, err
+	}
+	if l.Script != "civil" {
+		return nil, fmt.Errorf("i18n %s: unknown script %q", l.Code, l.Script)
+	}
+	// Titles and placeholders stay as in base (HIP): Placeholder converts
+	// them after "TITLE" and "DURING" are put in.
+	out := &Lang{Code: l.Code, Name: l.Name, Fallback: l.Fallback, HIP: base.HIP, Script: l.Script,
+		Performers: map[Performer]string{}, Repeat: map[int]string{}, Rubrics: map[string]string{},
+		UI: map[string]string{}, Books: map[string]string{}, Titles: map[string]string{}, Placeholders: map[string]string{}}
+	for k, v := range base.Performers {
+		out.Performers[k] = civilscript.Text(v)
+	}
+	for k, v := range base.Repeat {
+		out.Repeat[k] = civilscript.Text(v)
+	}
+	for k, v := range base.Rubrics {
+		out.Rubrics[k] = civilscript.Text(v)
+	}
+	for k, v := range base.UI {
+		out.UI[k] = civilscript.Text(v)
+	}
+	for k, v := range base.Books {
+		out.Books[k] = civilscript.Text(v)
+	}
+	for k, v := range base.Titles {
+		out.Titles[k] = v
+	}
+	for k, v := range base.Placeholders {
+		out.Placeholders[k] = v
+	}
+	return out, nil
 }
 
 // RepeatLabel returns the rubric for a repetition count ("три́жды", "м҃").

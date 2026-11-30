@@ -15,9 +15,13 @@
 cp .env.example .env            # DATABASE_URL, ORTHLIB_DIR, PONOMAR_DIR
 scripts/extract-orthlib.sh      # архивы RAR -> var/orthlib/*.hip
 go build -o var/liturgy ./cmd/liturgy
+# или через CMake: cmake -S . -B build && cmake --build build && cmake --install build
+#   -> /opt/orthodoxy-liturgical-service/{bin,conf}; конфиг conf/liturgy.env, тесты: ctest --test-dir build
 var/liturgy migrate
 scripts/extract-english.sh      # Coverdale PDF -> var/english/coverdale.txt (необязательно)
-var/liturgy import -v           # церковнославянский корпус (чтения — если задан PONOMAR_DIR); английский — если ENGLISH_MD_DIR / coverdale.txt
+scripts/extract-german.sh       # богослужебные книги OBKD (PDF) -> var/german/*.xml (необязательно)
+scripts/extract-st-sergius.sh   # книги st-sergius.org (PDF) -> var/st-sergius (необязательно: гражданский шрифт)
+var/liturgy import -v           # церковнославянский корпус (чтения — если задан PONOMAR_DIR); английский — если ENGLISH_MD_DIR / coverdale.txt; немецкий — если есть var/german
 var/liturgy plan   -date 2026-11-12 -service first_hour      # план службы в JSON
 var/liturgy render -date 2026-11-18 -service third_hour -mode kliros -o var/third_hour-2026-11-18-kliros.html
 var/liturgy serve                                   # http://127.0.0.1:8080/?date=2026-11-12&service=sixth_hour&mode=laity
@@ -44,7 +48,7 @@ var/liturgy temples                                 # список посвящ�
 | `-typikon` | по Типикону там, где приходская практика иная: канон утрени поётся со стихами библейских песней; летом в воскресенье вместо полиелея — 17-я кафизма |
 | `-psalmody short\|sung\|read` | стихи псалмов до первой стихиры там, где начало поётся: на «Господи, воззвах» от «Положи, Господи, хранение», на хвалитех при поемом славословии — `short` (по умолчанию: сразу к стиху первой стихиры), `sung` (поются) или `read` (читаются). При читаемом славословии хвалитны читаются |
 | `-temple <id>` | в честь кого освящён храм: id из `liturgy temples` (`data/calendar/temples.yaml`) или день Минеи `me.ММ.ДД`; тропарь и кондак храма на литургии |
-| `-lang cu\|en`, `-lang2 en` | язык и второй язык параллельно (непереведённые тексты — по-церковнославянски) |
+| `-lang cu\|cu-civil\|en\|de`, `-lang2 cu\|cu-civil\|en\|de` | язык и второй язык параллельно (непереведённые тексты — по-церковнославянски) |
 | `-mode laity\|kliros` | вид: для молящихся или клиросный (`render`, `serve`) |
 
 Веб-сервер принимает те же параметры в запросе
@@ -495,6 +499,8 @@ Monomakh.
 | Отпуст в Господское попразднство в воскресенье («Воскресый из мертвых» + праздника) | ⚠️ только «Воскресый из мертвых» |
 | Выбор церковнославянского шрифта | ❌ |
 | Английские тексты | ⚠️ неизменяемые тексты и Минея, где есть перевод; остальное — по-церковнославянски |
+| Церковнославянский гражданским шрифтом (`cu-civil`) | ✅ все тексты, с ударениями: где текст есть в изданиях st-sergius.org (Минея, Октоих, Триоди гражданским шрифтом), он берётся оттуда — с их прописными и пунктуацией, ударения переносятся со славянского (около 38 %); остальное преобразуется (`internal/civil`: титла раскрываются по словарю, выученному по тем же изданиям, древние буквы заменяются, ударения сохраняются) |
+| Немецкие тексты | ⚠️ 349 текстов (по-немецки около 80–90 % вечерни и литургии, 60 % повечерия; изменяемые песнопения Октоиха и Минеи — нет): неизменяемые тексты вечерни, повечерия и литургии из богослужебных книг OBKD (liturgie.obkd.de): их нет в проекте, импорт вырезает их из локальных PDF по начальным и конечным словам (`data/german/units.yaml`); остальное — по-церковнославянски |
 
 ## Структура кода
 

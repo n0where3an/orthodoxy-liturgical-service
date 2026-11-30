@@ -32,7 +32,7 @@ func (c *commonFlags) register(fs *flag.FlagSet) {
 	fs.StringVar(&c.date, "date", time.Now().Format("2006-01-02"), "date YYYY-MM-DD (civil unless -julian)")
 	fs.BoolVar(&c.julian, "julian", false, "-date is a Julian (old style) date")
 	fs.StringVar(&c.service, "service", "ninth_hour", "service: liturgy, matins, vespers, compline, midnight_office, first_hour, third_hour, sixth_hour, ninth_hour, typika")
-	fs.StringVar(&c.data, "data", "data", "data directory (templates, rules, i18n)")
+	fs.StringVar(&c.data, "data", dataPath("data"), "data directory (templates, rules, i18n)")
 	fs.BoolVar(&c.reader, "reader", false, "reader's order, without a priest")
 	fs.BoolVar(&c.standalone, "standalone", false, "serve the hour on its own: usual beginning and dismissal")
 	fs.BoolVar(&c.typikon, "typikon", false, "follow the Typikon where parish practice differs")
@@ -118,7 +118,7 @@ func cmdRender(ctx context.Context, args []string) error {
 	var c commonFlags
 	c.register(fs)
 	mode := fs.String("mode", "laity", "display mode: laity | kliros")
-	lang := fs.String("lang", "cu", "language (cu, en)")
+	lang := fs.String("lang", "cu", "language (cu, cu-civil, en, de)")
 	lang2 := fs.String("lang2", "", "second language for parallel output")
 	out := fs.String("o", "", "output file (default stdout)")
 	fs.Parse(args)
@@ -149,7 +149,7 @@ func cmdRender(ctx context.Context, args []string) error {
 func cmdServe(ctx context.Context, args []string) error {
 	fs := flag.NewFlagSet("serve", flag.ExitOnError)
 	addr := fs.String("addr", "127.0.0.1:8080", "listen address")
-	data := fs.String("data", "data", "data directory")
+	data := fs.String("data", dataPath("data"), "data directory")
 	fs.Parse(args)
 	g, closeFn, err := newGenerator(ctx, *data)
 	if err != nil {
@@ -218,7 +218,7 @@ func cmdServe(ctx context.Context, args []string) error {
 // troparia and kontakia are in the corpus.
 func cmdTemples(ctx context.Context, args []string) error {
 	fs := flag.NewFlagSet("temples", flag.ExitOnError)
-	data := fs.String("data", "data", "data directory")
+	data := fs.String("data", dataPath("data"), "data directory")
 	fs.Parse(args)
 	temples, err := liturgy.LoadTemples(*data)
 	if err != nil {

@@ -34,3 +34,6 @@ go.work.sum
 
 # Local data (extracted sources, caches)
 var/
+
+# CMake build directory
+build/

@@ -1,0 +1,8 @@
+# Church Slavonic in the civil (Russian) script: the strings of cu.yaml,
+# rewritten by internal/civil (titla expanded, stress kept). Texts without
+# a civil-script version fall back to the Slavonic script.
+lang: cu-civil
+name: Церковнославянский (гражданский шрифт)
+from: cu
+script: civil
+fallback: [cu]

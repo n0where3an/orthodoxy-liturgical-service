@@ -3,9 +3,11 @@
 Генератор последований православного богослужения суточного круга по
 Русскому Типикону.
 Orthodox liturgical sequence generator (Russian Typikon).
+Generator orthodoxer Gottesdienstfolgen (Russisches Typikon).
 
 - **[Русский](README.ru.md)** — основное описание
 - [English](README.en.md)
+- [Deutsch](README.de.md)
 
 ## Оглавление
 
@@ -31,4 +33,16 @@ Orthodox liturgical sequence generator (Russian Typikon).
 5. [Layout](README.en.md#layout)
 6. [License](README.en.md#license)
 
-Лицензия / License: GNU AGPL v3.0 — [LICENSE](LICENSE).
+## Inhalt
+
+1. [Schnellstart](README.de.md#schnellstart)
+2. [Gottesdienste und Parameter](README.de.md#gottesdienste-und-parameter)
+3. [Quellen und Regeln](README.de.md#quellen-und-regeln)
+4. [Abdeckung](README.de.md#abdeckung)
+   - [Gewöhnliches Jahr (Menaion und Oktoechos)](README.de.md#gewöhnliches-jahr-menaion-und-oktoechos)
+   - [Fasten- und Blumen-Triodion](README.de.md#fasten--und-blumen-triodion)
+   - [Was außerhalb des Kalenders noch fehlt](README.de.md#was-außerhalb-des-kalenders-noch-fehlt)
+5. [Code-Struktur](README.de.md#code-struktur)
+6. [Lizenz](README.de.md#lizenz)
+
+Лицензия / License / Lizenz: GNU AGPL v3.0 — [LICENSE](LICENSE).

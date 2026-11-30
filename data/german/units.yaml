@@ -1,0 +1,1394 @@
+# Where the German texts stand in the service books of the Orthodox
+# Bishops' Conference in Germany (liturgie.obkd.de). The texts themselves
+# are not part of the project: `liturgy import` cuts them out of the local
+# books (scripts/extract-german.sh -> var/german/*.xml) from the first words
+# (from) to the last (to), both inclusive, as they stand in the reading text
+# of the book (internal/german: black text only; rubrics, speaker labels,
+# footnotes dropped). after: an earlier passage, to skip to the right
+# occurrence; drop: passages left out (editorial alternatives in brackets).
+units:
+
+  # --- Abendgottesdienst / Vesper ---
+  - key: sl.exclamation.blessed_is_our_god
+    book: Abendgottesdienst
+    from: "Gesegnet unser Gott, allezeit"
+    to: "Ewigkeit der Ewigkeit."
+  - key: common.amen
+    book: Abendgottesdienst
+    from: "Amen."
+    to: "Amen."
+  - key: common.trisagion
+    book: Abendgottesdienst
+    from: "Heiliger Gott, Heiliger Starker"
+    to: "erbarme dich unser."
+  - key: common.glory_now
+    book: Abendgottesdienst
+    from: "Ehre dem Vater und dem Sohn"
+    to: "der Ewigkeit. Amen."
+  - key: common.most_holy_trinity
+    book: Abendgottesdienst
+    from: "Allheilige Dreiheit, erbarme dich unser."
+    to: "um deines Namens willen."
+  - key: common.our_father
+    book: Abendgottesdienst
+    from: "Vater unser, der Du bist in den Himmeln"
+    to: "erlöse uns von dem Bösen."
+  - key: sl.exclamation.for_thine_is_the_kingdom
+    book: Abendgottesdienst
+    from: "Denn Dein ist das Königtum und die Macht"
+    to: "Ewigkeit der Ewigkeit."
+  - key: common.lord_have_mercy
+    book: Abendgottesdienst
+    from: "Herr, erbarme Dich."
+    to: "Herr, erbarme Dich."
+  - key: common.come_let_us_worship.1
+    book: Abendgottesdienst
+    from: "Kommt, lasst uns anbeten und niederfallen vor unserem"
+    to: "König und Gott."
+  - key: common.come_let_us_worship.2
+    book: Abendgottesdienst
+    from: "Kommt, lasst uns anbeten und niederfallen vor Christus, unserem"
+    to: "König und Gott."
+  - key: common.come_let_us_worship.3
+    book: Abendgottesdienst
+    from: "Kommt, lasst uns anbeten und niederfallen vor Christus selbst"
+    to: "König und Gott."
+  - key: ch.vespers.psalm.103
+    book: Abendgottesdienst
+    from: "Segne, meine Seele, den Herrn. Herr, mein Gott"
+    to: "alle hast du in Weisheit geschaffen."
+  - key: common.alleluia_glory_to_thee
+    book: Abendgottesdienst
+    from: "Alleluïa, alleluïa, alleluïa, Ehre Dir"
+    to: "Ehre Dir, o Gott."
+  - key: sl.vespers.lamp_prayer.1
+    book: Abendgottesdienst
+    from: "O Herr, Mitleidvoller und Erbarmungsreicher"
+    to: "auf Deinen heiligen Namen hoffen."
+  - key: sl.vespers.lamp_prayer.2
+    book: Abendgottesdienst
+    from: "Herr, strafe uns nicht in Deinem Grimm"
+    to: "und aller Heiligen."
+  - key: sl.vespers.lamp_prayer.3
+    book: Abendgottesdienst
+    from: "Herr, unser Gott, gedenke unser"
+    to: "in allem Deinen Willen zu tun."
+  - key: sl.vespers.lamp_prayer.4
+    book: Abendgottesdienst
+    from: "Du mit nie verstummenden Hymnen"
+    to: "aller Deiner Heiligen."
+  - key: sl.vespers.lamp_prayer.5
+    book: Abendgottesdienst
+    from: "Herr, o Herr, der Du mit Deiner allreinen Hand"
+    to: "durch die Gnade Deines Allheiligen Geistes."
+  - key: sl.vespers.lamp_prayer.6
+    book: Abendgottesdienst
+    from: "O Gott, Großer und Wunderbarer"
+    to: "einzig guten und menschenliebenden Gott."
+  - key: sl.vespers.lamp_prayer.7
+    book: Abendgottesdienst
+    from: "O großer und höchster Gott"
+    to: "in Erbarmen heimsuchen wollest."
+  - key: lit.peace
+    book: Abendgottesdienst
+    from: "In Frieden lasst uns beten zum Herrn."
+    to: "In Frieden lasst uns beten zum Herrn."
+  - key: lit.great.peace_from_above
+    book: Abendgottesdienst
+    from: "Um den Frieden von oben"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.great.whole_world
+    book: Abendgottesdienst
+    from: "Um den Frieden der ganzen Welt"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.great.temple
+    book: Abendgottesdienst
+    from: "Für dieses heilige Haus"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.great.hierarchy
+    book: Abendgottesdienst
+    from: "Für unseren [Herrn"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.great.country
+    book: Abendgottesdienst
+    from: "Für unser Land und Volk"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.great.city
+    book: Abendgottesdienst
+    from: "Für diese Stadt"
+    to: "lasst uns beten zum Herrn."
+    drop: ["dieses Dorf,", "dieses heilige Kloster"]
+    replace: {"Stadt\n\n\nfür jede": "Stadt, für jede"}
+  - key: lit.great.seasons
+    book: Abendgottesdienst
+    from: "Um günstige Witterung"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.great.travellers
+    book: Abendgottesdienst
+    from: "Für die Reisenden, die Kranken"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.great.deliverance
+    book: Abendgottesdienst
+    from: "Dass wir erlöst werden von aller Bedrängnis"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.help_us
+    book: Abendgottesdienst
+    from: "Stehe bei, errette, erbarme Dich"
+    to: "durch Deine Gnade."
+  - key: lit.commemorating
+    book: Abendgottesdienst
+    from: "Unserer allheiligen, allreinen"
+    to: "Christus, Gott, anbefehlen."
+  - key: lit.response.to_thee_o_lord
+    book: Abendgottesdienst
+    from: "Dir, o Herr."
+    to: "Dir, o Herr."
+  - key: lit.great.exclamation
+    book: Abendgottesdienst
+    after: "Christus, Gott, anbefehlen."
+    from: "Denn Dir gebührt alle Verherrlichung, Ehre und Anbetung"
+    to: "Ewigkeit der Ewigkeit."
+  - key: lit.small.again
+    book: Abendgottesdienst
+    from: "Wieder und wieder in Frieden lasst uns beten zum Herrn."
+    to: "Wieder und wieder in Frieden lasst uns beten zum Herrn."
+  - key: lit.small.exclamation
+    book: Abendgottesdienst
+    after: "Wieder und wieder in Frieden"
+    from: "Denn Dein ist die Herrschaft"
+    to: "Ewigkeit der Ewigkeit."
+  - key: ch.vespers.lic.verse.1
+    book: Abendgottesdienst
+    from: "Herr, ich schrie zu dir, erhöre mich; / erhöre"
+    to: "erhöre mich, Herr."
+    drop: ["/ "]
+  - key: ch.vespers.lic.verse.2
+    book: Abendgottesdienst
+    from: "Herr, ich schrie zu dir, erhöre mich; / merk"
+    to: "// erhöre mich, Herr."
+    drop: ["// ", "/ "]
+  - key: ch.vespers.lic.verse.3
+    book: Abendgottesdienst
+    from: "Ausgerichtet werde mein Gebet"
+    to: "// erhöre mich, Herr."
+    drop: ["// ", "/ "]
+  - key: ch.vespers.lic.verse.4
+    book: Abendgottesdienst
+    from: "Setze, Herr, eine Wache"
+    to: "Tür zur Hut meiner Lippen."
+  - key: ch.vespers.lic.verse.5
+    book: Abendgottesdienst
+    from: "Neige mein Herz nicht"
+    to: "zu flüchten in Sünden,"
+  - key: ch.vespers.lic.verse.6
+    book: Abendgottesdienst
+    from: "mit Menschen, die Gesetzlosigkeit üben, ja"
+    to: "will ich mich nimmer verbinden."
+  - key: ch.vespers.lic.verse.7
+    book: Abendgottesdienst
+    from: "Ein Gerechter wolle mich erziehen"
+    to: "soll nicht salben mein Haupt."
+  - key: ch.vespers.lic.verse.8
+    book: Abendgottesdienst
+    from: "Denn noch ‹richtet sich›"
+    to: "ihre Richter nahe am Felsen."
+  - key: ch.vespers.lic.verse.9
+    book: Abendgottesdienst
+    from: "Hören werden sie meine Worte"
+    to: "zerstreut an den Hades."
+  - key: ch.vespers.lic.verse.10
+    book: Abendgottesdienst
+    from: "Denn auf dich, Herr, o Herr, sind meine Augen"
+    to: "nimm meine Seele nicht hinweg."
+  - key: ch.vespers.lic.verse.11
+    book: Abendgottesdienst
+    from: "Bewahre mich vor der Schlinge"
+    to: "derer, die Gesetzlosigkeit üben."
+  - key: ch.vespers.lic.verse.12
+    book: Abendgottesdienst
+    from: "Die Sünder werden fallen"
+    to: "bis ich vorübergehe."
+  - key: ch.vespers.lic.verse.13
+    book: Abendgottesdienst
+    from: "Mit meiner Stimme schrie ich zum Herrn"
+    to: "flehte ich zum Herrn."
+  - key: ch.vespers.lic.verse.14
+    book: Abendgottesdienst
+    from: "Ich werde vor ihm mein Flehen"
+    to: "vor ihm kundtun."
+  - key: ch.vespers.lic.verse.15
+    book: Abendgottesdienst
+    from: "Während mein Geist aus mir schwand"
+    to: "kanntest doch du meine Pfade."
+  - key: ch.vespers.lic.verse.16
+    book: Abendgottesdienst
+    from: "Auf eben dem Weg"
+    to: "eine Schlinge verborgen."
+  - key: ch.vespers.lic.verse.17
+    book: Abendgottesdienst
+    from: "Aufmerksam schaute ich"
+    to: "der mich wahrnahm."
+  - key: ch.vespers.lic.verse.18
+    book: Abendgottesdienst
+    from: "Mir blieb kein Entrinnen"
+    to: "der meine Seele sucht."
+  - key: ch.vespers.lic.verse.19
+    book: Abendgottesdienst
+    from: "Ich schrie zu dir, Herr, ich sagte"
+    to: "im Lande der Lebenden.“"
+  - key: ch.vespers.lic.verse.20
+    book: Abendgottesdienst
+    from: "Merke auf mein Flehen; denn erniedrigt"
+    to: "zu stark sind sie mir geworden."
+  - key: ch.vespers.lic.verse.21
+    book: Abendgottesdienst
+    from: "Führe meine Seele heraus"
+    to: "deinen Namen bekenne."
+  - key: ch.vespers.lic.verse.22
+    book: Abendgottesdienst
+    from: "Meiner werden die Gerechten harren"
+    to: "bis du mir vergelten wirst."
+  - key: ch.vespers.lic.verse.23
+    book: Abendgottesdienst
+    from: "Aus den Tiefen schrie ich"
+    to: "Herr, erhöre meine Stimme."
+  - key: ch.vespers.lic.verse.24
+    book: Abendgottesdienst
+    from: "Lass deine Ohren merken"
+    to: "Stimme meines Flehens."
+  - key: ch.vespers.lic.verse.25
+    book: Abendgottesdienst
+    from: "Wolltest du Acht geben"
+    to: "bei dir ist die Versöhnung."
+  - key: ch.vespers.lic.verse.26
+    book: Abendgottesdienst
+    from: "Um deines Namens willen harrte ich"
+    to: "hoffte auf den Herrn."
+  - key: ch.vespers.lic.verse.27
+    book: Abendgottesdienst
+    from: "Von der Morgenwache bis zur Nacht"
+    to: "hoffe Israel auf den Herrn."
+  - key: ch.vespers.lic.verse.28
+    book: Abendgottesdienst
+    from: "Denn beim Herrn ‹ist› das Erbarmen"
+    to: "von allen seinen Gesetzlosigkeiten erlösen."
+  - key: ch.vespers.lic.verse.29
+    book: Abendgottesdienst
+    from: "Lobt den Herrn, all ihr Nationen"
+    to: "all ihr Völker."
+  - key: ch.vespers.lic.verse.30
+    book: Abendgottesdienst
+    from: "Denn stark ward sein Erbarmen"
+    to: "währt in Ewigkeit."
+  - key: lit.let_us_pray_to_the_lord
+    book: Abendgottesdienst
+    from: "Lasst uns beten zum Herrn."
+    to: "Lasst uns beten zum Herrn."
+  - key: sl.vespers.entrance_prayer
+    book: Abendgottesdienst
+    from: "Des Abends und des Morgens und des Mittags"
+    to: "Du unser Gott."
+  - key: lit.wisdom_aright
+    book: Abendgottesdienst
+    from: "Weisheit! Aufrecht!"
+    to: "Weisheit! Aufrecht!"
+  - key: ch.vespers.gladsome_light
+    book: Abendgottesdienst
+    from: "Freundliches Licht heiliger Herrlichkeit"
+    to: "verherrlicht Dich die Welt."
+  - key: lit.let_us_attend
+    book: Abendgottesdienst
+    from: "Lasst uns aufmerken."
+    to: "Lasst uns aufmerken."
+  - key: lit.peace_be_unto_all
+    book: Abendgottesdienst
+    from: "Friede allen."
+    to: "Friede allen."
+  - key: lit.response.and_with_thy_spirit
+    book: Abendgottesdienst
+    from: "Und deinem Geiste."
+    to: "Und deinem Geiste."
+  - key: ch.vespers.prokeimenon.sun
+    book: Abendgottesdienst
+    from: "Der Herr ist König, //"
+    to: "mit Hoheit bekleidet."
+    drop: ["// "]
+  - key: ch.vespers.prokeimenon.sun.verse
+    book: Abendgottesdienst
+    from: "Bekleidet hat sich der Herr mit Macht"
+    to: "und sich umgürtet."
+  - key: lit.wisdom
+    book: Abendgottesdienst
+    after: "Entreiße mich meinen Feinden"
+    from: "Weisheit."
+    to: "Weisheit."
+  - key: lit.augmented.let_us_say
+    book: Abendgottesdienst
+    from: "Lasst uns alle sagen mit ganzer Seele"
+    to: "lasst uns sagen."
+  - key: lit.augmented.almighty
+    book: Abendgottesdienst
+    from: "Herr, Allherrscher, Gott unserer Väter"
+    to: "erhöre uns und erbarme dich."
+  - key: lit.augmented.have_mercy
+    book: Abendgottesdienst
+    from: "Erbarme Dich unser, o Gott, nach Deinem großen Erbarmen"
+    to: "erhöre uns und erbarme Dich."
+  - key: lit.augmented.hierarchy
+    book: Abendgottesdienst
+    from: "Wir beten auch für unseren großen Herrn und Vater"
+    to: "für all unsere Brüder in Christus."
+    replace: {"Herrn,den": "Herrn, den"}
+  - key: lit.augmented.country
+    book: Abendgottesdienst
+    from: "Wir beten auch für unser Land und Volk"
+    to: "in aller Frömmigkeit und Lauterkeit."
+  - key: lit.augmented.brethren
+    book: Abendgottesdienst
+    from: "Wir beten auch für unsere Brüder, die Priester, Priestermönche["
+    to: "Bruderschaft in Christus."
+    drop: ["[, Diakone und Mönche]"]
+  - key: lit.augmented.mercy
+    book: Abendgottesdienst
+    after: "Wohltäter dieses heiligen Hauses."
+    from: "Auch bitten wir um Erbarmen"
+    to: "dieses heiligen Tempels."
+  - key: lit.augmented.departed
+    book: Abendgottesdienst
+    from: "Wir beten auch für die seligen und ewigen Gedenkens würdigen frommen Stifter"
+    to: "die hier und allerorten ruhen."
+  - key: lit.augmented.fruitbearers
+    book: Abendgottesdienst
+    from: "Wir beten auch für die, welche Früchte bringen"
+    to: "das große und reiche Erbarmen."
+  - key: lit.augmented.exclamation
+    book: Abendgottesdienst
+    from: "Denn ein erbarmungsreicher und menschenliebender Gott"
+    to: "Ewigkeit der Ewigkeit."
+  - key: ch.vespers.vouchsafe
+    book: Abendgottesdienst
+    from: "Würdige uns, Herr, an diesem Abend sündlos bewahrt zu werden. Gesegnet"
+    to: "Ewigkeit der Ewigkeit. Amen."
+  - key: lit.evening.complete
+    book: Abendgottesdienst
+    from: "Lasst uns vollenden unser Abendgebet zum Herrn."
+    to: "Lasst uns vollenden unser Abendgebet zum Herrn."
+  - key: lit.evening.perfect
+    book: Abendgottesdienst
+    from: "Dass der ganze Abend vollkommen sei"
+    to: "lasst uns vom Herrn erflehen."
+  - key: lit.evening.angel
+    book: Abendgottesdienst
+    from: "Einen Engel des Friedens"
+    to: "lasst uns vom Herrn erflehen."
+  - key: lit.evening.pardon
+    book: Abendgottesdienst
+    from: "Verzeihung und Vergebung unserer Sünden"
+    to: "lasst uns vom Herrn erflehen."
+  - key: lit.evening.good_things
+    book: Abendgottesdienst
+    from: "Das Gute und Heilsame für unsere Seelen"
+    to: "lasst uns vom Herrn erflehen."
+  - key: lit.evening.peace_repentance
+    book: Abendgottesdienst
+    from: "Die übrige Zeit unseres Lebens"
+    to: "lasst uns vom Herrn erflehen."
+  - key: lit.evening.christian_ending
+    book: Abendgottesdienst
+    from: "Ein christliches Ende unseres Lebens"
+    to: "lasst uns erflehen."
+  - key: lit.response.grant_o_lord
+    book: Abendgottesdienst
+    from: "Gewähre es, o Herr."
+    to: "Gewähre es, o Herr."
+  - key: lit.evening.exclamation
+    book: Abendgottesdienst
+    from: "Denn ein Gott des Erbarmens, des Mitleids"
+    to: "Ewigkeit der Ewigkeit."
+  - key: lit.bow_your_heads
+    book: Abendgottesdienst
+    from: "Neigen wir unsere Häupter dem Herrn."
+    to: "Neigen wir unsere Häupter dem Herrn."
+  - key: sl.vespers.head_bowing_prayer
+    book: Abendgottesdienst
+    from: "Herr, unser Gott, der Du die Himmel geneigt hast"
+    to: "eitlen Überlegungen und bösen Gedanken."
+  - key: sl.vespers.head_bowing_exclamation
+    book: Abendgottesdienst
+    from: "Es sei die Herrschaft Deines Königtums"
+    to: "Ewigkeit der Ewigkeit."
+  - key: ch.vespers.nunc_dimittis
+    book: Abendgottesdienst
+    from: "Nun entlässt Du Deinen Knecht"
+    to: "Deines Volkes Israel."
+  - key: common.bless
+    book: Abendgottesdienst
+    from: "[Vater,] segne."
+    to: "[Vater,] segne."
+  - key: sl.matins.he_who_is
+    book: Abendgottesdienst
+    from: "Gesegnet der Seiende"
+    to: "Ewigkeit der Ewigkeit."
+  - key: lit.confirm_the_faith
+    book: Abendgottesdienst
+    from: "Festige, o Gott, den heiligen orthodoxen Glauben"
+    to: "Ewigkeit der Ewigkeit."
+  - key: sl.vespers.most_holy_theotokos_save_us
+    book: Abendgottesdienst
+    from: "Allheilige Gottesgebärerin, rette uns."
+    to: "Allheilige Gottesgebärerin, rette uns."
+  - key: common.more_honorable
+    book: Abendgottesdienst
+    from: "Die du geehrter bist als die Cherubim"
+    to: "preisen wir hoch."
+  - key: sl.dismissal.glory_to_thee_christ_god
+    book: Abendgottesdienst
+    from: "Ehre Dir, Christus, Gott, unsere Hoffnung, Ehre Dir."
+    to: "Ehre Dir, Christus, Gott, unsere Hoffnung, Ehre Dir."
+  - key: common.prayers_of_holy_fathers
+    book: Abendgottesdienst
+    from: "Auf die Gebete unserer heiligen Väter"
+    to: "Amen."
+  - key: ch.typika.blessed_be_the_name
+    book: Chrysostomos-Liturgie
+    from: "Gesegnet sei der Name des Herrn"
+    to: "bis in Ewigkeit."
+  - key: sl.lit.blessing_of_the_lord
+    book: Chrysostomos-Liturgie
+    from: "Der Segen des Herrn [und sein Erbarmen] komme über euch"
+    to: "Ewigkeit der Ewigkeit."
+    drop: [" [und sein Erbarmen]", " [göttliche]"]
+  - key: sl.lit.wisdom_aright_gospel
+    book: Chrysostomos-Liturgie
+    from: "Weisheit, aufrecht. Lasst uns hören"
+    to: "das heilige Evangelium."
+  - key: sl.lit.glory_to_thee_o_lord
+    book: Chrysostomos-Liturgie
+    from: "Ehre Dir, Herr, Ehre Dir."
+    to: "Ehre Dir, Herr, Ehre Dir."
+  - key: sl.lit.trisagion_exclamation
+    book: Chrysostomos-Liturgie
+    from: "Denn heilig bist du, unser Gott"
+    to: "jetzt und immerdar"
+  - key: wb.petition.1
+    book: Taufe
+    from: "Dass dieses Wasser geheiligt werde"
+    to: "lasst uns beten zum Herrn."
+  - key: wb.petition.2
+    book: Taufe
+    from: "Dass auf dieses Wasser herabkomme"
+    to: "lasst uns beten zum Herrn."
+  - key: wb.petition.6
+    book: Taufe
+    from: "Dass wir erleuchtet werden mit dem Licht"
+    to: "lasst uns beten zum Herrn."
+  - key: wb.petition.10
+    book: Taufe
+    from: "Dass dieses Wasser sich als Abwehr"
+    to: "lasst uns beten zum Herrn."
+  - key: wb.great
+    book: Taufe
+    from: "Groß bist Du, Herr, und wunderbar"
+    to: "Lobpreis Deiner Wunder."
+  - key: wb.prayer.1
+    book: Taufe
+    from: "Denn, nachdem Du durch Deinen Ratschluss"
+    to: "die sich dort verborgen hatten."
+  - key: wb.sanctify
+    book: Taufe
+    from: "Du selbst also, menschenliebender König"
+    to: "heilige dieses Wasser!"
+
+  # --- Komplet (Apodeipnon) ---
+  - key: common.glory
+    book: Apodeipnon
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geist,"
+    to: "Ehre dem Vater und dem Sohn und dem Heiligen Geist,"
+  - key: common.and_now
+    book: Apodeipnon
+    from: "Jetzt und immerdar und in die Ewigkeit der Ewigkeit. Amen."
+    to: "Jetzt und immerdar und in die Ewigkeit der Ewigkeit. Amen."
+  - key: ch.gcompline.ephrem.1
+    book: Apodeipnon
+    from: "Herr und Gebieter meines Lebens"
+    to: "Geschwätzigkeit gib mir nicht."
+  - key: ch.gcompline.ephrem.2
+    book: Apodeipnon
+    from: "Vielmehr verleihe mir, Deinem Knecht"
+    to: "der Geduld und der Liebe."
+  - key: ch.gcompline.ephrem.3
+    book: Apodeipnon
+    from: "Ja, mein Herr und König"
+    to: "in die Ewigkeit der Ewigkeit. Amen."
+  - key: ch.compline.prayer.undefiled
+    book: Apodeipnon
+    from: "Makellose, unbefleckte, unversehrte, reine"
+    to: "lebenschaffenden Geist, jetzt und immerdar und in die Ewigkeit der Ewigkeit. Amen."
+  - key: ch.compline.prayer.grant_us
+    book: Apodeipnon
+    from: "Und gib, o Gebieter, uns, die wir uns zum Schlaf"
+    to: "und des Heiligen Geistes, jetzt und immerdar und in die Ewigkeit der Ewigkeit. Amen."
+  - key: ch.compline.prayer.most_glorious
+    book: Apodeipnon
+    from: "Überaus herrliche, immerjungfräuliche"
+    to: "durch dich errette unsere Seelen."
+  - key: ch.compline.prayer.my_hope
+    book: Apodeipnon
+    from: "Meine Hoffnung ist der Vater"
+    to: "Dreiheit, Heilige, Ehre Dir."
+  - key: ch.gcompline.all_my_hope
+    book: Apodeipnon
+    from: "Meine ganze Hoffnung setze ich auf dich"
+    to: "behüte mich unter deinem Schutz."
+  - key: ch.gcompline.forgive_me
+    book: Apodeipnon
+    from: "Segnet mich, heilige Väter und Brüder"
+    to: "verzeiht mir Sünder"
+  - key: ch.gcompline.god_forgive
+    book: Apodeipnon
+    from: "Gott verzeihe dir, heiliger Vater"
+    to: "und segne dich."
+  - key: lit.midnight.hierarchy
+    book: Apodeipnon
+    from: "Lasst uns beten für unseren großen Herrn"
+    to: "den hochgeweihten Bischof N."
+  - key: ch.midnight.litany.country
+    book: Apodeipnon
+    after: "Lasst uns beten für unseren großen Herrn"
+    from: "Für unser Land und Volk"
+    to: "regieren und beschützen."
+  - key: lit.midnight.ourselves
+    book: Apodeipnon
+    after: "Unsere Vorfahren, und alle bereits"
+    from: "Auch für uns selbst lasst uns sagen:"
+    to: "Auch für uns selbst lasst uns sagen:"
+  - key: ch.gcompline.prayer.enemies
+    book: Apodeipnon
+    from: "Verzeih, [menschenliebender] Herr, denen"
+    to: "denn gesegnet bist Du in die Ewigkeit der Ewigkeit. Amen."
+  - key: ch.compline.doxology.1
+    book: Gebetbuch fuer Kinder
+    from: "Ehre Gott in den Höhen, und auf Erden"
+    to: "zur Verherrlichung Gottes des Vaters. Amen."
+  - key: ch.compline.doxology.3
+    book: Gebetbuch fuer Kinder
+    from: "Herr, zur Zuflucht bist Du uns geworden"
+    to: "Breite aus Dein Erbarmen denen, die Dich kennen."
+  - key: ch.compline.doxology.5
+    book: Gebetbuch fuer Kinder
+    from: "Dein Erbarmen, Herr, komme über uns"
+    to: "erleuchte mich durch Deine Ordnungen."
+  - key: ch.compline.doxology.6
+    book: Gebetbuch fuer Kinder
+    from: "Herr Dein Erbarmen währt auf ewig"
+    to: "jetzt und immerdar und in die Ewigkeit der Ewigkeit. Amen."
+  - key: ch.gcompline.have_mercy.1
+    book: Gebetbuch fuer Kinder
+    from: "Erbarme Dich unser, Herr, erbarme Dich unser; denn jeder"
+    to: "diese flehentliche Bitte dar: Erbarme Dich unser."
+  - key: ch.gcompline.have_mercy.2
+    book: Gebetbuch fuer Kinder
+    from: "Herr, erbarme Dich unser; denn auf Dich haben wir"
+    to: "und Deinen Namen rufen wir an."
+  - key: ch.gcompline.have_mercy.3
+    book: Gebetbuch fuer Kinder
+    from: "Der Barmherzigkeit Pforte öffne uns"
+    to: "denn du bist die Rettung des Christengeschlechts."
+  - key: ch.gcompline.troparion.a.1
+    book: Gebetbuch fuer Kinder
+    from: "Erleuchte meine Augen, Christus Gott"
+    to: "Überwältigt habe ich ihn."
+  - key: ch.gcompline.troparion.a.2
+    book: Gebetbuch fuer Kinder
+    from: "Werde zum Beistand meiner Seele, o Gott"
+    to: "errette mich, Guter, als Menschenliebender."
+  - key: ch.gcompline.troparion.a.theotokion
+    book: Gebetbuch fuer Kinder
+    from: "Da wir keinen Freimut haben ob unserer vielen Sünden"
+    to: "für uns zu leiden im Fleisch auf sich nahm."
+  - key: common.creed
+    book: Gebetbuch fuer Kinder
+    from: "Ich glaube an den einen Gott, den Vater"
+    to: "und das Leben der künftigen Welt. Amen."
+  - key: ch.lit.it_is_truly_meet
+    book: Gebetbuch fuer Kinder
+    from: "Würdig ist es in Wahrheit, dich selig zu preisen"
+    to: "und Mutter unseres Gottes."
+  - key: common.prayer_of_the_hours
+    book: Gebetbuch fuer Kinder
+    from: "Du zu jeder Zeit und zu jeder Stunde"
+    to: "denn gesegnet bist Du in die Ewigkeit der Ewigkeit. Amen."
+  - key: ch.psalm.50
+    book: Gebetbuch fuer Kinder
+    after: "Psalm 50 "
+    from: "Erbarme dich meiner, o Gott, nach deinem großen Erbarmen"
+    to: "Kälber darbringen auf deinen Altar."
+  - key: ch.compline.psalm.69
+    book: Gebetbuch fuer Kinder
+    from: "O Gott, merk auf zu meiner Hilfe"
+    to: "Herr, säume nicht."
+  - key: ch.sext.psalm.90
+    book: Gebetbuch fuer Kinder
+    from: "Wer in des Höchsten Hilfe wohnt"
+    to: "ihm zeigen mein Heil.“"
+  - key: ch.gcompline.psalm.142
+    book: Gebetbuch fuer Kinder
+    after: "Psalm 142 "
+    from: "Herr, erhöre mein Gebet, nimm zu Ohren"
+    to: "denn ich bin dein Knecht."
+
+  # --- Liturgie: Gebete und Ausrufe des Priesters ---
+  - key: sl.lit.blessed_is_the_kingdom
+    book: Chrysostomos-Liturgie
+    from: "Gesegnet das Königtum des Vaters"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.antiphon_prayer.1
+    book: Chrysostomos-Liturgie
+    from: "Herr, unser Gott, dessen Macht unvorstellbar"
+    to: "Deine Erbarmungen und Dein Mitleid."
+  - key: sl.lit.antiphon_prayer.2
+    book: Chrysostomos-Liturgie
+    from: "Herr, unser Gott, errette Dein Volk und segne Dein Erbe;"
+    to: "die wir auf Dich hoffen."
+  - key: sl.lit.antiphon_prayer.3
+    book: Chrysostomos-Liturgie
+    from: "Der Du uns diese gemeinsamen und einmütigen Gebete"
+    to: "das ewige Leben [gnädig] schenkst."
+  - key: sl.lit.small.exclamation.2
+    book: Chrysostomos-Liturgie
+    from: "Denn ein guter und menschenliebender Gott bist Du"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.entrance_prayer
+    book: Chrysostomos-Liturgie
+    from: "Gebieter, Herr, unser Gott, der Du in den Himmeln"
+    to: "und Deine Güte verherrlichen."
+  - key: sl.lit.blessed_is_the_entrance
+    book: Chrysostomos-Liturgie
+    from: "Gesegnet der Einzug Deiner Heiligen"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.trisagion_prayer
+    book: Chrysostomos-Liturgie
+    from: "Gott, Heiliger, der Du im Heiligen ruhst"
+    to: "die Dir von jeher wohlgefallen haben."
+  - key: sl.lit.blessed_is_he_that_comes
+    book: Chrysostomos-Liturgie
+    from: "Gesegnet, der da kommt im Namen des Herrn."
+    to: "Gesegnet, der da kommt im Namen des Herrn."
+  - key: sl.lit.blessed_art_thou_on_throne
+    book: Chrysostomos-Liturgie
+    from: "Gesegnet bist Du auf dem Thron"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.peace_be_to_thee
+    book: Chrysostomos-Liturgie
+    from: "Friede dir."
+    to: "Friede dir."
+  - key: sl.lit.gospel_prayer
+    book: Chrysostomos-Liturgie
+    from: "Lass leuchten in unseren Herzen"
+    to: "in die Ewigkeit der Ewigkeit. Amen."
+  - key: sl.lit.bless_evangelist
+    book: Chrysostomos-Liturgie
+    from: "Gott gebe dir, dem Verkünder des Evangeliums"
+    to: "unseres Herrn Jesus Christus."
+  - key: sl.lit.fervent_prayer
+    book: Chrysostomos-Liturgie
+    from: "Herr, unser Gott, nimm dieses inständige Bittgebet"
+    to: "von Dir das reiche Erbarmen."
+  - key: sl.lit.catechumens_prayer
+    book: Chrysostomos-Liturgie
+    from: "Herr, unser Gott, der Du in den Höhen wohnst"
+    to: "Deiner auserwählten Herde hinzu."
+  - key: sl.lit.catechumens_exclamation
+    book: Chrysostomos-Liturgie
+    from: "Damit auch sie mit uns Deinen allehrwürdigen"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.faithful_prayer.1
+    book: Chrysostomos-Liturgie
+    from: "Wir danken Dir, Herr, Gott der Mächte"
+    to: "in der Fülle Deiner Güte."
+  - key: sl.lit.faithful_prayer.2
+    book: Chrysostomos-Liturgie
+    from: "Wieder und immer wieder fallen wir vor Dir nieder"
+    to: "Königtums gewürdigt zu werden."
+  - key: sl.lit.faithful_exclamation.2
+    book: Chrysostomos-Liturgie
+    from: "Damit wir, von Deiner Macht allezeit behütet"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.cherubic_prayer
+    book: Chrysostomos-Liturgie
+    from: "Kein von fleischlichen Begierden und Lüsten"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.entrance.all_of_you
+    book: Chrysostomos-Liturgie
+    from: "Euer aller [und aller orthodoxen Christen]"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.proskomide_prayer
+    book: Chrysostomos-Liturgie
+    from: "Herr, Gott Allherrscher, einzig Heiliger"
+    to: "und auf Dein ganzes Volk."
+  - key: sl.lit.offertory_exclamation
+    book: Chrysostomos-Liturgie
+    from: "Durch das Mitleid Deines einziggezeugten Sohnes"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.i_will_love_thee
+    book: Chrysostomos-Liturgie
+    from: "Ich will dich lieben, Herr, meine Stärke."
+    to: "meine Zuflucht und mein Erlöser."
+  - key: sl.lit.grace
+    book: Chrysostomos-Liturgie
+    from: "Die Gnade unseres Herrn Jesus Christus"
+    to: "sei mit euch allen."
+  - key: sl.lit.lift_up_your_hearts
+    book: Chrysostomos-Liturgie
+    from: "Erhoben seien unsere Herzen."
+    to: "Erhoben seien unsere Herzen."
+  - key: sl.lit.let_us_give_thanks
+    book: Chrysostomos-Liturgie
+    from: "Lasst uns Dank sagen dem Herrn."
+    to: "Lasst uns Dank sagen dem Herrn."
+  - key: sl.lit.anaphora_prayer.1
+    book: Chrysostomos-Liturgie
+    from: "Würdig ist es und recht, Dich zu preisen"
+    to: "auf Flügeln sich erhebenden,"
+  - key: sl.lit.triumphal_hymn
+    book: Chrysostomos-Liturgie
+    from: "die den Siegeshymnus singen"
+    to: "jauchzen und sprechen:"
+  - key: sl.lit.anaphora_prayer.2
+    book: Chrysostomos-Liturgie
+    from: "Mit diesen seligen Mächten, menschenliebender Gebieter"
+    to: "Jüngern und Aposteln und sprach:"
+  - key: sl.lit.take_eat
+    book: Chrysostomos-Liturgie
+    from: "Nehmet, esset:"
+    to: "zur Vergebung der Sünden."
+  - key: sl.lit.drink_ye_all
+    book: Chrysostomos-Liturgie
+    from: "Trinket alle daraus:"
+    to: "zur Vergebung der Sünden."
+  - key: sl.lit.anaphora_prayer.3
+    book: Chrysostomos-Liturgie
+    from: "Eingedenk also dieses heilbringenden Gebotes"
+    to: "der zweiten und herrlichen Wiederkunft,"
+  - key: sl.lit.epiclesis
+    book: Chrysostomos-Liturgie
+    from: "So bringen wir Dir diesen geistigen und unblutigen"
+    to: "auf diese vorliegenden Gaben."
+  - key: sl.lit.epiclesis.bread
+    book: Chrysostomos-Liturgie
+    from: "Und mache dieses Brot"
+    to: "kostbaren Leib Deines Christus."
+  - key: sl.lit.epiclesis.cup
+    book: Chrysostomos-Liturgie
+    from: "Und was in diesem Kelch ist"
+    to: "kostbaren Blut Deines Christus."
+  - key: sl.lit.epiclesis.both
+    book: Chrysostomos-Liturgie
+    from: "Sie verwandelnd durch Deinen Heiligen Geist."
+    to: "Sie verwandelnd durch Deinen Heiligen Geist."
+  - key: sl.lit.anaphora_prayer.4
+    book: Chrysostomos-Liturgie
+    from: "Auf dass sie denen, die daran teilnehmen"
+    to: "nicht aber zum Gericht oder zur Verdammnis."
+  - key: sl.lit.anaphora_prayer.5
+    book: Chrysostomos-Liturgie
+    from: "Auch bringen wir Dir diese geistige Anbetung dar für die im Glauben Ruhenden"
+    to: "der im Glauben vollendet ist."
+  - key: sl.lit.especially
+    book: Chrysostomos-Liturgie
+    from: "Vornehmlich für unsere allheilige"
+    to: "Immer-Jungfrau Maria."
+  - key: sl.lit.anaphora_prayer.6
+    book: Chrysostomos-Liturgie
+    from: "Für den heiligen Propheten, Vorläufer und Täufer Johannes"
+    to: "wo das Licht Deines Angesichts wacht."
+  - key: sl.lit.anaphora_prayer.7
+    book: Chrysostomos-Liturgie
+    from: "Auch rufen wir Dich an: Gedenke, Herr"
+    to: "[und monastischen] Standes."
+  - key: sl.lit.anaphora_prayer.8
+    book: Chrysostomos-Liturgie
+    from: "Auch bringen wir Dir diese geistige Anbetung dar für den Erdkreis"
+    to: "in aller Frömmigkeit und Lauterkeit."
+  - key: sl.lit.among_the_first
+    book: Chrysostomos-Liturgie
+    from: "Vor allem gedenke, Herr, unseres großen Herrn"
+    to: "im rechten Lehren des Wortes Deiner Wahrheit."
+  - key: sl.lit.anaphora_prayer.9
+    book: Chrysostomos-Liturgie
+    from: "Gedenke, Herr, dieser Stadt"
+    to: "sende herab Deine Erbarmungen."
+  - key: sl.lit.and_grant_us
+    book: Chrysostomos-Liturgie
+    from: "Und gib uns, mit e i n e m Mund"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.mercies
+    book: Chrysostomos-Liturgie
+    from: "Und die Erbarmungen unseres großen Gottes"
+    to: "seien mit euch allen."
+  - key: sl.lit.lords_prayer_prayer
+    book: Chrysostomos-Liturgie
+    from: "Dir befehlen wir unser ganzes Leben und unsere ganze Hoffnung"
+    to: "nicht aber zum Gericht oder zur Verdammnis."
+  - key: sl.lit.and_vouchsafe
+    book: Chrysostomos-Liturgie
+    from: "Und würdige uns, Gebieter, mit Freimut"
+    to: "anzurufen und zu sprechen:"
+  - key: sl.lit.head_bowing_prayer
+    book: Chrysostomos-Liturgie
+    from: "Wir danken Dir, unsichtbarer König"
+    to: "Du Arzt unserer Seelen und Leiber."
+  - key: sl.lit.head_bowing_exclamation
+    book: Chrysostomos-Liturgie
+    from: "Durch die Gnade, das Mitleid und die Menschenliebe"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.elevation_prayer
+    book: Chrysostomos-Liturgie
+    from: "Merke auf, Herr Jesus Christus"
+    to: "und durch uns dem ganzen Volk."
+  - key: sl.lit.holy_things
+    book: Chrysostomos-Liturgie
+    from: "Das Heilige den Heiligen."
+    to: "Das Heilige den Heiligen."
+  - key: sl.lit.communion_prayer.1
+    book: Chrysostomos-Liturgie
+    from: "Ich glaube, Herr, und ich bekenne"
+    to: "zur Vergebung der Sünden und zum ewigen Leben."
+  - key: sl.lit.communion_prayer.2
+    book: Chrysostomos-Liturgie
+    from: "Als Teilnehmer an Deinem mystischen Abendmahl, Sohn Gottes"
+    to: "Gedenke meiner, Herr, in Deinem Königtum."
+  - key: sl.lit.communion_prayer.3
+    book: Chrysostomos-Liturgie
+    from: "Nicht zum Gericht oder zur Verdammnis möge mir"
+    to: "zur Heilung von Seele und Leib."
+  - key: sl.lit.thanksgiving_prayer
+    book: Chrysostomos-Liturgie
+    from: "Wir danken Dir, menschenliebender Gebieter, Wohltäter"
+    to: "und aller Deiner Heiligen."
+  - key: sl.lit.save_o_god_thy_people
+    book: Chrysostomos-Liturgie
+    from: "Errette, o Gott, Dein Volk und segne Dein Erbe."
+    to: "Errette, o Gott, Dein Volk und segne Dein Erbe."
+  - key: sl.lit.be_thou_exalted
+    book: Chrysostomos-Liturgie
+    from: "Erhebe Dich über die Himmel"
+    to: "‹komme› Deine Herrlichkeit."
+  - key: sl.lit.always_now
+    book: Chrysostomos-Liturgie
+    after: "Gesegnet unser Gott,"
+    from: "allezeit, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
+    to: "allezeit, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.thou_art_our_sanctification
+    book: Chrysostomos-Liturgie
+    from: "Denn Du bist unsere Heiligung"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.let_us_depart
+    book: Chrysostomos-Liturgie
+    from: "Lasst uns gehen in Frieden."
+    to: "Lasst uns gehen in Frieden."
+  - key: sl.lit.ambo_prayer
+    book: Chrysostomos-Liturgie
+    from: "Der Du segnest, die Dich segnen, Herr"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.consumption_prayer
+    book: Chrysostomos-Liturgie
+    from: "Der Du selbst die Erfüllung des Gesetzes"
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: sl.lit.thine_own
+    book: Chrysostomos-Liturgie
+    from: "Das Deine vom Deinen"
+    to: "wegen allem,"
+
+  # --- Liturgie: Ektenien, Diakon, Chor; Basilius-Liturgie ---
+  - key: ch.lit.all_of_creation
+    book: Basilius-Liturgie
+    from: "Über dich freut sich, du Begnadete"
+    to: "alle Schöpfung, Ehre dir."
+  - key: ch.lit.and_all_mankind
+    book: Chrysostomos-Liturgie
+    from: "Und eines jeden und einer jeden."
+    to: "Und eines jeden und einer jeden."
+  - key: ch.lit.blessed_is_he
+    book: Chrysostomos-Liturgie
+    after: "Mit Gottesfurcht und Glauben tretet herzu."
+    from: "Gesegnet, der da kommt im Namen des Herrn. Gott"
+    to: "uns erschienen."
+  - key: ch.lit.body_of_christ
+    book: Gebetbuch fuer Kinder
+    from: "Am Leib Christi nehmet teil"
+    to: "unsterblichen Quelle."
+  - key: ch.lit.cherubic.1
+    book: Chrysostomos-Liturgie
+    from: "Die wir die Cherubim im Mysterium"
+    to: "alle irdischen Sorgen,"
+  - key: ch.lit.cherubic.2
+    book: Chrysostomos-Liturgie
+    from: "damit wir empfangen den König des Alls"
+    to: "Alleluïa, Alleluïa, Alleluïa."
+  - key: ch.lit.father_son_spirit
+    book: Chrysostomos-Liturgie
+    from: "Den Vater und den Sohn und den Heiligen Geist, die wesenseine"
+    to: "untrennbare Dreiheit."
+  - key: ch.lit.in_the_name_of_the_lord
+    book: Chrysostomos-Liturgie
+    from: "Im Namen des Herrn."
+    to: "Im Namen des Herrn."
+  - key: ch.lit.it_is_meet_and_right
+    book: Chrysostomos-Liturgie
+    from: "Es ist würdig und recht, [anzubeten"
+    to: "untrennbare Dreiheit."
+    drop: ["["]
+  - key: ch.lit.let_our_mouths
+    book: Chrysostomos-Liturgie
+    from: "Erfüllt sei unser Mund von Deinem Lob"
+    to: "Alleluïa, Alleluïa, Alleluïa."
+  - key: ch.lit.mercy_of_peace
+    book: Chrysostomos-Liturgie
+    from: "Erbarmen des Friedens, Opfer des Lobes."
+    to: "Erbarmen des Friedens, Opfer des Lobes."
+  - key: ch.lit.one_is_holy
+    book: Chrysostomos-Liturgie
+    from: "Einer ist heilig, einer der Herr"
+    to: "Gottes des Vaters. Amen."
+  - key: ch.lit.sanctus
+    book: Chrysostomos-Liturgie
+    from: "Heilig, heilig, heilig, Herr Sabaoth."
+    to: "im Namen des Herrn. Hosanna in den Höhen."
+  - key: ch.lit.we_have_seen
+    book: Chrysostomos-Liturgie
+    from: "Gesehen haben wir das wahre Licht"
+    to: "denn sie hat uns errettet."
+  - key: ch.lit.we_hymn_thee
+    book: Chrysostomos-Liturgie
+    from: "preisen wir Dich, segnen wir Dich"
+    to: "und beten zu Dir, unser Gott."
+  - key: ch.lit.we_lift_them_up
+    book: Chrysostomos-Liturgie
+    from: "Wir haben sie beim Herrn."
+    to: "Wir haben sie beim Herrn."
+  - key: ch.typika.psalm_33
+    book: Gebetbuch fuer Kinder
+    from: "Segnen will ich den Herrn zu jeder Zeit"
+    to: "alle, die da hoffen auf ihn."
+  - key: common.heavenly_king
+    book: Abendgottesdienst
+    from: "Himmlischer König, Tröster"
+    to: "Guter, unsere Seelen."
+  - key: lit.again_and_again
+    book: Chrysostomos-Liturgie
+    from: "Wieder und wieder in Frieden lasst uns beten zum Herrn."
+    to: "Wieder und wieder in Frieden lasst uns beten zum Herrn."
+  - key: lit.catechumens.bow
+    book: Chrysostomos-Liturgie
+    from: "Ihr Katechumenen, neigt eure Häupter dem Herrn."
+    to: "Ihr Katechumenen, neigt eure Häupter dem Herrn."
+  - key: lit.catechumens.depart
+    book: Chrysostomos-Liturgie
+    from: "Alle Katechumenen, geht hinaus."
+    to: "wieder und wieder in Frieden lasst uns beten zum Herrn."
+  - key: lit.catechumens.faithful
+    book: Chrysostomos-Liturgie
+    from: "Ihr Gläubigen, lasst uns für die Katechumenen beten."
+    to: "Dass der Herr sich ihrer erbarme."
+    drop: ["\nHerr, erbarme Dich."]
+  - key: lit.catechumens.gospel
+    book: Chrysostomos-Liturgie
+    from: "Dass er ihnen offenbare das Evangelium"
+    to: "der Gerechtigkeit."
+  - key: lit.catechumens.pray
+    book: Chrysostomos-Liturgie
+    from: "Betet, ihr Katechumenen, zum Herrn."
+    to: "Betet, ihr Katechumenen, zum Herrn."
+  - key: lit.catechumens.save
+    book: Chrysostomos-Liturgie
+    from: "Errette, erbarme Dich, stehe bei und behüte sie"
+    to: "durch Deine Gnade."
+  - key: lit.catechumens.unite
+    book: Chrysostomos-Liturgie
+    from: "Dass er sie vereinige mit seiner heiligen"
+    to: "apostolischen Kirche."
+  - key: lit.catechumens.word
+    book: Chrysostomos-Liturgie
+    from: "Dass er sie lehre das Wort der Wahrheit."
+    to: "Dass er sie lehre das Wort der Wahrheit."
+  - key: lit.deacon.and_unto_ages
+    book: Chrysostomos-Liturgie
+    after: "Herr, errette die Frommen und erhöre uns.]"
+    from: "und in die Ewigkeit der Ewigkeit."
+    to: "und in die Ewigkeit der Ewigkeit."
+  - key: lit.deacon.approach
+    book: Chrysostomos-Liturgie
+    from: "Mit Gottesfurcht und Glauben tretet herzu."
+    to: "Mit Gottesfurcht und Glauben tretet herzu."
+  - key: lit.deacon.bless_entrance
+    book: Chrysostomos-Liturgie
+    from: "Segne, Gebieter, den heiligen Einzug."
+    to: "Segne, Gebieter, den heiligen Einzug."
+  - key: lit.deacon.bless_evangelist
+    book: Chrysostomos-Liturgie
+    from: "Segne, Gebieter, den Verkünder"
+    to: "Evangelisten N.."
+  - key: lit.deacon.bless_high_throne
+    book: Chrysostomos-Liturgie
+    from: "Segne, Gebieter, die Hohe Kathedra."
+    to: "Segne, Gebieter, die Hohe Kathedra."
+  - key: lit.deacon.bless_time_trisagion
+    book: Chrysostomos-Liturgie
+    from: "Segne, Gebieter, die Zeit des Dreimalheilig."
+    to: "Segne, Gebieter, die Zeit des Dreimalheilig."
+  - key: lit.deacon.command
+    book: Chrysostomos-Liturgie
+    from: "Befiehl, Gebieter."
+    to: "Befiehl, Gebieter."
+  - key: lit.deacon.let_us_love
+    book: Chrysostomos-Liturgie
+    from: "Lasst uns einander lieben"
+    to: "einmütig bekennen:"
+  - key: lit.deacon.let_us_stand_aright
+    book: Chrysostomos-Liturgie
+    from: "Lasst uns achtsam stehen"
+    to: "in Frieden darzubringen."
+  - key: lit.deacon.o_lord_save_the_pious
+    book: Chrysostomos-Liturgie
+    from: "Herr, errette die Frommen"
+    to: "und erhöre uns."
+  - key: lit.deacon.the_doors
+    book: Chrysostomos-Liturgie
+    from: "Die Türen, die Türen"
+    to: "lasst uns aufmerken."
+  - key: lit.entrance.hierarchy
+    book: Chrysostomos-Liturgie
+    from: "Unseres großen Herrn und Vaters N."
+    to: "in die Ewigkeit der Ewigkeit."
+  - key: lit.lords_prayer.gifts
+    book: Chrysostomos-Liturgie
+    from: "Für die dargebrachten und geheiligten kostbaren Gaben"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.lords_prayer.remembered
+    book: Chrysostomos-Liturgie
+    from: "Aller Heiligen wieder und wieder in Frieden"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.lords_prayer.that_god
+    book: Chrysostomos-Liturgie
+    from: "Dass unser menschenliebender Gott"
+    to: "Heiligen Geistes, lasst uns beten."
+  - key: lit.lords_prayer.unity
+    book: Chrysostomos-Liturgie
+    from: "Da wir die Einheit des Glaubens"
+    to: "Christus, Gott, anbefehlen."
+  - key: lit.offertory.complete
+    book: Chrysostomos-Liturgie
+    from: "Lasst uns vollenden unser Gebet zum Herrn."
+    to: "Lasst uns vollenden unser Gebet zum Herrn."
+  - key: lit.offertory.day_perfect
+    book: Chrysostomos-Liturgie
+    from: "Dass der ganze Tag vollkommen sei"
+    to: "lasst uns vom Herrn erflehen."
+  - key: lit.offertory.gifts
+    book: Chrysostomos-Liturgie
+    from: "Für die vorgelegten kostbaren Gaben"
+    to: "lasst uns beten zum Herrn."
+  - key: lit.response.and_with_thy_spirit_2
+    book: Chrysostomos-Liturgie
+    from: "Und mit deinem Geiste."
+    to: "Und mit deinem Geiste."
+  - key: lit.thanksgiving.aright
+    book: Chrysostomos-Liturgie
+    from: "Aufrecht. Da wir an den göttlichen"
+    to: "lasst uns würdig danken dem Herrn."
+  - key: lit.thanksgiving.day
+    book: Chrysostomos-Liturgie
+    from: "Da wir erfleht haben, dass der ganze Tag"
+    to: "Christus, Gott anbefehlen."
+  - key: sl.dismissal.liturgy_chrysostom
+    book: Chrysostomos-Liturgie
+    from: "Christus, unser wahrer Gott, auf die Fürbitten seiner allreinen Mutter, [der"
+    to: "als Guter und Menschenliebender."
+    drop: [" [der heiligen, herrlichen und allgepriesenen Apostel,]"]
+  - key: sl.dismissal.prefix.meeting
+    book: Taufe
+    from: "Der um unserer Errettung willen angenommen hat, auf den Armen"
+    to: "getragen zu werden,"
+  - key: sl.dismissal.prefix.sunday
+    book: Chrysostomos-Liturgie
+    from: "Der von den Toten auferstandene"
+    to: "Der von den Toten auferstandene"
+  - key: sl.dismissal.prefix.theophany
+    book: Taufe
+    from: "Der um unserer Errettung willen angenommen hat, im Jordan"
+    to: "getauft zu werden,"
+  - key: sl.litb.anaphora_prayer.1
+    book: Basilius-Liturgie
+    from: "Du Seiender, Gebieter, Herr, Gott Vater"
+    to: "nie verstummenden Lobpreisungen"
+  - key: sl.litb.anaphora_prayer.2
+    book: Basilius-Liturgie
+    from: "Mit diesen seligen Mächten, menschenliebender Gebieter, rufen auch wir Sünder"
+    to: "heiligte, brach"
+  - key: sl.litb.anaphora_prayer.cup
+    book: Basilius-Liturgie
+    from: "Ebenso nahm er auch den Kelch von der Frucht"
+    to: "dankte und segnete, heiligte"
+  - key: sl.litb.anaphora_prayer.3
+    book: Basilius-Liturgie
+    from: "Dieses tut zu meinem Gedächtnis"
+    to: "zweiten Wiederkunft,"
+  - key: sl.litb.epiclesis
+    book: Basilius-Liturgie
+    from: "Deshalb, allheiliger Gebieter"
+    to: "heilige sie, und erweise"
+  - key: sl.litb.epiclesis.bread
+    book: Basilius-Liturgie
+    from: "dieses Brot als den kostbaren Leib selbst"
+    to: "Erretters Jesus Christus"
+  - key: sl.litb.epiclesis.cup
+    book: Basilius-Liturgie
+    from: "diesen Kelch als das kostbare Blut selbst"
+    to: "Erretters Jesus Christus"
+  - key: sl.litb.epiclesis.cup.2
+    book: Basilius-Liturgie
+    from: "das vergossen wurde für das Leben"
+    to: "Errettung der Welt."
+  - key: sl.litb.anaphora_prayer.4
+    book: Basilius-Liturgie
+    from: "Uns alle aber, die wir an dem einen Brot"
+    to: "im Glauben vollendet ist."
+  - key: sl.litb.anaphora_prayer.5
+    book: Basilius-Liturgie
+    from: "Mit dem heiligen Propheten, Vorläufer und Täufer Johannes"
+    to: "Auferstehung zum ewigen Leben"
+  - key: sl.litb.anaphora_prayer.6
+    book: Basilius-Liturgie
+    from: "Wir bitten Dich auch: Gedenke, Herr, Deiner Heiligen"
+    to: "Einfall fremder Völker und Bürgerkrieg."
+  - key: sl.litb.anaphora_prayer.7
+    book: Basilius-Liturgie
+    from: "Gedenke, Herr, des ganzen Episkopates"
+    to: "Wahrheit recht lehren."
+  - key: sl.litb.anaphora_prayer.8
+    book: Basilius-Liturgie
+    from: "Gedenke, Herr, nach der Fülle Deines Mitleids"
+    to: "vorliegenden Gaben."
+  - key: sl.litb.anaphora_prayer.9
+    book: Basilius-Liturgie
+    from: "Gedenke, Herr, der Priesterschaft"
+    to: "Denn alles hast Du uns vergolten."
+  - key: sl.litb.lords_prayer_prayer
+    book: Basilius-Liturgie
+    from: "Unser Gott, Du Gott des Errettens"
+    to: "die Dich lieben, o Herr."
+  - key: sl.litb.head_bowing_prayer
+    book: Basilius-Liturgie
+    from: "Gebieter, Herr, Vater des Mitleids"
+    to: "Gemeinschaft des Heiligen Geistes."
+  - key: sl.litb.thanksgiving_prayer
+    book: Basilius-Liturgie
+    from: "Wir danken Dir, Herr, unser Gott, für die Teilnahme"
+    to: "Richterstuhl Deines Christus."
+  - key: sl.litb.consumption_prayer
+    book: Basilius-Liturgie
+    from: "Vollendet und vollbracht ist"
+    to: "Ewigkeit der Ewigkeit. Amen."
+  - key: sl.litb.catechumens_prayer
+    book: Basilius-Liturgie
+    from: "Herr, unser Gott, der Du in den Himmeln wohnst"
+    to: "unseren wahren Gott."
+  - key: sl.litb.faithful_prayer.1
+    book: Basilius-Liturgie
+    from: "Du, Herr, hast uns dieses große Mysterium"
+    to: "wohlgefällig werde vor Dir."
+  - key: sl.litb.faithful_prayer.2
+    book: Basilius-Liturgie
+    from: "O Gott, der Du in Erbarmen und Mitleid"
+    to: "darzubringenden Gaben."
+  - key: sl.litb.proskomide_prayer
+    book: Basilius-Liturgie
+    from: "Herr, unser Gott, der Du uns geschaffen"
+    to: "Tag Deiner gerechten Vergeltung."
+
+  # --- Von den Regeln eingesetzt: Antiphonen, Seligpreisungen, Prokimena, Troparien des Tages ---
+  - key: ch.compline.troparion.fathers
+    book: Apodeipnon
+    from: "Gott unserer Väter, der Du immerdar"
+    to: "lenke in Frieden unsere Seelen."
+  - key: ch.compline.troparion.martyrs
+    book: Apodeipnon
+    from: "Mit dem Blut Deiner Märtyrer auf der ganzen Welt"
+    to: "unseren Seelen das große Erbarmen."
+  - key: ch.kontakion.with_the_saints
+    book: Apodeipnon
+    from: "Mit den Heiligen lass ruhen, Christus,"
+    to: "sondern Leben ohne Ende."
+  - key: ch.compline.theotokion
+    book: Apodeipnon
+    from: "Auf die Fürbitte aller Heiligen und der Gottesgebärerin"
+    to: "als einzig Mitleidvoller."
+  - key: ch.troparion.day.sat
+    book: Apodeipnon
+    from: "Apostel, Märtyrer und Propheten, Hierarchen"
+    to: "dass errettet werden unsere Seelen."
+  - key: ch.kontakion.day.sat
+    book: Apodeipnon
+    from: "Als Erstlinge der Natur bringt Dir"
+    to: "Du Vielerbarmender."
+  - key: ch.kontakion.protection
+    book: Kommuniongebete
+    from: "Nie zuschanden gewordener Beistand des Christengeschlechts"
+    to: "die dich, Gottesgebärerin, ehren."
+  - key: ch.troparion.day.wed
+    book: Gebetbuch fuer Kinder
+    from: "Errette, Herr, Dein Volk und segne Dein Erbe, Siege"
+    to: "die Dir eigene Gemeinde."
+  - key: ch.theotokos_rejoice
+    book: Gebetbuch fuer Kinder
+    from: "Gottesgebärerin Jungfrau, freue Dich, begnadete Maria"
+    to: "den Erretter unserer Seelen."
+  - key: ch.lit.come_let_us_worship.sunday
+    book: Chrysostomos-Liturgie
+    from: "Kommt, lasst uns anbeten und niederfallen vor Christus, errette"
+    to: "die wir Dir singen: Alleluïa."
+  - key: ch.typika.psalm_102
+    book: Gebetbuch fuer Kinder
+    after: "Psalm 102 "
+    from: "Segne, meine Seele, den Herrn, und alles, was in mir ist"
+    to: "an jedem Orte seiner Herrschaft:"
+    replace: {"seiner Herrschaft:": "seiner Herrschaft."}
+  - key: ch.typika.psalm_145
+    book: Gebetbuch fuer Kinder
+    from: "Lobe, meine Seele, den Herrn: loben will ich"
+    to: "von Geschlecht zu Geschlecht."
+  - key: ch.typika.only_begotten
+    book: Gebetbuch fuer Kinder
+    from: "O einziggezeugter Sohn und Wort Gottes,"
+    to: "mit dem Vater und dem Heiligen Geist, errette uns."
+  - key: ch.typika.beatitudes.0
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "In deinem Königtum gedenke unser, o Herr,"
+    to: "wenn du kommst in deinem Königtum."
+  - key: ch.typika.beatitudes.1
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig die Armen im Geiste;"
+    to: "ist das Königtum der Himmel."
+  - key: ch.typika.beatitudes.2
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig die Trauernden;"
+    to: "sie werden getröstet werden."
+  - key: ch.typika.beatitudes.3
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig die Sanftmütigen;"
+    to: "sie werden das Land erben."
+  - key: ch.typika.beatitudes.4
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig die nach der Gerechtigkeit Hungernden"
+    to: "sie werden gesättigt werden."
+  - key: ch.typika.beatitudes.5
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig die Erbarmungsreichen;"
+    to: "sie werden Erbarmen finden."
+  - key: ch.typika.beatitudes.6
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig die Reinen im Herzen;"
+    to: "sie werden Gott schauen."
+  - key: ch.typika.beatitudes.7
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig die Friedensstifter;"
+    to: "Söhne Gottes heißen."
+  - key: ch.typika.beatitudes.8
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig die um der Gerechtigkeit willen Verfolgten;"
+    to: "ist das Königtum der Himmel."
+  - key: ch.typika.beatitudes.9
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Selig seid ihr, wenn sie euch schmähen"
+    to: "wider euch reden um meinetwillen."
+  - key: ch.typika.beatitudes.10
+    book: Gebetbuch fuer Kinder
+    after: "Seligpreisungen "
+    from: "Freut euch und frohlocket;"
+    to: "euer Lohn ist groß in den Himmeln."
+  - key: ch.vespers.prokeimenon.sun.verse.2
+    book: Abendgottesdienst
+    from: "Denn er hat ja den Erdkreis gefestigt,"
+    to: "der wird nicht wanken."
+  - key: ch.vespers.prokeimenon.sun.verse.3
+    book: Abendgottesdienst
+    from: "Deinem Hause gebührt Heiligkeit, Herr,"
+    to: "in die Länge der Tage."
+  - key: ch.vespers.prokeimenon.mon
+    book: Abendgottesdienst
+    from: "Wohlan denn, segnet den Herrn, //"
+    to: "all ihr Knechte des Herrn."
+    drop: ["// "]
+  - key: ch.vespers.prokeimenon.mon.verse
+    book: Abendgottesdienst
+    from: "Die ihr steht im Hause des Herrn,"
+    to: "in den Höfen des Hauses unseres Gottes."
+  - key: ch.vespers.prokeimenon.tue
+    book: Abendgottesdienst
+    from: "Der Herr wird mich erhören, //"
+    to: "wenn ich zu ihm schreie."
+    drop: ["// "]
+  - key: ch.vespers.prokeimenon.tue.verse
+    book: Abendgottesdienst
+    from: "Als ich rief, erhörtest du mich,"
+    to: "o Gott meiner Gerechtigkeit."
+  - key: ch.vespers.prokeimenon.wed
+    book: Abendgottesdienst
+    from: "Nachfolgen wird mir dein Erbarmen //"
+    to: "alle Tage meines Lebens."
+    drop: ["// "]
+  - key: ch.vespers.prokeimenon.wed.verse
+    book: Abendgottesdienst
+    from: "Der Herr weidet mich, und nichts wird mir mangeln."
+    to: "dort ließ er mich lagern."
+  - key: ch.vespers.prokeimenon.thu
+    book: Abendgottesdienst
+    from: "Gott, in deinem Namen errette mich, //"
+    to: "in deiner Macht halte mir Gericht."
+    drop: ["// "]
+  - key: ch.vespers.prokeimenon.thu.verse
+    book: Abendgottesdienst
+    from: "O Gott, erhöre mein Gebet,"
+    to: "die Worte meines Mundes."
+  - key: ch.vespers.prokeimenon.fri
+    book: Abendgottesdienst
+    from: "Meine Hilfe ‹kommt› vom Herrn, //"
+    to: "den Himmel und die Erde."
+    drop: ["// "]
+  - key: ch.vespers.prokeimenon.fri.verse
+    book: Abendgottesdienst
+    from: "Ich erhob meine Augen zu den Bergen,"
+    to: "woher meine Hilfe kommen wird."
+  - key: ch.vespers.prokeimenon.sat
+    book: Abendgottesdienst
+    from: "Gott, mein Beistand bist du; //"
+    to: "zuvorkommen wird mir dein Erbarmen."
+    drop: ["// "]
+  - key: ch.vespers.prokeimenon.sat.verse
+    book: Abendgottesdienst
+    from: "Entreiße mich meinen Feinden, o Gott,"
+    to: "die wider mich aufstehen, erlöse mich."
+  - key: common.glory_to_thee_our_god
+    book: Abendgottesdienst
+    from: "Ehre Dir, unser Gott, Ehre Dir."
+    to: "Ehre Dir, unser Gott, Ehre Dir."
+  - key: common.trisagion.immortal
+    book: Abendgottesdienst
+    after: "Heiliger Gott, Heiliger Starker, "
+    from: "Heiliger Unsterblicher, erbarme dich unser."
+    to: "Heiliger Unsterblicher, erbarme dich unser."
+  - key: sl.kinonik.wed
+    book: Kroenung
+    from: "Den Kelch des Heils will ich nehmen,"
+    to: "den Namen des Herrn anrufen."

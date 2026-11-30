@@ -11,9 +11,13 @@ Requirements: Go, PostgreSQL, `unrar`, a local copy of orthlib.ru.
 cp .env.example .env            # set DATABASE_URL, ORTHLIB_DIR, PONOMAR_DIR
 scripts/extract-orthlib.sh      # RAR archives -> var/orthlib/*.hip
 go build -o var/liturgy ./cmd/liturgy
+# or with CMake: cmake -S . -B build && cmake --build build && cmake --install build
+#   -> /opt/orthodoxy-liturgical-service/{bin,conf}; config conf/liturgy.env, tests: ctest --test-dir build
 var/liturgy migrate
 scripts/extract-english.sh      # Coverdale PDF -> var/english/coverdale.txt (optional)
-var/liturgy import -v           # Slavonic corpus (readings if PONOMAR_DIR); English if ENGLISH_MD_DIR / coverdale.txt
+scripts/extract-german.sh       # OBKD service books (PDF) -> var/german/*.xml (optional)
+scripts/extract-st-sergius.sh   # st-sergius.org books (PDF) -> var/st-sergius (optional: civil script)
+var/liturgy import -v           # Slavonic corpus (readings if PONOMAR_DIR); English if ENGLISH_MD_DIR / coverdale.txt; German if var/german exists
 var/liturgy plan   -date 2026-11-12 -service first_hour      # JSON plan
 var/liturgy render -date 2026-11-12 -service third_hour -mode kliros -o terce.html
 var/liturgy serve                                   # http://127.0.0.1:8080/?date=2026-11-12&service=sixth_hour&mode=laity
@@ -36,7 +40,7 @@ by the day they belong to: they are served the evening before. What is covered i
 | `-typikon` | the Typikon instead of parish practice where they differ: the canon of matins sung with the verses of the biblical odes; on summer Sundays the 17th kathisma instead of the polyeleos |
 | `-psalmody short\|sung\|read` | the psalm verses before the stichera where the beginning is sung: at «Господи, воззвах» from «Положи, Господи, хранение», at the praises when the doxology is sung — `short` (default: straight to the verse of the first sticheron), `sung` or `read`. With the doxology read the praises are read |
 | `-temple <id>` | dedication of the church: an id from `liturgy temples` (`data/calendar/temples.yaml`) or a Menaion day `me.MM.DD`; the temple's troparion and kontakion at the liturgy |
-| `-lang cu\|en`, `-lang2 en` | language, parallel second language (untranslated texts fall back to Slavonic) |
+| `-lang cu\|cu-civil\|en\|de`, `-lang2 cu\|cu-civil\|en\|de` | language, parallel second language (untranslated texts fall back to Slavonic) |
 | `-mode laity\|kliros` | display mode (`render`, `serve`) |
 
 The web server takes the same options as query parameters
@@ -500,6 +504,8 @@ The Triodion is not imported yet; this is the largest remaining part.
 | Dismissal of an afterfeast of the Lord on Sunday («Воскресый из мертвых» + the feast's) | ⚠️ only «Воскресый из мертвых» |
 | Choice of Church Slavonic fonts | ❌ |
 | English texts | ⚠️ fixed texts and the Menaion where translated; the rest falls back to Slavonic |
+| Church Slavonic in the civil script (`cu-civil`) | ✅ every text, with stress: where the st-sergius.org civil-script editions (Menaion, Octoechos, Triodia) have the text it is taken from them, with their capitals and punctuation, the stress carried over from the Slavonic (about 38 %); the rest is converted (`internal/civil`: titla expanded by a dictionary learned from those editions, archaic letters replaced, stress kept) |
+| German texts | ⚠️ 349 texts (some 80–90 % of vespers and the liturgy in German, 60 % of compline; no Octoechos or Menaion propers): fixed texts of vespers, compline and the liturgy from the OBKD service books (liturgie.obkd.de): not stored in the project, the importer cuts them out of the local PDFs by their first and last words (`data/german/units.yaml`); the rest falls back to Slavonic |
 
 ## Layout
 

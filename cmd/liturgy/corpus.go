@@ -7,9 +7,11 @@ import (
 	"os"
 	"path/filepath"
 
+	civilpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/civil"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/db"
 	englishpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/english"
+	germanpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/german"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/orthlib"
 )
 
@@ -32,10 +34,13 @@ func cmdMigrate(ctx context.Context, args []string) error {
 func cmdImport(ctx context.Context, args []string) error {
 	fs := flag.NewFlagSet("import", flag.ExitOnError)
 	root := fs.String("orthlib", "var/orthlib", "extracted orthlib tree (scripts/extract-orthlib.sh)")
-	manifest := fs.String("manifest", "data/orthlib/units.yaml", "manifest of fixed units")
-	textsDir := fs.String("texts", "data/texts", "texts typed in for the project (HIP)")
+	manifest := fs.String("manifest", dataPath("data/orthlib/units.yaml"), "manifest of fixed units")
+	textsDir := fs.String("texts", dataPath("data/texts"), "texts typed in for the project (HIP)")
 	englishMD := fs.String("english-md", os.Getenv("ENGLISH_MD_DIR"), "english-md checkout (Lambertsen Menaion); empty to skip")
 	coverdale := fs.String("coverdale", "var/english/coverdale.txt", "Coverdale Psalter as text (scripts/extract-english.sh); missing file is skipped")
+	stSergius := fs.String("st-sergius", "var/st-sergius", "st-sergius.org books as text (scripts/extract-st-sergius.sh): civil-script editions; missing directory is skipped")
+	germanDir := fs.String("german", "var/german", "German service books as XML (scripts/extract-german.sh); missing directory is skipped")
+	germanUnits := fs.String("german-units", dataPath("data/german/units.yaml"), "where the German texts stand in the books")
 	ponomar := fs.String("ponomar", os.Getenv("PONOMAR_DIR"), "Ponomar checkout (lectionary table); empty to skip the readings")
 	verbose := fs.Bool("v", false, "print warnings")
 	fs.Parse(args)
@@ -211,7 +216,8 @@ func cmdImport(ctx context.Context, args []string) error {
 			return err
 		}
 	}
-	// English translations of the units above.
+	// Translations of the units above: English, and the typed-in texts of
+	// every language (data/texts/<lang>.yaml).
 	english := manualTr
 	var enSources []corpus.Source
 	if _, err := os.Stat(*coverdale); err == nil {
@@ -245,7 +251,50 @@ func cmdImport(ctx context.Context, args []string) error {
 		if err != nil {
 			return err
 		}
-		fmt.Printf("imported %d English translations (%d skipped: no such unit)\n", len(english)-len(skipped), len(skipped))
+		byLang := map[string]int{}
+		for _, u := range english {
+			byLang[u.Lang]++
+		}
+		fmt.Printf("imported %d English and typed-in translations %v (%d skipped: no such unit)\n", len(english)-len(skipped), byLang, len(skipped))
+	}
+
+	// Church Slavonic in the civil script: the st-sergius.org editions where
+	// they have the text, converted otherwise.
+	var editions *civilpkg.Editions
+	if _, err := os.Stat(*stSergius); err == nil {
+		if editions, err = civilpkg.LoadEditions(*stSergius); err != nil {
+			warnings = append(warnings, err.Error())
+		}
+	}
+	civilUnits, fromEditions := civilpkg.Units(all, editions)
+	for _, src := range []corpus.Source{civilpkg.EditionSource, civilpkg.ConvertedSource} {
+		if err := st.UpsertSource(ctx, src); err != nil {
+			return err
+		}
+	}
+	for i := 0; i < len(civilUnits); i += batch {
+		j := min(i+batch, len(civilUnits))
+		if _, err := st.UpsertTranslations(ctx, civilUnits[i:j]); err != nil {
+			return err
+		}
+	}
+	fmt.Printf("imported %d civil-script texts (%d from the st-sergius.org editions)\n", len(civilUnits), fromEditions)
+
+	// German translations, cut out of the local service books.
+	if _, err := os.Stat(*germanDir); err == nil {
+		de, w, err := germanpkg.Import(*germanDir, *germanUnits)
+		if err != nil {
+			return err
+		}
+		warnings = append(warnings, w...)
+		if err := st.UpsertSource(ctx, germanpkg.Source); err != nil {
+			return err
+		}
+		skipped, err := st.UpsertTranslations(ctx, de)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("imported %d German translations (%d skipped: no such unit; %d not found in the books)\n", len(de)-len(skipped), len(skipped), len(w))
 	}
 
 	kinds := map[string]int{}

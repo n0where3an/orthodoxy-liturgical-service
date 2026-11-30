@@ -1,0 +1,45 @@
+# German texts made for the project, where the OBKD service books have none
+# in their reading text: the titles of the services (set in red there, as
+# headings). The rest of the German texts are cut out of the OBKD books at
+# import (data/german/units.yaml, internal/german).
+
+lang: de
+source:
+  id: de.project
+  title: "Für dieses Projekt angefertigte Übersetzungen"
+  license: public-domain-text
+  note: "Titel der Gottesdienste, in der Terminologie der OBKD-Bücher. Zu prüfen."
+
+units:
+  - key: sl.lit.title
+    text: "Göttliche Liturgie unseres heiligen Vaters Johannes Chrysostomos."
+  - key: sl.litb.title
+    text: "Göttliche Liturgie unseres heiligen Vaters Basilius des Großen, Erzbischofs von Caesarea in Kappadokien."
+  - key: sl.vespers.title
+    text: "Abendgottesdienst"
+  - key: sl.vespers.great_title
+    text: "Große Vesper."
+  - key: ch.vigil.title
+    text: "Vigil. Große Vesper."
+  - key: ch.compline.title
+    text: "Kleine Komplet"
+  - key: ch.gcompline.title
+    text: "Große Komplet"
+  - key: ch.midnight.title
+    text: "Mitternachtsgottesdienst"
+  - key: ch.midnight.saturday.title
+    text: "Mitternachtsgottesdienst am Samstag"
+  - key: ch.midnight.sunday.title
+    text: "Mitternachtsgottesdienst am Sonntag"
+  - key: ch.matins.title
+    text: "Morgengottesdienst."
+  - key: ch.prime.title
+    text: "Erste Stunde"
+  - key: ch.terce.title
+    text: "Dritte Stunde"
+  - key: ch.sext.title
+    text: "Sechste Stunde"
+  - key: ch.none.title
+    text: "Neunte Stunde"
+  - key: ch.typika.title
+    text: "Typika"

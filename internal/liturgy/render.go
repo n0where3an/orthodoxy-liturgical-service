@@ -151,7 +151,9 @@ h1 { color: var(--cinnabar); text-align: center; font-weight: normal; font-size:
 body.parallel .src { width: 5.5rem; }
 @media (max-width: 62rem) { .src { position: static; display: block; width: auto; text-align: left; margin: .6rem 0 .1rem; } }
 @media print { .src { color: #777; } }
-:lang(en) { font-family: Georgia, "Times New Roman", serif; }
+:lang(en), :lang(de) { font-family: Georgia, "Times New Roman", serif; }
+/* Church Slavonic in the civil script: an ordinary serif with good accents. */
+:lang(cu-civil) { font-family: "PT Serif", "Noto Serif", Georgia, "Times New Roman", serif; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-top: 1px solid var(--line); }
 @media (max-width: 48rem) { .row { grid-template-columns: 1fr; gap: .25rem; } }
 `
@@ -167,7 +169,7 @@ const itemTmpl = `{{define "item"}}<div class="item {{.Class}}{{if .Cue}} cue{{e
 // notr: Church Slavonic is not offered for machine translation — the
 // browsers do not know "cu" and take the text for another language (Edge:
 // Vietnamese, from the diacritics); a translation would be meaningless.
-func notr(lang string) bool { return lang == "cu" }
+func notr(lang string) bool { return lang == "cu" || lang == "cu-civil" }
 
 var funcs = template.FuncMap{"last": func(i, n int) bool { return i == n-1 }, "notr": notr}
 
