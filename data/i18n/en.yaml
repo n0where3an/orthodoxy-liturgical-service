@@ -77,6 +77,15 @@ rubrics:
   matins_canon_lent: "Psalm 50. The canon of the Menaion with the triodes of the Triodion; the biblical odes are read. Katavasia — the irmos of the last triode."
   photagogikon: "The Trinity photagogikon of the tone, thrice."
   matins_aposticha_lent: "Aposticha: the idiomelon of the day twice, the martyricon, the theotokion."
+  # Parental Saturdays
+  parental_alleluia: "Instead of “God is the Lord”: Alleluia with the verses for the departed, and the troparia."
+  amomos_departed: "“Blessed are the blameless” (kathisma 17) in two stases, with the refrain to every verse: Blessed art thou, O Lord, teach me thy statutes. After the first stasis, the litany for the departed."
+  evlogitaria_departed: "The troparia for the departed, with the refrain: Blessed art thou, O Lord."
+  canon_parental: "Psalm 50. The canon: on the meatfare Saturday the church’s on 6 and the Triodion’s on 8, the second ode sung too; on the Saturdays of Lent the Menaion’s with its irmos on 6 and the church’s on 4, from the 6th ode with the Triodion’s four-ode canon."
+  # The Akathist Saturday
+  akathist_god_is_the_lord: "“God is the Lord” in the 8th tone, with the verses. The troparion thrice, slowly."
+  akathist_station: "The kontakion “To thee, the Champion Leader” sung slowly; the ikoi and kontakia in order, the ikoi read by the priest. After them again: “To thee, the Champion Leader”."
+  akathist_canon: "Psalm 50. The canons: the church’s with its irmos and the Theotokos’s; from the 6th ode the Theotokos’s and the Triodion’s four-ode canon. The katavasia: “I shall open my mouth”."
 titles:
   lamp_prayers: "the prayers of the lamp-lighting"
   psalm_103: "the reading of the Introductory Psalm"

@@ -311,11 +311,12 @@ func stressIndex(w string) int {
 	return 0
 }
 
-// withStress puts the stress on the i-th vowel of w (1-based).
+// withStress puts the stress on the i-th vowel of w (1-based), dropping
+// any other (some editions print a stress of their own).
 func withStress(w string, i int) string {
 	var b strings.Builder
 	n := 0
-	for _, r := range w {
+	for _, r := range unstress(w) {
 		b.WriteRune(r)
 		if strings.ContainsRune(vowels, r) {
 			n++
@@ -393,8 +394,12 @@ func convert(w string) string {
 		}
 	} else if n, ok := number(k); ok && !stemmed(k) {
 		return strconv.Itoa(n)
+	} else if sk := stressKey(w); stemmed(sk) {
+		out = fold(expand(sk))
 	} else {
-		out = fold(expand(stressKey(w)))
+		// A mark of stress inside the abbreviation (и҆́мⷬ҇къ): the stems
+		// without it; the stress comes from stress.tsv.
+		out = fold(expand(k))
 	}
 	if isUpper(w) {
 		out = capitalize(out)

@@ -82,6 +82,15 @@ rubrics:
   matins_canon_lent: "Psalm 50. Der Kanon des Menaions mit den Triodien des Triodions; die biblischen Oden werden gelesen. Katavasia — der Hirmos der letzten Triodie."
   photagogikon: "Das Photagogikon an die Dreiheit im Ton der Woche, dreimal."
   matins_aposticha_lent: "Aposticha: das Idiomelon des Tages zweimal, das Martyrikon, das Theotokion."
+  # Gedenksamstage
+  parental_alleluia: "Statt „Gott ist der Herr“: Alleluja mit den Versen für die Entschlafenen, und die Troparien."
+  amomos_departed: "„Selig, die makellos sind“ (17. Kathisma) in zwei Stasen, mit dem Kehrvers zu jedem Vers: Gesegnet bist Du, Herr, lehre mich Deine Satzungen. Nach der ersten Stasis die Ektenie für die Entschlafenen."
+  evlogitaria_departed: "Die Troparien für die Entschlafenen, mit dem Kehrvers: Gesegnet bist Du, Herr."
+  canon_parental: "Psalm 50. Der Kanon: am Samstag vor dem Fleischverzicht der der Kirche auf 6 und der des Triodions auf 8, auch die zweite Ode wird gesungen; an den Samstagen der Fastenzeit der des Menaions mit seinem Hirmos auf 6 und der der Kirche auf 4, ab der 6. Ode mit dem Vieroden-Kanon des Triodions."
+  # Akathistos-Samstag
+  akathist_god_is_the_lord: "„Gott ist der Herr“ im 8. Ton, mit den Versen. Das Troparion dreimal, langsam."
+  akathist_station: "Das Kondakion „Dir, der unbesiegbaren Heerführerin“ langsam gesungen; die Ikoi und Kondakia der Reihe nach, die Ikoi liest der Priester. Danach wieder: „Dir, der unbesiegbaren Heerführerin“."
+  akathist_canon: "Psalm 50. Die Kanones: der der Kirche mit seinem Hirmos und der der Gottesgebärerin; ab der 6. Ode der der Gottesgebärerin und der Vieroden-Kanon des Triodions. Katavasia: „Öffnen will ich meinen Mund“."
 titles:
   lamp_prayers: "die Lichtgebete"
   psalm_103: "der Lesung des Vorbereitungspsalms"

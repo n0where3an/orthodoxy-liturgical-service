@@ -183,6 +183,7 @@ ohne Liturgie (bisher nur nach den Königlichen Stunden).
 | Heiliger mit Zeichen, dessen Lesungen das Menaion nicht gibt (≈10 Tage) | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
 
 ¹ Im Menaion fehlende Lesungen werden dem Allgemeinen Menaion nach dem Rang des Heiligen entnommen.
+
 ² Erforderlich ist das Morgenevangelium im Menaion (oder «евангелие святительское /
 преподобническое» („Evangelium für einen Hierarchen / einen Mönchsheiligen“)). Der Kanon nach Kap. 11 des Typikons («аще ли поется стаго
 полиелей: тогда не поется октоих» („wird aber der Polyeleos eines Heiligen
@@ -190,9 +191,11 @@ gesungen, so wird der Oktoechos nicht gesungen“)): Kanon der Gottesgebärerin 
 des Sonntagsorthros des Tons) mit Hirmos, dann der des Heiligen; gibt das Menaion einen eigenen
 Kanon der Gottesgebärerin (Vigil, Kap. 47) oder einen Kanon der Vorfeier — dieser; Katavasia nach
 jeder Ode — der Hirmos des letzten Kanons.
+
 ³ Oktoechos zusammen mit dem Menaion: Morgenevangelium aus den 11 Auferstehungsevangelien (gezählt ab dem
 Sonntag Allerheiligen), «Ангельский собор» (Evlogitaria), Hypakoë, Anabathmoi und Prokimenon des Tons;
 Katavasia nach den Zeiten des Jahres.
+
 ⁴ Nach Kap. 12 des Typikons («Бог Господь» („Gott ist der Herr“)): «Апостоли, мученицы», Troparion und
 Kondakion des Heiligen oder «Помяни, Господи», «Со святыми упокой», «Яко начатки»;
 Prokimenon, Apostel, Alleluja, Evangelium und Kommunionvers des Heiligen — vor denen
@@ -204,6 +207,7 @@ und Kommunionvers «Блажени, яже избрал» („Selig, die Du erw�
 Seligpreisungen (im Korpus nur für den 2. und 8. Ton), der Gedenksamstag vor Pfingsten
 (Gottesdienst des Triodions); der vor dem Sonntag des Fleischverzichts — Anmerkung ¹⁶. Ein Samstag in der Nachfeier — wie die
 Werktage der Nachfeier ⁸.
+
 ⁵ Wie es das Menaion des Nachfeiertages gibt: «Бог Господь» — Troparion des Festes
 zweimal, «Слава» des Heiligen, «И ныне» des Festes (ohne Troparion des Heiligen — das des Festes
 dreimal); Sedalien des Festes; Kanon des Festes mit Hirmos auf 8 und der des Heiligen auf 4,
@@ -244,6 +248,7 @@ die fortlaufenden: «апостол и еиглие прежде субботы�
 Troparien entfallen — der Oktoechos wird nicht gesungen); Zadostojnik (Gesang anstelle von «Достойно есть») des Festes (in der Nachfeier der Geburt Christi und der Theophanie — «Любити убо
 нам», «Недоумеет всяк язык» mit Kehrversen). Noch nicht: Nachfeiertage mit
 eigenen Lesungen (Samstag nach der Kreuzerhöhung, nach der Geburt Christi, nach der Theophanie).
+
 ⁹ Samstag mit «Бог Господь» (Kap. 12 des Typikons), Heiliger ohne Zeichen: Troparion
 des Heiligen zweimal, «Слава, и ныне» Theotokion; Kathismen 16 und 17, nach jedem eine kleine
 Ektenie; nach dem 16. die Märtyrer-Sedalien des Oktoechos — zwei, nach dem 17. — zwei und
@@ -264,6 +269,7 @@ oder einer Kirche der Gottesgebärerin vor dem Kanon der Gottesgebärerin — no
 «Аллилуиа» (Heiliger ohne Troparion, Kap. 13), Gedenksamstage der Verstorbenen, Samstage in Vorfeier und
 Nachfeier; nicht zusammengestellt werden Tage, an denen im Menaion das Morgenevangelium (Vigilien
 08.01, 08.02, 08.29, 11.14) oder das Sedalion nach der 3. Ode (08.30) fehlt.
+
 ¹⁰ Kap. 52 des Typikons: Troparion der Auferstehung, «Слава» — des Heiligen (ohne Troparion
 des Heiligen — «Слава, и ныне»), «И ныне» — Theotokion der Stunde; Kondakion der Auferstehung.
 Heiliger mit Zeichen (Große Doxologie und höher, Kap. 3–5): in der Ersten Stunde das Kondakion des Heiligen,
@@ -273,6 +279,7 @@ Heiligen — des Festes und des Heiligen). Sonntag der heiligen Väter: «Сла
 der Väter und der Vorfeier im Wechsel («Рукописаннаго образа», in der
 Vorfeier «Веселися, Вифлееме»); Sonntag nach der Geburt Christi: Troparien und
 Kondakien des Festes und der Heiligen (David, Joseph, Jakobus) im Wechsel.
+
 ¹¹ Nach den Rubriken des Menaions (09.08, 09.15, 12.18, 12.26, 01.01, 01.07; im Korpus
 `ms.<sonntag>.*`): Prokimenon, Apostel, Alleluja, Evangelium und Kommunionvers des Sonntags
 — das Prokimenon des Tons entfällt (außer am Sonntag nach der Geburt Christi: «прокимен гласа: и
@@ -286,6 +293,7 @@ Nachfeier der Geburt Christi und der Theophanie — deren Zadostojniks («Люб
 werden die Seligpreisungen des Oktoechos mit dem Kanon des Tagesheiligen), der Sonntag vor der Theophanie am Tag der
 Beschneidung des Herrn (1. Januar — Liturgie des hl. Basilius des Großen) und an den Vortagen, die Samstage
 vor und nach diesen Festen.
+
 ¹² Nach dem Menaion (12.25, 01.06): Liturgie des hl. Johannes Chrysostomos am Fest selbst,
 wenn der Vortag ein Werktag ist (die Liturgie des hl. Basilius des Großen wird dann am
 Vortag gefeiert); Antiphonen des Festes (Ps 110, 111, 109 und 113, 114, 117) mit
@@ -297,6 +305,7 @@ Evangelium (Mt, Perikope 3; Perikope 6), Zadostojnik «Величай, душе 
 «Иже во Иордане креститися изволивый». Fällt das Fest auf Sonntag oder Montag
 (Vortag am Samstag oder Sonntag) — Liturgie des hl. Basilius des Großen am
 Fest selbst.
+
 ¹³ Vortag (Menaion, 24. Dezember, 5. Januar; 25. Dezember, 6. Januar). Königliche
 Stunden — am Vortag, und wenn das Fest auf Sonntag oder Montag fällt, am
 Freitag davor (an diesem Freitag ist dann keine Liturgie): In jeder Stunde eigene
@@ -341,6 +350,7 @@ des Festes. Die Samstage vor der Geburt Christi und der Theophanie lesen überha
 und ihr eigenes Evangelium vor den fortlaufenden; an Werktagen und Samstagen der Vorfeier in der Liturgie —
 Troparion der Vorfeier und des Heiligen, «Слава» Kondakion des Heiligen, «И ныне»
 der Vorfeier (Kap. 52: «дне же не глаголется»).
+
 ¹⁴ Große Komplet — nach dem Horologion: Ps 4, 6, 12, 24, 30, 90, «С нами Бог» („Gott ist mit uns“) mit
 Versen (Jes 8–9), «День прешед», «Безплотное естество», «Верую», «Пресвятая
 Владычице» und die übrigen Gebete, Troparien; Ps 50, 101, Gebet des Manasse, Troparien
@@ -383,6 +393,7 @@ wird kein Megalynarion eingesetzt. Ein eigenes Megalynarion des Menaions erhält
 des allgemeinen Psalms nach dem Rang, bei Ikonen der Gottesgebärerin die des ausgewählten Psalms der Geburt der
 Gottesgebärerin. Noch nicht: genaue Verteilung der Kehrverse der 9. Ode auf die Troparien
 des zweiten Kanons.
+
 ¹⁶ Liturgie der Vorbereitungswochen — nach dem Fasten-Triodion (orthlib,
 `tp.<tag>.*`). Sonntage des Zöllners und Pharisäers, des verlorenen Sohnes, des Fleischverzichts, des Käseverzichts:
 Typika-Antiphonen, Seligpreisungen des Tons auf 6 und die 6. Ode des Triodions auf 4 (mit ihrem «Слава» und
@@ -403,6 +414,7 @@ Mt, Perikope 43), Alleluja «Насаждени в дому Господни», 
 der Wochen 34–36 des Lektionars; am Mittwoch und Freitag der Käsewoche keine Liturgie (sofern
 kein Fest). Die Begegnung des Herrn in diesen Wochen — festliche Liturgie. Noch nicht:
 Nachfeier der Begegnung des Herrn in den Vorbereitungswochen (wird nach dem Typikon verkürzt).
+
 ¹⁷ Samstage und Sonntage der Großen Fastenzeit — nach dem Fasten-Triodion (`tp.<tag>.*`) und dem
 Typikon (Kap. 49): 1. Samstag (hl. Großmärtyrer Theodor Tiron), 2.–4. (Gedenksamstage der Verstorbenen),
 5. (Akathistos-Samstag, Lobpreis der Gottesgebärerin), Sonntage 1–5. Liturgie: an den Sonntagen — des hl. Basilius
@@ -449,13 +461,48 @@ Sedalion des Heiligen, nach der 6. sein Kondakion und Ikos; Exapostilarion des H
 Lobstichiren des Heiligen auf 4, «Слава», «И ныне»; Aposticha des Heiligen mit den Versen
 «Праведник яко финикс», «Насаждени в дому Господни», «И ныне» «Владычице,
 приими молитвы» (im Triodion mit Anfangsworten, der Text — nach dem Allgemeinen Menaion).
-Noch nicht: Orthros des Akathistos-Samstags (Akathistos nach Stasen) und der Gedenksamstage
-(Orthros mit «Аллилуиа»), zweiter Kanon des hl. Theodor,
+Orthros der Gedenksamstage (Samstag vor dem Fleischverzicht, 2., 3. und 4.
+Samstag der Fastenzeit; nicht wenn die Auffindung des Hauptes des
+Vorläufers, die Vierzig Märtyrer oder die Verkündigung auf sie fallen):
+«Аллилуиа» für die Entschlafenen (vor dem Fleischverzicht im 8. Ton, in der
+Fastenzeit im 2.) mit «Блажени, яже избрал», «И память их», «Души их»;
+Troparien «Глубиною мудрости» zweimal und «Тебе и стену» bzw. «Апостоли,
+мученицы» zweimal, «Помяни, Господи», «Мати святая»; 16. Kathisma mit den
+Sedalien des Oktoechos (Märtyrer und Entschlafene); «Непорочны» in zwei
+Stasen mit dem Kehrvers «Благословен еси, Господи», dazwischen die Ektenie
+für die Entschlafenen; Troparien «Святых лик», «Аллилуиа» dreimal, Ektenie
+mit dem Gebet «Боже духов» (nach dem Hieratikon eingegeben,
+`data/texts/parish.yaml`), Sedalion «Покой, Спасе наш», «От Девы
+возсиявый»; Kanon: vor dem Fleischverzicht der der Kirche (Gottesgebärerin)
+auf 6 und der des Triodions auf 8 mit der 2. Ode und der Katavasia des
+Triodions; in der Fastenzeit der des Menaions mit seinem Hirmos auf 6 und
+der der Kirche auf 4, ab der 6. Ode der Vieroden-Kanon des Triodions; nach
+der 6. Ode «Со святыми упокой» und der Ikos «Сам един еси»; Exapostilarien
+für die Entschlafenen; Lobpsalmen mit Stichiren auf 4 (des Triodions bzw.
+der Märtyrer des Oktoechos), «Слава» für die Entschlafenen; die Doxologie
+gelesen; Aposticha des Oktoechos (des Theophanes für die Entschlafenen),
+vor dem Fleischverzicht «Слава» des Damaskenos und Theotokion des Triodions;
+«Благо есть», Troparien, inständige Ektenie.
+Orthros des Akathistos-Samstags (5. Samstag der Fastenzeit; nicht am Fest
+der Verkündigung): «Бог Господь» im 8. Ton, Troparion «Повеленное тайно»
+dreimal; 16. Kathisma, kleine Ektenie, erste Stasis des Akathistos
+(«Взбранной Воеводе», Ikoi 1–3 mit ihren Kondakia, «Взбранной Воеводе»);
+17. Kathisma, zweite Stasis; Psalm 50 und Kanon: Oden 1–5 der der Kirche
+(der Gottesgebärerin aus dem sonntäglichen Oktoechos) mit Hirmos und der
+des Akathistos «Радости приятелище», Oden 6–9 der des Akathistos mit Hirmos
+und die Triodien des Triodions, Katavasia «Отверзу уста моя»; nach der 3.
+Ode die dritte Stasis und das Sedalion «Великий воин», nach der 6. die
+vierte (13. Kondakion dreimal, erster Ikos noch einmal, «Взбранной
+Воеводе»); Exapostilarion «Еже от века»; Lobpsalmen auf 4, «Слава, и ныне»
+«Языка, егоже не ведяше»; große Doxologie, Troparion, Ektenien. Die Rede
+auf den Akathistos und das Synaxarion werden nicht gelesen.
+Noch nicht: zweiter Kanon des hl. Theodor,
 Stichiren des Hierarchen bei den Lobpsalmen des 2. Sonntags (gesungen werden die Stichiren des Oktoechos), Vesper
 der Samstage (am Freitagabend — Fastenvesper mit den Parömien des Freitags,
 gewöhnlich mit der Liturgie der Vorgeweihten Gaben), Troparien des Oktoechos zu den Seligpreisungen der Gedenksamstage
 (Seligpreisungen ohne Troparien), Verkündigung, Lazarus-Samstag und Einzug des Herrn
 in Jerusalem.
+
 ¹⁸ Orthros an den Werktagen der Großen Fastenzeit (Montag bis Freitag der sechs Wochen) — mit
 «Аллилуиа» nach dem Typikon (Kap. 49, «сице да бывает утреня … во всю святую
 четыредесятницу») und dem Horologion: statt «Бог Господь» — «Аллилуиа» im Ton der
@@ -479,6 +526,7 @@ mit Zeichen (Große Doxologie, Polyeleos) in der Fastenzeit, Mittwoch und Freita
 (Kanon des Kreuzes), Donnerstag der 5. Woche (Großer Kanon), Verkündigung
 und ihre Nachfeier; Märtyrer-Sedalion nach der 6. Ode, wenn der Heilige kein
 Kondakion hat; Sedalien und Lesungen zu den Kathismen; Metanien.
+
 ⁶ Nach dem Horologion: Ps 50, 69 und 101 (so im Часослов (Horologion), M., 1980), «Слава в
 вышних», «Сподоби, Господи», «Верую», Bittkanon an die Gottesgebärerin aus dem Oktoechos
 (Kap. 9 des Typikons), mit dem Kehrvers «Пресвятая Богородице, спаси нас» („Allheilige Gottesgebärerin, rette uns“) und dem Sedalion
@@ -490,6 +538,7 @@ eines Heiligen, «Боже отец наших», «Иже во всем мир�
 Господи», «Яко начатки»; am Samstagabend — Kondakion des Tons; für einen Heiligen mit Zeichen
 — sein Kondakion; in Vorfeier und Nachfeier — Kondakion des Festes. Vor einem
 Fest mit Ganznächtlicher Vigil wird die Komplet nicht gefeiert.
+
 ⁷ Nach dem Horologion; Gebete des hl. Basilius des Großen — vom 22. September bis zum
 Palmsonntag; nach der Entlassung — Ektenie «Помолимся о великом господине». Nach einer
 Ganznächtlichen Vigil wird der Mitternachtsgottesdienst nicht gefeiert. Das Gebet an die Allheilige Dreiheit
@@ -500,11 +549,15 @@ Anfangsworten — so wird es auch ausgegeben.
 
 | Zeitraum | Vesper | Komplet | Mitternachts-<br>gottesdienst | Orthros | Stunden | Typika | Liturgie |
 |---|---|---|---|---|---|---|---|
-| Vorbereitungswochen (vom Sonntag des Zöllners und Pharisäers bis zur Käsewoche) | ❌ | ❌ | ❌ | ❌ | ⚠️ Sonntage und Samstage ¹⁷ | ❌ | ⚠️ ¹⁶ |
+| Vorbereitungswochen (vom Sonntag des Zöllners und Pharisäers bis zur Käsewoche) | ❌ | ❌ | ❌ | ⚠️ Samstag vor dem Fleischverzicht ¹⁷ | ⚠️ Sonntage und Samstage ¹⁷ | ❌ | ⚠️ ¹⁶ |
 | Große Fastenzeit, Werktage | ❌ | ⚠️ Große ¹⁴ | ❌ | ⚠️ ¹⁸ | ❌ Stunden der Fastenzeit | ❌ | — (Vorgeweihte Gaben ❌ Mi und Fr) |
-| Große Fastenzeit, Samstage und Sonntage (an Sonntagen Liturgie des hl. Basilius des Großen) | ⚠️ Sonntage ¹⁷ | ❌ | ❌ | ⚠️ Sonntage, 1. Samstag ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
+| Große Fastenzeit, Samstage und Sonntage (an Sonntagen Liturgie des hl. Basilius des Großen) | ⚠️ Sonntage ¹⁷ | ❌ | ❌ | ⚠️ Sonntage, Samstage ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | Verkündigung in der Großen Fastenzeit | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Palmsonntag, Karwoche | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Palmsonntag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Karwoche: Montag bis Mittwoch | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Großer Donnerstag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Großer Freitag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Großer Samstag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Pascha und Lichte Woche (Osterstunden) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Blumen-Triodion (Pentekostarion, vom Thomassonntag bis zum Sonntag Allerheiligen), mit Himmelfahrt und Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 

@@ -99,9 +99,30 @@ func ImportTriodionPrep(root string) ([]corpus.Unit, []string) {
 				warnings = append(warnings, fmt.Sprintf("%s: no %s", day.file, k))
 			}
 		}
+		if day.id == "sat_akathist" {
+			got = akathistPrepFix(got)
+		}
 		units = append(units, got...)
 	}
 	return units, warnings
+}
+
+// akathistPrepFix: the Akathist Saturday's matins is ImportAkathistMatins's
+// (the generic parse takes the 4th ode for sessional hymns); its canon's
+// troparia, sung at the beatitudes, lose the acrostic's letters.
+func akathistPrepFix(units []corpus.Unit) []corpus.Unit {
+	var out []corpus.Unit
+	for _, u := range units {
+		k := strings.TrimPrefix(u.ID, "tp.sat_akathist.")
+		if strings.HasPrefix(k, "matins.sedalen") {
+			continue
+		}
+		if strings.HasPrefix(k, "canon.ode.") && strings.Contains(k, ".troparion.") {
+			u.Body = akathistLetter(u.Body)
+		}
+		out = append(out, u)
+	}
+	return out
 }
 
 func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {

@@ -11,8 +11,11 @@
 #
 # Also: the weekdays of Great Lent, with «Аллилуиа» (matins.triodion.lenten_weekday).
 #
-# Recognised but not yet implemented: the apodosis on Saturday, the other
-# Triodion days (parental Saturdays, the Akathist, Holy Week), Paschal matins.
+# Also: the parental Saturdays of the Triodion (matins.triodion.parental),
+# the Akathist Saturday (matins.triodion.akathist).
+#
+# Recognised but not yet implemented: the apodosis on Saturday, Holy Week,
+# Paschal matins.
 
 - id: matins.lord_feast_on_sunday
   service: matins
@@ -277,6 +280,60 @@
     praises: {from: gm_praises}
     aposticha: {from: matins_aposticha}
     end_troparia: {from: vespers_troparia}
+
+- id: matins.triodion.parental
+  service: matins
+  priority: 296
+  # The parental Saturdays: the meatfare Saturday, the 2nd, 3rd and 4th of
+  # Great Lent (Триодь постная; Типикон, гл. 49): matins with «Аллилуиа» for
+  # the departed (internal/liturgy/parental_matins.go). Not when the
+  # Forerunner's head (24.02), the Forty Martyrs (09.03) or the
+  # Annunciation (25.03) falls on them («егда ни един есть праздник от
+  # триех»).
+  template: parental_matins
+  when: >-
+    triodion_day in ["sat_meatfare", "sat_lent2", "sat_lent3", "sat_lent4"] && !feast_day &&
+    !(month == 2 && day == 24) && !(month == 3 && (day == 9 || day == 25))
+  slots:
+    alleluia: {from: pm_alleluia}
+    troparia: {from: pm_troparia}
+    sedalny_1: {from: pm_sedalny}
+    evlogitaria: {from: pm_evlogitaria}
+    departed_sedalen: {from: pm_departed_sedalen}
+    canon_1_3: {from: pm_canon, section: "1-3"}
+    sedalen: {from: pm_sedalen}
+    canon_4_6: {from: pm_canon, section: "4-6"}
+    kontakion: {from: pm_kontakion}
+    canon_7_8: {from: pm_canon, section: "7-8"}
+    canon_9: {from: pm_canon, section: "9"}
+    exapostilaria: {from: pm_exapostilaria}
+    praises: {from: pm_praises}
+    aposticha: {from: pm_aposticha}
+    end_troparia: {from: pm_end_troparia}
+
+- id: matins.triodion.akathist
+  service: matins
+  priority: 297
+  # The Akathist Saturday (the 5th of Great Lent): «Бог Господь», the
+  # Akathist in four stations, the canons of the church, of the Akathist and
+  # the Triodion's triodes, the great doxology (internal/liturgy/
+  # akathist_matins.go). Not with the Annunciation (25.03).
+  template: akathist_matins
+  when: triodion_day == "sat_akathist" && !feast_day && !(month == 3 && day == 25)
+  slots:
+    troparia: {from: ak_troparia}
+    station_1: {from: ak_station, part: "1"}
+    station_2: {from: ak_station, part: "2"}
+    canon_1_3: {from: ak_canon, section: "1-3"}
+    station_3: {from: ak_station, part: "3"}
+    sedalen: {from: ak_sedalen}
+    canon_4_6: {from: ak_canon, section: "4-6"}
+    station_4: {from: ak_station, part: "4"}
+    canon_7_8: {from: ak_canon, section: "7-8"}
+    canon_9: {from: ak_canon, section: "9"}
+    exapostilaria: {from: ak_exapostilaria}
+    praises: {from: ak_praises}
+    end_troparia: {from: ak_end_troparia}
 
 - id: matins.saturday.unsupported
   service: matins

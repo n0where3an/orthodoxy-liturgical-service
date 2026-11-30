@@ -1,0 +1,17 @@
+# Ектения о усопших (малая заупокойная): «Паки и паки», «Еще молимся о
+# упокоении», «Яко да Господь Бог учинит», «Милости Божия»; молитва «Боже
+# духов» (лик — «Господи, помилуй» 40), возглас «Яко Ты еси воскресение».
+nodes:
+  - {id: again, ref: lit.small.again, performer: litanist, voice: aloud}
+  - {id: r0, ref: common.lord_have_mercy, performer: choir}
+  - {id: repose, ref: lit.departed.repose, performer: litanist, voice: aloud}
+  - {id: r1, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+  - {id: where_righteous, ref: lit.departed.where_righteous, performer: litanist, voice: aloud}
+  - {id: r2, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+  - {id: mercies, ref: lit.departed.mercies, performer: litanist, voice: aloud}
+  - {id: r3, ref: lit.response.grant_o_lord, performer: choir}
+  - {id: let_us_pray, ref: lit.let_us_pray_to_the_lord, performer: litanist, voice: aloud}
+  - {id: r4, ref: common.lord_have_mercy, performer: choir, repeat: 40}
+  - {id: prayer, ref: sl.departed.prayer, performer: priest, voice: aloud}
+  - {id: exclamation, ref: sl.departed.exclamation, performer: priest, voice: aloud}
+  - {id: amen, ref: common.amen, performer: choir}
