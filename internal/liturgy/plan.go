@@ -165,6 +165,26 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			f.Tones[id] = t
 		}
 	}
+	// Wednesday and Friday of the cheesefare week: the Lenten hours with the
+	// 6th hour's prophecy (tp.cheesefare_wed/fri.hour6.*); the day stays
+	// one of the Menaion for the other services.
+	if id := cheesefareHourDays[day.PaschaOffset]; id != "" && HourPosition(service) > 0 {
+		ids, err := p.Menaion.ListIDs(ctx, "tp."+id+".")
+		if err != nil {
+			return nil, err
+		}
+		f.Triodion = map[string]string{}
+		for _, uid := range ids {
+			f.Triodion[strings.TrimPrefix(uid, "tp."+id+".")] = uid
+		}
+		tones, err := p.Menaion.UnitTones(ctx, ids)
+		if err != nil {
+			return nil, err
+		}
+		for uid, t := range tones {
+			f.Tones[uid] = t
+		}
+	}
 	if f.Special = specialSunday(day); f.Special == "" {
 		f.Special = specialSaturday(day)
 	}

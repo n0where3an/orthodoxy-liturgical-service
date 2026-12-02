@@ -5236,3 +5236,140 @@ units:
     file: obschminea/om/05.hip
     from: "влдчце, приими млтвы раб твоих"
     to: ""
+
+  # Великопостные часы («аще же аллилуиа…», «аще же пост…»): тропари часов со
+  # стихами и тропари вместо кондака дне.
+  - key: ch.prime.troparion.lenten
+    book: chasoslov
+    kind: troparion
+    source: orthlib.chasoslov
+    file: chasoslov/ch/03chas1.hip
+    from: "заутра услыши глас мой, црю мой"
+    to: "црю мой и бже мой."
+  - key: ch.prime.troparion.lenten.verse.1
+    book: chasoslov
+    kind: verse
+    source: orthlib.chasoslov
+    file: chasoslov/ch/03chas1.hip
+    from: "глаголы моя внуши гдси"
+    to: "разумей звание мое."
+  - key: ch.prime.troparion.lenten.verse.2
+    book: chasoslov
+    kind: verse
+    source: orthlib.chasoslov
+    file: chasoslov/ch/03chas1.hip
+    from: "яко к тебе помолюся"
+    to: "яко к тебе помолюся,"
+  - key: ch.prime.kontakion.lenten.1
+    book: chasoslov
+    kind: troparion
+    source: orthlib.chasoslov
+    file: chasoslov/ch/03chas1.hip
+    from: "преславную бжию мтрь"
+    to: "о душах наших."
+  - key: ch.prime.kontakion.lenten.2
+    book: chasoslov
+    kind: troparion
+    source: orthlib.chasoslov
+    file: chasoslov/ch/03chas1.hip
+    from: "скоро предвари, прежде"
+    to: "едине члвеколюбче."
+  - key: ch.terce.troparion.lenten
+    book: chasoslov
+    kind: troparion
+    source: orthlib.chasoslov
+    file: chasoslov/ch/04chas3.hip
+    from: "гдси, иже престаго твоего дха, в третий час"
+    to: "молящих ти ся."
+  - key: ch.terce.troparion.lenten.verse.1
+    book: chasoslov
+    kind: verse
+    source: orthlib.chasoslov
+    file: chasoslov/ch/04chas3.hip
+    from: "сердце чисто созижди во мне"
+    to: "во утробе моей."
+  - key: ch.terce.troparion.lenten.verse.2
+    book: chasoslov
+    kind: verse
+    source: orthlib.chasoslov
+    file: chasoslov/ch/04chas3.hip
+    from: "не отвержи мене от лица твоего"
+    to: "не отими от мене."
+  - key: ch.terce.kontakion.lenten.1
+    book: chasoslov
+    kind: troparion
+    tone: 8
+    source: orthlib.chasoslov
+    file: chasoslov/ch/04chas3.hip
+    from: "блгословен еси хрсте бже наш, иже премудры"
+    to: "члвеколюбче, слава тебе."
+  - key: ch.terce.kontakion.lenten.2
+    book: chasoslov
+    kind: troparion
+    tone: 8
+    source: orthlib.chasoslov
+    file: chasoslov/ch/04chas3.hip
+    from: "скорое и известное даждь утешение"
+    to: "всестаго дха твоего."
+  - key: ch.terce.kontakion.lenten.3
+    book: chasoslov
+    kind: theotokion
+    tone: 8
+    source: orthlib.chasoslov
+    file: chasoslov/ch/04chas3.hip
+    from: "надежда и предстательство и прибежище"
+    to: "нас дво всепетая."
+  - key: ch.sext.troparion.lenten
+    book: chasoslov
+    kind: troparion
+    tone: 2
+    source: orthlib.chasoslov
+    file: chasoslov/ch/05chas6.hip
+    from: "иже в шестый день же и час"
+    to: "бже, и спси нас."
+  - key: ch.sext.troparion.lenten.verse.1
+    book: chasoslov
+    kind: verse
+    source: orthlib.chasoslov
+    file: chasoslov/ch/05chas6.hip
+    from: "внуши бже, млтву мою"
+    to: "моления моего."
+  - key: ch.sext.troparion.lenten.verse.2
+    book: chasoslov
+    kind: verse
+    source: orthlib.chasoslov
+    file: chasoslov/ch/05chas6.hip
+    from: "аз к бгу воззвах"
+    to: "гдсь услыша мя."
+  - key: ch.sext.kontakion.lenten.1
+    book: chasoslov
+    kind: troparion
+    tone: 2
+    source: orthlib.chasoslov
+    file: chasoslov/ch/05chas6.hip
+    from: "спсение соделал еси посреде земли"
+    to: "гдси, слава тебе."
+  - key: ch.sext.kontakion.lenten.2
+    book: chasoslov
+    kind: troparion
+    tone: 2
+    source: orthlib.chasoslov
+    file: chasoslov/ch/05chas6.hip
+    from: "пречистому образу твоему покланяемся"
+    to: "пришедый спсти мир."
+  - key: ch.sext.kontakion.lenten.3
+    book: chasoslov
+    kind: theotokion
+    tone: 2
+    source: orthlib.chasoslov
+    file: chasoslov/ch/05chas6.hip
+    from: "млсрдия сущи источник"
+    to: "безплотных архистратиг."
+  - key: ch.sext.kontakion.lenten.cross
+    book: chasoslov
+    kind: theotokion
+    tone: 2
+    source: orthlib.chasoslov
+    file: chasoslov/ch/05chas6.hip
+    from: "препрославлена еси бцде дво, поем тя"
+    to: "единаго многомлстиваго."

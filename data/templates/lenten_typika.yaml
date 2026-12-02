@@ -1,0 +1,43 @@
+# Изобразительны великопостные (Часослов: «в великую м-цу не глаголем
+# изобразительныя псалмы»; Триодь, понедельник 1-й седмицы): в будни поста
+# и в среду и пяток сырной седмицы, по 9-м часе; затем вечерня. Слоты —
+# internal/liturgy/typika.go.
+
+service: typika
+nodes:
+  - {id: title, ref: ch.typika.title, heading: true}
+  - {id: beatitudes_rubric, rubric: lenten_beatitudes, audience: kliros}
+  - {id: beatitudes, slot: beatitudes}
+  - {id: remember_us_rubric, rubric: lenten_remember_us, audience: kliros}
+  - {id: remember_us_1, ref: ch.typika.remember_us.1, performer: choir}
+  - {id: remember_us_2, ref: ch.typika.remember_us.2, performer: choir}
+  - {id: remember_us_3, ref: ch.typika.remember_us.3, performer: choir}
+  - {id: heavenly_choir, ref: ch.typika.heavenly_choir, performer: choir}
+  - {id: approach, ref: ch.typika.approach, performer: reader}
+  - {id: heavenly_choir_2, ref: ch.typika.heavenly_choir, performer: choir}
+  - {id: glory_3, ref: common.glory, performer: choir}
+  - {id: choir_of_angels, ref: ch.typika.choir_of_angels, performer: choir}
+  - {id: and_now_3, ref: common.and_now, performer: choir}
+  - {id: creed, ref: common.creed, performer: people}
+  - {id: absolve, ref: ch.typika.absolve, performer: reader}
+  - {id: our_father, ref: common.our_father, performer: reader}
+  - {id: exclamation, ref: sl.exclamation.for_thine_is_the_kingdom, performer: priest, voice: aloud, when: priest}
+  - {id: exclamation_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: amen, ref: common.amen, performer: reader}
+  - {id: kontakion, slot: kontakion}
+  - {id: lhm_40, ref: common.lord_have_mercy, performer: reader, repeat: 40}
+  - {id: glory_now_4, ref: common.glory_now, performer: reader}
+  - {id: more_honorable, ref: common.more_honorable, performer: reader}
+  - {id: in_the_name, ref: common.in_the_name_of_the_lord_bless, performer: reader, when: priest}
+  - {id: god_be_merciful, ref: sl.exclamation.god_be_merciful, performer: priest, voice: aloud, when: priest}
+  - {id: god_be_merciful_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: amen_2, ref: common.amen, performer: reader}
+  # «И изображенныя поклоны 16, с молитвою святаго Ефрема».
+  - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
+  - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+  - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+  - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
+  - {id: vespers_follows, rubric: vespers_follows, audience: kliros}

@@ -91,6 +91,16 @@ rubrics:
   akathist_god_is_the_lord: "„Gott ist der Herr“ im 8. Ton, mit den Versen. Das Troparion dreimal, langsam."
   akathist_station: "Das Kondakion „Dir, der unbesiegbaren Heerführerin“ langsam gesungen; die Ikoi und Kondakia der Reihe nach, die Ikoi liest der Priester. Danach wieder: „Dir, der unbesiegbaren Heerführerin“."
   akathist_canon: "Psalm 50. Die Kanones: der der Kirche mit seinem Hirmos und der der Gottesgebärerin; ab der 6. Ode der der Gottesgebärerin und der Vieroden-Kanon des Triodions. Katavasia: „Öffnen will ich meinen Mund“."
+  # Stunden der Fastenzeit
+  lenten_hour_kathisma: "Das Kathisma nach der Psalterordnung der heiligen Vierzig Tage: bei jedem „Ehre“ drei Verneigungen."
+  lenten_hour_troparion: "Das Troparion der Stunde dreimal, mit den Versen und Verneigungen."
+  ephrem_three: "Das Gebet des hl. Ephräm, mit drei großen Verneigungen."
+  ninth_hour_follows: "Und sogleich die Neunte Stunde."
+  typika_follow: "Dann die Typika."
+  # Typika der Fastenzeit
+  lenten_beatitudes: "Die Seligpreisungen langsam gesungen im 8. Ton, mit „Gedenke unser, Herr“ zu jedem Vers."
+  lenten_remember_us: "Beide Chöre zusammen: „Gedenke unser, Herr …“, mit je einer Verneigung."
+  vespers_follows: "Wenn wir uns erhoben haben, beginnt der Vorsteher die Vesper: „Kommt, lasst uns anbeten“."
 titles:
   lamp_prayers: "die Lichtgebete"
   psalm_103: "der Lesung des Vorbereitungspsalms"

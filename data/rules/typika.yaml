@@ -1,6 +1,7 @@
 # Rules for the typika (изобразительны). Implemented: after the Royal Hours
-# of the Nativity and the Theophany (the Menaion). Recognised but not yet
-# implemented: the typika of the other days without a liturgy.
+# of the Nativity and the Theophany (the Menaion); the weekdays without a
+# feast (the preparatory weeks too); the Lenten weekdays. Not yet: Sundays,
+# feasts and afterfeasts, Holy Week.
 
 - id: typika.royal.eve
   service: typika
@@ -20,8 +21,37 @@
   slots:
     kontakion: {from: royal, part: kontakion}
 
+- id: typika.lenten
+  service: typika
+  priority: 105
+  # The Lenten weekdays and Wednesday and Friday of the cheesefare week:
+  # without the typical psalms, after the 9th hour; vespers follows
+  # (internal/liturgy/typika.go).
+  template: lenten_typika
+  when: >-
+    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+  slots:
+    beatitudes: {from: ty_beatitudes}
+    kontakion: {from: ty_kontakia}
+
+- id: typika.weekday
+  service: typika
+  priority: 90
+  # A weekday without a liturgy, a feast, its afterfeast or a saint with a
+  # sign («аще же прилучится и стаго празднуемаго… глаголется первее
+  # стаго» — not yet): the preparatory weeks of the Triodion (but Wednesday
+  # and Friday of the cheesefare week) and the ordinary weekdays.
+  template: weekday_typika
+  when: >-
+    weekday >= 1 && feast == "" && !feast_day && royal_hours == "" &&
+    !menaion_great_vespers && !menaion_great_doxology && !menaion_paremias && (period == "ordinary" ||
+    pascha_offset > -70 && pascha_offset < -49 && pascha_offset != -53 && pascha_offset != -51 && triodion_day == "")
+  slots:
+    kontakion: {from: ty_kontakia}
+
 - id: typika.unsupported
   service: typika
   priority: 10
   when: "true"
-  unsupported: "Изобразительны ещё не реализованы (кроме навечерий Рождества и Богоявления)"
+  unsupported: "Изобразительны в этот день (воскресенье, праздник, попразднство, Страстная седмица) ещё не реализованы"

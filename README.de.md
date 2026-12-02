@@ -162,17 +162,17 @@ Gottesdienst meldet «ещё не реализовано» („noch nicht implem
 an diesem Tag nicht gefeiert.
 Vesper und Komplet stehen bei dem Tag, zu dem sie gehören: Sie werden am
 Vorabend gefeiert. Typika — der Gottesdienst anstelle der Liturgie an Tagen
-ohne Liturgie (bisher nur nach den Königlichen Stunden).
+ohne Liturgie (nach den Königlichen Stunden, an Werktagen ohne Fest und in der Großen Fastenzeit ²⁰).
 
 ### Gewöhnliches Jahr (Menaion und Oktoechos)
 
 | Tag | Vesper | Komplet ⁶ | Mitternachts-<br>gottesdienst ⁷ | Orthros | Stunden | Typika | Liturgie |
 |---|---|---|---|---|---|---|---|
-| Werktag (Mo–Fr), Heiliger ohne Zeichen | ✅ alltägliche | ✅ Kleine | ✅ alltäglicher | ✅ alltäglicher | ✅ | ❌ | ✅ |
+| Werktag (Mo–Fr), Heiliger ohne Zeichen | ✅ alltägliche | ✅ Kleine | ✅ alltäglicher | ✅ alltäglicher | ✅ | ✅ ²⁰ | ✅ |
 | Werktag, Heiliger mit Zeichen (Polyeleos, Vigil) | ✅ Große / Vigil ¹ | ✅ / — bei Vigil | ✅ / — bei Vigil | ✅ festlicher ² | ✅ | ❌ | ✅ |
 | Werktag in der Nachfeier oder am Abschluss | ✅ alltägliche | ✅ Kondakion des Festes | ✅ alltäglicher | ✅ ⁵ | ✅ | ❌ | ⚠️ ⁸ |
 | Unbewegliches Hochfest (der Zwölf Hochfeste) an einem Werktag | ✅ Vigil | — | — | ✅ festlicher | ✅ | ❌ | ✅ |
-| Samstag (jeder) | ✅ alltägliche oder Vigil (am Freitagabend) | ✅ (am Freitagabend) | ✅ samstäglicher | ⚠️ ⁹ | ✅ | ❌ | ⚠️ ⁴ |
+| Samstag (jeder) | ✅ alltägliche oder Vigil (am Freitagabend) | ✅ (am Freitagabend) | ✅ samstäglicher | ⚠️ ⁹ | ✅ | ⚠️ ²⁰ | ⚠️ ⁴ |
 | Sonntag, Heiliger ohne Zeichen | ✅ Vigil, ohne Litija | ✅ (wo keine Vigil ist) | ✅ sonntäglicher | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sonntag, Heiliger mit Zeichen | ✅ Vigil (mit Litija, wenn das Menaion sie hat) | ✅ / — bei Vigil | ✅ sonntäglicher / — bei Vigil für den Heiligen | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sonntag in der Nachfeier oder am Abschluss | ✅ Vigil | ✅ Kondakion des Festes | ✅ sonntäglicher | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
@@ -527,6 +527,44 @@ mit Zeichen (Große Doxologie, Polyeleos) in der Fastenzeit, Mittwoch und Freita
 und ihre Nachfeier; Märtyrer-Sedalion nach der 6. Ode, wenn der Heilige kein
 Kondakion hat; Sedalien und Lesungen zu den Kathismen; Metanien.
 
+¹⁹ Stunden der Fastenzeit — an den Werktagen der sechs Fastenwochen sowie
+am Mittwoch und Freitag der Käsewoche, nach dem Horologion («аще же
+аллилуиа…») und dem Triodion (Montag der 1. Woche: «сей образ и чин должен
+быти во всю святую четыредесятницу»): nach den Psalmen «Аллилуиа»; das
+Kathisma des Tages nach der Psalterordnung (Typikon, Kap. 17; keines zur 1.
+Stunde am Montag und Freitag, zur 9. am Freitag und in der Käsewoche); das
+Troparion der Stunde dreimal mit seinen Versen («Заутра услыши глас мой»,
+«Господи, Иже Пресвятаго Твоего Духа», «Иже в шестый день», «Иже в девятый
+час»), «Слава, и ныне» das Theotokion der Stunde; zur 6. Stunde das
+Troparion der Prophetie, Prokimenon, Lesung (Jesaja; in der Käsewoche
+Joel), Prokimenon nach dem Triodion; statt des Kondakions die Fastentroparien;
+«Господи, помилуй» 40, «Иже на всякое время», «Честнейшую», der Ausruf, das
+Gebet des hl. Ephräm mit Verneigungen (zur 9. Stunde drei große), das Gebet
+der Stunde. Die Werktage der Vorbereitungswochen haben die gewöhnlichen
+Stunden nach dem Menaion. Die Lesungen aus der Leiter werden nicht gegeben.
+Noch nicht: die Stunden der Karwoche.
+
+²⁰ Typika ohne Liturgie nach dem Horologion. An Werktagen ohne Fest und
+ohne Heiligen mit Zeichen (auch in den Vorbereitungswochen): Psalmen 102 und
+145, «Единородный Сыне», Seligpreisungen, «Помяни нас», «Лик небесный»,
+Glaubensbekenntnis, «Ослаби, остави», «Отче наш», Kondakia, «Господи,
+помилуй» 12, «Всесвятая Троице», «Буди имя Господне», Psalm 33,
+Entlassung. An den Werktagen der Großen Fastenzeit sowie am Mittwoch und
+Freitag der Käsewoche die Fastentypika («в великую четыредесятницу не
+глаголем изобразительныя псалмы»): Seligpreisungen langsam gesungen mit
+«Помяни нас, Господи» zu jedem Vers (in der Käsewoche ohne Gesang
+gelesen), «Помяни нас, Господи / Владыко / Святый» mit Verneigungen, …
+Kondakia, «Господи, помилуй» 40, «Честнейшую», «Боже, ущедри ны», das
+Gebet des hl. Ephräm mit Verneigungen; danach die Vesper. Kondakia: das der
+Verklärung, das des Tages (Montag der Engel, Dienstag des Vorläufers,
+Mittwoch und Freitag des Kreuzes, Donnerstag der Apostel und des hl.
+Nikolaus) und das der Kirche — in einer Kirche des Herrn zuerst das der
+Kirche, dann des Tages und des Heiligen; «Слава» «Со святыми упокой», «И
+ныне» «Предстательство» (Kirche der Gottesgebärerin: deren Kondakion;
+Samstag: das der Märtyrer «Яко начатки»). Noch nicht: Typika am Sonntag,
+an Festen, in der Nachfeier, mit einem Heiligen mit Zeichen, in der
+Karwoche.
+
 ⁶ Nach dem Horologion: Ps 50, 69 und 101 (so im Часослов (Horologion), M., 1980), «Слава в
 вышних», «Сподоби, Господи», «Верую», Bittkanon an die Gottesgebärerin aus dem Oktoechos
 (Kap. 9 des Typikons), mit dem Kehrvers «Пресвятая Богородице, спаси нас» („Allheilige Gottesgebärerin, rette uns“) und dem Sedalion
@@ -549,8 +587,8 @@ Anfangsworten — so wird es auch ausgegeben.
 
 | Zeitraum | Vesper | Komplet | Mitternachts-<br>gottesdienst | Orthros | Stunden | Typika | Liturgie |
 |---|---|---|---|---|---|---|---|
-| Vorbereitungswochen (vom Sonntag des Zöllners und Pharisäers bis zur Käsewoche) | ❌ | ❌ | ❌ | ⚠️ Samstag vor dem Fleischverzicht ¹⁷ | ⚠️ Sonntage und Samstage ¹⁷ | ❌ | ⚠️ ¹⁶ |
-| Große Fastenzeit, Werktage | ❌ | ⚠️ Große ¹⁴ | ❌ | ⚠️ ¹⁸ | ❌ Stunden der Fastenzeit | ❌ | — (Vorgeweihte Gaben ❌ Mi und Fr) |
+| Vorbereitungswochen (vom Sonntag des Zöllners und Pharisäers bis zur Käsewoche) | ❌ | ❌ | ❌ | ⚠️ Samstag vor dem Fleischverzicht ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
+| Große Fastenzeit, Werktage | ❌ | ⚠️ Große ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | — (Vorgeweihte Gaben ❌ Mi und Fr) |
 | Große Fastenzeit, Samstage und Sonntage (an Sonntagen Liturgie des hl. Basilius des Großen) | ⚠️ Sonntage ¹⁷ | ❌ | ❌ | ⚠️ Sonntage, Samstage ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | Verkündigung in der Großen Fastenzeit | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Palmsonntag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |

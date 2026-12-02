@@ -86,6 +86,16 @@ rubrics:
   akathist_god_is_the_lord: "“God is the Lord” in the 8th tone, with the verses. The troparion thrice, slowly."
   akathist_station: "The kontakion “To thee, the Champion Leader” sung slowly; the ikoi and kontakia in order, the ikoi read by the priest. After them again: “To thee, the Champion Leader”."
   akathist_canon: "Psalm 50. The canons: the church’s with its irmos and the Theotokos’s; from the 6th ode the Theotokos’s and the Triodion’s four-ode canon. The katavasia: “I shall open my mouth”."
+  # Lenten hours
+  lenten_hour_kathisma: "The kathisma by the rule of the Psalter in the holy Forty Days: at every “Glory” three prostrations."
+  lenten_hour_troparion: "The troparion of the hour thrice, with the verses and prostrations."
+  ephrem_three: "The prayer of St Ephrem, with three great prostrations."
+  ninth_hour_follows: "And straightway the Ninth Hour."
+  typika_follow: "Then the Typika."
+  # Lenten typika
+  lenten_beatitudes: "The beatitudes sung slowly in the 8th tone, with “Remember us, O Lord” to every verse."
+  lenten_remember_us: "Both choirs together: “Remember us, O Lord…”, with a prostration at each."
+  vespers_follows: "And when we have risen, the presiding priest begins vespers: “O come, let us worship”."
 titles:
   lamp_prayers: "the prayers of the lamp-lighting"
   psalm_103: "the reading of the Introductory Psalm"

@@ -4,7 +4,8 @@
 # month, day, menaion_troparia, menaion_kontakia.
 #
 # Implemented so far: ordinary days (Menaion troparion and kontakion), Sundays,
-# a feast of the Theotokos on Sunday.
+# a feast of the Theotokos on Sunday, the weekdays of the preparatory weeks,
+# the Lenten hours.
 # Recognised but not yet implemented cases are marked "unsupported".
 
 - id: hours.bright_week
@@ -31,12 +32,65 @@
     royal_readings: {from: royal, part: readings}
     kontakion: {from: royal, part: kontakion}
 
-- id: hours.lenten_weekday
+# The Lenten hours (internal/liturgy/lenten_hours.go): the weekdays of the six
+# weeks and Wednesday and Friday of the cheesefare week («поем часы… с
+# поклоны, и тропари постными»), with «Аллилуиа». One rule per hour for its
+# template.
+- id: hours.lenten.first
+  services: [first_hour]
+  priority: 200
+  template: lenten_first_hour
+  when: >-
+    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: lh_troparion}
+    kontakion: {from: lh_kontakion}
+
+- id: hours.lenten.third
+  services: [third_hour]
+  priority: 200
+  template: lenten_third_hour
+  when: >-
+    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: lh_troparion}
+    kontakion: {from: lh_kontakion}
+
+- id: hours.lenten.sixth
+  services: [sixth_hour]
+  priority: 200
+  template: lenten_sixth_hour
+  when: >-
+    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: lh_troparion}
+    prophecy: {from: lh_prophecy}
+    kontakion: {from: lh_kontakion}
+
+- id: hours.lenten.ninth
+  services: [ninth_hour]
+  priority: 200
+  template: lenten_ninth_hour
+  when: >-
+    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: lh_troparion}
+    kontakion: {from: lh_kontakion}
+
+- id: hours.holy_week
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 200
-  # Weekdays of Great Lent and Holy Week (Monday..Friday), when "Аллилуиа" is sung.
-  when: period == "lenten-triodion" && pascha_offset >= -48 && pascha_offset <= -3 && weekday >= 1 && weekday <= 5
-  unsupported: "Великопостные часы (кафизма, поклоны, молитва Ефрема Сирина) ещё не реализованы"
+  # Monday..Thursday of Holy Week.
+  when: period == "lenten-triodion" && pascha_offset >= -6 && pascha_offset <= -3
+  unsupported: "Часы Страстной седмицы ещё не реализованы"
 
 - id: hours.triodion
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
@@ -52,8 +106,13 @@
 - id: hours.triodion_day
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 150
-  # Other days of the Triodion periods use Triodion troparia/kontakia.
-  when: period != "ordinary"
+  # Other days of the Triodion periods use Triodion troparia/kontakia. The
+  # weekdays of the preparatory weeks (Publican … cheesefare, but Wednesday
+  # and Friday of the cheesefare week) are days of the Menaion: the rules
+  # below (feast, afterfeast, ordinary).
+  when: >-
+    period != "ordinary" &&
+    !(pascha_offset > -70 && pascha_offset < -49 && weekday != 0 && pascha_offset != -53 && pascha_offset != -51)
   unsupported: "Часы в дни Триоди (будни поста, Лазарева суббота, Вход Господень, Цветная Триодь, праздник в Триодь) ещё не реализованы"
 
 - id: hours.theotokos_feast_on_sunday

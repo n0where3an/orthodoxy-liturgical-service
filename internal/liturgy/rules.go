@@ -499,6 +499,18 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 			if th := firstMain(f, "matins.exapostilarion.theotokion"); th != "" {
 				items = append(items, reader("common.glory_now"), SlotItem{Ref: th, Performer: Choir})
 			}
+		case "ty_kontakia", "ty_beatitudes":
+			ts, err := typikaSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, ts...)
+		case "lh_kathisma", "lh_troparion", "lh_prophecy", "lh_kontakion":
+			ls, err := lentenHoursSlot(sel, f, service)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, ls...)
 		case "ak_troparia", "ak_end_troparia", "ak_station", "ak_canon", "ak_sedalen", "ak_exapostilaria", "ak_praises":
 			as, err := akathistMatinsSlot(sel, f)
 			if err != nil {

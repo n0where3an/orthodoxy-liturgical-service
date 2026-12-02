@@ -107,17 +107,17 @@ first); copies carry `copied_from` (and `rank_from_title` when guessed).
 «ещё не реализовано») · — not served that day.
 Vespers and compline are listed under the day they belong to: they are served the
 evening before. Typika: the service in place of the liturgy on days without one
-(so far after the Royal Hours only).
+(after the Royal Hours, on weekdays without a feast and in Great Lent ²⁰).
 
 ### Ordinary year (Menaion + Octoechos)
 
 | Day | Vespers | Compline ⁶ | Midnight<br>Office ⁷ | Matins | Hours | Typika | Liturgy |
 |---|---|---|---|---|---|---|---|
-| Weekday (Mon–Fri), saint without a sign | ✅ daily | ✅ small | ✅ daily | ✅ daily | ✅ | ❌ | ✅ |
+| Weekday (Mon–Fri), saint without a sign | ✅ daily | ✅ small | ✅ daily | ✅ daily | ✅ | ✅ ²⁰ | ✅ |
 | Weekday, saint with a sign (polyeleos, vigil) | ✅ great / vigil ¹ | ✅ / — before a vigil | ✅ / — before a vigil | ✅ festal ² | ✅ | ❌ | ✅ |
 | Weekday in an afterfeast or on the apodosis | ✅ daily | ✅ the feast's kontakion | ✅ daily | ✅ ⁵ | ✅ | ❌ | ⚠️ ⁸ |
 | Fixed twelve feast on a weekday | ✅ vigil | — | — | ✅ festal | ✅ | ❌ | ✅ |
-| Saturday (any) | ✅ daily or vigil (Friday evening) | ✅ (Friday evening) | ✅ Saturday | ⚠️ ⁹ | ✅ | ❌ | ⚠️ ⁴ |
+| Saturday (any) | ✅ daily or vigil (Friday evening) | ✅ (Friday evening) | ✅ Saturday | ⚠️ ⁹ | ✅ | ⚠️ ²⁰ | ⚠️ ⁴ |
 | Sunday, saint without a sign | ✅ vigil, without litiya | ✅ (where there is no vigil) | ✅ Sunday | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sunday, saint with a sign | ✅ vigil (litiya if the Menaion has one) | ✅ / — before a vigil | ✅ Sunday / — after a saint's vigil | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sunday in an afterfeast or on the apodosis | ✅ vigil | ✅ the feast's kontakion | ✅ Sunday | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
@@ -511,6 +511,43 @@ Cross's canon), the 5th Thursday (the Great Canon), the Annunciation and its
 afterfeast; the martyrs' sessional hymn after the 6th ode where the saint has
 no kontakion; the readings at the kathismata; the prostrations.
 
+¹⁹ The Lenten hours, on the weekdays of the six weeks of Lent and on
+Wednesday and Friday of the cheesefare week, by the Horologion («аще же
+аллилуиа…») and the Triodion (Monday of the 1st week: «сей образ и чин
+должен быти во всю святую четыредесятницу»): «Аллилуиа» after the psalms;
+the kathisma of the day by the rule of the Psalter (Typikon, ch. 17; none at
+the 1st hour on Monday and Friday, at the 9th on Friday, nor in the
+cheesefare week); the hour's troparion thrice with its verses («Заутра
+услыши глас мой», «Господи, Иже Пресвятаго Твоего Духа», «Иже в шестый
+день», «Иже в девятый час»), «Слава, и ныне» the hour's theotokion; at the
+6th hour the Triodion's troparion of the prophecy, prokeimenon, reading
+(Isaiah; Joel in the cheesefare week), prokeimenon; the Lenten troparia
+instead of the kontakion; «Господи, помилуй» 40, «Иже на всякое время»,
+«Честнейшую», the exclamation, the prayer of St Ephrem with prostrations
+(three great at the 9th hour), the prayer of the hour. The weekdays of the
+preparatory weeks have the ordinary hours of the Menaion. The readings of
+the Ladder are not given. Not yet: the hours of Holy Week.
+
+²⁰ The typika without a liturgy by the Horologion. On a weekday without a
+feast or a saint with a sign (the weekdays of the preparatory weeks too):
+Psalms 102 and 145, «Единородный Сыне», the beatitudes, «Помяни нас», «Лик
+небесный», the Creed, «Ослаби, остави», «Отче наш», the kontakia,
+«Господи, помилуй» 12, «Всесвятая Троице», «Буди имя Господне», Psalm 33,
+the dismissal. On the weekdays of Great Lent and on Wednesday and Friday of
+the cheesefare week the Lenten ones («в великую четыредесятницу не глаголем
+изобразительныя псалмы»): the beatitudes sung slowly with «Помяни нас,
+Господи» to every verse (read without it in the cheesefare week), «Помяни
+нас, Господи / Владыко / Святый» with prostrations, … the kontakia,
+«Господи, помилуй» 40, «Честнейшую», «Боже, ущедри ны», the prayer of St
+Ephrem with prostrations; vespers follows. The kontakia: the
+Transfiguration's, the day's (Monday the bodiless powers', Tuesday the
+Forerunner's, Wednesday and Friday the Cross's, Thursday the apostles' and
+St Nicholas's) and the temple's — in a church of the Lord the temple's
+first, then the day's and the saint's; «Слава» «Со святыми упокой», «И
+ныне» «Предстательство» (a church of the Theotokos: its kontakion;
+Saturday: the martyrs' «Яко начатки»). Not yet: the typika on Sunday, a
+feast, an afterfeast, with a saint with a sign, in Holy Week.
+
 ⁶ By the Horologion: Pss 50, 69 and 101 (so in the Moscow 1980 Horologion),
 «Слава в вышних», «Сподоби, Господи», the Creed, the Octoechos canon of
 supplication to the Theotokos (Typikon ch. 9) with «Пресвятая Богородице,
@@ -529,8 +566,8 @@ Sunday) is given by its first words only, as in the Horologion.
 
 | Period | Vespers | Compline | Midnight<br>Office | Matins | Hours | Typika | Liturgy |
 |---|---|---|---|---|---|---|---|
-| Preparatory weeks (Publican and Pharisee … Cheesefare) | ❌ | ❌ | ❌ | ⚠️ the meatfare Saturday ¹⁷ | ⚠️ Sundays and Saturdays ¹⁷ | ❌ | ⚠️ ¹⁶ |
-| Great Lent, weekdays | ❌ | ⚠️ great ¹⁴ | ❌ | ⚠️ ¹⁸ | ❌ Lenten hours | ❌ | — (Presanctified ❌ Wed, Fri) |
+| Preparatory weeks (Publican and Pharisee … Cheesefare) | ❌ | ❌ | ❌ | ⚠️ the meatfare Saturday ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
+| Great Lent, weekdays | ❌ | ⚠️ great ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | — (Presanctified ❌ Wed, Fri) |
 | Great Lent, Saturdays and Sundays (St Basil's liturgy on Sundays) | ⚠️ Sundays ¹⁷ | ❌ | ❌ | ⚠️ Sundays, Saturdays ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | Annunciation in Lent | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Palm Sunday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |

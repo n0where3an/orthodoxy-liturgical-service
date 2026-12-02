@@ -1,0 +1,63 @@
+# Час 6-й великопостный: будни святой Четыредесятницы, среда и пяток
+# сырной седмицы (Часослов, «аще же аллилуиа…»; Триодь постная, понедельник
+# 1-й седмицы: «сей образ и чин должен быти во всю святую четыредесятницу»).
+# Слоты — internal/liturgy/lenten_hours.go.
+
+service: sixth_hour
+nodes:
+  - {id: title, ref: ch.sext.title, heading: true}
+  - {id: beginning, include: usual_beginning, when: standalone}
+  - {id: come, include: come_let_us_worship, when: "!standalone"}
+  - {id: psalms_rubric, rubric: psalms}
+  - {id: psalm_1, ref: ch.sext.psalm.53, performer: reader}
+  - {id: psalm_2, ref: ch.sext.psalm.54, performer: reader}
+  - {id: psalm_3, ref: ch.sext.psalm.90, performer: reader}
+  - {id: alleluia, include: stasis_doxology}
+  # Кафизма дне (Типикон, гл. 17); в сырную седмицу — без стихословия.
+  - id: kathisma_group
+    if_slot: kathisma
+    children:
+      - {id: kathisma_rubric, rubric: lenten_hour_kathisma, audience: kliros}
+      - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
+      - {id: doxology_1, include: stasis_doxology}
+      - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
+      - {id: doxology_2, include: stasis_doxology}
+      - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
+      - {id: doxology_3, include: stasis_doxology}
+  - {id: troparion_rubric, rubric: lenten_hour_troparion, audience: kliros}
+  - {id: troparion, slot: troparion}
+  - {id: glory_now, ref: common.glory_now, performer: reader}
+  - {id: theotokion, ref: ch.sext.theotokion, performer: choir}
+  # Тропарь пророчества, прокимен, паремия, прокимен (Триодь).
+  - id: prophecy_group
+    if_slot: prophecy
+    children:
+      - {id: prophecy, slot: prophecy}
+  - {id: verse_1, ref: ch.sext.verse.let_thy_mercies, performer: reader}
+  - {id: trisagion, include: trisagion_to_our_father}
+  # Вместо кондака — тропари поста.
+  - {id: kontakion, slot: kontakion}
+  - {id: lhm_40, ref: common.lord_have_mercy, performer: reader, repeat: 40}
+  - {id: prayer_of_hours, ref: common.prayer_of_the_hours, performer: reader}
+  - {id: lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
+  - {id: glory_now_2, ref: common.glory_now, performer: reader}
+  - {id: more_honorable, ref: common.more_honorable, performer: reader}
+  - {id: in_the_name, ref: common.in_the_name_of_the_lord_bless, performer: reader, when: priest}
+  - {id: exclamation, ref: common.prayers_of_holy_fathers, performer: priest, voice: aloud, when: priest}
+  - {id: exclamation_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: amen, ref: common.amen, performer: reader}
+  # Молитва святаго Ефрема с поклонами.
+  - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
+  - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+  - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+  - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
+  - {id: prayer_of_hour, ref: ch.sext.prayer_of_basil, performer: reader}
+  - id: ending_standalone
+    when: standalone
+    children:
+      - {id: before_dismissal, include: glory_lhm_bless}
+      - {id: dismissal, include: dismissal}
+  - {id: next_rubric, rubric: ninth_hour_follows, audience: kliros, when: "!standalone"}
