@@ -162,8 +162,11 @@ func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string) 
 			return
 		}
 		book, src := "menaion", "orthlib.mineya"
-		if strings.HasPrefix(id, "om.") {
+		switch {
+		case strings.HasPrefix(id, "om."):
 			book, src = "general_menaion", "orthlib.obschminea"
+		case strings.HasPrefix(id, "tp."):
+			book, src = "triodion", "orthlib.triodion_postnaya"
 		}
 		add = append(add, corpus.Unit{ID: id, Book: book, Kind: kind, Tone: tone, Lang: "cu", Body: CleanText(body),
 			SourceID: src, Meta: meta})

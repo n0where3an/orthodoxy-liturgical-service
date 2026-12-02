@@ -481,7 +481,7 @@ the
 Saturdays' vespers (Friday evening: Lenten, with Friday's paremias, usually
 with the Presanctified liturgy), the Octoechos troparia at the
 beatitudes of the parental Saturdays (the verses alone), the Annunciation,
-Lazarus Saturday, Palm Sunday.
+Lazarus Saturday.
 
 ¹⁸ The matins of the weekdays of Great Lent (Monday to Friday of the six
 weeks) — with «Alleluia», by the Typikon (ch. 49, «thus let matins be … all
@@ -548,6 +548,59 @@ first, then the day's and the saint's; «Слава» «Со святыми уп
 Saturday: the martyrs' «Яко начатки»). Not yet: the typika on Sunday, a
 feast, an afterfeast, with a saint with a sign, in Holy Week.
 
+²¹ Palm Sunday (the Triodion, «на литургии»): St John Chrysostom's liturgy
+with the festal antiphons (Ps 114 with «Молитвами Богородицы», Ps 115 with
+«Спаси ны, Сыне Божий, возседый на жребя», Ps 117 with the troparion «Общее
+воскресение»), the entrance verse «Благословен грядый во имя Господне», the
+troparia «Общее воскресение», «Слава» «Спогребшеся», «И ныне» the kontakion
+«На престоле на небеси» (no resurrectional or temple hymns), the prokeimenon
+«Благословен грядый», the Apostle (Phil 4:4–9), the alleluia «Воспойте
+Господеви песнь нову», the Gospel (John 12:1–18), the zadostoinik — the irmos
+of the 9th ode «Бог Господь, и явися нам», the communion verse «Благословен
+грядый». At the hours «Общее воскресение», «Слава» «Спогребшеся», the
+kontakion «На престоле». The Annunciation on this day: ²².
+
+²² The Annunciation in Great Lent, the hours (the Menaion, 25 March, «аще
+случится…»). On a weekday: the Lenten hours with their kathismata and the
+feast's troparion and kontakion, «без поклонов» (no prayer of St Ephrem; at
+the end of the 1st hour with three great prostrations, then «Христе, Свете
+истинный»); at the 6th hour the Triodion's troparion of the prophecy and the
+reading. On a Saturday: the feast's troparion and kontakion. On the Sunday of
+the Cross: the resurrectional troparion, «Слава» the Cross's and the feast's,
+the kontakia of the Cross and of the feast, alternately by the hour (the
+Cross's at the 1st). On the 4th and 5th Sundays: the resurrectional troparion,
+«Слава» the feast's; the Triodion's and the feast's kontakia alternately. On
+Lazarus Saturday and Palm Sunday: the feast's troparion, «Слава» «Общее
+воскресение»; the feast's and the day's kontakia alternately. Not yet: Holy
+Week and Bright Week.
+
+²³ The Annunciation in Great Lent, the liturgy (the Menaion, 25 March). On a
+weekday: vespers joined to St John Chrysostom's liturgy: at «Господи,
+воззвах» the Triodion's idiomelon twice (without the martyricon), its three
+prosomoia, the feast's three and the archangel's three, «Слава, и ныне»
+«Послан бысть»; the entrance with the Gospel, «Свете тихий», the day's
+prokeimena and readings (Genesis, Proverbs) and the feast's two («Вниде
+Моисей», «Господь созда мя»), the small litany, the Trisagion; then the
+prokeimenon «Благовестите», the Apostle, alleluia, Gospel, the zadostoinik
+«Яко одушевленному» and the feast's communion verse. On the 3rd and 4th
+Saturdays and the Akathist Saturday: «все праздника», the beatitudes from the
+feast's canon, odes 3 and 6. On the Sunday of the Cross (St Basil's liturgy):
+the beatitudes of the tone on 4, the feast's 3rd ode on 4 and the Cross's 6th
+ode on 4; the resurrectional, the Cross's and the feast's troparia, «Слава»
+the Cross's kontakion, «И ныне» the feast's; «Кресту Твоему» for the
+Trisagion; the prokeimenon, Apostle, alleluia, Gospel and communion verse the
+feast's first, then the Cross's; «Яко одушевленному». On the 4th and 5th
+Sundays (St Basil's liturgy): the beatitudes of the tone on 6 and the feast's
+on 4; the resurrectional and the feast's troparia, «Слава, и ныне» the feast's
+kontakion; the readings and the rest the Sunday's first, then the feast's; the
+feast's zadostoinik. On Palm Sunday: the beatitudes of the feast's 3rd ode on
+4 and Palm Sunday's 6th ode on 4; the entrance verse «Благовестите день от
+дне»; the feast's troparion and «Общее воскресение», «Слава» «На престоле»,
+«И ныне» «Взбранной»; Palm Sunday's prokeimenon, then the feast's; the
+feast's Apostle, alleluia, Gospel and communion verse, then Palm Sunday's; the
+zadostoinik «Бог Господь». The beatitudes «on N» count «Слава» and «И ныне».
+Not yet: Lazarus Saturday, Holy Week and Bright Week.
+
 ⁶ By the Horologion: Pss 50, 69 and 101 (so in the Moscow 1980 Horologion),
 «Слава в вышних», «Сподоби, Господи», the Creed, the Octoechos canon of
 supplication to the Theotokos (Typikon ch. 9) with «Пресвятая Богородице,
@@ -569,8 +622,8 @@ Sunday) is given by its first words only, as in the Horologion.
 | Preparatory weeks (Publican and Pharisee … Cheesefare) | ❌ | ❌ | ❌ | ⚠️ the meatfare Saturday ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
 | Great Lent, weekdays | ❌ | ⚠️ great ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | — (Presanctified ❌ Wed, Fri) |
 | Great Lent, Saturdays and Sundays (St Basil's liturgy on Sundays) | ⚠️ Sundays ¹⁷ | ❌ | ❌ | ⚠️ Sundays, Saturdays ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
-| Annunciation in Lent | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Palm Sunday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Annunciation in Lent | ❌ | ❌ | ❌ | ❌ | ⚠️ ²² | ❌ | ⚠️ ²³ |
+| Palm Sunday | ❌ | ❌ | ❌ | ❌ | ✅ ²¹ | — | ✅ ²¹ |
 | Holy Week: Monday to Wednesday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Holy Thursday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Holy Friday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |

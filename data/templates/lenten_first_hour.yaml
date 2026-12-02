@@ -17,14 +17,14 @@ nodes:
   - id: kathisma_group
     if_slot: kathisma
     children:
-      - {id: kathisma_rubric, rubric: lenten_hour_kathisma, audience: kliros}
+      - {id: kathisma_rubric, rubric: lenten_hour_kathisma, audience: kliros, when: "!feast_day"}
       - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
       - {id: doxology_1, include: stasis_doxology}
       - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
       - {id: doxology_2, include: stasis_doxology}
       - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
       - {id: doxology_3, include: stasis_doxology}
-  - {id: troparion_rubric, rubric: lenten_hour_troparion, audience: kliros}
+  - {id: troparion_rubric, rubric: lenten_hour_troparion, audience: kliros, when: "!feast_day"}
   - {id: troparion, slot: troparion}
   - {id: glory_now, ref: common.glory_now, performer: reader}
   - {id: theotokion, ref: ch.prime.theotokion, performer: choir}
@@ -43,16 +43,31 @@ nodes:
   - {id: exclamation_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
   - {id: amen, ref: common.amen, performer: reader}
   # Молитва святаго Ефрема с поклонами.
-  - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
-  - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
-  - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
-  - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
-  # «Таже, Трисвятое… Отче наш: Господи, помилуй, 12.»
-  - {id: trisagion_2, include: trisagion_to_our_father}
-  - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
+  - id: ephrem_group
+    when: "!feast_day"
+    children:
+      - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
+      - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+      - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+      - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+      - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+      - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+      - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
+      # «Таже, Трисвятое… Отче наш: Господи, помилуй, 12.»
+      - {id: trisagion_2, include: trisagion_to_our_father}
+      - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
+  # Благовещение (Минея, 25 марта): «тропарь и кондак праздника, и в конец
+  # три поклоны великия, и молитва: Христе, Свете истинный».
+  - id: feast_ephrem_group
+    when: feast_day
+    children:
+      - {id: feast_ephrem_rubric, rubric: ephrem_three, audience: kliros}
+      - {id: feast_ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+      - {id: feast_ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+      - {id: feast_ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+      - {id: feast_ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+      - {id: feast_ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+      - {id: feast_ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
   - {id: prayer_of_hour_priest, ref: ch.prime.prayer, performer: priest, voice: aloud, when: priest}
   - {id: prayer_of_hour_reader, ref: ch.prime.prayer, performer: reader, when: "!priest"}
   - {id: dismissal, include: dismissal}

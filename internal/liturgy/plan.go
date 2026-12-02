@@ -72,6 +72,8 @@ type DaySummary struct {
 	PaschaOffset int    `json:"pascha_offset"`
 	Tone         int    `json:"tone"`
 	Feast        string `json:"feast,omitempty"`
+	// FeastDay: the day of the feast itself (not its forefeast, afterfeast).
+	FeastDay bool `json:"feast_day,omitempty"`
 }
 
 // Planner builds plans.
@@ -402,6 +404,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		Day: DaySummary{
 			Weekday: weekdayName(day.Weekday), Period: day.Period.String(),
 			PaschaOffset: day.PaschaOffset, Tone: day.Tone, Feast: feastID(f.Feast),
+			FeastDay: f.Feast != nil && f.Feast.IsFeastDay(f.Day),
 		},
 		Slots: slots,
 	}, nil

@@ -37,7 +37,8 @@
 # The preparatory weeks of the Triodion (liturgy.triodion.*,
 # internal/liturgy/triodion_liturgy.go): their Sundays and the meatfare and
 # cheesefare Saturdays by the Triodion, the other weekdays as in the ordinary
-# period, no liturgy on Wednesday and Friday of cheesefare week.
+# period, no liturgy on Wednesday and Friday of cheesefare week; the
+# Saturdays and Sundays of Great Lent; Palm Sunday (liturgy.triodion.palm).
 #
 # Recognised but not yet implemented: the Trinity parental Saturday (the
 # Triodion), Saturday with «Аллилуиа» (ch. 13), the forefeast days, Great
@@ -52,11 +53,14 @@
 # The liturgy of St Basil the Great: the feasts of the Nativity and the
 # Theophany on Sunday and Monday, 1 January (slot basil below).
 
+# The Annunciation in the days of the Triodion (the Menaion, 25 March;
+# internal/liturgy/annunciation_liturgy.go). Lazarus Saturday, Holy Week,
+# Bright Week: not done yet.
 - id: liturgy.annunciation_in_lent
   service: liturgy
   priority: 410
   when: feast == "annunciation" && period != "ordinary"
-  unsupported: "Благовещение в дни Триоди (соединение с постной службой) ещё не реализовано"
+  unsupported: "Благовещение в Лазареву субботу, на Страстной и Светлой седмицах ещё не реализовано"
 
 - id: liturgy.lenten_weekday
   service: liturgy
@@ -116,6 +120,51 @@
     gospels: {from: lit_gospels, part: feast}
     truly_meet: {from: lit_truly_meet, part: feast}
     kinonik: {from: lit_kinonik, part: feast}
+
+- id: liturgy.annunciation.lent_weekday
+  service: liturgy
+  priority: 415
+  # A weekday of Great Lent: the vespers joined to St John Chrysostom's
+  # liturgy (the template's eve_vespers group): the Triodion's idiomelon
+  # twice, its prosomoia, the feast's and the archangel's stichera, «Послан
+  # бысть»; the Triodion's prokeimena and readings, the feast's two; the
+  # small litany, the Trisagion, the feast's liturgy.
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  slots:
+    <<: *feast_slots
+    eve_vespers: {from: unit, refs: [sl.vespers.title]}
+    eve_lord_i_call: {from: annunciation, part: lord_i_call}
+    eve_prokeimenon: {from: annunciation, part: prokeimenon}
+    eve_readings: {from: annunciation, part: readings}
+    trisagion: {from: lit_trisagion}
+
+- id: liturgy.annunciation.lent_saturday
+  service: liturgy
+  priority: 415
+  # The 3rd and 4th Saturdays, the Akathist's: «и на литургии все праздника»,
+  # the beatitudes from the feast's canon, odes 3 and 6.
+  when: feast == "annunciation" && feast_day && triodion_day in ["sat_lent3", "sat_lent4", "sat_akathist"]
+  slots: *feast_slots
+
+- id: liturgy.annunciation.lent_sunday
+  service: liturgy
+  priority: 415
+  # The 3rd, 4th, 5th Sundays (St Basil's liturgy, slot basil) and Palm
+  # Sunday (St John Chrysostom's): the day's and the feast's.
+  when: feast == "annunciation" && feast_day && triodion_day in ["lent3", "lent4", "lent5", "palm"]
+  slots:
+    antiphon_1: {from: lit_antiphon, section: "1", part: annunciation}
+    antiphon_2: {from: lit_antiphon, section: "2", part: annunciation}
+    antiphon_3: {from: lit_antiphon, section: "3", part: annunciation}
+    entrance: {from: lit_entrance, part: annunciation}
+    troparia: {from: lit_troparia, part: annunciation}
+    trisagion: {from: lit_trisagion, part: annunciation}
+    prokeimena: {from: lit_prokeimena, part: annunciation}
+    apostles: {from: lit_apostles, part: annunciation}
+    alleluia: {from: lit_alleluia, part: annunciation}
+    gospels: {from: lit_gospels, part: annunciation}
+    truly_meet: {from: lit_truly_meet, part: annunciation}
+    kinonik: {from: lit_kinonik, part: annunciation}
 
 - id: liturgy.lord_feast_on_sunday
   service: liturgy
@@ -242,6 +291,20 @@
   # (slot basil), the Triodion's hymns and readings.
   when: triodion_day in ["lent1", "lent2", "lent3", "lent4", "lent5"] && !feast_day
   slots: *triodion_slots
+
+- id: liturgy.triodion.palm
+  service: liturgy
+  priority: 309
+  # Palm Sunday (the Triodion, internal/liturgy/palm_liturgy.go): St John
+  # Chrysostom's liturgy with the festal antiphons, the entrance verse
+  # «Благословен грядый», «Общее воскресение», «Спогребшеся», «На престоле»,
+  # the feast's prokeimenon, readings and alleluia, «Бог Господь, и явися нам»
+  # instead of «Достойно есть», the communion verse «Благословен грядый».
+  # (The Annunciation on this day: liturgy.annunciation.lent_sunday.)
+  when: triodion_day == "palm"
+  slots:
+    <<: *triodion_slots
+    truly_meet: {from: lit_truly_meet, part: triodion}
 
 - id: liturgy.triodion.saturday
   service: liturgy
@@ -377,7 +440,7 @@
 # (Минея, 25 декабря); 1 января, в память свт. Василия; the eves on a
 # weekday (with vespers). Not yet: the Sundays of Great Lent, Great Thursday
 # and Saturday (the Triodion).
-- {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && !feast_day", fill: {from: unit, refs: [sl.litb.title]}}
+- {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && (!feast_day || feast == 'annunciation')", fill: {from: unit, refs: [sl.litb.title]}}
 - {id: liturgy.eve_water, slot: eve_water, service: liturgy, priority: 50, when: "eve == 'theophany' && weekday >= 1 && weekday <= 5", fill: {from: unit, refs: [sl.vespers.title]}}
 - {id: liturgy.eve_water.none, slot: eve_water, service: liturgy, priority: 10, when: "true", fill: {from: none}}
 - {id: liturgy.basil.none, slot: basil, service: liturgy, priority: 10, when: "true", fill: {from: none}}

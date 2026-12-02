@@ -477,6 +477,12 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, es...)
+		case "annunciation":
+			as, err := annunciationVespersSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, as...)
 		case "royal":
 			rs, err := royalHoursSlot(sel, f, service)
 			if err != nil {
@@ -533,6 +539,12 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 			items = append(items, ls...)
 		case "triodion_hours":
 			hs, err := triodionHours(f, sel.Part)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, hs...)
+		case "annunciation_hours":
+			hs, err := annunciationHours(f, sel.Part, HourPosition(service))
 			if err != nil {
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}

@@ -67,6 +67,9 @@ func liturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	if sel.Part == "triodion" {
 		return triodionLiturgySlot(sel, f)
 	}
+	if sel.Part == "annunciation" {
+		return annunciationLiturgySlot(sel, f)
+	}
 	if strings.HasPrefix(sel.Part, "sunday") {
 		if items, ok, err := sundayLiturgySlot(sel, f); ok || err != nil {
 			return items, err

@@ -131,6 +131,15 @@ func cmdImport(ctx context.Context, args []string) error {
 	lent, w := orthlib.ImportTriodionLent(*root)
 	warnings = append(warnings, w...)
 	oct = append(oct, lent...)
+	palm, w := orthlib.ImportTriodionPalm(*root)
+	warnings = append(warnings, w...)
+	oct = append(oct, palm...)
+	lentVespers, w := orthlib.ImportTriodionLentVespers(*root)
+	warnings = append(warnings, w...)
+	oct = append(oct, lentVespers...)
+	ann, w := orthlib.ImportAnnunciation(*root)
+	warnings = append(warnings, w...)
+	oct = append(oct, ann...)
 	if ol, err := orthlib.ImportOctoechosLent(*root); err == nil {
 		oct = append(oct, ol...)
 	} else {

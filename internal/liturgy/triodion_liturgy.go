@@ -14,6 +14,7 @@ var triodionDays = map[int]string{
 	-70: "publican", -63: "prodigal", -57: "sat_meatfare", -56: "meatfare", -50: "sat_cheesefare", -49: "cheesefare",
 	-43: "sat_lent1", -42: "lent1", -36: "sat_lent2", -35: "lent2", -29: "sat_lent3", -28: "lent3",
 	-22: "sat_lent4", -21: "lent4", -15: "sat_akathist", -14: "lent5",
+	-8: "lazarus", -7: "palm",
 }
 
 // triodionDay: the day's id in triodionDays, or a weekday of Great Lent
@@ -75,6 +76,11 @@ var triodionProfiles = map[string]triodionProfile{
 	"lent4": {beatitudes: "tone", troparion: "troparion", kontakion: "kontakion", prokeimenon: "tone+own",
 		ownProk: "tp.sat_cheesefare.lit.prokeimenon", ownTone: 7, kinonik: []string{"sl.kinonik.sun", "sl.kinonik.tue"}},
 	"lent5": {beatitudes: "tone", troparion: "om.nun.troparion.1", kontakion: "kontakion", prokeimenon: "tone", kinonik: []string{"sl.kinonik.sun"}},
+	// Palm Sunday: a feast of the Lord (palmLiturgySlot); the profile serves
+	// the hours and the prokeimenon.
+	"palm": {troparion: "troparion", kontakion: "kontakion", prokeimenon: "own"},
+	// Lazarus Saturday: its hours (the liturgy is not implemented yet).
+	"lazarus": {troparion: "troparion", kontakion: "kontakion"},
 }
 
 // The liturgy of the Sundays and Saturdays of the Lenten Triodion (part
@@ -108,6 +114,9 @@ var triodionProfiles = map[string]triodionProfile{
 //     and 6th odes of their canon, their prokeimenon, alleluia and communion
 //     verse, the day's readings and theirs.
 func triodionLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
+	if f.TriodionDay == "palm" {
+		return palmLiturgySlot(sel, f)
+	}
 	pr, ok := triodionProfiles[f.TriodionDay]
 	if !ok {
 		return nil, fmt.Errorf("no Triodion liturgy for %q", f.TriodionDay)
@@ -476,6 +485,23 @@ func triodionHours(f Facts, part string) ([]SlotItem, error) {
 		return nil, fmt.Errorf("no Triodion hours for %q", f.TriodionDay)
 	}
 	sunday := f.Day.Weekday == time.Sunday
+	if f.TriodionDay == "lazarus" { // «Общее воскресение», «Всех радость Христос»
+		switch part {
+		case "troparion", "kontakion":
+			if id := f.Triodion[part]; id != "" {
+				return []SlotItem{reader(id)}, nil
+			}
+			return nil, fmt.Errorf("Triodion lazarus: no %s", part)
+		}
+		return nil, nil
+	}
+	if f.TriodionDay == "palm" { // «Общее воскресение», «Слава» «Спогребшеся», «На престоле»
+		k := map[string]string{"troparion_first": "troparion", "troparion": "troparion.2", "kontakion": "kontakion"}[part]
+		if id := f.Triodion[k]; id != "" {
+			return []SlotItem{reader(id)}, nil
+		}
+		return nil, fmt.Errorf("Triodion palm: no %s", k)
+	}
 	switch part {
 	case "troparion_first":
 		switch {

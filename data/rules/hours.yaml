@@ -85,6 +85,68 @@
     troparion: {from: lh_troparion}
     kontakion: {from: lh_kontakion}
 
+# The Annunciation on a weekday of Great Lent (the Menaion, 25 March: «час
+# а-й с кафисмою… тропарь и кондак праздника, и в конец три поклоны
+# великия, и молитва: Христе, Свете истинный… поем час г-й, з-й, с
+# кафисмами, без поклонов, тропарь и кондак праздника… на з-м часе поем
+# тропарь паремии триоди, и прочая по чину их, и паремиа… и ф-й час с
+# кафисмою»): the Lenten hours with the feast's hymns, without St Ephrem's
+# prayer (at the 1st hour with three great prostrations; templates: when
+# feast_day).
+- id: hours.annunciation.lenten.first
+  services: [first_hour]
+  priority: 205
+  template: lenten_first_hour
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: annunciation_hours, part: lenten_troparion}
+    kontakion: {from: annunciation_hours, part: lenten_kontakion}
+
+- id: hours.annunciation.lenten.third
+  services: [third_hour]
+  priority: 205
+  template: lenten_third_hour
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: annunciation_hours, part: lenten_troparion}
+    kontakion: {from: annunciation_hours, part: lenten_kontakion}
+
+- id: hours.annunciation.lenten.sixth
+  services: [sixth_hour]
+  priority: 205
+  template: lenten_sixth_hour
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: annunciation_hours, part: lenten_troparion}
+    prophecy: {from: lh_prophecy}
+    kontakion: {from: annunciation_hours, part: lenten_kontakion}
+
+- id: hours.annunciation.lenten.ninth
+  services: [ninth_hour]
+  priority: 205
+  template: lenten_ninth_hour
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: annunciation_hours, part: lenten_troparion}
+    kontakion: {from: annunciation_hours, part: lenten_kontakion}
+
+- id: hours.annunciation
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 170
+  # The Annunciation on a Saturday or a Sunday of Great Lent, on Lazarus
+  # Saturday, on Palm Sunday (the Menaion, 25 March;
+  # internal/liturgy/annunciation_hours.go). In Holy Week and in Bright
+  # Week: hours.holy_week, hours.bright_week.
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -7
+  slots:
+    troparion_first: {from: annunciation_hours, part: troparion_first}
+    troparion: {from: annunciation_hours, part: troparion}
+    kontakion: {from: annunciation_hours, part: kontakion}
+
 - id: hours.holy_week
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 200
@@ -113,7 +175,7 @@
   when: >-
     period != "ordinary" &&
     !(pascha_offset > -70 && pascha_offset < -49 && weekday != 0 && pascha_offset != -53 && pascha_offset != -51)
-  unsupported: "Часы в дни Триоди (будни поста, Лазарева суббота, Вход Господень, Цветная Триодь, праздник в Триодь) ещё не реализованы"
+  unsupported: "Часы в дни Цветной Триоди и праздник в дни Триоди ещё не реализованы"
 
 - id: hours.theotokos_feast_on_sunday
   services: [first_hour, third_hour, sixth_hour, ninth_hour]

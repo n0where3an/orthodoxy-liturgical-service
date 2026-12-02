@@ -17,14 +17,14 @@ nodes:
   - id: kathisma_group
     if_slot: kathisma
     children:
-      - {id: kathisma_rubric, rubric: lenten_hour_kathisma, audience: kliros}
+      - {id: kathisma_rubric, rubric: lenten_hour_kathisma, audience: kliros, when: "!feast_day"}
       - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
       - {id: doxology_1, include: stasis_doxology}
       - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
       - {id: doxology_2, include: stasis_doxology}
       - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
       - {id: doxology_3, include: stasis_doxology}
-  - {id: troparion_rubric, rubric: lenten_hour_troparion, audience: kliros}
+  - {id: troparion_rubric, rubric: lenten_hour_troparion, audience: kliros, when: "!feast_day"}
   - {id: troparion, slot: troparion}
   - {id: glory_now, ref: common.glory_now, performer: reader}
   - {id: theotokion, ref: ch.sext.theotokion, performer: choir}
@@ -46,14 +46,18 @@ nodes:
   - {id: exclamation, ref: common.prayers_of_holy_fathers, performer: priest, voice: aloud, when: priest}
   - {id: exclamation_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
   - {id: amen, ref: common.amen, performer: reader}
-  # Молитва святаго Ефрема с поклонами.
-  - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
-  - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
-  - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
-  - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
+  # Молитва святаго Ефрема с поклонами; в Благовещение — «без поклонов»
+  # (Минея, 25 марта).
+  - id: ephrem_group
+    when: "!feast_day"
+    children:
+      - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
+      - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+      - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+      - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+      - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+      - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+      - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
   - {id: prayer_of_hour, ref: ch.sext.prayer_of_basil, performer: reader}
   - id: ending_standalone
     when: standalone

@@ -68,9 +68,8 @@ func TestRuleSelection(t *testing.T) {
 		rule        string
 		unsupported bool
 	}{
-		{civil(2026, time.November, 12), "hours.ordinary", false},       // Thursday
-		{civil(2026, time.November, 14), "hours.ordinary", false},       // Saturday
-		{calendar.Pascha(2027).AddDays(-7), "hours.triodion_day", true}, // Palm Sunday
+		{civil(2026, time.November, 12), "hours.ordinary", false}, // Thursday
+		{civil(2026, time.November, 14), "hours.ordinary", false}, // Saturday
 		{calendar.Pascha(2027).AddDays(3), "hours.bright_week", true},
 		{calendar.Pascha(2027).AddDays(-40), "hours.lenten.ninth", false}, // Tuesday of Lent
 		{calendar.Pascha(2027).AddDays(-9), "hours.lenten.ninth", false},  // Friday of the 6th week
@@ -78,7 +77,6 @@ func TestRuleSelection(t *testing.T) {
 		{calendar.Pascha(2027).AddDays(-54), "hours.ordinary", false},     // Tuesday of the cheesefare week
 		{calendar.Pascha(2027).AddDays(-68), "hours.ordinary", false},     // Tuesday after the Publican
 		{calendar.Pascha(2027).AddDays(-5), "hours.holy_week", true},      // Tuesday of Holy Week
-		{calendar.Pascha(2027).AddDays(-8), "hours.triodion_day", true},   // Lazarus Saturday
 		{calendar.Pascha(2027).AddDays(20), "hours.triodion_day", true},   // Pentecostarion weekday
 	}
 	for _, tt := range tests {

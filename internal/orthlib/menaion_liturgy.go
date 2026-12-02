@@ -37,7 +37,7 @@ var (
 	reLitApostle   = regexp.MustCompile(`(?:апсл|апостол|апстол)[^.]*?зачало (\S+?)(\s+от полу)?[.,:]`)
 	reLitAlleluia  = regexp.MustCompile(`аллилуиа,? глас (\S+?)[.:]\s*(.+?)\s*(?:стих:\s*(.+?)\s*)?(?:еиглие|евангелие)`)
 	reLitGospel    = regexp.MustCompile(`(?:еиглие|евангелие) (?:от )?(матфеа|марка|луки|иоанна)[^.]*?зачало (\S+?)(\s+от полу)?[.,:]`)
-	reLitZadost    = regexp.MustCompile(`(?:за достойно|вместо достойно)[^:]*?ирмос:\s*(.+?)[:.]`)
+	reLitZadost    = regexp.MustCompile(`(?:за достойно|вместо достойн[оа])[^:]*?ирмос:\s*(.+?)[:.]`)
 	reLitKinonik   = regexp.MustCompile(`причастен:\s*(.+?)(?::|\.|$)`)
 	reLitAntiphonN = regexp.MustCompile(`антифон `)
 	reLitBaptized  = regexp.MustCompile(`^вместо (же )?тристаго,? (поем:? )?елицы во хрста`)
