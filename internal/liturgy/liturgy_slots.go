@@ -23,6 +23,16 @@ import (
 var zadostoinikRefrain = map[string]bool{"nativity_of_theotokos": true, "exaltation": true, "entry_of_theotokos": true,
 	"meeting": true, "annunciation": true, "transfiguration": true, "dormition": true}
 
+// zadostoinikIrmos: the irmos sung as the zadostoinik where the rubric of
+// the day does not name it — the 9th ode of the first canon, but of the
+// second on the Nativity of the Theotokos («Чуждо матерем девство»).
+func zadostoinikIrmos(feast string) string {
+	if feast == "nativity_of_theotokos" {
+		return "matins.canon.2.ode.9.irmos"
+	}
+	return "matins.canon.1.ode.9.irmos"
+}
+
 type dayLiturgy struct {
 	troparia, kontakia []string
 	prokTone, alTone   int
@@ -110,8 +120,8 @@ func liturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		z := firstMain(f, "lit.zadostoinik")
 		if z == "" && feast && f.Feast != nil && zadostoinikRefrain[f.Feast.ID] {
-			// Not named in the rubric: the irmos of the 9th ode of the first canon.
-			z = firstMain(f, "matins.canon.1.ode.9.irmos")
+			// Not named in the rubric: the irmos of the 9th ode.
+			z = firstMain(f, zadostoinikIrmos(f.Feast.ID))
 		}
 		if z != "" && feast {
 			// The zadostoinik: the refrain of the feast, then the irmos.

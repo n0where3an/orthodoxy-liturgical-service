@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
+	biblepkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/bible"
 	civilpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/civil"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/db"
@@ -40,6 +41,10 @@ func cmdImport(ctx context.Context, args []string) error {
 	coverdale := fs.String("coverdale", "var/english/coverdale.txt", "Coverdale Psalter as text (scripts/extract-english.sh); missing file is skipped")
 	stSergius := fs.String("st-sergius", "var/st-sergius", "st-sergius.org books as text (scripts/extract-st-sergius.sh): civil-script editions; missing directory is skipped")
 	germanDir := fs.String("german", "var/german", "German service books as XML (scripts/extract-german.sh); missing directory is skipped")
+	luther := fs.String("luther", "var/bible/deu1912_usfm.zip", "Lutherbibel 1912, USFM zip from eBible.org (deu1912_usfm.zip): the German readings; missing file is skipped")
+	lutherFixes := fs.String("luther-corrections", dataPath("data/german/luther.yaml"), "where Luther is brought to the Orthodox reading of the New Testament")
+	lutherIncipits := fs.String("german-incipits", dataPath("data/german/incipits.yaml"), "the German beginnings of the readings written by hand")
+	maltzew := fs.String("maltzew", dataPath("data/german/maltzew.yaml"), "the variable parts of the Liturgy in Maltzew's German (1911), where the OBKD books have none")
 	germanUnits := fs.String("german-units", dataPath("data/german/units.yaml"), "where the German texts stand in the books")
 	ponomar := fs.String("ponomar", os.Getenv("PONOMAR_DIR"), "Ponomar checkout (lectionary table); empty to skip the readings")
 	verbose := fs.Bool("v", false, "print warnings")
@@ -313,6 +318,115 @@ func cmdImport(ctx context.Context, args []string) error {
 			return err
 		}
 		fmt.Printf("imported %d German translations (%d skipped: no such unit; %d not found in the books)\n", len(de)-len(skipped), len(skipped), len(w))
+	}
+
+	// The variable parts of the Liturgy in Maltzew's translation, where the
+	// OBKD books have none.
+	if mt, err := germanpkg.LoadMaltzew(*maltzew); err == nil {
+		obkd, err := st.SourceIDs(ctx, "de", germanpkg.Source.ID)
+		if err != nil {
+			return err
+		}
+		de, w := germanpkg.MaltzewUnits(mt, all, obkd)
+		warnings = append(warnings, w...)
+		if err := st.UpsertSource(ctx, germanpkg.MaltzewSource); err != nil {
+			return err
+		}
+		if _, err := st.UpsertTranslations(ctx, de); err != nil {
+			return err
+		}
+		fmt.Printf("imported %d German texts from Maltzew 1911 (%d in the file, %d not in the corpus)\n", len(de), len(mt), len(w))
+	} else if !os.IsNotExist(err) {
+		return err
+	}
+
+	// The German readings of the Apostle and the Gospel (Luther 1912).
+	if _, err := os.Stat(*luther); err == nil {
+		b, err := biblepkg.LoadZip(*luther)
+		if err != nil {
+			return err
+		}
+		corr, err := germanpkg.LoadLutherCorrections(*lutherFixes)
+		if err != nil {
+			return err
+		}
+		warnings = append(warnings, corr.Apply(b)...)
+		inc, err := germanpkg.LoadIncipits(*lutherIncipits)
+		if err != nil {
+			return err
+		}
+		de, w, todo := germanpkg.LutherReadings(b, all, inc)
+		warnings = append(warnings, w...)
+		todoPath := filepath.Join(filepath.Dir(*luther), "incipits-todo.yaml")
+		if err := germanpkg.WriteIncipitTodo(todoPath, todo); err != nil {
+			return err
+		}
+		fmt.Printf("German incipits: %d first verses to be written by hand (%s)\n", len(todo), todoPath)
+		if err := st.UpsertSource(ctx, germanpkg.LutherSource); err != nil {
+			return err
+		}
+		for i := 0; i < len(de); i += batch {
+			if _, err := st.UpsertTranslations(ctx, de[i:min(i+batch, len(de))]); err != nil {
+				return err
+			}
+		}
+		fmt.Printf("imported %d German readings and announcements (Luther 1912; %d warnings)\n", len(de), len(w))
+
+		// The verses of the psalms (antiphons, prokeimena, alleluias,
+		// koinonika, aposticha): the German of a unit with the same
+		// Slavonic (OBKD, Maltzew: the refrains), else Luther's verse.
+		psalms, err := orthlib.PsalmVerses(*root)
+		if err != nil {
+			return err
+		}
+		have := map[string]bool{}
+		sourceOf := map[string]string{}
+		for _, src := range []string{germanpkg.Source.ID, germanpkg.MaltzewSource.ID} {
+			ids, err := st.SourceIDs(ctx, "de", src)
+			if err != nil {
+				return err
+			}
+			for id := range ids {
+				have[id], sourceOf[id] = true, src
+			}
+		}
+		ids := make([]string, 0, len(have))
+		for id := range have {
+			ids = append(ids, id)
+		}
+		texts, err := st.Load(ctx, "de", ids)
+		if err != nil {
+			return err
+		}
+		known := map[string]string{}
+		for id, t := range texts {
+			known[id] = t.Body
+		}
+		same := germanpkg.SameSlavonicUnits(all, known, sourceOf)
+		for _, u := range same {
+			have[u.ID] = true
+		}
+		verses := append(same, germanpkg.PsalmUnits(psalms, b, all, have)...)
+		for i := 0; i < len(verses); i += batch {
+			if _, err := st.UpsertTranslations(ctx, verses[i:min(i+batch, len(verses))]); err != nil {
+				return err
+			}
+		}
+		fmt.Printf("imported %d German verses of the psalms (%d as their liturgical translation, %d from Luther)\n", len(verses), len(same), len(verses)-len(same))
+
+		// What Luther gave in an earlier import and gives no more (a verse
+		// found otherwise now, a unit gone).
+		var keep []string
+		for _, u := range append(de, verses...) {
+			if u.SourceID == germanpkg.LutherSource.ID {
+				keep = append(keep, u.ID)
+			}
+		}
+		stale, err := st.DeleteTranslationsExcept(ctx, "de", germanpkg.LutherSource.ID, keep)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("removed %d stale German texts of Luther\n", stale)
 	}
 
 	kinds := map[string]int{}

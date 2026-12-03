@@ -146,7 +146,7 @@ var nativityTheophanyZadostoinik = map[string]string{"nativity": "lit.zadostoini
 
 // afterfeastZadostoinik: in the afterfeast, the zadostoinik of the feast
 // (the day's own if its Menaion names one): the feast's refrain and the
-// irmos of the 9th ode of its first canon.
+// irmos of the 9th ode (zadostoinikIrmos).
 func afterfeastZadostoinik(f Facts) ([]SlotItem, error) {
 	if f.Feast == nil {
 		return nil, fmt.Errorf("no feast")
@@ -162,7 +162,7 @@ func afterfeastZadostoinik(f Facts) ([]SlotItem, error) {
 		z = feastMain(f, "lit.zadostoinik")
 	}
 	if z == "" {
-		z = feastMain(f, "matins.canon.1.ode.9.irmos")
+		z = feastMain(f, zadostoinikIrmos(f.Feast.ID))
 	}
 	if z == "" {
 		return nil, fmt.Errorf("no zadostoinik of the feast %s", f.Feast.ID)

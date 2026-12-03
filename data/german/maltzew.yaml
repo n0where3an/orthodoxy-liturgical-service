@@ -1,0 +1,373 @@
+# German texts of the variable parts of the Liturgy from Alexios Maltzew,
+# «Die göttlichen Liturgien unserer Väter unter den Heiligen Joannes
+# Chrysostomos, Basilios des Grossen und Gregorios Dialogos», 4th edition,
+# Berlin 1911, appendices I–III (pp. 118–149), and the entrance hymn (p. 22). Maltzew († 1915): public
+# domain; the texts are kept here, read off the scan
+# (orthodoxe-bibliothek.de, Maltzew_Liturgie_1911_ocr.pdf and _Anhang_ocr.pdf).
+#
+# Maltzew's orthography (Todten, Theil, Rathschluss, Christos) and his
+# lower-case «du, dein» are kept; his glosses in brackets (the Greek word,
+# «(sterbliche)», «(immateriellen)») are left out. Where the text names the
+# Emperor, it is brought to the Slavonic of today («победы на сопротивныя
+# даруя», «укрепи люди, ихже возлюбил еси»); such entries carry a note.
+#
+# The OBKD service books (data/german/units.yaml) come first: a text here is
+# used only for a unit without an OBKD text. A unit copied from one of these
+# (meta copied_from) gets the same text.
+#
+# Not in Maltzew: the verses of the prokeimena and of the Alleluia, the
+# troparion and kontakion of the Annunciation and the prokeimenon of the
+# Meeting (left out in the book, p. 128–129), the Thursday kontakion of the
+# Apostles, the beatitudes. Of the festal antiphons only the refrains are
+# taken: he gives one or two of their verses, the verses are Luther's.
+units:
+
+  # --- Weekdays (Anhang III, pp. 142–145) ---
+  - key: ch.troparion.day.mon
+    page: 142
+    text: "Der himmlischen Schaaren Heerführer! Wir Unwürdigen bitten euch allezeit, uns mit euern Gebeten zu umzäunen, mit der Decke der Flügel eurer überirdischen Herrlichkeit bewahrend uns, die wir niederfallen und rufen: Vom Elende errettet uns, als Fürsten der höchsten Heerschaaren."
+  - key: ch.kontakion.day.mon
+    page: 143
+    text: "Heerführer Gottes, Diener der göttlichen Herrlichkeit, der Engel Anführer und der Menschen Unterweiser, erbittet für uns das Nützliche und grosse Gnade, als Heerführer der Unkörperlichen."
+  - key: ch.troparion.day.tue
+    page: 143
+    text: "Das Andenken des Gerechten wird gefeiert in Lobliedern, dir aber, Vorläufer, genügt das Zeugniss des Herrn: denn du bist erschienen in Wahrheit als der ehrwürdigste der Propheten, da du gewürdigt wurdest, zu taufen in den Wellen, den du verkündigt hast. Deshalb hast du, nachdem du für die Wahrheit gelitten hattest, mit Freuden auch den im Hades Befindlichen verkündigt den im Fleisch erschienenen Gott, der die Sünden der Welt auf sich nimmt und uns grosse Gnade verleiht."
+  - key: ch.kontakion.day.tue
+    page: 143
+    text: "Prophet Gottes und Vorläufer der Gnade, nachdem wir dein Haupt wie eine hochgeweihte Rose in der Erde gefunden haben, empfangen wir immerdar Heilungen: denn wiederum, wie ehemals, predigst du in der Welt Busse."
+  - key: ch.troparion.day.wed
+    page: 125
+    note: "Wednesday and Friday: the troparion of the Cross (p. 144 → p. 125); «Sieg unserm wohlgläubigen Kaiser N. N.» brought to «победы на сопротивныя даруя»"
+    text: "Rette, Herr, dein Volk und segne dein Erbe, Sieg über die Widersacher verleihend und behütend mit deinem Kreuze deine Gemeinde."
+  - key: ch.kontakion.day.wed
+    page: 125
+    note: "the kontakion of the Cross; «unsern wohlgläubigen Kaiser N. N., verleihend ihm Sieg» brought to «верныя люди Твоя, победы дая нам»"
+    text: "Der du freiwillig auf das Kreuz dich erhoben, Christos, o Gott, schenke deine Erbarmungen deiner nach dir benannten Gemeinde; erfreue mit deiner Kraft deine gläubigen Leute, uns Sieg verleihend über die Widersacher: deine Kampfgenossenschaft haben sie, die Waffe des Friedens, unüberwindlichen Siegesruhm."
+  - key: ch.troparion.day.thu
+    page: 144
+    text: "Heilige Apostel! Bittet den barmherzigen Gott, dass er Vergebung der Sünden verleihen möge unsern Seelen."
+  - key: ch.kontakion.day.thu.2
+    page: 144
+    note: "Maltzew gives it as the troparion «zum heil. Nikolaos»; the text is the kontakion «В мирех святе священнодействитель»"
+    text: "O Heiliger von Myra, als Hoherpriester hast du dich erwiesen: denn nachdem du, Ehrwürdiger, das Evangelium Christi erfüllt hattest, hast du als Einsatz gegeben deine Seele für dein Volk, und hast errettet die Unschuldigen vom Tode: Deshalb bist du heilig geworden, als grosser Geheimnissspender der Gottesgnade."
+  - key: ch.troparion.day.sat
+    page: 144
+    text: "Apostel, Martyrer und Propheten, Hohepriester, Fromme und Gerechte, die ihr schön den Kampf vollendet und den Glauben treu bewahrt habt, die ihr gewisse Zuversicht habt zum Erlöser, wir flehen, bittet für uns ihn, als den Gütigen, zu retten unsere Seelen."
+  - key: ch.troparion.day.sat.2
+    page: 144
+    text: "Gedenke, o Herr, als der Gütige, deiner Knechte, und Alles, was sie im Leben gesündigt haben, vergieb: denn Niemand ist ja sündlos, als du allein, der du vermagst, auch den Verstorbenen Ruhe zu geben."
+  - key: ch.kontakion.day.sat
+    page: 144
+    text: "Als die Erstlingsfrüchte der Natur bringt dir, dem Pflanzer der Schöpfung, das Weltall die gotttragenden Martyrer dar. Auf ihre Fürbitten bewahre in tiefem Frieden deine Kirche, deine Wohnstätte, durch die Gottesgebärerin, o Erbarmungsvoller."
+
+  - key: sl.prokeimenon.mon
+    page: 144
+    text: "Du machest zu deinen Engeln die Winde und zu deinen Dienern brennendes Feuer."
+  - key: sl.kinonik.mon
+    page: 145
+    text: "Du machest zu deinen Engeln die Winde und zu deinen Dienern brennendes Feuer."
+  - key: sl.prokeimenon.tue
+    page: 145
+    text: "Freuen wird sich der Gerechte des Herrn und auf ihn hoffen."
+  - key: sl.kinonik.tue
+    page: 145
+    text: "In ewigem Gedächtniss wird bleiben der Gerechte: üble Nachrede wird er nicht fürchten."
+  - key: sl.prokeimenon.wed
+    page: 145
+    text: "Hochpreiset meine Seele den Herrn, und mein Geist frohlockt in Gott, meinem Heilande."
+  - key: sl.kinonik.wed
+    page: 145
+    text: "Den Kelch des Heiles will ich nehmen und den Namen des Herrn anrufen."
+  - key: sl.prokeimenon.thu
+    page: 145
+    text: "Ueber die ganze Erde ist ausgegangen ihr Schall, und bis an die Enden des Erdkreises ihre Worte."
+  - key: sl.kinonik.thu
+    page: 145
+    text: "Ueber die ganze Erde ist ausgegangen ihr Schall, und bis an die Enden des Erdkreises ihre Worte."
+  - key: sl.prokeimenon.fri
+    page: 145
+    text: "Erhebet den Herrn, unsern Gott, und betet an vor dem Schemel seiner Füsse: denn er ist heilig."
+  - key: sl.kinonik.fri
+    page: 145
+    text: "Heil hast du gewirkt in der Mitte der Erde, o Gott!"
+  - key: sl.prokeimenon.sat
+    page: 145
+    text: "Freuet euch des Herrn und frohlocket, ihr Gerechten."
+  - key: sl.prokeimenon.sat.dead
+    page: 145
+    text: "Ihre Seelen werden wohnen im Guten."
+  - key: sl.kinonik.sat
+    page: 145
+    text: "Frohlocket, ihr Gerechten, in dem Herrn: den Gerechten gebührt Lobgesang."
+  - key: sl.kinonik.sat.dead
+    page: 145
+    text: "Selig sind, die du auserwählt und angenommen hast, o Herr: ihr Andenken wird bleiben von Geschlecht zu Geschlecht."
+
+  # --- Sundays (Anhang III, pp. 139–142) ---
+  - key: oc.1.sun.troparion
+    page: 139
+    text: "Während der Stein versiegelt war von den Juden, und die Kriegsknechte bewachten deinen allerreinsten Leib, bist du, Erlöser, auferstanden am dritten Tage, Leben spendend der Welt. Deshalb riefen die himmlischen Mächte dir, o Lebensspender, zu: Ehre deiner Auferstehung, o Christos: Ehre deinem Königreiche: Ehre deiner Vorsehung, o du einziger Liebhaber der Menschen."
+  - key: oc.1.sun.kontakion
+    page: 140
+    text: "Du bist auferstanden als Gott aus dem Grabe in Herrlichkeit, und hast dadurch die Welt auferweckt, und die menschliche Wesenheit preist dich als Gott, und der Tod ist entschwunden; Adam aber jubelt: o Herr! und Eva, da sie von den Fesseln befreit wird, freut sich, rufend: du bist es, welcher du Allen, o Christos, Auferstehung spendest."
+  - key: oc.2.sun.troparion
+    page: 140
+    text: "Als du hinabkamst zum Tode, das unsterbliche Leben, da hast du den Hades getödtet durch den Blitzstrahl der Gottheit: als du aber auch die Verstorbenen aus der Unterwelt auferweckt hast, da haben alle Mächte der Himmlischen gerufen: Lebensspender, Christos, unser Gott, Ehre sei dir!"
+  - key: oc.2.sun.kontakion
+    page: 140
+    text: "Auferstanden bist du, Erlöser, aus dem Grabe, Allmächtiger, und der Hades, schauend das Wunder, entsetzte sich, und die Todten erstanden auf, die Schöpfung aber, dieses schauend, freut sich mit dir, und Adam frohlockt mit, und das Weltall, mein Erlöser, lobsingt dir immerdar."
+  - key: oc.3.sun.troparion
+    page: 140
+    text: "Freuen mögen sich die Himmlischen, jauchzen die Irdischen, denn der Herr hat Kraft gewirkt mit seinem Arm: er hat zertreten den Tod durch den Tod, er ward der Erstgeborne aus den Todten. Aus dem Schoosse des Hades hat er uns erlöst und verliehen der Welt grosse Gnade."
+  - key: oc.3.sun.kontakion
+    page: 140
+    text: "Auferstanden bist du heut aus dem Grabe, Barmherziger, und hast uns hinausgeführt aus den Thoren des Todes. Heut frohlockt Adam und Eva freut sich, und die Propheten, zusammen mit den Patriarchen, besingen unaufhörlich die göttliche Macht deiner Herrschaft."
+  - key: oc.4.sun.troparion
+    page: 140
+    text: "Die fröhliche Kunde der Auferstehung von dem Engel erfahrend, und die Verurtheilung der Vorfahren abwerfend, sagten die Jüngerinnen des Herrn frohlockend zu den Aposteln: vernichtet ist der Tod, Christos, Gott, auferstanden, spendend der Welt die grosse Gnade."
+  - key: oc.4.sun.kontakion
+    page: 140
+    text: "Mein Heiland und Erlöser hat aus dem Grabe erbarmungsvoll als Gott auferweckt aus den Fesseln die Staubgebornen, und hat zerbrochen die Thore der Hölle; und ist als Gebieter nach drei Tagen auferstanden."
+  - key: oc.5.sun.troparion
+    page: 141
+    text: "Das mit dem Vater und dem Geiste mit anfanglose Wort, das von der Jungfrau zu unserer Erlösung geborne, lasset uns, Gläubige, besingen und anbeten; denn es hat ihm wohlgefallen, mit seinem Fleisch sich zu erheben auf das Kreuz und den Tod zu erleiden, und die Verstorbenen aufzuerwecken durch seine ruhmreiche Auferstehung."
+  - key: oc.5.sun.kontakion
+    page: 141
+    text: "Zum Hades, mein Erlöser, bist du hinabgefahren, hast die Thore zertrümmert als Allmächtiger, die Verstorbenen als Schöpfer auferweckt, und des Todes Stachel, o Christos, zerstört, und den Adam vom Fluche befreit, o Menschenliebender. Deshalb rufen wir alle zu dir: Errette uns, Herr!"
+  - key: oc.6.sun.troparion
+    page: 141
+    text: "Die Engelkräfte an deinem Grabmal! Und die Wächter waren wie todt. Und Maria stand am Grabe, suchend deinen allreinen Leib. Gefangen genommen hast du den Hades, ohne von ihm umstrickt worden zu sein. Du bist begegnet der Jungfrau, Leben spendend. Du Auferstandener von den Todten, Herr, Ehre sei dir!"
+  - key: oc.6.sun.kontakion
+    page: 141
+    text: "Mit der Leben schaffenden Hand die Todten alle aus den düstern Thälern auferweckend, hat der Lebensspender, Christos, der Gott, die Auferstehung gegeben dem menschlichen Geschlechte: Er ist fürwahr der Heiland Aller, die Auferstehung und das Leben, und der Gott des Alls."
+  - key: oc.7.sun.troparion
+    page: 141
+    text: "Zerstört hast du durch dein Kreuz den Tod, eröffnet dem Räuber das Paradies, der Myronträgerinnen Weinen umgewandelt, den Aposteln zu verkündigen befohlen: dass du auferstanden bist, Christos, Gott, der Welt die grosse Gnade erweisend."
+  - key: oc.7.sun.kontakion
+    page: 141
+    text: "Nicht mehr vermag das Reich des Todes gefangen zu halten die Sterblichen: denn Christos ist hinabgestiegen, die Kräfte desselben zerstörend und auflösend: gebunden ist der Hades! Die Propheten frohlocken einstimmig, sprechend: der Erlöser ist erschienen den im Glauben Befindlichen: Gehet hinaus, Gläubige, zur Auferstehung."
+  - key: oc.8.sun.troparion
+    page: 142
+    text: "Aus der Höhe bist du hernieder gekommen, o Barmherziger, in das dreitägige Grab hast du gewilligt, um uns von den Leiden zu befreien. Du, unser Leben und unsere Auferstehung, Ehre sei dir, o Herr."
+  - key: oc.8.sun.kontakion
+    page: 142
+    text: "Auferstanden aus dem Grabe, hast du die Todten auferweckt und Adam auferstehen lassen: und Eva frohlockt ob deiner Auferstehung und die Enden der Welt jubeln über dein Erwachen von den Todten, o Allbarmherziger."
+
+  - {key: oc.1.sun.lit.prokeimenon, page: 142, text: "Es sei, o Herr, deine Gnade über uns, wie wir hoffen auf dich."}
+  - {key: oc.2.sun.lit.prokeimenon, page: 142, text: "Meine Stärke und mein Gesang ist der Herr, und er ward mir zur Rettung."}
+  - {key: oc.3.sun.lit.prokeimenon, page: 142, text: "Singet unserm Gott, singet, singet unserm Könige, singet."}
+  - {key: oc.4.sun.lit.prokeimenon, page: 142, text: "Wie gross sind deine Werke, o Herr! Alles hast du mit Weisheit gemacht."}
+  - {key: oc.5.sun.lit.prokeimenon, page: 142, text: "Du, Herr, bewahrst uns und behütest uns von diesem Geschlecht an und in Ewigkeit."}
+  - {key: oc.6.sun.lit.prokeimenon, page: 142, text: "Rette, o Herr, dein Volk und segne dein Erbe."}
+  - {key: oc.7.sun.lit.prokeimenon, page: 142, text: "Der Herr giebt Kraft seinem Volke: der Herr segnet sein Volk in Frieden."}
+  - {key: oc.8.sun.lit.prokeimenon, page: 142, text: "Betet an und spendet dem Herrn unserm Gotte."}
+  - {key: sl.kinonik.sun, page: 142, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}
+
+  # --- The refrains of the festal antiphons (Anhang I, pp. 120–125) ---
+  # One unit each; the same Slavonic refrain elsewhere gets the same text.
+  # The verses of the antiphons are Luther's (internal/german/psalms.go).
+  - {key: me.09.14.lit.antiphon.1.2, page: 120, text: "Auf die Fürbitten der Gottesgebärerin, o Erlöser, erlöse uns."}
+  - {key: me.01.06.lit.antiphon.1.2, page: 121, note: "«Мл҃твами», abbreviated", text: "Auf die Fürbitten der Gottesgebärerin, o Erlöser, erlöse uns."}
+  - {key: tp.palm.lit.antiphon.1.2, page: 121, note: "«Мл҃твами бцⷣы, сп҃се сп҃сѝ на́съ»", text: "Auf die Fürbitten der Gottesgebärerin, o Erlöser, erlöse uns."}
+  - {key: me.09.14.lit.antiphon.2.2, page: 120, text: "Erlöse uns, Sohn Gottes, der du dem Fleische nach gekreuzigt worden bist, die wir dir singen: Alleluja."}
+  - {key: me.12.25.lit.antiphon.2.2, page: 121, text: "Erlöse uns, Sohn Gottes, der du von der Jungfrau geboren bist, die wir dir singen: Alleluja."}
+  - {key: me.12.25.lit.antiphon.2.4, page: 121, note: "the refrain abbreviated, as in the Slavonic", text: "Erlöse uns, Sohn Gottes."}
+  - {key: me.01.06.lit.antiphon.2.2, page: 121, text: "Erlöse uns, Sohn Gottes, der du im Jordan getauft worden bist, die wir zu dir rufen: Alleluja."}
+  - {key: me.08.06.lit.antiphon.2.2, page: 124, text: "Erlöse uns, Sohn Gottes, der du auf dem Berge verklärt worden bist, die wir dir singen: Alleluja."}
+  - {key: tp.palm.lit.antiphon.2.2, page: 121, text: "Erlöse uns, Sohn Gottes, der du auf dem Füllen gesessen hast, die wir dir singen: Alleluja."}
+
+  # --- The entrance hymn (p. 22) ---
+  # On weekdays; on the afterfeasts its beginning with the refrain of the
+  # feast's second antiphon (above), as the Slavonic has it. Not the
+  # Meeting: Maltzew gives no refrain of its antiphon.
+  - {key: ch.lit.come_let_us_worship.weekday, page: 22, text: "Kommet, lasset uns anbeten und niederfallen vor Christo. Erlöse uns, Sohn Gottes, der du bist wunderbar unter den Heiligen, erlöse uns, die wir dir singen: Alleluja!"}
+  - {key: lit.entrance.afterfeast.exaltation, page: 22, note: "p. 22 and the refrain of p. 120", text: "Kommet, lasset uns anbeten und niederfallen vor Christo. Erlöse uns, Sohn Gottes, der du dem Fleische nach gekreuzigt worden bist, die wir dir singen: Alleluja."}
+  - {key: lit.entrance.afterfeast.nativity, page: 22, note: "p. 22 and the refrain of p. 121", text: "Kommet, lasset uns anbeten und niederfallen vor Christo. Erlöse uns, Sohn Gottes, der du von der Jungfrau geboren bist, die wir dir singen: Alleluja."}
+  - {key: lit.entrance.afterfeast.theophany, page: 22, note: "p. 22 and the refrain of p. 121", text: "Kommet, lasset uns anbeten und niederfallen vor Christo. Erlöse uns, Sohn Gottes, der du im Jordan getauft worden bist, die wir zu dir rufen: Alleluja."}
+  - {key: lit.entrance.afterfeast.transfiguration, page: 22, note: "p. 22 and the refrain of p. 124", text: "Kommet, lasset uns anbeten und niederfallen vor Christo. Erlöse uns, Sohn Gottes, der du auf dem Berge verklärt worden bist, die wir dir singen: Alleluja."}
+
+  # --- Feasts (Anhang II, pp. 125–137) ---
+  # Nativity of the Theotokos
+  - key: me.09.08.troparion.1
+    page: 125
+    text: "Deine Geburt, Gottesgebärerin, Jungfrau, hat Freude angekündigt der ganzen Welt: denn aus dir ist aufgestrahlt die Sonne der Gerechtigkeit, Christos, unser Gott: und den Fluch lösend, gab er den Segen: und den Tod aufhebend, gab er uns das ewige Leben."
+  - key: me.09.08.kontakion.1
+    page: 125
+    text: "Joakim und Anna wurden von der Schmach der Kinderlosigkeit, und Adam und Eva von der Verwesung des Todes befreit, o Allreine, in deiner heiligen Geburt: dieselbe feiert auch dein Volk, von der Schuld der Missethaten erlöst, indem es dir zuruft: Die Unfruchtbare gebiert die Gottesgebärerin und die Nährerin unsers Lebens."
+  - {key: me.09.08.lit.prokeimenon, page: 125, text: "Hochpreiset meine Seele den Herrn, und es frohlockt mein Geist in Gott, meinem Heilande."}
+  - {key: lit.zadostoinik.refrain.nativity_of_theotokos, page: 132, text: "Preise hoch, meine Seele, die hochherrliche Geburt der Gottesmutter!"}
+  - key: me.09.08.matins.canon.2.ode.9.irmos
+    page: 132
+    text: "Fremd ist den Müttern die Jungfräulichkeit, und nicht eigen den Jungfrauen das Gebären: bei dir, Gottesgebärerin, ward beides vollführt. Deshalb erheben dich ohne Unterlass alle Stämme der Erde."
+  - {key: me.09.08.lit.kinonik, page: 132, text: "Den Kelch des Heiles will ich nehmen und den Namen des Herrn anrufen."}
+
+  # Exaltation of the Cross
+  - {key: me.09.14.lit.entrance, page: 125, text: "Erhebet den Herrn, unsern Gott, und betet an vor dem Schemel seiner Füsse, denn er ist heilig."}
+  - key: me.09.14.troparion.1
+    page: 125
+    note: "«Sieg unserm wohlgläubigen Kaiser N. N.» brought to «победы на сопротивныя даруя»"
+    text: "Rette, Herr, dein Volk und segne dein Erbe, Sieg über die Widersacher verleihend und behütend mit deinem Kreuze deine Gemeinde."
+  - key: me.09.14.kontakion.1
+    page: 125
+    note: "«unsern wohlgläubigen Kaiser N. N., verleihend ihm Sieg» brought to «верныя люди Твоя, победы дая нам»"
+    text: "Der du freiwillig auf das Kreuz dich erhoben, Christos, o Gott, schenke deine Erbarmungen deiner nach dir benannten Gemeinde; erfreue mit deiner Kraft deine gläubigen Leute, uns Sieg verleihend über die Widersacher: deine Kampfgenossenschaft haben sie, die Waffe des Friedens, unüberwindlichen Siegesruhm."
+  - {key: me.09.14.lit.prokeimenon, page: 126, text: "Erhebet den Herrn, unsern Gott, und betet an vor dem Schemel seiner Füsse, denn er ist heilig."}
+  - {key: lit.zadostoinik.refrain.exaltation, page: 132, text: "Preise hoch, meine Seele, das theuerwerthe Kreuz des Herrn!"}
+  - key: me.09.14.matins.canon.1.ode.9.irmos
+    page: 132
+    text: "Du bist, Gottesmutter, das geheimnissvolle Paradies, welches unbearbeitet hat hervorspriessen lassen Christum, durch welchen des Kreuzes lebenbringender Baum auf Erden gepflanzt worden ist. Deshalb, nachdem dasselbe nun erhöht worden ist, preisen wir, es anbetend, dich hoch."
+  - {key: me.09.14.lit.kinonik, page: 133, text: "Zeichne auf uns das Licht deines Angesichtes, o Herr."}
+
+  # Entry of the Theotokos
+  - key: me.11.21.troparion.1
+    page: 126
+    text: "Heute ist der Eintritt des Wohlgefallens Gottes, und die Vorverkündigung der Erlösung der Menschen: in dem Tempel Gottes zeigt sich deutlich die Jungfrau und verkündet voraus den Gesalbten Allen. Zu ihr wollen auch wir mit lauter Stimme rufen: Freue dich, du Erfüllung der Heilsordnung des Schöpfers."
+  - key: me.11.21.kontakion.1
+    page: 126
+    text: "Der reinste Tempel des Erlösers, die ruhmreiche Festhalle und Jungfrau, die heilige Schatzkammer der Herrlichkeit Gottes, wird heut eingeführt in das Haus des Herrn, miteinführend die Gnade in dem göttlichen Geiste: die Engel Gottes besingen sie: sie selbst ist das himmlische Zelt."
+  - {key: me.11.21.lit.prokeimenon, page: 126, text: "Hochpreiset meine Seele den Herrn, und es frohlockt mein Geist in Gott, meinem Heilande."}
+  - key: me.11.21.matins.canon.1.ode.9.irmos
+    page: 133
+    text: "Die Hand der Uneingeweihten soll in keiner Weise berühren die beseelte Lade Gottes: die Lippen der Gläubigen aber mögen zur Gottesgebärerin, unablässig das Wort des Engels nachsingend, in Jubel rufen: Fürwahr, erhöht über Alle bist du, hehre Jungfrau!"
+  - {key: me.11.21.lit.kinonik, page: 133, text: "Den Kelch des Heiles will ich nehmen und den Namen des Herrn anrufen."}
+
+  # Nativity of Christ
+  - {key: me.12.25.lit.entrance, page: 126, text: "Aus dem Schoosse vor dem Morgensterne habe ich dich gezeugt. Der Herr hat geschworen und es wird ihn nicht gereuen: du bist Priester in Ewigkeit nach der Ordnung des Melchisedek."}
+  - key: me.12.25.troparion.1
+    page: 126
+    text: "Deine Geburt, Christos, unser Gott, liess erstrahlen der Welt das Licht der Erkenntniss: denn bei ihr wurden die Anbeter der Gestirne von einem Sterne belehrt, dich anzubeten als die Sonne der Gerechtigkeit, und dich zu erkennen als den Aufgang aus der Höhe. Herr, Ehre sei dir."
+  - key: me.12.25.kontakion.1
+    page: 126
+    text: "Die Jungfrau gebiert heut den, der vor allem Sein war, und die Erde bietet eine Höhle dar dem Unnahbaren. Die Engel lobpreisen mit den Hirten: die Magier wandern dem Sterne nach; denn für uns ist geboren worden als junges Kindlein, der vor Ewigkeiten Gott war."
+  - {key: me.12.25.lit.prokeimenon, page: 127, text: "Die ganze Erde neige sich vor dir, und singe dir, singe deinem Namen, Höchster."}
+  - {key: ir.pripev.nativity.1.irmos, page: 133, text: "Preise hoch, meine Seele, sie, die geehrter und herrlicher ist, als die Heerschaaren in der Höhe, die allreine Jungfrau, die Gottesgebärerin."}
+  - key: me.12.25.matins.canon.1.ode.9.irmos
+    page: 133
+    text: "Ein fremdartiges und unglaubliches Geheimniss sehe ich: als Himmel die Höhle, als cherubischen Thron die Jungfrau, die Krippe als Raum, in welchem liegt der raumlose Christos, der Gott, den wir lobsingend erheben."
+  - key: lit.zadostoinik.nativity
+    page: 133
+    note: "«Anderer Irmos», in verse in the book"
+    text: "Es wäre leichter, Schweigen zu bewahren, uns aus Furcht: denn, Jungfrau, zu ersinnen ist nicht leicht aus Liebessehnsucht Lieder, die in Harmonie zusammenklingen: aber gieb du selbst uns Kraft, so viel, dass unserm Streben, Mutter, sie entspricht."
+  - key: me.12.25.matins.canon.2.ode.9.irmos
+    page: 133
+    note: "the same irmos as lit.zadostoinik.nativity"
+    text: "Es wäre leichter, Schweigen zu bewahren, uns aus Furcht: denn, Jungfrau, zu ersinnen ist nicht leicht aus Liebessehnsucht Lieder, die in Harmonie zusammenklingen: aber gieb du selbst uns Kraft, so viel, dass unserm Streben, Mutter, sie entspricht."
+  - {key: me.12.25.lit.kinonik, page: 133, text: "Erlösung hat gesandt der Herr seinem Volke."}
+  - {key: sl.dismissal.prefix.nativity, page: 136, text: "Der in der Höhle geboren und in die Krippe gebettet ward um unserer Erlösung willen,"}
+
+  # Circumcision (and St Basil)
+  - key: me.01.01.kontakion.1
+    page: 127
+    text: "Der Herr des Alls erduldet die Beschneidung, und schneidet hinweg die Uebertretungen der Sterblichen als der Gütige: er giebt heut der Welt die Erlösung: es freut sich aber in den Höhen auch der Hohepriester des Schöpfers, und Lichtbringer und göttliche Geheimnissspender Christi, Basilios."
+  - {key: me.01.01.lit.prokeimenon, page: 128, text: "Rette, o Herr, dein Volk und segne dein Erbe!"}
+  - {key: me.01.01.lit.kinonik, page: 133, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}
+
+  # Theophany
+  - {key: me.01.06.lit.entrance, page: 128, text: "Gesegnet ist, der da kommt im Namen des Herrn, wir segnen euch aus dem Hause des Herrn. Gott ist der Herr und ist uns erschienen."}
+  - key: me.01.06.troparion.3
+    page: 128
+    text: "Als du, Herr, im Jordan getauft wurdest, da wurde geoffenbart die Anbetung der Dreifaltigkeit: denn des Erzeugers Stimme gab dir das Zeugniss, dich den geliebten Sohn nennend, und der Geist in Gestalt der Taube verkündigte des Wortes Untrüglichkeit. Der du erschienen bist, Christos, als Gott, und die Welt erleuchtet hast, Ehre sei dir!"
+  - key: me.01.06.kontakion.1
+    page: 128
+    text: "Du erschienst heut der Welt, und dein Licht, Herr, ward auf uns gezeichnet, die wir in der Erkenntniss dir lobsingen. Du kamst, du erschienst, das unnahbare Licht."
+  - {key: me.01.06.lit.prokeimenon, page: 128, text: "Gesegnet sei, der da kommt im Namen des Herrn: Gott ist der Herr, und uns erschienen."}
+  - {key: ir.pripev.theophany.1.irmos, page: 134, text: "Preise hoch, meine Seele, sie, die geehrter ist, als die Heerschaaren in der Höhe, die allerreinste Jungfrau, die Gottesgebärerin."}
+  - key: lit.zadostoinik.theophany
+    page: 134
+    text: "Unzureichend ist jede Zunge, zu preisen nach Würdigkeit, unvermögend sogar die überweltliche Vernunft, zu besingen dich, Gottesgebärerin. Dennoch aber, da du gütig bist, nimm den Glauben an, denn du kennst unsere gottbegeisterte Sehnsucht. Denn du bist die Vertretung der Christen: dich erheben wir."
+  - key: me.01.06.matins.canon.1.ode.9.irmos
+    page: 134
+    text: "Unzureichend ist jede Zunge, zu preisen nach Würdigkeit, unvermögend sogar die überweltliche Vernunft, zu besingen dich, Gottesgebärerin. Dennoch aber, da du gütig bist, nimm den Glauben an, denn du kennst unsere gottbegeisterte Sehnsucht. Denn du bist die Vertretung der Christen: dich erheben wir."
+  - {key: me.01.06.lit.kinonik, page: 134, text: "Erschienen ist die göttliche Gnade, Rettung bringend allen Menschen."}
+  - {key: sl.dismissal.prefix.theophany, page: 136, text: "Der im Jordan von Joannes getauft zu werden geruht hat um unserer Erlösung willen,"}
+
+  # Meeting of the Lord
+  - key: me.02.02.troparion.1
+    page: 128
+    text: "Freue dich, gnadenerfüllte, jungfräuliche Gottesgebärerin! Denn aus dir ist ausgestrahlt die Sonne der Gerechtigkeit, Christos unser Gott, erleuchtend die in Finsterniss Befindlichen. Frohlocke auch du, gerechter Greis, der du auf die Arme nahmst den Befreier unserer Seelen, der uns auch die Auferstehung geschenkt."
+  - key: me.02.02.kontakion.1
+    page: 128
+    note: "«stärke den Kaiser, welchen du liebst» brought to «укрепи люди, ихже возлюбил еси»"
+    text: "Der du den jungfräulichen Schooss geheiligt hast durch deine Geburt, und die Hände des Symeon gesegnet hast, wie es sich gebührte, du hast zuvorkommend auch jetzt uns errettet, Christos, Gott. Aber schenke Frieden in Kriegen dem Staate, und stärke die Leute, welche du liebst, als der allein Menschenliebende."
+  - {key: me.02.02.lit.prokeimenon, page: 125, note: "not given for the Meeting (p. 129); the prokeimenon of the Theotokos feasts, as in the Slavonic", text: "Hochpreiset meine Seele den Herrn, und es frohlockt mein Geist in Gott, meinem Heilande."}
+  - {key: lit.zadostoinik.refrain.meeting, page: 134, text: "Gottesgebärerin, Jungfrau, Hoffnung der Christen, beschirme, behüte und errette die auf dich Hoffenden."}
+  - key: me.02.02.matins.canon.1.ode.9.irmos
+    page: 134
+    text: "Im Gesetze, im Schatten und in der Schrift sehen wir, die Gläubigen, ein Vorbild. Alles Männliche, welches den Mutterschooss öffnet, ist Gott geheiligt. Deshalb preisen wir hoch das erstgeborene Wort des anfanglosen Vaters, den erstgeborenen Sohn der von keinem Manne berührten Mutter."
+  - {key: me.02.02.lit.kinonik, page: 134, text: "Den Kelch des Heiles will ich nehmen und den Namen des Herrn anrufen."}
+  - {key: sl.dismissal.prefix.meeting, page: 137, text: "Der auf den Armen des gerechten Symeon getragen zu werden geruht hat um unserer Erlösung willen,"}
+
+  # Annunciation (no troparion and kontakion in the book)
+  - {key: me.03.25.lit.prokeimenon, page: 129, text: "Verkündiget von Tag zu Tag das Heil unseres Gottes."}
+  - key: me.03.25.matins.canon.1.ode.9.irmos
+    page: 134
+    text: "Die Hand der Uneingeweihten darf auf keine Weise berühren die beseelte Lade Gottes: die Lippen der Gläubigen aber mögen zur Gottesgebärerin, unablässig das Wort des Engels nachsingend, in Jubel rufen: Freue dich, Gnadenerfüllte, der Herr ist mit dir!"
+  - {key: me.03.25.lit.kinonik, page: 134, text: "Auserwählt hat der Herr Sion, und es erkoren sich zur Wohnung."}
+
+  # Transfiguration
+  - {key: me.08.06.lit.entrance, page: 131, text: "Herr, sende aus dein Licht und deine Wahrheit! Sie werden mich führen und leiten zu deinem heiligen Berge!"}
+  - key: me.08.06.troparion.1
+    page: 124
+    text: "Du wurdest verklärt auf dem Berge, Christos, Gott, und zeigtest deinen Jüngern deine Herrlichkeit, wie sie konnten. Lass strahlen auch uns Sündern dein ewiges Licht auf die Fürbitten der Gottesgebärerin. Lichtspender, Ehre sei dir!"
+  - key: me.08.06.kontakion.1
+    page: 131
+    text: "Auf dem Berge wurdest du verklärt, und als deine Jünger deine Herrlichkeit, Christos, o Gott, sahen, staunten sie; auf dass, wenn sie dich gekreuzigt sähen, sie das freiwillige Leiden erkennen, der Welt aber verkünden möchten, dass du in Wahrheit bist des Vaters Abglanz."
+  - {key: me.08.06.lit.prokeimenon, page: 131, text: "Wie gross sind deine Werke, o Herr! Alles hast du mit Weisheit gemacht."}
+  - {key: lit.zadostoinik.refrain.transfiguration, page: 136, text: "Preise hoch, meine Seele, den auf dem Thabor verklärten Herrn!"}
+  - key: me.08.06.matins.canon.1.ode.9.irmos
+    page: 136
+    text: "Dein Gebären erschien unbefleckt: Gott ging aus deinen Lenden hervor, ward im Fleische gesehen auf Erden, und verkehrte mit den Menschen: dich, Gottesgebärerin, preisen wir daher alle hoch."
+  - {key: me.08.06.lit.kinonik, page: 136, text: "O Herr, im Lichte deines Angesichtes werden wir wandeln, und ob deines Namens werden wir uns freuen in Ewigkeit."}
+  - {key: sl.dismissal.prefix.transfiguration, page: 137, text: "Der auf dem Berge Thabor vor seinen heiligen Jüngern und Aposteln in Herrlichkeit verklärte"}
+
+  # Dormition
+  - key: me.08.15.troparion.1
+    page: 132
+    text: "Im Gebären hast du die Jungfräulichkeit bewahrt, im Entschlafen die Welt nicht verlassen, o Gottesgebärerin; du bist übergegangen zum Leben, die du bist die Mutter des Lebens, und durch deine Fürbitten auslösest vom Tode unsere Seelen."
+  - key: me.08.15.kontakion.1
+    page: 132
+    text: "Die in Fürbitten unermüdliche Gottesgebärerin, und in der Vertretung unerschütterliche Hoffnung, hat das Grab und der Tod nicht überwältigt: denn als die Mutter des Lebens hat sie zum Leben hinübergeführt er, der einst ihren jungfräulichen Schooss zur Wohnung genommen hatte."
+  - {key: me.08.15.lit.prokeimenon, page: 132, text: "Hochpreiset meine Seele den Herrn, und es frohlockt mein Geist in Gott, meinem Heilande."}
+  - {key: lit.zadostoinik.refrain.dormition, page: 136, text: "Als die Engel die Entschlafung der Allreinen sahen, staunten sie, wie die Jungfräuliche aufsteigt von der Erde gen Himmel."}
+  - key: me.08.15.matins.canon.1.ode.9.irmos
+    page: 136
+    text: "Ueberwunden werden die Grenzen der Natur in dir, allreine Jungfrau: denn jungfräulich bleibt das Gebären, und um das Leben wirbt der Tod. Die du nach der Geburt jungfräulich und nach dem Tode lebendig bist, rettest stets, Gottesgebärerin, dein Erbe."
+  - {key: me.08.15.lit.kinonik, page: 136, text: "Den Kelch des Heiles will ich nehmen und den Namen des Herrn anrufen."}
+
+  # Palm Sunday (and Lazarus Saturday)
+  - {key: tp.palm.lit.entrance, page: 122, text: "Gesegnet sei, der da kommt im Namen des Herrn; wir segnen euch aus dem Hause des Herrn. Gott ist der Herr und uns erschienen."}
+  - key: tp.palm.troparion
+    page: 129
+    text: "Auf die gemeinsame Auferstehung vor deinem Leiden vertrauend, hast du von den Todten auferweckt den Lazaros, Christos, Gott! Weshalb auch wir, wie die Knaben, des Sieges Sinnbilder tragend, dir, dem Sieger über den Tod, zurufen: Hosanna in den Höhen, gesegnet sei, der da kommt im Namen des Herrn."
+  - key: tp.lazarus.troparion
+    page: 129
+    text: "Auf die gemeinsame Auferstehung vor deinem Leiden vertrauend, hast du von den Todten auferweckt den Lazaros, Christos, Gott! Weshalb auch wir, wie die Knaben, des Sieges Sinnbilder tragend, dir, dem Sieger über den Tod, zurufen: Hosanna in den Höhen, gesegnet sei, der da kommt im Namen des Herrn."
+  - key: tp.palm.kontakion
+    page: 129
+    text: "Auf dem Throne im Himmel, auf dem Füllen auf Erden sitzend, hast du, Christos, unser Gott, das Loblied der Engel und den Gesang der Knaben angenommen, die dir zuriefen: Gesegnet sei, der da kommt, den Adam zurückzurufen!"
+  - {key: tp.palm.lit.prokeimenon, page: 129, text: "Gesegnet sei, der da kommt im Namen des Herrn: Gott ist der Herr und uns erschienen."}
+  - key: tp.palm.lit.zadostoinik
+    page: 134
+    text: "Gott ist der Herr und uns erschienen; veranstaltet ein Fest, und kommt jubelnd, lasset uns hochpreisen Christus, mit Palmen und Zweigen in Lobgesängen rufend: Gelobt sei, der da kommt im Namen des Herrn, unsers Erlösers."
+  - {key: tp.palm.lit.kinonik, page: 135, text: "Gesegnet sei, der da kommt im Namen des Herrn; Gott ist der Herr und uns erschienen."}
+
+  # --- The Triodion: the weeks before Lent and Lent (pp. 145–148) ---
+  - {key: tp.publican.lit.kinonik, page: 142, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}
+  - {key: tp.prodigal.lit.kinonik, page: 142, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}
+  - {key: tp.sat_meatfare.lit.prokeimenon, page: 145, text: "Ihre Seelen werden wohnen im Guten."}
+  - {key: tp.meatfare.lit.prokeimenon, page: 145, text: "Gross ist unser Herr und gross seine Kraft und seine Weisheit unermesslich."}
+  - {key: tp.meatfare.lit.kinonik, page: 146, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}
+  - {key: tp.sat_cheesefare.lit.prokeimenon, page: 146, text: "Es werden gerühmt werden die Gerechten in Ehre: und sie werden frohlocken auf ihren Lagerstätten."}
+  - {key: tp.cheesefare.lit.prokeimenon, page: 146, text: "Betet und spendet dem Herrn unserm Gotte."}
+  - {key: tp.sat_lent1.lit.prokeimenon, page: 146, text: "Freuen wird sich der Gerechte des Herrn und auf ihn hoffen."}
+  - {key: tp.sat_lent1.lit.kinonik, page: 146, text: "In ewigem Gedächtniss wird bleiben der Gerechte: üble Nachrede wird er nicht fürchten."}
+  - {key: tp.lent1.lit.prokeimenon, page: 146, text: "Gelobt bist du, Herr, Gott unserer Väter, und gepriesen und verherrlicht dein Name in Ewigkeit."}
+  - {key: tp.lent1.lit.kinonik, page: 146, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}
+  - {key: tp.sat_lent2.lit.kinonik, page: 145, text: "Frohlocket, ihr Gerechten, in dem Herrn: den Gerechten gebührt Lobgesang."}
+  - {key: tp.lent2.lit.prokeimenon, page: 146, text: "Du, o Herr, wirst uns behüten und uns bewahren vor diesem Geschlechte und in Ewigkeit!"}
+  - {key: tp.lent2.lit.kinonik, page: 147, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}
+  - {key: tp.lent3.lit.prokeimenon, page: 147, text: "Rette, o Herr, dein Volk und segne dein Erbe."}
+  - {key: tp.sat_lent4.lit.kinonik, page: 145, text: "Frohlocket, ihr Gerechten, in dem Herrn: den Gerechten gebührt Lobgesang."}
+  - {key: tp.sat_akathist.lit.prokeimenon, page: 147, text: "Hochpreiset meine Seele den Herrn, und mein Geist frohlockt in Gott, meinem Heilande."}
+  - {key: tp.sat_akathist.lit.kinonik, page: 147, text: "Den Kelch des Heiles will ich nehmen und den Namen des Herrn anrufen."}
+  - {key: tp.lent5.lit.kinonik, page: 148, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}

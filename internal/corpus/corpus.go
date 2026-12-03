@@ -126,6 +126,32 @@ func (s *Store) Load(ctx context.Context, lang string, ids []string) (map[string
 	return out, rows.Err()
 }
 
+// SourceIDs returns the ids of the units translated into lang from source.
+func (s *Store) SourceIDs(ctx context.Context, lang, source string) (map[string]bool, error) {
+	rows, err := s.Pool.Query(ctx, `SELECT unit_id FROM text_translation WHERE lang = $1 AND source_id = $2`, lang, source)
+	if err != nil {
+		return nil, err
+	}
+	ids, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		out[id] = true
+	}
+	return out, nil
+}
+
+// DeleteTranslationsExcept removes the translations into lang from source
+// but those of the units keep: what a re-import of the source no longer
+// gives.
+func (s *Store) DeleteTranslationsExcept(ctx context.Context, lang, source string, keep []string) (int64, error) {
+	tag, err := s.Pool.Exec(ctx, `DELETE FROM text_translation WHERE lang = $1 AND source_id = $2 AND NOT (unit_id = ANY($3))`,
+		lang, source, keep)
+	return tag.RowsAffected(), err
+}
+
 // ListIDs returns the ids of units whose id starts with prefix, sorted.
 func (s *Store) ListIDs(ctx context.Context, prefix string) ([]string, error) {
 	rows, err := s.Pool.Query(ctx, `SELECT id FROM text_unit WHERE starts_with(id, $1) ORDER BY id`, prefix)

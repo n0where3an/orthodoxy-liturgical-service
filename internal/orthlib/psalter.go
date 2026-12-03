@@ -151,3 +151,58 @@ func ImportPsalms(root string, numbers ...int) ([]corpus.Unit, error) {
 	}
 	return units, nil
 }
+
+// PsalmVerses reads the numbered verses of every psalm of the Psalter:
+// psalm (LXX numbering) → verse → text. A psalm begins with a line of
+// superscription ending with its number («Ѱало́мъ дв҃дꙋ, в҃.»), or else
+// with its verse 1, which then is the superscription ending with the number
+// («а҃. Въ коне́цъ… ѱало́мъ дв҃дꙋ, ѕ҃.»; kept as verse 1 without the number)
+// or the first psalm's «Блажен муж».
+func PsalmVerses(root string) (map[int]map[int]string, error) {
+	d, err := LoadDoc(filepath.Join(root, "sledpsalt", "sp", "01ps.hip"))
+	if err != nil {
+		return nil, err
+	}
+	out := map[int]map[int]string{}
+	cur := 0
+	// endsWithNumber: the text without a trailing «, N.» where N is n.
+	endsWithNumber := func(text string, n int) (string, bool) {
+		w := strings.Fields(text)
+		if len(w) < 2 || !strings.HasSuffix(w[len(w)-1], ".") || numeralValue(strings.TrimSuffix(w[len(w)-1], ".")) != n {
+			return text, false
+		}
+		return strings.TrimRight(strings.Join(w[:len(w)-1], " "), ",:") + ".", true
+	}
+	for _, p := range d.Paras {
+		text := CleanText(pageRef.ReplaceAllString(p.Text(), ""))
+		rest := stripVerseNumber(text)
+		if rest == text { // not a verse
+			if _, ok := endsWithNumber(text, cur+1); ok && cur < 150 && len(strings.Fields(text)) <= 60 {
+				cur++
+				out[cur] = map[int]string{}
+			}
+			continue
+		}
+		v := numeralValue(strings.TrimSuffix(strings.TrimSpace(strings.TrimSuffix(text, rest)), "."))
+		if v == 0 {
+			continue
+		}
+		if v == 1 && cur < 150 && (cur == 0 || len(out[cur]) > 0) {
+			cur++
+			out[cur] = map[int]string{}
+		}
+		if cur == 0 {
+			continue
+		}
+		if v == 1 {
+			rest, _ = endsWithNumber(rest, cur)
+		}
+		if _, dup := out[cur][v]; !dup {
+			out[cur][v] = rest
+		}
+	}
+	if len(out) != 150 {
+		return out, fmt.Errorf("psalter: %d psalms found", len(out))
+	}
+	return out, nil
+}

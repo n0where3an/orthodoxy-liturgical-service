@@ -195,7 +195,7 @@ func TestSundayLiturgyFeasts(t *testing.T) {
 		d := calendar.MustJDate(2031, time.September, 8)
 		c := sundayFeastCorpus(d, map[string][]string{
 			"me.09.08": {"troparion.1", "kontakion.1", "gvespers.paremia.1", "gvespers.paremia.2", "gvespers.paremia.3",
-				"lit.beatitudes.1", "lit.apostle", "lit.gospel", "matins.canon.1.ode.9.irmos"},
+				"lit.beatitudes.1", "lit.apostle", "lit.gospel", "matins.canon.1.ode.9.irmos", "matins.canon.2.ode.9.irmos"},
 		}, nil)
 		plan, err := planSundayLiturgy(t, c, d, "dormition")
 		if err != nil {
@@ -208,7 +208,7 @@ func TestSundayLiturgyFeasts(t *testing.T) {
 		for slot, want := range map[string]string{
 			// No temple's hymns at a twelve feast.
 			"troparia":   oc + "troparion,me.09.08.troparion.1,common.glory," + oc + "kontakion,common.and_now,me.09.08.kontakion.1",
-			"truly_meet": "lit.zadostoinik.refrain.nativity_of_theotokos,me.09.08.matins.canon.1.ode.9.irmos",
+			"truly_meet": "lit.zadostoinik.refrain.nativity_of_theotokos,me.09.08.matins.canon.2.ode.9.irmos",
 		} {
 			if got := refs(plan.Slots[slot]); got != want {
 				t.Errorf("%s:\n got %s\nwant %s", slot, got, want)

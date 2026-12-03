@@ -1392,3 +1392,66 @@ units:
     book: Kroenung
     from: "Den Kelch des Heils will ich nehmen,"
     to: "den Namen des Herrn anrufen."
+
+  # --- Found later in the same books ---
+  # The litany and the prayer for the departed (in the liturgy book after
+  # the fervent litany; the funeral book has them for one).
+  - key: lit.departed.repose
+    book: Chrysostomos-Liturgie
+    from: "Wir bitten auch um die Ruhe der Seelen der entschlafenen Knechte Gottes"
+    to: "unabsichtliche Verfehlung."
+  - key: lit.departed.where_righteous
+    book: Chrysostomos-Liturgie
+    from: "Dass der Herr, unser Gott, ihre Seelen dorthin versetze"
+    to: "wo die Gerechten ruhen."
+  - key: lit.departed.mercies
+    book: Chrysostomos-Liturgie
+    from: "Die Erbarmungen Gottes, das Königtum der Himmel"
+    to: "König und Gott, erflehen."
+  - key: sl.departed.prayer
+    book: Chrysostomos-Liturgie
+    from: "Gott der Geister und allen Fleisches"
+    to: "Dein Wort ist Wahrheit."
+  - key: sl.departed.exclamation
+    book: Chrysostomos-Liturgie
+    from: "Denn Du bist die Auferstehung, das Leben und die Ruhe Deiner entschlafenen Knechte"
+    to: "Ewigkeit der Ewigkeit."
+  - key: lit.trisagion.baptized
+    book: Taufe
+    from: "Alle, die ihr auf Christus seid getauft"
+    to: "angezogen, Alleluïa."
+  - key: sl.lit.peace_to_thee_evangelist
+    book: Chrysostomos-Liturgie
+    from: "Friede dir, dem Verkünder des Evangeliums."
+    to: "Friede dir, dem Verkünder des Evangeliums."
+  - key: lit.deacon.bless_master
+    book: Chrysostomos-Liturgie
+    from: "Segne, Gebieter."
+    to: "Segne, Gebieter."
+  # The daily dismissal: that of vespers without the saint of the liturgy.
+  - key: sl.dismissal.daily
+    book: Abendgottesdienst
+    from: "Christus, unser wahrer Gott, auf die Fürbitten seiner allreinen Mutter, [der"
+    to: "als Guter und Menschenliebender."
+    drop: [" [der heiligen, herrlichen und allgepriesenen Apostel,]", " unseres Vaters unter den Heiligen Johannes Chrysostomus, des Erzbischofs von Konstantinopel, der Heiligen"]
+    replace: {"Mutter,\nund aller": "Mutter und aller"}
+  # The Basil book gives neither the words of institution aloud nor the
+  # dismissal: those of the Chrysostom liturgy, begun with the Basil
+  # book's words before them («Даде ст҃ы̑мъ свои̑мъ ѹ҆ченикѡ́мъ…»), and the
+  # dismissal with Basil's name.
+  - key: sl.litb.take_eat
+    book: Chrysostomos-Liturgie
+    from: "Nehmet, esset:"
+    to: "zur Vergebung der Sünden."
+    replace: {"Nehmet,": "Er gab es seinen heiligen Jüngern und Aposteln und sprach: Nehmet,"}
+  - key: sl.litb.drink_ye_all
+    book: Chrysostomos-Liturgie
+    from: "Trinket alle daraus:"
+    to: "zur Vergebung der Sünden."
+    replace: {"Trinket": "Er gab ihn seinen heiligen Jüngern und Aposteln und sprach: Trinket"}
+  - key: sl.dismissal.liturgy_basil
+    book: Chrysostomos-Liturgie
+    from: "Christus, unser wahrer Gott, auf die Fürbitten seiner allreinen Mutter, [der"
+    to: "als Guter und Menschenliebender."
+    drop: [" [der heiligen, herrlichen und allgepriesenen Apostel,]"]
+    replace: {"Johannes Chrysostomos, des Erzbischofs von Konstantinopel": "Basilius des Großen, des Erzbischofs von Caesarea in Kappadokien"}

@@ -1,0 +1,10 @@
+# Liturgical beginnings of the German readings written by hand
+# (internal/german/incipit.go): where the rules cannot join the formula
+# («In jener Zeit», «Brüder,», «Der Herr sprach:»…) to Luther's first verse.
+#
+# Key: the reading's first verse, USFM book code and chapter:verse.
+#   text: the formula and the first verse, joined; it replaces the verse.
+#   none: true — the reading starts with Luther's verse as it is.
+# The entries still to write are in var/bible/incipits-todo.yaml, written by
+# `liturgy import`; move them here once written.
+verses:

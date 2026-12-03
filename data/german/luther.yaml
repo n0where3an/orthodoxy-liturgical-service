@@ -1,0 +1,55 @@
+# Corrections of the Lutherbibel 1912 (internal/german/luther.go) where it
+# departs from the Orthodox reading of the New Testament: the Greek text the
+# Church reads (and the Slavonic), or a rendering made for a Protestant
+# doctrine. Applied to the verses before the readings are assembled; a
+# correction whose "from" is not in its verse is reported as a warning.
+#
+# verses: one verse, from → to (exact text of Luther 1912), or "text" to
+#   replace the whole verse.
+# kirche: ἐκκλησία is «Gemeinde» in Luther, «Kirche» here — except where it
+#   is not the Church (the assembly of Israel, the synagogue, the civic
+#   assembly of Ephesus, the psalm quoted in Hebrews).
+# lord: «HERR», «HERRN» (Luther's capitals for the divine Name of the Old
+#   Testament, kept in the New where it quotes it, and for Christ) → «Herr»;
+#   also in the Psalter and the songs of Habakkuk and Isaiah sung as verses.
+verses:
+  - {ref: "LUK 1:28", from: "Holdselige", to: "Begnadete",
+     why: "κεχαριτωμένη, «Благодатная»: the Archangel's greeting"}
+  - {ref: "ROM 3:28", from: "allein durch den Glauben", to: "durch den Glauben",
+     why: "«allein» is not in the Greek (Luther's sola fide)"}
+  - {ref: "MAT 1:25", from: "ihren ersten Sohn", to: "ihren erstgeborenen Sohn",
+     why: "τὸν πρωτότοκον, «первенца»: not «the first of several»"}
+  - {ref: "LUK 2:7", from: "ihren ersten Sohn", to: "ihren erstgeborenen Sohn",
+     why: "τὸν πρωτότοκον, «первенца»"}
+  - {ref: "MAT 5:22", from: "Wer mit seinem Bruder zürnet,", to: "Wer mit seinem Bruder ohne Ursache zürnet,",
+     why: "εἰκῆ, «всуе»: in the Byzantine text and the Slavonic"}
+  - {ref: "1JN 5:7", text: "Denn drei sind, die da zeugen im Himmel: der Vater, das Wort und der Heilige Geist; und diese drei sind eins.",
+     why: "the Slavonic (and the later Luther editions) have the heavenly witnesses"}
+  - {ref: "1JN 5:8", text: "Und drei sind, die da zeugen auf Erden: der Geist und das Wasser und das Blut; und die drei sind beisammen.",
+     why: "the earthly witnesses, the Slavonic verse division"}
+  - {ref: "1CO 11:2", from: "haltet die Weise, wie ich sie euch gegeben habe", to: "haltet die Überlieferungen, wie ich sie euch überliefert habe",
+     why: "παραδόσεις, «предания»: the Tradition"}
+  - {ref: "2TH 2:15", from: "an den Satzungen, in denen ihr gelehrt seid", to: "an den Überlieferungen, in denen ihr gelehrt seid",
+     why: "παραδόσεις, «предания»"}
+  - {ref: "2TH 3:6", from: "nach der Satzung, die er von uns empfangen hat", to: "nach der Überlieferung, die er von uns empfangen hat",
+     why: "παράδοσιν, «предание»"}
+  # πρεσβύτεροι of the Church: «Presbyter», not «Älteste» (the Jewish elders
+  # of the Gospels and Acts stay «Älteste»).
+  - {ref: "JAS 5:14", from: "die Ältesten von der Gemeinde", to: "die Presbyter der Kirche",
+     why: "πρεσβυτέρους τῆς ἐκκλησίας, «пресвитеры церковныя»: the Holy Unction"}
+  - {ref: "TIT 1:5", from: "mit Ältesten", to: "mit Presbytern", why: "πρεσβυτέρους, «пресвитеры»"}
+  - {ref: "1TI 4:14", from: "Handauflegung der Ältesten", to: "Handauflegung der Presbyter", why: "τοῦ πρεσβυτερίου, «священничества»"}
+  - {ref: "1TI 5:17", from: "Die Ältesten, die wohl vorstehen", to: "Die Presbyter, die wohl vorstehen", why: "πρεσβύτεροι"}
+  - {ref: "1TI 5:19", from: "Wider einen Ältesten", to: "Wider einen Presbyter", why: "πρεσβυτέρου"}
+  - {ref: "ACT 14:23", from: "Älteste in den Gemeinden", to: "Presbyter in den Gemeinden", why: "πρεσβυτέρους, «пресвитеры»"}
+  - {ref: "ACT 20:17", from: "die Ältesten von der Gemeinde", to: "die Presbyter der Gemeinde", why: "τοὺς πρεσβυτέρους τῆς ἐκκλησίας"}
+  - {ref: "1PE 5:1", from: "Die Ältesten, so unter euch sind, ermahne ich, der Mitälteste", to: "Die Presbyter, so unter euch sind, ermahne ich, der Mitpresbyter",
+     why: "πρεσβυτέρους… ὁ συμπρεσβύτερος, «пастыри… сопастырь»"}
+  # The Psalter (the verses of the antiphons, prokeimena, alleluias:
+  # internal/german/psalms.go).
+  - {ref: "PSA 110:4", from: "Du ist ein Priester", to: "Du bist ein Priester", why: "a misprint of the 1912 edition"}
+kirche:
+  books: [MAT, MRK, LUK, JHN, ACT, ROM, 1CO, 2CO, GAL, EPH, PHP, COL, 1TH, 2TH, 1TI, 2TI, TIT, PHM, HEB, JAS, 1PE, 2PE, 1JN, 2JN, 3JN, JUD, REV]
+  except: ["ACT 7:38", "ACT 13:43", "ACT 19:32", "ACT 19:39", "ACT 19:41", "HEB 2:12"]
+lord:
+  books: [PSA, HAB, ISA, MAT, MRK, LUK, JHN, ACT, ROM, 1CO, 2CO, GAL, EPH, PHP, COL, 1TH, 2TH, 1TI, 2TI, TIT, PHM, HEB, JAS, 1PE, 2PE, 1JN, 2JN, 3JN, JUD, REV]

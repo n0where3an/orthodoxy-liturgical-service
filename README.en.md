@@ -17,6 +17,7 @@ var/liturgy migrate
 scripts/extract-english.sh      # Coverdale PDF -> var/english/coverdale.txt (optional)
 scripts/extract-german.sh       # OBKD service books (PDF) -> var/german/*.xml (optional)
 scripts/extract-st-sergius.sh   # st-sergius.org books (PDF) -> var/st-sergius (optional: civil script)
+cp deu1912_usfm.zip var/bible/  # Luther 1912, USFM from ebible.org (optional: the German Apostle and Gospel)
 var/liturgy import -v           # Slavonic corpus (readings if PONOMAR_DIR); English if ENGLISH_MD_DIR / coverdale.txt; German if var/german exists
 var/liturgy plan   -date 2026-11-12 -service first_hour      # JSON plan
 var/liturgy render -date 2026-11-12 -service third_hour -mode kliros -o var/2026-11-12-cu-hour_third-kliros.html
@@ -108,6 +109,32 @@ first); copies carry `copied_from` (and `rank_from_title` when guessed).
 Vespers and compline are listed under the day they belong to: they are served the
 evening before. Typika: the service in place of the liturgy on days without one
 (after the Royal Hours, on weekdays without a feast and in Great Lent ²⁰).
+
+### Books by language
+
+What a language (`-lang`) lacks is what to look for; in its place the
+Church Slavonic text is shown. A cell gives the share of the texts of the
+book, or of a part of it, that are missing and what is missing (the most
+first). `cu` (orthlib.ru, HIP) and `cu-civil` (the st-sergius.org editions,
+the rest converted from the Slavonic) are complete. Where the existing texts
+come from is told in "Sources and rules".
+
+| Book / part | Texts | `cu` | `cu-civil` | `en` | `de` |
+|---|---|---|---|---|---|
+| Horologion | 426 | ✅ | ✅ | ⚠️ 77 % missing: verses (of psalms, prokeimena, aposticha), theotokia, troparia, hymns, prayers, psalms, kontakia | ⚠️ 57 % missing: theotokia, the psalms of the hours and the midnight office, verses not from the Psalter, hymns, troparia, prayers |
+| Sluzhebnik | 321 | ✅ | ✅ | ⚠️ 83 % missing: the priest's prayers, exclamations, litany petitions, verses, hymns, announcements, prokeimena, communion verses | ⚠️ 16 % missing (neither in the OBKD books nor in Maltzew): matins (the 12 morning prayers, exclamations, litanies), the litiya and the blessing of the loaves, «O come, let us worship» of the afterfeast of the Meeting, «Our God-protected country», «Arise», the announcements «Prokeimenon / Alleluia, tone N» |
+| Psalter | 62 | ✅ | ✅ | ⚠️ 3 % missing: 2 psalms | ❌ the kathismata (60 staseis) and 2 psalms |
+| Irmologion | 3404 | ✅ | ✅ | ❌ irmoi, refrains, magnifications | ⚠️ 49 % missing: irmoi, canon verses not from the Psalter, magnifications, refrains |
+| Octoechos: the Sunday liturgy (troparia, kontakia, prokeimena, alleluia verses, beatitudes) | 112 | ✅ | ✅ | ❌ | ⚠️ 57 % missing: the beatitudes troparia of the 8 tones, theotokia |
+| Octoechos: vespers, matins, compline, midnight office | 9625 | ✅ | ✅ | ❌ | ⚠️ 97 % missing: canons (troparia, irmoi), theotokia, stichera, sedalens, exapostilaria, troparia |
+| Menaion: troparia and kontakia | 1195 | ✅ | ✅ | ⚠️ 32 % missing: troparia, kontakia | ⚠️ 99 % missing: all but the Twelve Great Feasts |
+| Menaion: variable parts of the liturgy | 2156 | ✅ | ✅ | ❌ | ⚠️ 47 % missing: beatitudes troparia (from the canons), theotokia, verses, communion verses and prokeimena not from the Psalter |
+| Menaion: vespers and matins | 35340 | ✅ | ✅ | ⚠️ 98 % missing: canons, stichera, theotokia, irmoi, sedalens, verses, Old Testament readings | ⚠️ 97 % missing: canons, stichera, theotokia, irmoi, sedalens, Old Testament readings |
+| General Menaion | 1480 | ✅ | ✅ | ❌ | ⚠️ 83 % missing: stichera, theotokia, canons, sedalens, Old Testament readings, irmoi |
+| Triodion: liturgy, troparia and kontakia | 156 | ✅ | ✅ | ⚠️ 99 % missing: verses, kontakia, troparia, communion verses, prokeimena, readings | ⚠️ 49 % missing: kontakia, readings, troparia |
+| Triodion: vespers, matins, hours | 2866 | ✅ | ✅ | ❌ | ⚠️ 93 % missing: canon troparia, irmoi, theotokia, stichera, refrains, sedalens, triadika, Old Testament readings |
+| Typikon (rubrics) | 465 | ✅ | ✅ | ❌ | ❌ |
+| Apostle and Gospel | 4016 | ✅ | ✅ | ❌ readings and announcements | ✅ |
 
 ### Ordinary year (Menaion + Octoechos)
 
@@ -646,9 +673,9 @@ The Triodion is not imported yet; this is the largest remaining part.
 | Litiya with the temple's stichera at the Sunday vigil (`-typikon`) | ❌ |
 | Dismissal of an afterfeast of the Lord on Sunday («Воскресый из мертвых» + the feast's) | ⚠️ only «Воскресый из мертвых» |
 | Choice of Church Slavonic fonts | ❌ |
-| English texts | ⚠️ fixed texts and the Menaion where translated; the rest falls back to Slavonic |
+| English texts | ⚠️ fixed texts from Hapgood's Service Book (I. F. Hapgood), the psalms from the Coverdale Psalter for Orthodox Worship, what they lack typed in the project; troparia and kontakia of the Menaion and a little of vespers and matins from the Menaion tr. Isaac E. Lambertsen; the rest falls back to Slavonic |
 | Church Slavonic in the civil script (`cu-civil`) | ✅ every text, with stress: where the st-sergius.org civil-script editions (Menaion, Octoechos, Triodia) have the text it is taken from them, with their capitals and punctuation, the stress carried over from the Slavonic (about 38 %); the rest is converted (`internal/civil`: titla expanded by a dictionary learned from those editions, archaic letters replaced, stress kept) |
-| German texts | ⚠️ 349 texts (some 80–90 % of vespers and the liturgy in German, 60 % of compline; no Octoechos or Menaion propers): fixed texts of vespers, compline and the liturgy from the OBKD service books (liturgie.obkd.de): not stored in the project, the importer cuts them out of the local PDFs by their first and last words (`data/german/units.yaml`); the rest falls back to Slavonic |
+| German texts | ⚠️ 345 OBKD texts, 151 from Maltzew and 4740 psalm verses (some 80–90 % of vespers and the liturgy in German, 60 % of compline; no Octoechos or Menaion propers): fixed texts of vespers, compline and the liturgy from the OBKD service books (liturgie.obkd.de): not stored in the project, the importer cuts them out of the local PDFs by their first and last words (`data/german/units.yaml`); the variable parts of the liturgy the OBKD books lack (the weekday and afterfeast entrance hymn «Kommet, lasset uns anbeten», Sunday and weekday troparia, kontakia and prokeimena, communion verses, the Great Feasts, Lenten prokeimena and communion verses) from Maltzew 1911 (public domain, `data/german/maltzew.yaml`); the psalm verses (antiphons, prokeimena, alleluias, communion verses, aposticha verses) take the same translation where the same Slavonic already has German (antiphon refrains, «Glory… now and ever»), else Luther's psalter verse found by its Slavonic words (`internal/german/psalms.go`: LXX → Hebrew numbering, superscriptions, verses divided otherwise; a partial verse is cut at the nearest clause boundary; the songs of Luke, Habakkuk and Isaiah from Luther too); the rest falls back to Slavonic; the Apostle and the Gospel with their announcements «Lesung aus…» from the Lutherbibel 1912 (public domain, `var/bible/deu1912_usfm.zip`), corrected where it departs from the Orthodox reading of the New Testament (`data/german/luther.yaml`: Luke 1:28 «Begnadete», Rom 3:28 without «allein», «erstgeborenen Sohn», Matt 5:22 «ohne Ursache», 1 John 5:7–8 with the heavenly witnesses, «Überlieferungen», «Presbyter», «Kirche» for «Gemeinde», «Herr» for «HERR»); the liturgical incipits («In jener Zeit», «In jenen Tagen», «Brüder,», «Der Herr sprach zu seinen Jüngern:»…), taken from the Slavonic beginning of the reading, are joined to the first verse by rules (`internal/german/incipit.go`: «In jener Zeit ging Jesus…», «In jener Zeit, da Jesus…», the verse's own address dropped); where the rules are not sure, by hand (`data/german/incipits.yaml`), and until then the reading starts with Luther's verse; the import writes the incipits still to write to `var/bible/incipits-todo.yaml` (134 first verses) |
 
 ## Layout
 
