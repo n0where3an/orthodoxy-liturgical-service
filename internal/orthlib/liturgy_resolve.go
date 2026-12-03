@@ -261,12 +261,29 @@ func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string) 
 		}
 		if odes, ok := m["beatitudes"].([][2]int); ok {
 			n := 0
-			for _, co := range odes {
+			feast, _ := m["beatitudes_feast"].(bool)
+			for i, co := range odes {
+				var srcs []string
 				for t := 1; t <= 6; t++ {
 					src := fmt.Sprintf("%smatins.canon.%d.ode.%d.troparion.%d", day, co[0], co[1], t)
 					if _, ok := byID[src]; !ok {
 						break
 					}
+					srcs = append(srcs, src)
+				}
+				// The feast's two odes on 8, each on 4: the first «со ирмосом»,
+				// the second its troparia repeated (the Meeting: «песнь 3-я – 4
+				// (со ирмосом) и песнь 6-я – 4»).
+				if feast && len(odes) == 2 && len(srcs) > 0 && len(srcs) < 4 {
+					irmos := fmt.Sprintf("%smatins.canon.%d.ode.%d.irmos", day, co[0], co[1])
+					if _, ok := byID[irmos]; ok && i == 0 && len(srcs) == 3 {
+						srcs = append([]string{irmos}, srcs...)
+					}
+					for k := 0; len(srcs) < 4; k++ {
+						srcs = append(srcs, srcs[k])
+					}
+				}
+				for _, src := range srcs {
 					n++
 					copyUnit(fmt.Sprintf("%sbeatitudes.%d", base, n), src)
 				}

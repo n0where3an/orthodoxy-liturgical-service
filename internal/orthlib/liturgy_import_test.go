@@ -1,6 +1,7 @@
 package orthlib
 
 import (
+	"fmt"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -87,5 +88,29 @@ func TestVersePool(t *testing.T) {
 	// Written in full in the Menaion, under a titlo in the Служебник.
 	if got := complete("Свѧще́нницы твоѝ ѡ҆блекꙋ́тсѧ въ пра́вдꙋ:", at); !strings.Contains(got, "возра́дꙋютсѧ") {
 		t.Errorf("alleluia cue: %q", got)
+	}
+}
+
+// The Meeting gives its entrance verse in the rubric («Вход: Сказа гдсь…»)
+// and its beatitudes from two odes.
+func TestMeetingRubric(t *testing.T) {
+	d, err := LoadDoc(filepath.Join(extractedRoot(t), "mineya", "feb", "feb", "Февраль", "02.hip"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var entrance []string
+	for _, u := range parseMenaionLiturgy(d, "me.02.02", "02.hip", "02.02") {
+		if u.ID == "me.02.02.lit.entrance" {
+			entrance = append(entrance, u.Body)
+		}
+		// «блаженна, от канона праздника песнь г-я, и ѕ-я»: both odes.
+		if u.ID == "me.02.02.lit.rubric" {
+			if odes := fmt.Sprint(u.Meta["beatitudes"]); odes != "[[1 3] [1 6]]" || u.Meta["beatitudes_feast"] != true {
+				t.Errorf("beatitudes %s, feast %v", odes, u.Meta["beatitudes_feast"])
+			}
+		}
+	}
+	if len(entrance) != 1 || !strings.HasPrefix(entrance[0], "Сказа") || !strings.HasSuffix(entrance[0], "свою̀.") {
+		t.Errorf("entrance %q", entrance)
 	}
 }

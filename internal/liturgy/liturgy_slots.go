@@ -80,6 +80,9 @@ func liturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	if sel.Part == "annunciation" {
 		return annunciationLiturgySlot(sel, f)
 	}
+	if sel.Part == "meeting_triodion" {
+		return meetingTriodionLiturgySlot(sel, f)
+	}
 	if strings.HasPrefix(sel.Part, "sunday") {
 		if items, ok, err := sundayLiturgySlot(sel, f); ok || err != nil {
 			return items, err
@@ -91,7 +94,7 @@ func liturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return litAntiphon(f, sel.Section, sel.Part)
 	case "lit_entrance":
 		if e := firstMain(f, "lit.entrance"); e != "" && feast {
-			return []SlotItem{choir(e)}, nil
+			return []SlotItem{litanist(e)}, nil // proclaimed; the choir goes on with the troparion
 		}
 		return []SlotItem{choir("ch.lit.come_let_us_worship.weekday")}, nil
 	case "lit_troparia":

@@ -42,8 +42,12 @@ func palmLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 			return nil, fmt.Errorf("Triodion palm: no antiphon %s", sel.Section)
 		}
 		return items, nil
-	case "lit_entrance":
-		return one("lit.entrance")
+	case "lit_entrance": // proclaimed by the deacon, as a feast's own verse
+		id, err := tu("lit.entrance")
+		if err != nil {
+			return nil, err
+		}
+		return []SlotItem{litanist(id)}, nil
 	case "lit_troparia":
 		var ids []string
 		for _, k := range []string{"troparion", "troparion.2", "kontakion"} {

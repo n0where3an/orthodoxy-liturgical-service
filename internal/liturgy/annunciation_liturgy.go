@@ -158,7 +158,7 @@ func annunciationLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	case "lit_entrance":
 		if day == "palm" { // «Благовестите день от дне спасение Бога нашего» (the prokeimenon's words)
 			if p := annID(f, "lit.prokeimenon"); p != "" {
-				return []SlotItem{choir(p)}, nil
+				return []SlotItem{litanist(p)}, nil // «глаголем стих»
 			}
 			return nil, fmt.Errorf("Menaion 03.25: no prokeimenon for the entrance verse")
 		}

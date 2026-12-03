@@ -28,8 +28,9 @@ var (
 	reLitStart     = regexp.MustCompile(`на литургии`)
 	reLitAntiphons = regexp.MustCompile(`на литургии[,:]? антифон`)
 	reLitBeat      = regexp.MustCompile(`бла?женна[^.]*`)
-	reLitBeatOde   = regexp.MustCompile(`(?:(а|в|г)-го (?:канона )?)?песнь (\S+?)(?:-я|-ю)?[ ,.:]`)
-	reLitProk      = regexp.MustCompile(`прокимен,?\s*(?:песнь бцды,? |стаго,?\s*)?(?:глас (\S+?)[.:,]\s*|:\s*)(?:песнь бцды:\s*)?(.+?)\s*стих:\s*(.+?)\s*(?:всякое дыхание|апсл|апостол|еиглие|евангелие)`)
+	// «песнь г-я, и ѕ-я» (the Meeting): an ode after «и» with its ending.
+	reLitBeatOde = regexp.MustCompile(`(?:(а|в|г)-го (?:канона )?)?песн[ьи] (\S+?)(?:-я|-ю)?[ ,.:]|и (\S{1,4}?)-[яю][ ,.:]`)
+	reLitProk    = regexp.MustCompile(`прокимен,?\s*(?:песнь бцды,? |стаго,?\s*)?(?:глас (\S+?)[.:,]\s*|:\s*)(?:песнь бцды:\s*)?(.+?)\s*стих:\s*(.+?)\s*(?:всякое дыхание|апсл|апостол|еиглие|евангелие)`)
 	// The special Sundays (ImportSpecialDays): also «прокимен, глас д, песнь
 	// оцев: …», «прокимен гласа: и стых, глас д: …» (the tone's, then the
 	// saints'). Not for the days, whose rubrics only mention such a Sunday.
@@ -40,6 +41,7 @@ var (
 	reLitZadost    = regexp.MustCompile(`(?:за достойно|вместо достойн[оа])[^:]*?ирмос:\s*(.+?)[:.]`)
 	reLitKinonik   = regexp.MustCompile(`причастен:\s*(.+?)(?::|\.|$)`)
 	reLitAntiphonN = regexp.MustCompile(`антифон `)
+	reLitEntrance  = regexp.MustCompile(`вход:\s*([^.]+?)\.`)
 	reLitBaptized  = regexp.MustCompile(`^вместо (же )?тристаго,? (поем:? )?елицы во хрста`)
 )
 
@@ -151,7 +153,15 @@ func parseMenaionLiturgy(d *Doc, prefix, path, day string) []corpus.Unit {
 		if !rubricDone && (reLitStart.MatchString(plain) || section != "") && reLitProk.MatchString(plain) ||
 			strings.HasPrefix(plain, "тристое: прокимен") {
 			if !rubricDone {
-				parseLiturgyRubric(text, plain, func() []int { _, pos := hip.Plain(text); return pos }(), add)
+				pos := func() []int { _, pos := hip.Plain(text); return pos }()
+				parseLiturgyRubric(text, plain, pos, add)
+				// The entrance verse given in the rubric itself (the Meeting:
+				// «Вход: Сказа гдсь спасение свое, пред языки откры правду
+				// свою»), not «Вход: прокимен дне…».
+				if m := reLitEntrance.FindStringSubmatchIndex(plain); m != nil &&
+					!strings.HasPrefix(plain[m[2]:m[3]], "прокимен") && !strings.HasPrefix(plain[m[2]:m[3]], "и ") {
+					add("entrance", "verse", uni(text, pos, plain, m[2], m[3])+".", nil)
+				}
 				rubricDone = true
 			}
 			section = ""
@@ -251,8 +261,15 @@ func parseLiturgyRubricWith(prokRe *regexp.Regexp, text, plain string, pos []int
 			if om[2] >= 0 {
 				canon = map[string]int{"а": 1, "в": 2, "г": 3}[clause[om[2]:om[3]]]
 			}
-			ode := uniNumeral(text, pos, plain, m[0]+om[4], m[0]+om[5])
-			if ode == 7 && !strings.Contains(uni(text, pos, plain, m[0]+om[4], m[0]+om[5]), "з҃") {
+			a, b := om[4], om[5]
+			if a < 0 { // «, и ѕ-я»
+				a, b = om[6], om[7]
+				if len(odes) > 0 {
+					canon = odes[len(odes)-1][0]
+				}
+			}
+			ode := uniNumeral(text, pos, plain, m[0]+a, m[0]+b)
+			if ode == 7 && !strings.Contains(uni(text, pos, plain, m[0]+a, m[0]+b), "з҃") {
 				ode = 6
 			}
 			if ode > 0 {
@@ -267,6 +284,9 @@ func parseLiturgyRubricWith(prokRe *regexp.Regexp, text, plain string, pos []int
 		}
 		if len(odes) > 0 {
 			meta["beatitudes"] = odes
+			if strings.Contains(clause, "канона праздника") {
+				meta["beatitudes_feast"] = true
+			}
 		}
 	}
 	if m := prokRe.FindStringSubmatchIndex(plain); m != nil {

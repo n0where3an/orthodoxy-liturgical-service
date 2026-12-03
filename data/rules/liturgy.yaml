@@ -166,6 +166,27 @@
     truly_meet: {from: lit_truly_meet, part: annunciation}
     kinonik: {from: lit_kinonik, part: annunciation}
 
+- id: liturgy.meeting.triodion_sunday
+  service: liturgy
+  priority: 321
+  # The Meeting on a Sunday of the preparatory weeks: the Sunday, the
+  # Triodion and the feast (the Menaion, 2 February, the 2nd Mark chapter;
+  # internal/liturgy/meeting_liturgy.go); the Sunday's dismissal.
+  when: feast == "meeting" && feast_day && triodion_day in ["publican", "prodigal", "meatfare", "cheesefare"]
+  slots:
+    antiphon_1: {from: lit_antiphon, section: "1", part: meeting_triodion}
+    antiphon_2: {from: lit_antiphon, section: "2", part: meeting_triodion}
+    antiphon_3: {from: lit_antiphon, section: "3", part: meeting_triodion}
+    entrance: {from: lit_entrance, part: meeting_triodion}
+    troparia: {from: lit_troparia, part: meeting_triodion}
+    trisagion: {from: lit_trisagion, part: meeting_triodion}
+    prokeimena: {from: lit_prokeimena, part: meeting_triodion}
+    apostles: {from: lit_apostles, part: meeting_triodion}
+    alleluia: {from: lit_alleluia, part: meeting_triodion}
+    gospels: {from: lit_gospels, part: meeting_triodion}
+    truly_meet: {from: lit_truly_meet, part: meeting_triodion}
+    kinonik: {from: lit_kinonik, part: meeting_triodion}
+
 - id: liturgy.lord_feast_on_sunday
   service: liturgy
   priority: 320
@@ -432,8 +453,8 @@
 - {id: liturgy.dismissal_prefix.nativity, slot: dismissal_prefix, service: liturgy, priority: 50, when: feast == "nativity", fill: {from: unit, refs: [sl.dismissal.prefix.nativity]}}
 - {id: liturgy.dismissal_prefix.theophany, slot: dismissal_prefix, service: liturgy, priority: 50, when: feast == "theophany", fill: {from: unit, refs: [sl.dismissal.prefix.theophany]}}
 - {id: liturgy.dismissal_prefix.transfiguration, slot: dismissal_prefix, service: liturgy, priority: 50, when: feast == "transfiguration", fill: {from: unit, refs: [sl.dismissal.prefix.transfiguration]}}
-# On Sunday «Воскресый из мертвых» (with a feast of the Lord on Sunday only the feast's).
-- {id: liturgy.dismissal_prefix.sunday, slot: dismissal_prefix, service: liturgy, priority: 60, when: "weekday == 0 && !(feast_day && feast in ['exaltation', 'meeting', 'transfiguration'])", fill: {from: unit, refs: [sl.dismissal.prefix.sunday]}}
+# On Sunday «Воскресый из мертвых» (with a feast of the Lord on Sunday only the feast's, but the Meeting on a Sunday of the Triodion: the Sunday's).
+- {id: liturgy.dismissal_prefix.sunday, slot: dismissal_prefix, service: liturgy, priority: 60, when: "weekday == 0 && !(feast_day && feast in ['exaltation', 'meeting', 'transfiguration'] && !(triodion_day in ['publican', 'prodigal', 'meatfare', 'cheesefare']))", fill: {from: unit, refs: [sl.dismissal.prefix.sunday]}}
 # --- The liturgy of St Basil the Great (slot basil: the template's «basil»):
 # «аще навечерие… будет в субботу, и неделю… а на самый праздник литургиа
 # поется василиева непременно. такожде бывает и в праздник просвещения»

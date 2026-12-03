@@ -17,6 +17,12 @@
 # Recognised but not yet implemented: the apodosis on Saturday, Holy Week,
 # Paschal matins.
 
+- id: matins.meeting.triodion_sunday
+  service: matins
+  priority: 321
+  when: weekday == 0 && feast == "meeting" && feast_day && triodion_day in ["publican", "prodigal", "meatfare", "cheesefare"]
+  unsupported: "Сретение Господне в подготовительную Неделю Триоди (воскресная служба, Триодь и праздник; Минея, 2 февраля, 2-я Маркова глава) ещё не реализовано"
+
 - id: matins.lord_feast_on_sunday
   service: matins
   priority: 320
