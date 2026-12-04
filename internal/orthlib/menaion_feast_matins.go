@@ -99,7 +99,7 @@ func parseMenaionFeastMatins(d *Doc, prefix, path string) []corpus.Unit {
 			}
 			continue
 		}
-		if rubric != "" && phase == "pre" {
+		if rubric != "" && rubric != "done" && phase == "pre" {
 			rubric += " " + text
 			rubricParas++
 			if hasGospel || rubricParas > 5 {
@@ -108,11 +108,21 @@ func parseMenaionFeastMatins(d *Doc, prefix, path string) []corpus.Unit {
 			}
 			continue
 		}
+		// «Славословие великое…» with a one-letter red initial ends the
+		// praises too (02.02).
+		if phase == "praises" && !isHead && reFMEnd.MatchString(plain) {
+			return units
+		}
 		if isHead {
 			switch {
 			case phase == "" && reFMStart.MatchString(plain):
 				phase = "pre"
-				continue
+				// «На утрени по а-й стихологии седален, глас д:» (02.04).
+				rest := strings.TrimLeft(strings.TrimPrefix(plain, "на утрени"), " ,.")
+				if !reFMSedalen.MatchString(rest) {
+					continue
+				}
+				section, expect, heading = "k_sedalen.1", "sedalen", text
 			case phase == "pre" && reMCanon.MatchString(plain):
 				phase, section = "canon", ""
 				continue

@@ -114,3 +114,110 @@ func TestApostichaNowOfFeast(t *testing.T) {
 		t.Errorf("got %s\nwant %s", got, want)
 	}
 }
+
+// A Saturday of the afterfeast (8 August 2027): the afterfeast's order with
+// the Saturday's kathismata 16 and 17, no sessional hymns of a third.
+func TestAfterfeastMatinsSaturday(t *testing.T) {
+	d := calendar.MustJDate(2027, time.August, 8)
+	if d.Weekday() != time.Saturday {
+		t.Fatalf("test date: %v", d.Weekday())
+	}
+	plan, err := planMatins(t, afterfeastCorpus(true), d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plan.Rule != "matins.afterfeast" {
+		t.Fatalf("rule %s", plan.Rule)
+	}
+	for slot, w := range map[string]string{
+		"kathisma_1": "ps.kathisma.16.1,ps.kathisma.16.2,ps.kathisma.16.3",
+		"kathisma_2": "ps.kathisma.17.1,ps.kathisma.17.2,ps.kathisma.17.3",
+		"kathisma_3": "",
+		"sedalny_3":  "",
+		"sedalny_1":  "me.08.08.matins.k_sedalen.1.1,common.glory_now,me.08.08.matins.k_sedalen.1.1",
+	} {
+		if got := refs(plan.Slots[slot]); got != w {
+			t.Errorf("%s: %s, want %s", slot, got, w)
+		}
+	}
+}
+
+// afterfeastAppendedCorpus: 9 January, the afterfeast of the Theophany with
+// the vigil of St Philip of Moscow, whose service the Menaion prints after
+// the day's (the service "09a"); the day's own saint (St Polyeuctus) has a
+// canon of his own. The Theophany's troparion is its third (after those
+// of the Royal Hours).
+func afterfeastAppendedCorpus() mapCorpus {
+	me, ap, fe := "me.01.09.", "me.01.09a.", "me.01.06."
+	ids := []string{me + "troparion.1", me + "kontakion.1",
+		me + "gvespers.paremia.1", me + "gvespers.paremia.2", me + "gvespers.paremia.3", me + "gvespers.litiya.sticheron.1",
+		ap + "matins.troparion.1", ap + "matins.kontakion.1", ap + "matins.ikos.1",
+		ap + "matins.k_sedalen.1.1", ap + "matins.k_sedalen.1.theotokion", ap + "matins.k_sedalen.2.1",
+		ap + "matins.k_sedalen.2.theotokion", ap + "matins.k_sedalen.p.1", ap + "matins.k_sedalen.p.theotokion",
+		ap + "matins.prokeimenon", ap + "matins.prokeimenon.verse", ap + "matins.gospel", ap + "matins.ps50.sticheron",
+		ap + "matins.sedalen.1", ap + "matins.sedalen.glory", ap + "matins.exapostilarion.1", ap + "matins.exapostilarion.2",
+		ap + "matins.praises.sticheron.1", ap + "matins.praises.sticheron.2", ap + "matins.praises.sticheron.3",
+		ap + "matins.praises.sticheron.4", ap + "matins.praises.glory",
+		fe + "troparion.3", fe + "kontakion.1", fe + "matins.ikos.1", fe + "matins.exapostilarion.1",
+		fe + "matins.praises.now"}
+	for _, o := range odeOrder {
+		ids = append(ids, fmt.Sprintf("%smatins.canon.1.ode.%d.irmos", fe, o))
+		for _, b := range []string{me + "matins.canon.1", me + "matins.canon.2", ap + "matins.canon.1"} {
+			b = fmt.Sprintf("%s.ode.%d.", b, o)
+			ids = append(ids, b+"irmos", b+"troparion.1", b+"troparion.2")
+		}
+	}
+	return mapCorpus{ids: ids, tones: map[string]int{me + "troparion.1": 4, ap + "matins.troparion.1": 3,
+		fe + "troparion.3": 1, ap + "matins.prokeimenon": 4}}
+}
+
+func TestAfterfeastAppendedVigilMatins(t *testing.T) {
+	d := calendar.MustJDate(2026, time.January, 9)
+	if wd := d.Weekday(); wd == time.Saturday || wd == time.Sunday {
+		t.Fatalf("test date: %v", wd)
+	}
+	me, ap, fe := "me.01.09.", "me.01.09a.", "me.01.06."
+	plan, err := planMatins(t, afterfeastAppendedCorpus(), d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plan.Rule != "matins.afterfeast.appended_vigil" {
+		t.Fatalf("rule %s", plan.Rule)
+	}
+	want := map[string]string{
+		"troparia":  fe + "troparion.3x2,common.glory," + ap + "matins.troparion.1,common.and_now," + fe + "troparion.3",
+		"sedalny_1": ap + "matins.k_sedalen.1.1,common.glory_now," + ap + "matins.k_sedalen.1.theotokion",
+		"sedalny_p": ap + "matins.k_sedalen.p.1,common.glory_now," + ap + "matins.k_sedalen.p.theotokion",
+		"sedalen": fe + "kontakion.1," + fe + "matins.ikos.1," + ap + "matins.sedalen.1,common.glory_now," +
+			ap + "matins.sedalen.glory",
+		"kontakion":       ap + "matins.kontakion.1," + ap + "matins.ikos.1",
+		"exapostilaria":   ap + "matins.exapostilarion.1,common.glory_now," + ap + "matins.exapostilarion.2",
+		"end_troparia":    ap + "matins.troparion.1,common.glory_now," + fe + "troparion.3",
+		"plain_beginning": "",
+	}
+	for slot, w := range want {
+		if got := refs(plan.Slots[slot]); got != w {
+			t.Errorf("%s:\n got %s\nwant %s", slot, got, w)
+		}
+	}
+	gospel := refs(plan.Slots["gospel"])
+	if !strings.Contains(gospel, ap+"matins.gospel") {
+		t.Errorf("gospel: %s", gospel)
+	}
+	praises := refs(plan.Slots["praises"])
+	if !strings.HasSuffix(praises, "common.glory,"+ap+"matins.praises.glory,common.and_now,"+fe+"matins.praises.now") {
+		t.Errorf("praises: %s", praises)
+	}
+	// The feast's canon with its irmos, the saint's (the appended service's);
+	// not the canon of the day's other saint.
+	canon := refs(plan.Slots["canon_1_3"])
+	for _, id := range []string{me + "matins.canon.1.ode.1.irmos", me + "matins.canon.1.ode.1.troparion.1",
+		ap + "matins.canon.1.ode.1.troparion.1"} {
+		if !strings.Contains(canon, id) {
+			t.Errorf("canon_1_3: no %s in %s", id, canon)
+		}
+	}
+	if strings.Contains(canon, me+"matins.canon.2.") || strings.Contains(canon, ap+"matins.canon.1.ode.1.irmos") {
+		t.Errorf("canon_1_3: %s", canon)
+	}
+}

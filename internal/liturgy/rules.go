@@ -97,6 +97,8 @@ func dayEnv() (*cel.Env, error) {
 		// (polyeleos, vigil, feast) / a litiya (vigil).
 		cel.Variable("menaion_paremias", cel.BoolType),
 		cel.Variable("menaion_litiya", cel.BoolType),
+		// A polyeleos (vigil) service printed after the day's (the service "<DD>a").
+		cel.Variable("menaion_appended", cel.BoolType),
 		cel.Variable("menaion_exapostilaria", cel.BoolType), // the day's Menaion has its own exapostilaria (its own matins)
 		cel.Variable("menaion_praises", cel.BoolType),       // the day's Menaion has stichera at the praises (the great doxology)
 	)
@@ -266,6 +268,7 @@ func (f Facts) vars() map[string]any {
 		"lections_omitted":       f.Day.Lections.Omitted,
 		"menaion_paremias":       len(mainMenaion(f, "gvespers.paremia")) >= 3,
 		"menaion_litiya":         len(mainMenaion(f, "gvespers.litiya.sticheron")) > 0,
+		"menaion_appended":       hasAppendedService(f),
 		"menaion_exapostilaria":  len(mainMenaion(f, "matins.exapostilarion")) > 0,
 		"menaion_praises":        len(mainMenaion(f, "matins.praises.sticheron")) > 0,
 		"weekday":                int64(f.Day.Weekday),
@@ -523,6 +526,13 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, as...)
+		case "lz_troparia", "lz_end_troparia", "lz_sedalen_k1", "lz_sedalen_k2", "lz_canon", "lz_sedalen", "lz_kontakion",
+			"lz_exapostilaria", "lz_praises":
+			as, err := lazarusMatinsSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, as...)
 		case "pm_alleluia", "pm_troparia", "pm_sedalny", "pm_evlogitaria", "pm_departed_sedalen", "pm_canon",
 			"pm_sedalen", "pm_kontakion", "pm_exapostilaria", "pm_praises", "pm_aposticha", "pm_end_troparia":
 			ps, err := parentalMatinsSlot(sel, f)
@@ -538,7 +548,7 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 			}
 			items = append(items, ls...)
 		case "triodion_hours":
-			hs, err := triodionHours(f, sel.Part)
+			hs, err := triodionHours(f, sel.Part, HourPosition(service))
 			if err != nil {
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
@@ -609,6 +619,13 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, cs...)
+		case "afp_troparia", "afp_sedalny", "afp_magnification", "afp_prokeimenon", "afp_gospel", "afp_ps50",
+			"afp_canon", "afp_sedalen", "afp_kontakion", "afp_exapostilaria", "afp_praises", "afp_end_troparia":
+			as, err := afterfeastPolyeleosSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, as...)
 		case "af_troparia", "af_sedalny", "af_canon", "af_sedalen", "af_kontakion", "af_exapostilaria":
 			as, err := afterfeastMatinsSlot(sel, f)
 			if err != nil {

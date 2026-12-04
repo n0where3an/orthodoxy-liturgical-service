@@ -122,7 +122,7 @@ func hasKind(us []corpus.Unit, kind string) bool {
 }
 
 var (
-	reTroparion = regexp.MustCompile(`^(?:на [^.:]*?[.:]? )?(?:и )?(?:ин )?тропарь([^:.]*?)глас`)
+	reTroparion = regexp.MustCompile(`^(?:на [^.:]*?[.:]? |по тристом,? )?(?:и )?(?:ин )?тропарь([^:.]*?)глас`)
 	reKontakion = regexp.MustCompile(`^(?:на [^.:]*?[.:]? )?(?:и )?(?:ин )?кондак([^:.]*?)глас`)
 	reGlorySec  = regexp.MustCompile(`^слава,\s*([^,:]+?),\s*глас`)
 	reRubric    = regexp.MustCompile(`^(слава|и ныне|ныне|на |по |стих|канон|песнь|ирмос|икос|седален|светилен|прокимен|подобен|тропар|кондак|ин |богородичен|крестобогородичен|величание|блажен|таже|аще|в той же день|месяца|на литургии|аллилуиа|причастен|задостойник|стихира|самогласен|глас|конец)`)
@@ -166,114 +166,119 @@ func parseServiceFile(path, prefix, service string) ([]corpus.Unit, error) {
 	}
 
 	title := dayTitle(d.Paras)
-	var units []corpus.Unit
-	counts := map[string]int{}
-	lastTone := 0
-	prevKind := ""
-	seen := map[string]bool{}
+	// hymns: the troparia and kontakia of d under pfx.
+	hymns := func(d *Doc, prefix string) []corpus.Unit {
+		var units []corpus.Unit
+		counts := map[string]int{}
+		lastTone := 0
+		prevKind := ""
+		seen := map[string]bool{}
 
-	for i := 0; i < len(d.Paras); i++ {
-		p := d.Paras[i]
-		text := pageRef.ReplaceAllString(p.Text(), "")
-		plain := hip.PlainString(text)
-		kind, of := "", ""
-		// Long paragraphs are Typikon instructions that merely mention a
-		// troparion ("на утрени … тропарь воскресен гласа, дважды …").
-		const maxHeading = 160
-		long := len([]rune(plain)) > maxHeading && !hasInlineHymn(p, text, hasRed)
-		trailHeading := ""
-		switch {
-		case !reTroparion.MatchString(plain) && !reKontakion.MatchString(plain) && trailingHymn(text) != nil:
-			// «…и ныне, праздника. тропарь, глас г:» — the heading ends a
-			// paragraph of rubrics, the hymn is the next paragraph.
-			t := trailingHymn(text)
-			kind, of, trailHeading = t[0], t[1], t[2]
-		case long:
-			if isHeading(p) {
-				prevKind = ""
+		for i := 0; i < len(d.Paras); i++ {
+			p := d.Paras[i]
+			text := pageRef.ReplaceAllString(p.Text(), "")
+			plain := hip.PlainString(text)
+			kind, of := "", ""
+			// Long paragraphs are Typikon instructions that merely mention a
+			// troparion ("на утрени … тропарь воскресен гласа, дважды …").
+			const maxHeading = 160
+			long := len([]rune(plain)) > maxHeading && !hasInlineHymn(p, text, hasRed)
+			trailHeading := ""
+			switch {
+			case !reTroparion.MatchString(plain) && !reKontakion.MatchString(plain) && trailingHymn(text) != nil:
+				// «…и ныне, праздника. тропарь, глас г:» — the heading ends a
+				// paragraph of rubrics, the hymn is the next paragraph.
+				t := trailingHymn(text)
+				kind, of, trailHeading = t[0], t[1], t[2]
+			case long:
+				if isHeading(p) {
+					prevKind = ""
+				}
+				continue
+			case reTroparion.MatchString(plain):
+				kind, of = "troparion", strings.TrimSpace(reTroparion.FindStringSubmatch(plain)[1])
+			case reKontakion.MatchString(plain):
+				kind, of = "kontakion", strings.TrimSpace(reKontakion.FindStringSubmatch(plain)[1])
+			case prevKind != "" && reGlorySec.MatchString(plain):
+				// "Слава, преподобнаго, глас тойже:" right after a troparion or
+				// kontakion introduces the one of the second saint.
+				kind, of = prevKind, strings.TrimSpace(reGlorySec.FindStringSubmatch(plain)[1])
+			default:
+				if isHeading(p) {
+					prevKind = ""
+				}
+				continue
 			}
-			continue
-		case reTroparion.MatchString(plain):
-			kind, of = "troparion", strings.TrimSpace(reTroparion.FindStringSubmatch(plain)[1])
-		case reKontakion.MatchString(plain):
-			kind, of = "kontakion", strings.TrimSpace(reKontakion.FindStringSubmatch(plain)[1])
-		case prevKind != "" && reGlorySec.MatchString(plain):
-			// "Слава, преподобнаго, глас тойже:" right after a troparion or
-			// kontakion introduces the one of the second saint.
-			kind, of = prevKind, strings.TrimSpace(reGlorySec.FindStringSubmatch(plain)[1])
-		default:
-			if isHeading(p) {
-				prevKind = ""
+			heading, inline := splitHeading(p, text, hasRed)
+			if trailHeading != "" {
+				heading, inline = trailHeading, ""
 			}
-			continue
+			// «…кондак, глас в.» | «подобен: вышних ищя:» | the hymn.
+			if j := i + 1; inline == "" && j < len(d.Paras) && strings.HasPrefix(hip.PlainString(d.Paras[j].Text()), "подобен:") {
+				ph, pin := splitHeading(d.Paras[j], pageRef.ReplaceAllString(d.Paras[j].Text(), ""), hasRed)
+				heading += " " + ph
+				inline = pin
+				i = j
+			}
+			tone := toneOf(heading)
+			if tone == 0 && strings.Contains(hip.PlainString(heading), "тойже") {
+				tone = lastTone
+			}
+			var body []string
+			if inline != "" {
+				body = append(body, inline)
+			}
+			j := i + 1
+			// A troparion or kontakion is a single paragraph in these files; what
+			// follows is the next hymn or a Typikon instruction.
+			if inline == "" && j < len(d.Paras) && !isHeading(d.Paras[j]) {
+				body = append(body, pageRef.ReplaceAllString(d.Paras[j].Text(), ""))
+				j++
+			}
+			i = j - 1
+			b := CleanText(strings.Join(body, "\n"))
+			if b == "" {
+				continue
+			}
+			// The same hymn repeated later in the service (e.g. «на благословение
+			// хлебов тропарь») is stored once.
+			// A cue ("Днесь благоволения Божия предображение: трижды:") points to
+			// a hymn given elsewhere; it is not a text.
+			if strings.HasSuffix(b, ":") && len(strings.Fields(b)) <= 10 {
+				continue
+			}
+			key := kind + "\x00" + incipitKey(b)
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+			counts[kind]++
+			lastTone = tone
+			prevKind = kind
+			u := corpus.Unit{
+				ID:       fmt.Sprintf("%s.%s.%d", prefix, kind, counts[kind]),
+				Book:     "menaion",
+				Kind:     kind,
+				Tone:     tone,
+				Podoben:  podobenOf(heading),
+				Lang:     "cu",
+				Body:     b,
+				SourceID: "orthlib.mineya",
+				Meta: map[string]any{
+					"service": service, "heading": CleanText(heading), "title": title, "file": filepath.Base(path),
+				},
+			}
+			if of != "" {
+				u.Meta["of"] = of
+			}
+			if full := completeCue(d, b); full != "" {
+				u.Body, u.Meta["completed_cue"] = full, true
+			}
+			units = append(units, u)
 		}
-		heading, inline := splitHeading(p, text, hasRed)
-		if trailHeading != "" {
-			heading, inline = trailHeading, ""
-		}
-		// «…кондак, глас в.» | «подобен: вышних ищя:» | the hymn.
-		if j := i + 1; inline == "" && j < len(d.Paras) && strings.HasPrefix(hip.PlainString(d.Paras[j].Text()), "подобен:") {
-			ph, pin := splitHeading(d.Paras[j], pageRef.ReplaceAllString(d.Paras[j].Text(), ""), hasRed)
-			heading += " " + ph
-			inline = pin
-			i = j
-		}
-		tone := toneOf(heading)
-		if tone == 0 && strings.Contains(hip.PlainString(heading), "тойже") {
-			tone = lastTone
-		}
-		var body []string
-		if inline != "" {
-			body = append(body, inline)
-		}
-		j := i + 1
-		// A troparion or kontakion is a single paragraph in these files; what
-		// follows is the next hymn or a Typikon instruction.
-		if inline == "" && j < len(d.Paras) && !isHeading(d.Paras[j]) {
-			body = append(body, pageRef.ReplaceAllString(d.Paras[j].Text(), ""))
-			j++
-		}
-		i = j - 1
-		b := CleanText(strings.Join(body, "\n"))
-		if b == "" {
-			continue
-		}
-		// The same hymn repeated later in the service (e.g. «на благословение
-		// хлебов тропарь») is stored once.
-		// A cue ("Днесь благоволения Божия предображение: трижды:") points to
-		// a hymn given elsewhere; it is not a text.
-		if strings.HasSuffix(b, ":") && len(strings.Fields(b)) <= 10 {
-			continue
-		}
-		key := kind + "\x00" + incipitKey(b)
-		if seen[key] {
-			continue
-		}
-		seen[key] = true
-		counts[kind]++
-		lastTone = tone
-		prevKind = kind
-		u := corpus.Unit{
-			ID:       fmt.Sprintf("%s.%s.%d", prefix, kind, counts[kind]),
-			Book:     "menaion",
-			Kind:     kind,
-			Tone:     tone,
-			Podoben:  podobenOf(heading),
-			Lang:     "cu",
-			Body:     b,
-			SourceID: "orthlib.mineya",
-			Meta: map[string]any{
-				"service": service, "heading": CleanText(heading), "title": title, "file": filepath.Base(path),
-			},
-		}
-		if of != "" {
-			u.Meta["of"] = of
-		}
-		if full := completeCue(d, b); full != "" {
-			u.Body, u.Meta["completed_cue"] = full, true
-		}
-		units = append(units, u)
+		return units
 	}
+	units := hymns(d, prefix)
 	units = append(units, parseMenaionLiturgy(d, prefix, path, strings.TrimPrefix(prefix, "me."))...)
 	if strings.HasPrefix(prefix, "me.") {
 		units = append(units, parseCommonRefs(d, prefix, path)...)
@@ -305,12 +310,53 @@ func parseServiceFile(path, prefix, service string) ([]corpus.Unit, error) {
 		}
 	}
 	if hasRed {
+		// A service printed after the day's, with its great vespers (a saint
+		// with a polyeleos or vigil in an afterfeast): its matins are also
+		// the service "<DD>a" (the troparia and kontakia as matins.troparion,
+		// matins.kontakion), for the matins of the afterfeast with it.
+		if strings.HasPrefix(prefix, "me.") {
+			if n := appendedServiceStart(d); n > 0 {
+				ad := newDoc(d.Path, d.Paras[n:])
+				for _, u := range hymns(ad, prefix+"a.matins") {
+					u.Meta["service"] = service + "a"
+					units = append(units, u)
+				}
+				units = append(units, parseMenaionMatins(ad, prefix+"a", path)...)
+				units = append(units, parseMenaionFeastMatins(ad, prefix+"a", path)...)
+			}
+		}
 		units = append(units, parseMenaionVespers(d, prefix, path)...)
 		units = append(units, parseMenaionMatins(d, prefix, path)...)
 		units = append(units, parseMenaionGreatVespersOf(d, whole, prefix, path)...)
 		units = append(units, parseMenaionFeastMatins(d, prefix, path)...)
 	}
 	return units, nil
+}
+
+// appendedServiceStart: the paragraph where a service printed after the
+// day's matins begins (its small or great vespers) when it has great
+// vespers of its own — 09.09 прп. Иосиф Волоцкий, 01.09 свт. Филипп, 01.12
+// свт. Савва Сербский, 02.04 блгв. кн. Георгий, 08.16 the vigil of the
+// Image; 0 if none.
+func appendedServiceStart(d *Doc) int {
+	matins, start := false, 0
+	for i, p := range d.Paras {
+		if len([]rune(strings.TrimSpace(hip.PlainString(p.RedPrefix())))) <= 3 {
+			continue
+		}
+		plain := strings.ToLower(hip.PlainString(p.Text()))
+		switch {
+		case !matins:
+			matins = reFMStart.MatchString(plain)
+		case start == 0 && (strings.HasPrefix(plain, "на малей вечерни") || strings.Contains(plain, "вечер, на малей вечерни") ||
+			strings.HasPrefix(plain, "на велицей вечерни")):
+			start = i
+		}
+		if start > 0 && reGVStart.MatchString(plain) {
+			return start
+		}
+	}
+	return 0
 }
 
 var (

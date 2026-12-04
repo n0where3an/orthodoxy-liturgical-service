@@ -79,8 +79,8 @@ var triodionProfiles = map[string]triodionProfile{
 	// Palm Sunday: a feast of the Lord (palmLiturgySlot); the profile serves
 	// the hours and the prokeimenon.
 	"palm": {troparion: "troparion", kontakion: "kontakion", prokeimenon: "own"},
-	// Lazarus Saturday: its hours (the liturgy is not implemented yet).
-	"lazarus": {troparion: "troparion", kontakion: "kontakion"},
+	// Lazarus Saturday (lazarusLiturgySlot): «Елицы во Христа».
+	"lazarus": {troparion: "troparion", kontakion: "kontakion", prokeimenon: "own", trisagion: "lit.trisagion.baptized"},
 }
 
 // The liturgy of the Sundays and Saturdays of the Lenten Triodion (part
@@ -114,8 +114,11 @@ var triodionProfiles = map[string]triodionProfile{
 //     and 6th odes of their canon, their prokeimenon, alleluia and communion
 //     verse, the day's readings and theirs.
 func triodionLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
-	if f.TriodionDay == "palm" {
+	switch f.TriodionDay {
+	case "palm":
 		return palmLiturgySlot(sel, f)
+	case "lazarus":
+		return lazarusLiturgySlot(sel, f)
 	}
 	pr, ok := triodionProfiles[f.TriodionDay]
 	if !ok {
@@ -479,12 +482,15 @@ func triodionReadings(f Facts, pr triodionProfile, which string) ([]SlotItem, er
 // Triodion's kontakion. Saturday: the day's troparion at «Слава» and its
 // kontakion; a parental Saturday «Апостоли, мученицы», «Слава» «Помяни,
 // Господи», «Со святыми упокой».
-func triodionHours(f Facts, part string) ([]SlotItem, error) {
+func triodionHours(f Facts, part string, hour int) ([]SlotItem, error) {
 	pr, ok := triodionProfiles[f.TriodionDay]
 	if !ok {
 		return nil, fmt.Errorf("no Triodion hours for %q", f.TriodionDay)
 	}
 	sunday := f.Day.Weekday == time.Sunday
+	if f.Feast != nil && f.Feast.ID == "meeting" && !f.Feast.IsFeastDay(f.Day) && f.TriodionDay != "sat_meatfare" {
+		return meetingAfterfeastHours(f, pr, part, hour)
+	}
 	if f.TriodionDay == "lazarus" { // «Общее воскресение», «Всех радость Христос»
 		switch part {
 		case "troparion", "kontakion":

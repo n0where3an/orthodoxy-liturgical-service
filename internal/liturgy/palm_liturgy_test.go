@@ -54,3 +54,45 @@ func TestPalmSunday(t *testing.T) {
 		})
 	})
 }
+
+func TestLazarusSaturday(t *testing.T) {
+	d := calendar.Pascha(2027).AddDays(-8)
+	tp := "tp.lazarus."
+	c := sundayCorpus(d, nil)
+	c.ids = append(c.ids, tp+"troparion", tp+"kontakion", tp+"lit.kinonik", tp+"lit.prokeimenon", tp+"lit.prokeimenon.verse",
+		tp+"lit.alleluia.verse.1", tp+"lit.alleluia.verse.2", tp+"canon2.ode.3.glory", tp+"canon2.ode.3.theotokion")
+	c.tones[tp+"lit.prokeimenon"], c.tones[tp+"lit.alleluia.verse.1"] = 3, 5
+	var beat []string
+	for _, o := range []struct {
+		prefix string
+		n      int
+	}{{"canon.ode.3", 4}, {"canon.ode.6", 2}, {"canon2.ode.6", 2}} {
+		for k := 1; k <= o.n; k++ {
+			id := fmt.Sprintf("%s%s.troparion.%d", tp, o.prefix, k)
+			c.ids = append(c.ids, id)
+			beat = append(beat, fmt.Sprintf("ch.typika.beatitudes.%d,%s", 3+len(beat), id))
+		}
+	}
+	p, err := planLiturgy(t, c, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.Rule != "liturgy.triodion.lazarus" {
+		t.Fatalf("rule %s", p.Rule)
+	}
+	check(t, p, map[string]string{
+		"antiphon_3": "ch.typika.beatitudes.0,ch.typika.beatitudes.1,ch.typika.beatitudes.2," + strings.Join(beat, ",") +
+			",common.glory," + tp + "canon2.ode.3.glory,common.and_now," + tp + "canon2.ode.3.theotokion",
+		"entrance":   "ch.lit.come_let_us_worship.sunday",
+		"troparia":   tp + "troparion,common.glory_now," + tp + "kontakion",
+		"trisagion":  "lit.trisagion.baptizedx3,common.glory_now,lit.trisagion.baptized",
+		"alleluia":   "lit.alleluia.tone.5,common.alleluia.thrice," + tp + "lit.alleluia.verse.1,common.alleluia.thrice," + tp + "lit.alleluia.verse.2,common.alleluia.thrice",
+		"apostles":   "lit.wisdom,lect.ap.42.6.announce,lit.let_us_attend,lect.ap.42.6",
+		"gospels":    "lect.gos.42.6.announce,sl.lit.glory_to_thee_o_lord,lit.let_us_attend,lect.gos.42.6",
+		"truly_meet": "ch.lit.it_is_truly_meet",
+		"kinonik":    tp + "lit.kinonik,common.alleluia.thrice",
+	})
+	if got := refs(p.Slots["prokeimena"]); !strings.HasPrefix(got, "lit.prokeimenon.tone.3,"+tp+"lit.prokeimenon,") {
+		t.Errorf("prokeimena: %s", got)
+	}
+}

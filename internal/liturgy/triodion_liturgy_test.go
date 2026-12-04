@@ -34,7 +34,8 @@ func TestTriodionLiturgy(t *testing.T) {
 	pascha := calendar.Pascha(2027)
 	oc := func(d calendar.JDate) string { return "oc." + itoa(calendar.NewDayContext(d).Tone) + ".sun." }
 	t.Run("the Publican", func(t *testing.T) {
-		d := pascha.AddDays(-70)
+		// 2028: not in the afterfeast of the Meeting (in 2027 it is: 8 February).
+		d := calendar.Pascha(2028).AddDays(-70)
 		p, err := planLiturgy(t, triodionCorpus(d, "publican", false), d)
 		if err != nil {
 			t.Fatal(err)

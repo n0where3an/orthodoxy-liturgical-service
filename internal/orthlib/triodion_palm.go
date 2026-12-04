@@ -23,9 +23,9 @@ import (
 //	lit.zadostoinik           the irmos of the 9th ode «Бог Господь, и явися нам»
 //	                          (the Typikon: sung instead of «Достойно есть»)
 //
-// Lazarus Saturday (sub_lasar.hip), for its hours and the Annunciation's on
-// it and on Palm Sunday: tp.lazarus.troparion («Общее воскресение»),
-// tp.lazarus.kontakion («Всех радость Христос»).
+// Lazarus Saturday (sub_lasar.hip): tp.lazarus.troparion («Общее
+// воскресение», printed at matins); its kontakion, canon and liturgy are
+// ImportTriodionPrep's.
 //
 // The file prints no cinnabar: «антифон а, глас в, псалом рди.» heads a
 // paragraph with the verses, refrains and «стих в:» labels inline.
@@ -120,7 +120,7 @@ func ImportTriodionPalm(root string) ([]corpus.Unit, []string) {
 	}
 	units = append(units, importLazarus(root)...)
 	var warnings []string
-	for _, id := range []string{"tp.lazarus.troparion", "tp.lazarus.kontakion"} {
+	for _, id := range []string{"tp.lazarus.troparion"} {
 		found := false
 		for _, u := range units {
 			found = found || u.ID == id
@@ -254,8 +254,6 @@ func importLazarus(root string) []corpus.Unit {
 			expect = ""
 		case strings.HasPrefix(plain, "на утрени, на бг гдсь, тропарь"):
 			expect, tone = "troparion", toneOf(text)
-		case strings.HasPrefix(plain, "кондак, глас") && len(units) == 1:
-			expect, tone = "kontakion", toneOf(text)
 		}
 	}
 	return units

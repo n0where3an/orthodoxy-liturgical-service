@@ -4,7 +4,8 @@
 # first hour.
 #
 # The afterfeast of the Meeting (Feb 2) is shortened when it runs into the
-# Triodion; those days are handled by Triodion rules, so the ordinary
+# preparatory weeks of the Triodion: the apodosis is moved by the Typikon's
+# table (Feast.shortenedEnd in internal/liturgy/feasts.go); the ordinary
 # apodosis (Feb 9) is given here.
 
 feasts:

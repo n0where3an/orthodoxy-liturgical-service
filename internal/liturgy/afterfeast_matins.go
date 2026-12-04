@@ -3,6 +3,7 @@ package liturgy
 import (
 	"fmt"
 	"strconv"
+	"time"
 )
 
 // Selectors of weekday matins in the afterfeast of a fixed twelve feast (not
@@ -60,6 +61,9 @@ func afTroparia(f Facts) []SlotItem {
 // afSedalny: the sessional hymns after kathisma k; one hymn is sung again
 // at «Слава, и ныне» («слава, и ныне, тойже»).
 func afSedalny(f Facts, k int) ([]SlotItem, error) {
+	if k == 3 && f.Day.Weekday == time.Saturday {
+		return nil, nil // two kathismata on Saturday (16, 17)
+	}
 	kind := fmt.Sprintf("matins.k_sedalen.%d", k)
 	hymns := mainMenaion(f, kind)
 	if len(hymns) == 0 {

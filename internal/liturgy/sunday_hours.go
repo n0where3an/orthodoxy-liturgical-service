@@ -33,20 +33,36 @@ func specialSunday(day calendar.DayContext) string {
 	return ""
 }
 
-// specialSaturday: a Saturday with readings of its own before the Nativity
-// (12.18–24) and the Theophany (01.01–05): ms.sat_before_<feast>.* —
-// «апсл и еиглие прежде субботе пред…, и ряд под зачало, и потом стаго»
-// (the Menaion, 18 December; 5 January).
+// specialSaturday: a Saturday with readings of its own (ms.<id>.*):
+//
+//   - before the Nativity (12.18–24) and the Theophany (01.01–05): «апсл и
+//     еиглие прежде субботе пред…, и ряд под зачало, и потом стаго» (the
+//     Menaion, 18 December; 5 January);
+//   - after the Exaltation (09.15–21), the Nativity (12.26–31) and the
+//     Theophany (01.07–13), in the afterfeast (afterfeastLiturgySlot; the
+//     Menaion, 15 September, 26 December, 7 January). With the Nativity on
+//     Saturday there is none: its readings are read on the apodosis, Friday
+//     31 December («точию на литургии прокимен, аллилуиа и причастен
+//     праздника: апостол же и евангелие субботы по рождестве»).
 func specialSaturday(day calendar.DayContext) string {
+	m, d := day.Menaion.Month, day.Menaion.Day
+	if day.Weekday == time.Friday && m == time.December && d == 31 {
+		return "sat_after_nativity"
+	}
 	if day.Weekday != time.Saturday {
 		return ""
 	}
-	m, d := day.Menaion.Month, day.Menaion.Day
 	switch {
 	case m == time.December && d >= 18 && d <= 24:
 		return "sat_before_nativity"
 	case m == time.January && d <= 5:
 		return "sat_before_theophany"
+	case m == time.September && d >= 15 && d <= 21:
+		return "sat_after_exaltation"
+	case m == time.December && d >= 26:
+		return "sat_after_nativity"
+	case m == time.January && d >= 7 && d <= 13:
+		return "sat_after_theophany"
 	}
 	return ""
 }

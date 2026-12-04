@@ -35,9 +35,9 @@ var (
 	// оцев: …», «прокимен гласа: и стых, глас д: …» (the tone's, then the
 	// saints'). Not for the days, whose rubrics only mention such a Sunday.
 	reSpecProk     = regexp.MustCompile(`прокимен,?\s*(?:гласа:?\s*и (?:стаго|стых),?\s*)?(?:песнь (?:бцды|оцев),? |стаго,?\s*)?(?:глас (\S+?)[.:,]\s*|:\s*)(?:песнь (?:бцды|оцев):\s*)?(.+?)\s*стих:\s*(.+?)\s*(?:всякое дыхание|апсл|апостол|еиглие|евангелие)`)
-	reLitApostle   = regexp.MustCompile(`(?:апсл|апостол|апстол)[^.]*?зачало (\S+?)(\s+от полу)?[.,:]`)
-	reLitAlleluia  = regexp.MustCompile(`аллилуиа,? глас (\S+?)[.:]\s*(.+?)\s*(?:стих:\s*(.+?)\s*)?(?:еиглие|евангелие)`)
-	reLitGospel    = regexp.MustCompile(`(?:еиглие|евангелие) (?:от )?(матфеа|марка|луки|иоанна)[^.]*?зачало (\S+?)(\s+от полу)?[.,:]`)
+	reLitApostle   = regexp.MustCompile(`(?:апсл|апостол|апстол)[^.]*?зачало (\S+?)(,?\s+от полу)?[.,:]`)
+	reLitAlleluia  = regexp.MustCompile(`аллилуиа[,.]? глас (\S+?)[.:]\s*(.+?)\s*(?:стих:\s*(.+?)\s*)?(?:еиглие|евангелие)`)
+	reLitGospel    = regexp.MustCompile(`(?:еиглие|евангелие) (?:от )?(матфеа|марка|луки|иоанна)[^.]*?зачало (\S+?)(,?\s+от полу)?[.,:]`)
 	reLitZadost    = regexp.MustCompile(`(?:за достойно|вместо достойн[оа])[^:]*?ирмос:\s*(.+?)[:.]`)
 	reLitKinonik   = regexp.MustCompile(`причастен:\s*(.+?)(?::|\.|$)`)
 	reLitAntiphonN = regexp.MustCompile(`антифон `)

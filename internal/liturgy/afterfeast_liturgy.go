@@ -1,6 +1,9 @@
 package liturgy
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 // The liturgy on a weekday (Monday..Saturday) of the afterfeast of a fixed
 // twelve feast and on its apodosis (Типикон, гл. 52; the month calendar;
@@ -39,17 +42,26 @@ func afterfeastLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	case "lit_troparia":
 		return afterfeastLitTroparia(f), nil
 	case "lit_prokeimena":
-		p := feastMain(f, "lit.prokeimenon")
+		p, v := feastMain(f, "lit.prokeimenon"), feastMain(f, "lit.prokeimenon.verse")
+		if own := ownSaturday(f, "lit.prokeimenon"); own != "" {
+			p, v = own, ownSaturday(f, "lit.prokeimenon.verse")
+		}
 		if p == "" || f.Tones[p] == 0 {
 			return nil, fmt.Errorf("no prokeimenon of the feast %s", f.Feast.ID)
 		}
-		items := prokeimenonBlock(f.Tones[p], p, feastMain(f, "lit.prokeimenon.verse"))
+		items := prokeimenonBlock(f.Tones[p], p, v)
 		if men := firstMain(f, "lit.prokeimenon"); men != "" && f.Tones[men] > 0 {
 			items = append(items, prokeimenonOnce(f.Tones[men], men)...) // the saint's
 		}
 		return items, nil
 	case "lit_alleluia":
 		vs := feastAll(f, "lit.alleluia.verse")
+		if own := ownSaturday(f, "lit.alleluia.verse.1"); own != "" {
+			vs = []string{own}
+			if v2 := ownSaturday(f, "lit.alleluia.verse.2"); v2 != "" {
+				vs = append(vs, v2)
+			}
+		}
 		if len(vs) == 0 || f.Tones[vs[0]] == 0 {
 			return nil, fmt.Errorf("no alleluia of the feast %s", f.Feast.ID)
 		}
@@ -67,6 +79,9 @@ func afterfeastLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return litReadings(f, false, "gospel")
 	case "lit_kinonik":
 		k := feastMain(f, "lit.kinonik")
+		if own := ownSaturday(f, "lit.kinonik"); own != "" {
+			k = own
+		}
 		if k == "" {
 			return nil, fmt.Errorf("no communion verse of the feast %s", f.Feast.ID)
 		}
@@ -81,6 +96,19 @@ func afterfeastLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return liturgySlot(SlotSelector{From: "lit_trisagion"}, f)
 	}
 	return nil, fmt.Errorf("unknown afterfeast liturgy selector %q", sel.From)
+}
+
+// ownSaturday: a unit of the Saturday after the feast with hymns of its own
+// (after the Nativity: «прокимен, глас д: Помяну имя Твое… аллилуиа, глас
+// и: Воскресни, Господи… причастен: Чашу спасения»; the Menaion, 26
+// December), "" on other days. Not on the apodosis that reads its readings
+// (31 December, Friday or Saturday: «прокимен же, аллилуиа и причастен
+// праздника»).
+func ownSaturday(f Facts, k string) string {
+	if f.Day.Weekday != time.Saturday || f.Feast.IsApodosis(f.Day) {
+		return ""
+	}
+	return f.SpecialUnits[k]
 }
 
 // feastAll: all the ids of kind in the feast day's Menaion service.

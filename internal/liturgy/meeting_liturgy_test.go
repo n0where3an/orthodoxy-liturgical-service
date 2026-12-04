@@ -1,6 +1,7 @@
 package liturgy
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -62,4 +63,133 @@ func TestMeetingOnMeatfareSunday(t *testing.T) {
 		!strings.HasSuffix(b, "common.and_now,"+me+"matins.canon.1.ode.6.troparion.1") {
 		t.Errorf("beatitudes: %s", b)
 	}
+}
+
+// The afterfeast of the Meeting cut short by the Triodion (the Typikon, 2
+// February): the apodosis by the weekday of the feast in the preparatory
+// weeks.
+func TestMeetingShortenedApodosis(t *testing.T) {
+	feasts, err := LoadFeasts(dataDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		year, apodosis int // Julian day of February; 0: the feast alone
+	}{
+		{2027, 9}, // Sunday before the Publican: not shortened
+		{2028, 5}, // Tuesday of the Prodigal's week → Friday
+		{2025, 8}, // the Saturday before the Prodigal Sunday → Friday (assumed)
+		{2031, 5}, // meatfare Saturday → Tuesday of cheesefare
+		{2026, 6}, // meatfare Sunday → Thursday of cheesefare
+		{2034, 5}, // Wednesday of cheesefare → cheesefare Saturday
+		{2029, 5}, // Thursday of cheesefare → cheesefare Sunday
+		{2037, 0}, // cheesefare Sunday: one day
+	} {
+		var got int
+		for d := 2; d <= 10; d++ {
+			day := calendar.NewDayContext(calendar.MustJDate(tc.year, time.February, d))
+			f := feasts.At(day)
+			if f == nil {
+				continue
+			}
+			if f.ID != "meeting" {
+				t.Fatalf("%d-02-%02d: feast %s", tc.year, d, f.ID)
+			}
+			if got != 0 {
+				t.Errorf("%d-02-%02d: in the afterfeast after its apodosis", tc.year, d)
+			}
+			if f.IsApodosis(day) {
+				got = d
+			}
+		}
+		if got != tc.apodosis {
+			t.Errorf("%d: apodosis on 02-%02d, want 02-%02d", tc.year, got, tc.apodosis)
+		}
+	}
+}
+
+// meetingAfterfeastCorpus: the Triodion day with the feast's units and the
+// day's Menaion (the afterfeast's canon).
+func meetingAfterfeastCorpus(d calendar.JDate, id string) mapCorpus {
+	c := triodionCorpus(d, id, true)
+	const me = "me.02.02."
+	c.ids = append(c.ids, me+"troparion.1", me+"kontakion.1", me+"lit.prokeimenon", me+"lit.prokeimenon.verse",
+		me+"lit.apostle", me+"lit.gospel", me+"lit.alleluia.verse.1", me+"lit.alleluia.verse.2", me+"lit.kinonik",
+		me+"matins.canon.1.ode.9.irmos")
+	day := "me.02." + fmt.Sprintf("%02d", calendar.NewDayContext(d).Menaion.Day) + "."
+	for k := 1; k <= 3; k++ {
+		c.ids = append(c.ids, me+"matins.canon.1.ode.9.troparion."+itoa(k), day+"matins.canon.1.ode.3.troparion."+itoa(k))
+	}
+	c.ids = append(c.ids, day+"troparion.1", day+"kontakion.1")
+	c.tones[me+"lit.prokeimenon"], c.tones[me+"lit.alleluia.verse.1"] = 3, 8
+	return c
+}
+
+func TestMeetingShortenedAfterfeastLiturgy(t *testing.T) {
+	const me = "me.02.02."
+	t.Run("apodosis moved to Thursday of cheesefare", func(t *testing.T) {
+		d := calendar.MustJDate(2026, time.February, 6)
+		p, err := planLiturgy(t, meetingAfterfeastCorpus(d, "cheesefare"), d)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.Rule != "liturgy.meeting.moved_apodosis" {
+			t.Fatalf("rule %s", p.Rule)
+		}
+		check(t, p, map[string]string{
+			"troparia": me + "troparion.1,common.glory_now," + me + "kontakion.1",
+			"kinonik":  me + "lit.kinonik,common.alleluia.thrice",
+		})
+		b := refs(p.Slots["antiphon_3"])
+		if !strings.Contains(b, "ch.typika.beatitudes.6,ch.typika.beatitudes.7,"+me+"matins.canon.1.ode.9.troparion.1") ||
+			strings.Contains(b, "me.02.06.") {
+			t.Errorf("beatitudes: %s", b)
+		}
+		if got := refs(p.Slots["apostles"]); strings.Contains(got, me) || !strings.Contains(got, "lect.ap.") {
+			t.Errorf("apostles: %s", got)
+		}
+	})
+	t.Run("cheesefare Saturday in the afterfeast", func(t *testing.T) {
+		d := calendar.MustJDate(2029, time.February, 4)
+		p, err := planLiturgy(t, meetingAfterfeastCorpus(d, "sat_cheesefare"), d)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.Rule != "liturgy.meeting.afterfeast_fathers" {
+			t.Fatalf("rule %s", p.Rule)
+		}
+		tp := "tp.sat_cheesefare."
+		check(t, p, map[string]string{
+			"troparia": me + "troparion.1," + tp + "troparion,common.glory," + tp + "kontakion,common.and_now," + me + "kontakion.1",
+			"kinonik":  me + "lit.kinonik,sl.kinonik.sat,common.alleluia.thrice",
+		})
+		b := refs(p.Slots["antiphon_3"])
+		if !strings.Contains(b, "ch.typika.beatitudes.5,me.02.04.matins.canon.1.ode.3.troparion.1") ||
+			!strings.HasSuffix(b, "common.and_now,"+tp+"canon.ode.6.troparion.1") {
+			t.Errorf("beatitudes: %s", b)
+		}
+	})
+	t.Run("apodosis on cheesefare Sunday", func(t *testing.T) {
+		d := calendar.MustJDate(2029, time.February, 5)
+		p, err := planLiturgy(t, meetingAfterfeastCorpus(d, "cheesefare"), d)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.Rule != "liturgy.meeting.afterfeast_sunday" {
+			t.Fatalf("rule %s", p.Rule)
+		}
+		o, tp := "oc."+itoa(calendar.NewDayContext(d).Tone)+".sun.", "tp.cheesefare."
+		check(t, p, map[string]string{
+			"troparia":         o + "troparion," + me + "troparion.1,common.glory," + tp + "kontakion,common.and_now," + me + "kontakion.1",
+			"kinonik":          "sl.kinonik.sun," + me + "lit.kinonik,common.alleluia.thrice",
+			"dismissal_prefix": "sl.dismissal.prefix.sunday",
+		})
+		b := refs(p.Slots["antiphon_3"])
+		if !strings.Contains(b, tp+"canon.ode.3.troparion.1") || !strings.HasSuffix(b, me+"matins.canon.1.ode.9.troparion.1") {
+			t.Errorf("beatitudes: %s", b)
+		}
+		if got := refs(p.Slots["gospels"]); !strings.HasSuffix(got, me+"lit.gospel") {
+			t.Errorf("gospels: %s", got)
+		}
+	})
 }

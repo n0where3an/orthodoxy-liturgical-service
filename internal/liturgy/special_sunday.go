@@ -2,6 +2,7 @@ package liturgy
 
 import (
 	"fmt"
+	"time"
 )
 
 // The liturgy of a Sunday with readings of its own (specialSunday; part
@@ -110,6 +111,12 @@ func specialSundayReadings(f Facts, which string, noSaint bool) ([]SlotItem, err
 	var list []string
 	if own := f.SpecialUnits["lit."+which]; own != "" {
 		list = append(list, own)
+	}
+	// The Saturday after the Nativity on 30 or 31 December (the Nativity on
+	// Monday, on Sunday): «прежде чтем субботе по рождестве, таже апостол и
+	// евангелие субботе пред богоявлением» (the Menaion, 26 December).
+	if f.Special == "sat_after_nativity" && f.Day.Weekday == time.Saturday && f.Day.Menaion.Day >= 30 {
+		list = append(list, "ms.sat_before_theophany.lit."+which)
 	}
 	if !f.Day.Lections.Omitted {
 		l, err := lection(f, which)

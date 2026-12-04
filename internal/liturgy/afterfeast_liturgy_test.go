@@ -123,3 +123,86 @@ func TestAfterfeastLiturgySaturday(t *testing.T) {
 		t.Errorf("prokeimena: %s", p)
 	}
 }
+
+// afterfeastSaturdayCorpus: a day me.<day> in the afterfeast of the feast
+// me.<feast>, with the Saturday's own units ms.<sat>.*.
+func afterfeastSaturdayCorpus(day, feast, sat string, own ...string) mapCorpus {
+	me, fe := "me."+day+".", "me."+feast+"."
+	ids := []string{me + "troparion.1", me + "kontakion.1",
+		fe + "troparion.1", fe + "kontakion.1", fe + "lit.prokeimenon", fe + "lit.prokeimenon.verse",
+		fe + "lit.alleluia.verse.1", fe + "lit.alleluia.verse.2", fe + "lit.kinonik", fe + "lit.zadostoinik",
+		fe + "matins.canon.1.ode.9.irmos", "ir.pripev.nativity.1.irmos", "ir.pripev.theophany.1.irmos"}
+	for n := 1; n <= 3; n++ {
+		ids = append(ids, fmt.Sprintf("%smatins.canon.1.ode.3.troparion.%d", me, n), fmt.Sprintf("%smatins.canon.2.ode.6.troparion.%d", me, n))
+	}
+	for _, k := range append([]string{"lit.apostle", "lit.gospel"}, own...) {
+		ids = append(ids, "ms."+sat+"."+k)
+	}
+	return mapCorpus{ids: ids, tones: map[string]int{fe + "lit.prokeimenon": 4, fe + "lit.alleluia.verse.1": 4,
+		"ms." + sat + ".lit.prokeimenon": 4, "ms." + sat + ".lit.alleluia.verse.1": 8}}
+}
+
+// The Saturdays after the Exaltation, the Nativity and the Theophany read
+// their own Apostle and Gospel (the Menaion, 15 September, 26 December,
+// 7 January); after the Nativity also its own prokeimenon, alleluia and
+// communion verse; with the Nativity on Saturday its readings go to the
+// apodosis, Friday 31 December, with the feast's hymns.
+func TestAfterfeastSaturdayOwnReadings(t *testing.T) {
+	rules, _ := LoadRules(dataDir())
+	feasts, _ := LoadFeasts(dataDir())
+	for _, tc := range []struct {
+		date             calendar.JDate
+		feast, sat       string
+		own              []string
+		prok, kin, extra string
+	}{
+		{calendar.MustJDate(2026, time.September, 20), "09.14", "sat_after_exaltation", nil, "me.09.14.lit.prokeimenon", "me.09.14.lit.kinonik", ""},
+		{calendar.MustJDate(2026, time.January, 11), "01.06", "sat_after_theophany", nil, "me.01.06.lit.prokeimenon", "me.01.06.lit.kinonik", ""},
+		{calendar.MustJDate(2026, time.December, 27), "12.25", "sat_after_nativity",
+			[]string{"lit.prokeimenon", "lit.prokeimenon.verse", "lit.alleluia.verse.1", "lit.kinonik"},
+			"ms.sat_after_nativity.lit.prokeimenon", "ms.sat_after_nativity.lit.kinonik", ""},
+		// The Nativity on Monday: the Saturday on the 30th reads the
+		// Saturday's before the Theophany too.
+		{calendar.MustJDate(2029, time.December, 30), "12.25", "sat_after_nativity",
+			[]string{"lit.prokeimenon", "lit.prokeimenon.verse", "lit.alleluia.verse.1", "lit.kinonik"},
+			"ms.sat_after_nativity.lit.prokeimenon", "ms.sat_after_nativity.lit.kinonik", "ms.sat_before_theophany.lit.apostle"},
+		// The Nativity on Sunday: the Saturday is the apodosis, the feast's
+		// hymns, the Saturday's before the Theophany read too.
+		{calendar.MustJDate(2028, time.December, 31), "12.25", "sat_after_nativity",
+			[]string{"lit.prokeimenon", "lit.prokeimenon.verse", "lit.alleluia.verse.1", "lit.kinonik"},
+			"me.12.25.lit.prokeimenon", "me.12.25.lit.kinonik", "ms.sat_before_theophany.lit.apostle"},
+		// The Nativity on Saturday: the apodosis on Friday.
+		{calendar.MustJDate(2033, time.December, 31), "12.25", "sat_after_nativity",
+			[]string{"lit.prokeimenon", "lit.prokeimenon.verse", "lit.alleluia.verse.1", "lit.kinonik"},
+			"me.12.25.lit.prokeimenon", "me.12.25.lit.kinonik", ""},
+	} {
+		day := fmt.Sprintf("%02d.%02d", int(tc.date.Month()), tc.date.Day())
+		c := afterfeastSaturdayCorpus(day, tc.feast, tc.sat, tc.own...)
+		c.ids = append(c.ids, "ms.sat_before_theophany.lit.apostle", "ms.sat_before_theophany.lit.gospel")
+		plan, err := (&Planner{Rules: rules, Feasts: feasts, Menaion: c}).Plan(context.Background(), tc.date, "liturgy", Params{Priest: true})
+		if err != nil {
+			t.Errorf("%s: %v", day, err)
+			continue
+		}
+		if plan.Rule != "liturgy.afterfeast.weekday" {
+			t.Errorf("%s: rule %s", day, plan.Rule)
+			continue
+		}
+		ap := refs(plan.Slots["apostles"])
+		if !strings.HasPrefix(ap, "lit.wisdom,ms."+tc.sat+".lit.apostle.announce,lit.let_us_attend,ms."+tc.sat+".lit.apostle") {
+			t.Errorf("%s: apostles %s", day, ap)
+		}
+		if tc.extra != "" && !strings.Contains(ap, "ms."+tc.sat+".lit.apostle,"+tc.extra) {
+			t.Errorf("%s: no %s after the Saturday's: %s", day, tc.extra, ap)
+		}
+		if g := refs(plan.Slots["gospels"]); !strings.HasPrefix(g, "ms."+tc.sat+".lit.gospel.announce,") {
+			t.Errorf("%s: gospels %s", day, g)
+		}
+		if p := refs(plan.Slots["prokeimena"]); !strings.HasPrefix(p, "lit.prokeimenon.tone.4,"+tc.prok+",") {
+			t.Errorf("%s: prokeimena %s", day, p)
+		}
+		if k := refs(plan.Slots["kinonik"]); !strings.HasPrefix(k, tc.kin+",") {
+			t.Errorf("%s: kinonik %s", day, k)
+		}
+	}
+}

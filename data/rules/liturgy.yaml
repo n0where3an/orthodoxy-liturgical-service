@@ -187,6 +187,47 @@
     truly_meet: {from: lit_truly_meet, part: meeting_triodion}
     kinonik: {from: lit_kinonik, part: meeting_triodion}
 
+- id: liturgy.meeting.afterfeast_sunday
+  service: liturgy
+  priority: 310
+  # The afterfeast or the apodosis of the Meeting on a Sunday of the
+  # preparatory weeks (its afterfeast cut short by the Typikon:
+  # Feast.shortenedEnd): the Sunday, the Triodion and the feast
+  # (internal/liturgy/meeting_liturgy.go); the Sunday's dismissal.
+  when: feast == "meeting" && !feast_day && triodion_day in ["publican", "prodigal", "meatfare", "cheesefare"]
+  slots: &meeting_afterfeast_slots
+    antiphon_1: {from: lit_antiphon, section: "1", part: meeting_afterfeast}
+    antiphon_2: {from: lit_antiphon, section: "2", part: meeting_afterfeast}
+    antiphon_3: {from: lit_antiphon, section: "3", part: meeting_afterfeast}
+    entrance: {from: lit_entrance, part: meeting_afterfeast}
+    troparia: {from: lit_troparia, part: meeting_afterfeast}
+    trisagion: {from: lit_trisagion, part: meeting_afterfeast}
+    prokeimena: {from: lit_prokeimena, part: meeting_afterfeast}
+    apostles: {from: lit_apostles, part: meeting_afterfeast}
+    alleluia: {from: lit_alleluia, part: meeting_afterfeast}
+    gospels: {from: lit_gospels, part: meeting_afterfeast}
+    truly_meet: {from: lit_truly_meet, part: meeting_afterfeast}
+    kinonik: {from: lit_kinonik, part: meeting_afterfeast}
+
+- id: liturgy.meeting.afterfeast_fathers
+  service: liturgy
+  priority: 263
+  # Cheesefare Saturday in the afterfeast of the Meeting or as its apodosis:
+  # the feast with the venerable fathers. (On the meatfare Saturday the
+  # afterfeast is left out: liturgy.triodion.saturday.)
+  when: feast == "meeting" && !feast_day && triodion_day == "sat_cheesefare"
+  slots: *meeting_afterfeast_slots
+
+- id: liturgy.meeting.moved_apodosis
+  service: liturgy
+  priority: 252
+  # The apodosis of the Meeting moved by the Triodion to a weekday (Tuesday
+  # or Thursday of cheesefare, Friday of meatfare): the feast alone, the
+  # day's readings. The other weekdays of the shortened afterfeast:
+  # liturgy.afterfeast.weekday.
+  when: feast == "meeting" && apodosis && period != "ordinary" && weekday >= 1 && weekday <= 5 && !(month == 2 && day == 9)
+  slots: *meeting_afterfeast_slots
+
 - id: liturgy.lord_feast_on_sunday
   service: liturgy
   priority: 320
@@ -327,6 +368,17 @@
     <<: *triodion_slots
     truly_meet: {from: lit_truly_meet, part: triodion}
 
+- id: liturgy.triodion.lazarus
+  service: liturgy
+  priority: 309
+  # Lazarus Saturday (the Triodion, internal/liturgy/palm_liturgy.go): the
+  # beatitudes from the 3rd and 6th odes, «Общее воскресение», «Слава, и
+  # ныне» «Всех радость Христос», «Елицы во Христа», the Triodion's
+  # prokeimenon, readings, alleluia and communion verse «Из уст младенец».
+  # (The Annunciation on this day: liturgy.annunciation_in_lent.)
+  when: triodion_day == "lazarus"
+  slots: *triodion_slots
+
 - id: liturgy.triodion.saturday
   service: liturgy
   priority: 262
@@ -354,23 +406,18 @@
   when: period != "ordinary" && !(pascha_offset >= -69 && pascha_offset <= -50 && weekday != 0)
   unsupported: "Литургия в дни Триоди ещё не реализована"
 
-- id: liturgy.triodion.feast
-  service: liturgy
-  priority: 249
-  # The afterfeast of the Meeting in the preparatory weeks: shortened by the
-  # Typikon (its apodosis moved), not done yet.
-  when: period != "ordinary" && feast != "" && !feast_day
-  unsupported: "Попразднство Сретения в подготовительные седмицы Триоди (сокращённое по Типикону) ещё не реализовано"
-
 - id: liturgy.afterfeast.weekday
   service: liturgy
   priority: 201
   # A weekday (Monday..Saturday) of the afterfeast, or the apodosis (the
   # Nativity's and the Theophany's too): internal/liturgy/afterfeast_liturgy.go. On Saturday the same («прокимен,
   # аллилуиа, и причастен праздника. апостол и еиглие прежде субботы…, таже
-  # праздника»): not the Saturday's hymns, the Octoechos is not sung.
+  # праздника»): not the Saturday's hymns, the Octoechos is not sung. The
+  # Saturdays after the Exaltation, the Nativity and the Theophany read
+  # their own Apostle and Gospel (special_sunday: specialSaturday), the one
+  # after the Nativity sings its own prokeimenon, alleluia and communion verse.
   when: >-
-    feast != "" && !feast_day && weekday >= 1 && weekday <= 6 && !lections_omitted
+    feast != "" && !feast_day && weekday >= 1 && weekday <= 6 && (!lections_omitted || special_sunday != "")
   slots:
     antiphon_1: {from: lit_antiphon, section: "1", part: afterfeast}
     antiphon_2: {from: lit_antiphon, section: "2", part: afterfeast}
@@ -384,14 +431,6 @@
     gospels: {from: lit_gospels, part: afterfeast}
     truly_meet: {from: lit_truly_meet, part: afterfeast}
     kinonik: {from: lit_kinonik, part: afterfeast}
-
-- id: liturgy.afterfeast.nativity_theophany
-  service: liturgy
-  priority: 200
-  # The Saturdays after the Nativity and the Theophany have readings of their
-  # own (the Menaion, 12.26, 01.07): not done yet.
-  when: feast in ["nativity", "theophany"]
-  unsupported: "Суббота по Рождестве Христовом и по Богоявлении (свои чтения) ещё не реализована"
 
 - id: liturgy.afterfeast
   service: liturgy

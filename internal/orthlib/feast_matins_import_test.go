@@ -76,3 +76,52 @@ func TestMenaionNativityTheophanyMatins(t *testing.T) {
 	check("01.01", units("jan", filepath.Join("Январь", "01.hip")),
 		[]string{"canon.2.ode.9.troparion.5"}, []string{"canon.1.ode.9.troparion.3"})
 }
+
+// TestMenaionAppendedService: the service printed after the day's, with its
+// great vespers (a saint with a vigil in an afterfeast), is also the service
+// "<DD>a"; and the parsing fixes found on these days.
+func TestMenaionAppendedService(t *testing.T) {
+	day := func(month, dir string, m int, file string) map[string]string {
+		us, err := ParseMenaionDay(filepath.Join(extractedRoot(t), "mineya", month, month, dir, file+".hip"), m, file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out := map[string]string{}
+		for _, u := range us {
+			out[u.ID] = u.Body
+		}
+		return out
+	}
+	sep := day("sep", "Сентябрь", 9, "09")
+	for _, id := range []string{
+		// прп. Иосиф Волоцкий: his troparion, sessional hymn after the 3rd
+		// ode («Таже, прпдбнаго седален»), Gospel, canon.
+		"me.09.09a.matins.troparion.1", "me.09.09a.matins.sedalen.1", "me.09.09a.matins.rubric",
+		"me.09.09a.matins.canon.1.ode.1.irmos", "me.09.09a.matins.praises.glory",
+		// «Ин канон стых» after the feast's canon whose heading is in the
+		// Typikon's paragraph: the second canon from the 1st ode.
+		"me.09.09.matins.canon.2.ode.1.irmos",
+	} {
+		if sep[id] == "" {
+			t.Errorf("missing %s", id)
+		}
+	}
+	if sep["me.09.09.matins.canon.1.ode.1.troparion.4"] != "" {
+		t.Errorf("the feast's canon has the second canon's troparia in the 1st ode")
+	}
+	// «На утрени по а-й стихологии седален» in one heading (02.04).
+	if feb := day("feb", "Февраль", 2, "04"); feb["me.02.04a.matins.k_sedalen.1.1"] == "" {
+		t.Errorf("02.04: no sessional hymn after the 1st kathisma of the appended service")
+	}
+	// «По тристом тропарь» (11.23, блгв. кн. Александр).
+	if nov := day("nov", "Ноябрь", 11, "23"); !strings.HasPrefix(nov["me.11.23a.matins.troparion.1"], "Ꙗ҆́кѡ благочести́вагѡ") {
+		t.Errorf("11.23: troparion %q", nov["me.11.23a.matins.troparion.1"])
+	}
+	// The Meeting: the praises (after a rubric of the prokeimenon and the
+	// Gospel over several paragraphs), up to «Славословие великое».
+	mt := day("feb", "Февраль", 2, "02")
+	if mt["me.02.02.matins.praises.sticheron.4"] == "" || mt["me.02.02.matins.praises.now"] == "" ||
+		mt["me.02.02.matins.praises.sticheron.5"] != "" {
+		t.Errorf("02.02: praises")
+	}
+}

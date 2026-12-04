@@ -31,6 +31,16 @@ func TestTriodionPrep(t *testing.T) {
 		"lent4":          {"kontakion", "lit.apostle.2", "lit.gospel.2"},
 		"sat_akathist":   {"canon.ode.3.troparion.1", "canon.ode.6.troparion.1", "lit.apostle.2", "lit.gospel.2"},
 		"lent5":          {"kontakion", "lit.apostle.2", "lit.gospel.2"},
+		// Lazarus Saturday: the beatitudes «песнь г-я и ѕ, на и» from both canons.
+		"lazarus": {"kontakion", "canon.ode.3.troparion.4", "canon.ode.6.troparion.2", "canon2.ode.6.troparion.2",
+			"canon2.ode.3.glory", "canon2.ode.3.theotokion", "lit.rubric",
+			// The matins: two canons (odes 1, 3–9), the sessional hymns, the
+			// exapostilaria, the praises on 8 with two own verses.
+			"ikos", "matins.sedalen.k1", "matins.sedalen.k2", "matins.sedalen.1", "matins.sedalen.theotokion",
+			"canon.ode.1.irmos", "canon.ode.1.katavasia", "canon2.ode.1.troparion.1", "canon.ode.9.irmos",
+			"canon.ode.9.katavasia", "canon2.ode.9.troparion.1", "matins.exapostilarion.1", "matins.exapostilarion.theotokion",
+			"matins.praises.sticheron.8", "matins.praises.verse.7", "matins.praises.verse.8", "matins.praises.glory",
+			"matins.praises.theotokion"},
 	}
 	for _, day := range triodionPrepDays {
 		for _, k := range need[day.id] {
@@ -50,6 +60,21 @@ func TestTriodionPrep(t *testing.T) {
 		if _, ok := got[id]; !ok {
 			t.Errorf("%s missing", id)
 		}
+	}
+	// Lazarus Saturday: «аллилуиа. глас е:» after a full stop, «зачало тлг,
+	// от полу» (Heb 12:28).
+	if m := got["tp.lazarus.lit.rubric"].Meta; m["alleluia_tone"] != 5 || m["apostle"] != 333 || m["apostle_half"] != true ||
+		m["prok_tone"] != 3 || m["gospel"] != 39 {
+		t.Errorf("tp.lazarus.lit.rubric: %v", m)
+	}
+	if _, ok := got["tp.lazarus.matins.praises.sticheron.9"]; ok {
+		t.Errorf("tp.lazarus: more than 8 praises stichera")
+	}
+	if got["tp.lazarus.matins.praises.theotokion"].Meta["copy"] != "oc.sun.praises.now" {
+		t.Errorf("tp.lazarus.matins.praises.theotokion: copy %v", got["tp.lazarus.matins.praises.theotokion"].Meta["copy"])
+	}
+	if _, ok := got["tp.lazarus.canon2.ode.3.troparion.3"]; ok {
+		t.Errorf("tp.lazarus: «И ныне» of the 3rd ode taken for a troparion")
 	}
 	// The own prokeimena: meatfare «Велий Господь наш» (3), cheesefare
 	// «Помолитеся» (8), the departed «Души их» (6, not 7: ѕ in the source).

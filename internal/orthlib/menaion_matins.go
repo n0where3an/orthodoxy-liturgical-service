@@ -34,7 +34,7 @@ var (
 	reMTheot       = regexp.MustCompile(`^(слава,?\s*)?(и ныне,?\s*)?(крсто?)?бгородичен`)
 	reMCross       = regexp.MustCompile(`крстобгородичен`)
 	reMTrinity     = regexp.MustCompile(`^(слава,?\s*)?тр(о|ои)?и?чен`)
-	reMSedalen     = regexp.MustCompile(`^(слава,? и ныне,? |таже,? |ин )?(седален|ипакои)`)
+	reMSedalen     = regexp.MustCompile(`^(слава,? и ныне,? |таже,? (прпдбнаго |стаго |стителя |мученика )?|ин )?(седален|ипакои)`)
 	reMKontakion   = regexp.MustCompile(`^(таже,? |ин )?кондак`)
 	reMIkos        = regexp.MustCompile(`^икос`)
 	reMSvetilen    = regexp.MustCompile(`^(таже,? |ин )?(светилен|ексапостиларий)`)
@@ -198,7 +198,11 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 					ode = n
 					switch {
 					case isCanon || n == 1: // the canon just opened
-						canon = max(canons, 1)
+						// Its heading may have been in a paragraph of the
+						// Typikon («канон праздника, со ирмосом на 6: и стых
+						// на 6 же. канон праздника.»): count it.
+						canons = max(canons, 1)
+						canon = canons
 					case !sequential:
 						canon = 1
 					}

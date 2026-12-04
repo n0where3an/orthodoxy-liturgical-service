@@ -193,6 +193,17 @@
     troparion: {from: sunday_hours, part: troparion}
     kontakion: {from: sunday_hours, part: kontakion}
 
+- id: hours.meeting.moved_apodosis
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 121
+  # The apodosis of the Meeting moved by the Triodion to a weekday: the
+  # feast alone («рядоваго же святаго службу поем на повечерии»; the
+  # Typikon, 2 February).
+  when: feast == "meeting" && apodosis && period != "ordinary" && weekday >= 1 && weekday <= 5 && !(month == 2 && day == 9)
+  slots:
+    troparion: {from: feast, part: troparion}
+    kontakion: {from: feast, part: kontakion}
+
 - id: hours.feast_day
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 120

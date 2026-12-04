@@ -53,7 +53,7 @@ func TestTriodionPalm(t *testing.T) {
 			t.Errorf("%s = %q, want %q", k, b, want)
 		}
 	}
-	for id, want := range map[string]string{"tp.lazarus.troparion": "общее воскрсние", "tp.lazarus.kontakion": "всех радость хрстос"} {
+	for id, want := range map[string]string{"tp.lazarus.troparion": "общее воскрсние"} { // the kontakion: ImportTriodionPrep
 		found := false
 		for _, u := range units {
 			if u.ID == id {

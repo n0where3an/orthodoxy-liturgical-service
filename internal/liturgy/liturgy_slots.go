@@ -83,6 +83,9 @@ func liturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	if sel.Part == "meeting_triodion" {
 		return meetingTriodionLiturgySlot(sel, f)
 	}
+	if sel.Part == "meeting_afterfeast" {
+		return meetingAfterfeastSlot(sel, f)
+	}
 	if strings.HasPrefix(sel.Part, "sunday") {
 		if items, ok, err := sundayLiturgySlot(sel, f); ok || err != nil {
 			return items, err
@@ -434,9 +437,10 @@ func litReadings(f Facts, feast bool, which string) ([]SlotItem, error) {
 	type reading struct{ text, announce string }
 	var list []reading
 	men := firstMain(f, "lit."+which)
-	// A Saturday before the Nativity or the Theophany: its own reading, then
-	// the ordinary one (when the lectionary appoints it), then the saint's.
-	if own := f.SpecialUnits["lit."+which]; own != "" && !feast && f.Day.Weekday == time.Saturday {
+	// A Saturday before or after the Nativity, the Theophany, the Exaltation
+	// (specialSaturday): its own reading, then the ordinary one (when the
+	// lectionary appoints it), then the saint's.
+	if own := f.SpecialUnits["lit."+which]; own != "" && !feast && f.Day.Weekday != time.Sunday {
 		items, err := specialSundayReadings(f, which, false)
 		return items, err
 	}

@@ -80,7 +80,51 @@ func (f *Feast) contains(day calendar.DayContext) bool {
 	if f.Offset != nil {
 		return day.PaschaOffset >= *f.Offset && day.PaschaOffset <= *f.ApoOffset
 	}
-	return !mdLess(day.Menaion, f.from) && !mdLess(f.to, day.Menaion)
+	if mdLess(day.Menaion, f.from) || mdLess(f.to, day.Menaion) {
+		return false
+	}
+	if end, ok := f.shortenedEnd(day); ok {
+		return day.PaschaOffset <= end
+	}
+	return true
+}
+
+// shortenedEnd returns the Pascha offset of the moved apodosis of the
+// Meeting when its afterfeast runs into the preparatory weeks of the
+// Triodion (Типикон, 2 февраля): the apodosis is never kept on the meatfare
+// Saturday and Sunday and the afterfeast ends by the Cheesefare Sunday.
+//
+//	Meeting on            apodosis on
+//	Prodigal Sun–Tue      Friday of the meatfare week
+//	Wed–Sat after         Tuesday of the cheesefare week
+//	Meatfare Sun, Mon     Thursday of the cheesefare week
+//	Tue, Wed              Cheesefare Saturday
+//	Thu–Sat               Cheesefare Sunday
+//	Cheesefare Sunday     the feast day itself (no afterfeast)
+//
+// The Saturday before the Prodigal Sunday is not named by the Typikon (Feb 9
+// would fall on the meatfare Saturday); the apodosis is moved to the Friday,
+// as for the Prodigal Sunday.
+func (f *Feast) shortenedEnd(day calendar.DayContext) (int, bool) {
+	if f.ID != "meeting" || day.Menaion.Month != f.from.Month {
+		return 0, false
+	}
+	m := day.PaschaOffset - (day.Menaion.Day - f.from.Day)
+	switch {
+	case m >= -64 && m <= -61:
+		return -58, true
+	case m >= -60 && m <= -57:
+		return -54, true
+	case m >= -56 && m <= -55:
+		return -52, true
+	case m >= -54 && m <= -53:
+		return -50, true
+	case m >= -52 && m <= -50:
+		return -49, true
+	case m == -49:
+		return m, true
+	}
+	return 0, false
 }
 
 // IsFeastDay reports whether day is the feast itself (not the afterfeast).
@@ -93,7 +137,20 @@ func (f *Feast) IsFeastDay(day calendar.DayContext) bool {
 
 // IsApodosis reports whether day is the apodosis of a fixed feast.
 func (f *Feast) IsApodosis(day calendar.DayContext) bool {
-	return f.Offset == nil && day.Menaion == f.to
+	if f.Offset != nil || !f.contains(day) {
+		return false
+	}
+	if end, ok := f.shortenedEnd(day); ok {
+		return day.PaschaOffset == end && !f.IsFeastDay(day)
+	}
+	return day.Menaion == f.to
+}
+
+// IsShortened reports whether day falls in an afterfeast cut short by the
+// Triodion (see shortenedEnd).
+func (f *Feast) IsShortened(day calendar.DayContext) bool {
+	_, ok := f.shortenedEnd(day)
+	return ok && f.contains(day)
 }
 
 // refrainsAfter: the day after the Nativity and the Theophany (the synaxes
