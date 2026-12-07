@@ -565,12 +565,36 @@ nicht genannt); Troparion «Общее воскресение», «Слава, �
 12,28–13,8), Alleluja «Господь воцарися», Evangelium (Joh 11,1–45), «Достойно есть», Kommunionvers
 «Из уст младенец»; gewöhnliche Entlassung. An den Horen Troparion und Kondakion des Tages.
 
+Palmsonntag (Triodion, Typikon Kap. 49): nur der Gottesdienst des Festes, ohne den sonntäglichen
+Oktoechos. Vesper: «Блажен муж» — das ganze Kathisma; «Господи, воззвах» auf 10 — die fünf
+Idiomela des Triodions, jedes zweimal, «Слава, и ныне» das erste («Днесь благодать Святаго Духа»);
+Einzug, «Господь воцарися»; drei Lesungen (Gen 49, Zef 3, Sach 9); Litija mit den Idiomela des
+Triodions, «Слава, и ныне» «Прежде шести дней»; Aposticha mit den Versen «Из уст младенец» und
+«Господи Господь наш», «Слава, и ныне» «Днесь благодать»; «Общее воскресение» zweimal, «Спогребшеся»
+einmal; Brotsegnung. Orthros: «Бог Господь», «Общее воскресение» zweimal, «Слава, и ныне»
+«Спогребшеся»; Kathismen 2 und 3 mit den Sedalien des Triodions (bei «Слава, и ныне» ein weiteres);
+Polyeleos (ohne «Непорочны») und Sedalion; erste Antiphon des 4. Tons, Prokimenon «Из уст
+младенец», Evangelium (Mt 21,1–11.15–17); «Воскресение Христово видевше» entfällt, «но абие
+псалом 50»; Gebet zur Segnung der Palmzweige; «Слава, и ныне» «Днесь Христос входит», «Помилуй
+мя, Боже», «Днесь благодать»; Kanon des hl. Kosmas «Явишася источницы» (Oden 1, 3–9), Irmos
+zweimal, Katavasia der Irmos «оба лика»; nach der 3. Ode Hypakoi «С ветвьми воспевше», nach der 6.
+Kondakion und Ikos; «Честнейшую» wird nicht gesungen; kein Exapostilarion — «Свят Господь Бог наш»;
+Lobpsalmen auf 6 (die ersten zwei Stichiren zweimal — unsere Lesart von «повторяюще два»), «Слава,
+и ныне» «Прежде шести дней»; große Doxologie, «Общее воскресение». Liturgie des hl. Johannes
+Chrysostomus mit den Festantiphonen (Ps 114, 115, 117), Einzugsvers «Благословен грядый во имя
+Господне», Troparien «Общее воскресение», «Слава» «Спогребшеся», «И ныне» Kondakion «На престоле
+на небеси»; Prokimenon «Благословен грядый», Apostel (Phil 4,4–9), Alleluja «Воспойте Господеви
+песнь нову», Evangelium (Joh 12,1–18), statt «Достойно есть» der Irmos der 9. Ode «Бог Господь, и
+явися нам», Kommunionvers «Благословен грядый». An den Horen «Общее воскресение», «Слава»
+«Спогребшеся», Kondakion «На престоле». Die Troparien des Kanons werden nicht bis auf 12
+wiederholt; die Lesungen (Homilien, Synaxarion) entfallen; kein Megalynarion (weder Triodion noch
+Typikon geben eines).
+
 Nicht fertig: zweiter Kanon des hl. Theodor,
 Stichiren des Hierarchen bei den Lobpsalmen des 2. Sonntags (gesungen werden die Stichiren des Oktoechos), Vesper
 der Samstage (am Freitagabend — Fastenvesper mit den Parömien des Freitags,
 gewöhnlich mit der Liturgie der Vorgeweihten Gaben), Troparien des Oktoechos zu den Seligpreisungen der Gedenksamstage
-(Seligpreisungen ohne Troparien), Verkündigung, Vesper des Lazarus-Samstags,
-Einzug des Herrn in Jerusalem.
+(Seligpreisungen ohne Troparien), Verkündigung, Vesper des Lazarus-Samstags.
 
 ¹⁸ Orthros an den Werktagen der Großen Fastenzeit (Montag bis Freitag der sechs Wochen) — mit
 «Аллилуиа» nach dem Typikon (Kap. 49, «сице да бывает утреня … во всю святую
@@ -666,7 +690,7 @@ Anfangsworten — so wird es auch ausgegeben.
 | Große Fastenzeit, Samstage und Sonntage (an Sonntagen Liturgie des hl. Basilius des Großen) | ⚠️ Sonntage ¹⁷ | ❌ | ❌ | ⚠️ Sonntage, Samstage ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | Verkündigung in der Großen Fastenzeit | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Lazarus-Samstag | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ | — | ✅ ¹⁷ |
-| Palmsonntag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Palmsonntag | ✅ ¹⁷ | ❌ | ❌ | ✅ ¹⁷ | ✅ ¹⁷ | — | ✅ ¹⁷ |
 | Karwoche: Montag bis Mittwoch | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Großer Donnerstag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Großer Freitag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |

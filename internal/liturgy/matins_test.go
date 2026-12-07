@@ -121,7 +121,6 @@ func TestMatinsUnsupported(t *testing.T) {
 		d    calendar.JDate
 		rule string
 	}{
-		{calendar.Pascha(2027).AddDays(-7), "matins.sunday.unsupported"},            // Palm Sunday
 		{calendar.MustJDate(2026, time.October, 25), "matins.saturday.unsupported"}, // Dimitrievskaya
 		{calendar.Pascha(2027).AddDays(-25), "matins.triodion"},                     // Wednesday of the Cross: its own canon
 		{calendar.Pascha(2027).AddDays(-17), "matins.triodion"},                     // Thursday of the Great Canon

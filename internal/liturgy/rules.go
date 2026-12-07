@@ -526,6 +526,13 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, as...)
+		case "vv_lic", "vv_glory_now", "vv_paremias", "vv_litiya", "vv_aposticha", "vv_troparia", "vm_troparia", "vm_sedalny",
+			"vm_prokeimenon", "vm_gospel", "vm_ps50", "vm_canon", "vm_hypakoe", "vm_kontakion", "vm_praises", "vm_end_troparia":
+			ps, err := palmVigilSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, ps...)
 		case "lz_troparia", "lz_end_troparia", "lz_sedalen_k1", "lz_sedalen_k2", "lz_canon", "lz_sedalen", "lz_kontakion",
 			"lz_exapostilaria", "lz_praises":
 			as, err := lazarusMatinsSlot(sel, f)

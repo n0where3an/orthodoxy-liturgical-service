@@ -672,6 +672,30 @@ troparia «Общее воскресение», «Слава» «Спогреб�
 of the 9th ode «Бог Господь, и явися нам», the communion verse «Благословен
 грядый». At the hours «Общее воскресение», «Слава» «Спогребшеся», the
 kontakion «На престоле». The Annunciation on this day: ²².
+The all-night vigil of Palm Sunday (the Triodion, the Typikon, ch. 49) is
+the feast's only, without the Sunday Octoechos. Vespers: «Блажен муж» — the
+whole kathisma; «Господи, воззвах» on 10 — the Triodion's five idiomela,
+each twice, «Слава, и ныне» the first («Днесь благодать Святаго Духа»); the
+entrance, «Господь воцарися»; three readings (Gen 49, Zeph 3, Zech 9); the
+litiya with the Triodion's idiomela, «Слава, и ныне» «Прежде шести дней»; the
+aposticha with the verses «Из уст младенец» and «Господи Господь наш»,
+«Слава, и ныне» «Днесь благодать»; «Общее воскресение» twice, «Спогребшеся»
+once; the blessing of loaves. Matins: «Бог Господь», «Общее воскресение»
+twice, «Слава, и ныне» «Спогребшеся»; kathismata 2 and 3 with the
+Triodion's sessional hymns (at «Слава, и ныне» another one); the polyeleos
+(no «Непорочны») and its sessional hymn; the first antiphon of the 4th tone,
+the prokeimenon «Из уст младенец», the Gospel (Mt 21:1–11, 15–17);
+«Воскресение Христово видевше» is not sung, «но абие псалом 50»; the prayer
+for the blessing of the palms; «Слава, и ныне» «Днесь Христос входит»,
+«Помилуй мя, Боже», «Днесь благодать»; St Cosmas's canon «Явишася источницы»
+(odes 1, 3–9), the irmos twice, the katavasia the irmos «оба лика»; after the
+3rd ode the hypakoe «С ветвьми воспевше», after the 6th the kontakion and
+the ikos; «Честнейшую» is not sung; no exapostilarion — «Свят Господь Бог
+наш»; the praises on 6 (the first two stichera twice — our reading of
+«повторяюще два»), «Слава, и ныне» «Прежде шести дней»; the great doxology,
+«Общее воскресение». The canon's troparia are not repeated up to 12; the
+readings (homilies, synaxarion) are left out; no magnification (neither the
+Triodion nor the Typikon gives one).
 Lazarus Saturday (the Triodion, the Typikon, ch. 49): the typical antiphons;
 the beatitudes on 8 — the 3rd ode of the first canon (4) and the 6th of both
 canons (2 + 2), «Слава» and «И ныне» the glory and theotokion of the second
@@ -752,7 +776,7 @@ Sunday) is given by its first words only, as in the Horologion.
 | Great Lent, Saturdays and Sundays (St Basil's liturgy on Sundays) | ⚠️ Sundays ¹⁷ | ❌ | ❌ | ⚠️ Sundays, Saturdays ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | Annunciation in Lent | ❌ | ❌ | ❌ | ❌ | ⚠️ ²² | ❌ | ⚠️ ²³ |
 | Lazarus Saturday | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ ²¹ | — | ✅ ²¹ |
-| Palm Sunday | ❌ | ❌ | ❌ | ❌ | ✅ ²¹ | — | ✅ ²¹ |
+| Palm Sunday | ✅ ²¹ | ❌ | ❌ | ✅ ²¹ | ✅ ²¹ | — | ✅ ²¹ |
 | Holy Week: Monday to Wednesday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Holy Thursday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Holy Friday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |

@@ -61,7 +61,8 @@ func ImportTriodionPalm(root string) ([]corpus.Unit, []string) {
 		units = append(units, corpus.Unit{ID: "tp.palm." + key, Book: "triodion", Kind: kind, Tone: tone, Lang: "cu",
 			Body: body, SourceID: "orthlib.triodion_postnaya", Meta: m})
 	}
-	inLit, ode9, ode6, nOde6 := false, false, false, 0
+	palmVigil(d, add)
+	inLit, ode9 := false, false
 	antiphon := 0
 	taken := map[string]bool{} // the antiphon keys (an antiphon may span two paragraphs)
 	for _, p := range d.Paras {
@@ -79,16 +80,6 @@ func ImportTriodionPalm(root string) ([]corpus.Unit, []string) {
 			continue
 		case strings.HasPrefix(plain, "кондак"):
 			add("kontakion", "kontakion", tlInline(text, plain), toneOf(text), nil)
-			ode6 = false
-			continue
-		case strings.HasPrefix(plain, "песнь") && strings.Contains(text, "ѕ҃"):
-			ode6 = true
-			continue
-		case ode6 && !strings.Contains(plain, "ирмос:"):
-			// The canon's troparia, for the beatitudes with the Annunciation
-			// («и ваий песнь з, на д»): without the acrostic's letters.
-			nOde6++
-			add(fmt.Sprintf("canon.ode.6.troparion.%d", nOde6), "troparion", akathistLetter(text), 4, nil)
 			continue
 		case strings.HasPrefix(plain, "песнь ф"):
 			ode9 = true
@@ -130,7 +121,10 @@ func ImportTriodionPalm(root string) ([]corpus.Unit, []string) {
 		}
 	}
 	for _, k := range []string{"troparion", "troparion.2", "kontakion", "lit.zadostoinik", "lit.entrance", "lit.rubric",
-		"lit.antiphon.1.1", "lit.antiphon.2.1", "lit.antiphon.3.1"} {
+		"lit.antiphon.1.1", "lit.antiphon.2.1", "lit.antiphon.3.1",
+		"vespers.lic.sticheron.5", "vespers.paremia.3", "vespers.litiya.glory_now", "vespers.aposticha.sticheron.3",
+		"matins.sedalen.k2.glory_now", "matins.sedalen.p", "matins.rubric", "matins.palms_prayer", "matins.ps50.glory",
+		"matins.hypakoe", "ikos", "canon.ode.9.troparion.3", "matins.praises.sticheron.4", "matins.praises.glory_now"} {
 		if !seen[k] {
 			warnings = append(warnings, "ned_vayi.hip: no "+k)
 		}
@@ -257,4 +251,179 @@ func importLazarus(root string) []corpus.Unit {
 		}
 	}
 	return units
+}
+
+// The vigil of Palm Sunday (ned_vayi.hip, «в субботу ваий вечера, на
+// велицей вечерни…», «в неделю цветоносия»), under tp.palm:
+//
+//	vespers.lic.sticheron.1–5        the idiomela at «Господи, воззвах» (tone 6)
+//	vespers.paremia.1–3[.title]      Gen 49, Zeph 3, Zech 9
+//	vespers.litiya.sticheron.1–5     the litiya (tones 1, 2), .glory_now (tone 3)
+//	vespers.aposticha.sticheron.1–3  the aposticha (tone 8), .verse.2–3
+//	matins.sedalen.k1, .k2[.glory_now] the sessional hymns after the kathismata
+//	matins.sedalen.p                 after the polyeleos
+//	matins.rubric                    the prokeimenon «Из уст младенец», Mt 21 (ResolveLiturgy)
+//	matins.palms_prayer              «Господи Боже наш, седяй на херувимех» (the palms)
+//	matins.ps50.glory                «Днесь Христос входит» (tone 2)
+//	canon.ode.N.irmos, .troparion.K  St Cosmas's canon (odes 1, 3–9)
+//	matins.hypakoe, ikos             after the 3rd and the 6th ode
+//	matins.praises.sticheron.1–4     the praises (tone 4), .glory_now (tone 6)
+//
+// The small vespers, the readings and the synaxarion are left out.
+var (
+	reTPalmParemia = regexp.MustCompile(`^(?:бытия|пророчества \S+) чтение\.`)
+	reTPalmTone    = regexp.MustCompile(`^глас \S+:`)
+)
+
+func palmVigil(d *Doc, add func(key, kind, body string, tone int, meta map[string]any)) {
+	sec, tone, expect, expectKind, sedalen := "", 0, "", "", ""
+	odes := []int{1, 3, 4, 5, 6, 7, 8, 9}
+	ode, inOde := -1, false
+	count := map[string]int{}
+	next := func(prefix string) string {
+		count[prefix]++
+		return fmt.Sprintf("%s.%d", prefix, count[prefix])
+	}
+	after := func(text, plain, label string) string {
+		_, pos := hip.Plain(text)
+		return capitalizeFirst(strings.TrimSpace(uni(text, pos, plain, len(label), len(plain))))
+	}
+	for _, p := range d.Paras {
+		text := CleanText(pageRef.ReplaceAllString(p.Text(), ""))
+		plain := strings.ToLower(hip.PlainString(text))
+		if plain == "" {
+			continue
+		}
+		if expect != "" {
+			if strings.HasPrefix(plain, "подобен:") {
+				continue
+			}
+			add(expect, expectKind, text, tone, nil)
+			expect = ""
+			continue
+		}
+		switch {
+		case strings.HasPrefix(plain, "на велицей вечерни"):
+			sec = "lic"
+			continue
+		case strings.HasPrefix(plain, "в неделю цветоносия"):
+			sec = "matins"
+			continue
+		case plain == "на литургии":
+			return
+		}
+		switch sec {
+		case "lic":
+			switch {
+			case reTPalmTone.MatchString(plain) && len(plain) < 16:
+				tone = toneOf(text)
+			case strings.HasPrefix(plain, "слава, а-ю стихиру"):
+				sec = "paremias"
+			default:
+				add(next("vespers.lic.sticheron"), "sticheron", text, tone, nil)
+			}
+		case "paremias":
+			switch {
+			case reTPalmParemia.MatchString(plain):
+				k := next("vespers.paremia")
+				title := text
+				if i := strings.Index(plain, " ["); i > 0 {
+					_, pos := hip.Plain(text)
+					title = uni(text, pos, plain, 0, i)
+				}
+				add(k+".title", "reading_title", title, 0, nil)
+				expect, expectKind, tone = k, "reading", 0
+			case strings.HasPrefix(plain, "на литии стихиры"):
+				sec, tone = "litiya", toneOf(text)
+			}
+		case "litiya":
+			switch {
+			case strings.HasPrefix(plain, "слава и ныне") || strings.HasPrefix(plain, "слава, и ныне"):
+				add("vespers.litiya.glory_now", "sticheron", tlInline(text, plain), toneOf(text), nil)
+			case strings.HasPrefix(plain, "на стиховне стихиры"):
+				sec, tone = "aposticha", toneOf(text)
+			case strings.HasPrefix(plain, "и обычныя"):
+			case reTPalmTone.MatchString(plain):
+				tone = toneOf(text)
+				add(next("vespers.litiya.sticheron"), "sticheron", tlInline(text, plain), tone, nil)
+			default:
+				add(next("vespers.litiya.sticheron"), "sticheron", text, tone, nil)
+			}
+		case "aposticha":
+			switch {
+			case strings.HasPrefix(plain, "стих:"):
+				add(fmt.Sprintf("vespers.aposticha.verse.%d", count["vespers.aposticha.sticheron"]+1), "verse",
+					after(text, plain, "стих:"), 0, nil)
+			case strings.HasPrefix(plain, "слава"):
+				sec = ""
+			default:
+				add(next("vespers.aposticha.sticheron"), "sticheron", text, tone, nil)
+			}
+		case "matins":
+			switch {
+			case strings.HasPrefix(plain, "по а-м стихословии седален"):
+				sedalen, tone = "matins.sedalen.k1", toneOf(text)
+				expect, expectKind = sedalen, "sedalen"
+			case strings.HasPrefix(plain, "по в-м стихословии седален"):
+				sedalen, tone = "matins.sedalen.k2", toneOf(text)
+				expect, expectKind = sedalen, "sedalen"
+			case strings.HasPrefix(plain, "слава, и ныне, иный седален"):
+				tone = toneOf(text)
+				expect, expectKind = sedalen+".glory_now", "sedalen"
+			case strings.HasPrefix(plain, "и по полиелеи седален"):
+				tone = toneOf(text)
+				expect, expectKind = "matins.sedalen.p", "sedalen"
+			case strings.HasPrefix(plain, "прокимен"):
+				parseMatinsRubric(text, plain, func(key, kind, _, body string, meta map[string]any) {
+					add("matins."+key, kind, body, 0, meta)
+				})
+			case strings.HasPrefix(plain, "мы же: гдси помилуй"):
+				tone = 0
+				expect, expectKind = "matins.palms_prayer", "prayer"
+			case strings.HasPrefix(plain, "слава, глас"):
+				add("matins.ps50.glory", "sticheron", tlInline(text, plain), toneOf(text), nil)
+			case strings.HasPrefix(plain, "и по возгласе, канон"):
+				sec = "canon"
+			}
+		case "canon":
+			switch {
+			case strings.HasPrefix(plain, "песнь "):
+				ode++
+				inOde = ode < len(odes)
+			case strings.HasPrefix(plain, "светильна"):
+				sec, inOde, tone = "praises", false, 0
+			case strings.HasPrefix(plain, "ипакои"):
+				add("matins.hypakoe", "hymn", tlInline(text, plain), toneOf(text), nil)
+				inOde = false
+			case strings.HasPrefix(plain, "икос"):
+				add("ikos", "ikos", tlInline(text, plain), 0, nil)
+				inOde = false
+			case !inOde:
+			case strings.HasPrefix(plain, "катавасиа") || strings.HasPrefix(plain, "кондак") ||
+				strings.HasPrefix(plain, "чстнейшую") || strings.HasPrefix(plain, "и чтение"):
+				inOde = false
+			case strings.Contains(plain[:min(len(plain), 16)], "ирмос:"):
+				k := fmt.Sprintf("canon.ode.%d.irmos", odes[ode])
+				if odes[ode] == 9 { // the zadostoinik of the liturgy
+					add(k, "irmos", "", 4, map[string]any{"copy": "tp.palm.lit.zadostoinik"})
+					break
+				}
+				i := strings.Index(plain, "ирмос:") + len("ирмос:")
+				_, pos := hip.Plain(text)
+				add(k, "irmos", capitalizeFirst(strings.TrimSpace(uni(text, pos, plain, i, len(plain)))), 4, nil)
+			default:
+				add(next(fmt.Sprintf("canon.ode.%d.troparion", odes[ode])), "canon_troparion", akathistLetter(text), 4, nil)
+			}
+		case "praises":
+			switch {
+			case strings.HasPrefix(plain, "трижды, на глас"):
+				tone = 4
+			case strings.HasPrefix(plain, "слава, и ныне"):
+				add("matins.praises.glory_now", "sticheron", tlInline(text, plain), toneOf(text), nil)
+				sec = ""
+			case tone == 4:
+				add(next("matins.praises.sticheron"), "sticheron", text, tone, nil)
+			}
+		}
+	}
 }

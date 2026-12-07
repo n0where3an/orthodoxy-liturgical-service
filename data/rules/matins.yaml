@@ -13,7 +13,7 @@
 #
 # Also: the parental Saturdays of the Triodion (matins.triodion.parental),
 # the Akathist Saturday (matins.triodion.akathist), Lazarus Saturday
-# (matins.triodion.lazarus).
+# (matins.triodion.lazarus), Palm Sunday (matins.triodion.palm).
 #
 # Recognised but not yet implemented: the apodosis on Saturday, Holy Week,
 # Paschal matins.
@@ -182,6 +182,39 @@
     exapostilaria: {from: sm_exapostilaria, part: triodion}
     praises: {from: sm_praises, part: triodion}
     end_troparia: {from: sm_end_troparion}
+    plain_beginning: {from: none}
+
+# Palm Sunday: the feast's matins from the Triodion only, with the polyeleos
+# and the blessing of the palms (internal/liturgy/palm_vigil.go: vm_*).
+- id: matins.triodion.palm
+  service: matins
+  priority: 322
+  when: triodion_day == "palm" && !feast_day
+  template: great_matins
+  slots:
+    troparia: {from: vm_troparia}
+    sedalny_1: {from: vm_sedalny, section: k1}
+    sedalny_2: {from: vm_sedalny, section: k2}
+    sedalny_3: {from: none}
+    kathisma_17: {from: none}
+    magnification: {from: none}
+    evlogitaria: {from: none}
+    hypakoe: {from: none}
+    sedalny_p: {from: vm_sedalny, section: p}
+    prokeimenon: {from: vm_prokeimenon}
+    gospel: {from: vm_gospel}
+    after_gospel: {from: none}
+    ps50: {from: vm_ps50}
+    canon_1_3: {from: vm_canon, section: "1-3"}
+    sedalen: {from: vm_hypakoe}
+    canon_4_6: {from: vm_canon, section: "4-6"}
+    kontakion: {from: vm_kontakion}
+    canon_7_8: {from: vm_canon, section: "7-8"}
+    magnificat: {from: none}
+    canon_9: {from: vm_canon, section: "9"}
+    exapostilaria: {from: none}
+    praises: {from: vm_praises}
+    end_troparia: {from: vm_end_troparia}
     plain_beginning: {from: none}
 
 - id: matins.sunday
