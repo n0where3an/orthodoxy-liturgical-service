@@ -104,11 +104,14 @@ func lentenHoursSlot(sel SlotSelector, f Facts, service string) ([]SlotItem, err
 
 // sixthHourProphecy: the Triodion's troparion of the prophecy («слава, и
 // ныне, тойже»), the prokeimenon, the reading, the second prokeimenon.
-func sixthHourProphecy(f Facts) ([]SlotItem, error) {
-	tp := func(k string) string { return f.Triodion["hour6."+k] }
+func sixthHourProphecy(f Facts) ([]SlotItem, error) { return hourProphecy(f, "hour6") }
+
+// hourProphecy: the prophecy of an hour (tp.<day>.<hour>.*).
+func hourProphecy(f Facts, hour string) ([]SlotItem, error) {
+	tp := func(k string) string { return f.Triodion[hour+"."+k] }
 	for _, k := range []string{"troparion", "prokeimenon.1", "reading.title", "reading", "prokeimenon.2"} {
 		if tp(k) == "" {
-			return nil, fmt.Errorf("no 6th hour of the Triodion (hour6.%s) for %v", k, f.Day.Date)
+			return nil, fmt.Errorf("no prophecy of the Triodion (%s.%s) for %v", hour, k, f.Day.Date)
 		}
 	}
 	items := []SlotItem{choir(tp("troparion")), reader("common.glory_now"), choir(tp("troparion"))}

@@ -100,6 +100,28 @@ units:
     book: chasoslov
     kind: hymn
     hip: "Ст~ы'й безсме'ртный, поми'луй на'съ."
+  # «Клирицы же: Слава долготерпению твоему, Господи» — по Евангелиях
+  # святых страстей (Типикон, гл. 49).
+  # «Слава страстем Твоим, Господи» — пред Евангелиями святых страстей, по
+  # обычаю (Богослужебные указания; в Типиконе нет).
+  - key: common.glory_to_thy_passion
+    book: triodion
+    kind: hymn
+    text: "Сла́ва страсте́мъ твои̑мъ, гдⷭ҇и."
+  # Возгласы малых ектений по 6-м и 15-м антифонах утрени Великого пятка
+  # (Богослужебные указания).
+  - key: sl.matins.exclamation.blessed_and_glorified
+    book: sluzhebnik
+    kind: exclamation
+    text: "Ꙗ҆́кѡ бл҃гослови́сѧ и҆ просла́висѧ всечⷭ҇тно́е и҆ великолѣ́пое и҆́мѧ твоѐ, ѻ҆ц҃а̀, и҆ сн҃а, и҆ ст҃а́гѡ дх҃а, ны́нѣ и҆ при́снѡ, и҆ во вѣ́ки вѣкѡ́въ."
+  - key: sl.matins.exclamation.all_holy_name
+    book: sluzhebnik
+    kind: exclamation
+    text: "Ꙗ҆́кѡ бл҃гослови́сѧ всест҃о́е и҆́мѧ твоѐ, и҆ просла́висѧ црⷭ҇тво твоѐ, ѻ҆ц҃а̀, и҆ сн҃а, и҆ ст҃а́гѡ дх҃а, ны́нѣ и҆ при́снѡ, и҆ во вѣ́ки вѣкѡ́въ."
+  - key: common.glory_to_thy_longsuffering
+    book: triodion
+    kind: hymn
+    hip: "Сла'ва долготерпjь'нiю твоему`, гд\\си."
   - key: common.alleluia.thrice
     book: chasoslov
     kind: hymn

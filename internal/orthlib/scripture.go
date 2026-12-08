@@ -2,6 +2,7 @@ package orthlib
 
 import (
 	"fmt"
+	"os"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -73,11 +74,29 @@ var (
 )
 
 // ParseBook reads one HIP file of the Apostol or Gospel.
+// Book markup that is not the text of the verses:
+//   - reBookCue: after a red rubric pointing to another reading ("Ста́ни здѣ̀
+//     па́ки четвертку̀ вели́кому, и҆ поймѝ въ лꙋцѣ̀…"), the opening words of
+//     that reading in brackets ("[Ꙗ҆ви́сѧ же є҆мꙋ̀ а҆́гг҃лъ съ небесѐ:]");
+//   - reBookVariant: a variant reading in braces after the main one
+//     ("@дрꙋ́же, творѝ на не́же є҆сѝ прише́лъ@{@дрꙋ́же, на сїе́ ли…@}").
+var (
+	reBookCue     = regexp.MustCompile(`%>(\s*)\[[^\]]*:\]`)
+	reBookVariant = regexp.MustCompile(`([@*])([^@*{}%]*)[@*]\{[@*][^{}%]*[@*]\}`)
+)
+
 func ParseBook(path string) (*Book, error) {
-	d, err := LoadDoc(path)
+	raw, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
+	src, err := hip.DecodeCP1251(raw)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	src = reBookCue.ReplaceAllString(src, "%>$1")
+	src = reBookVariant.ReplaceAllString(src, "$2")
+	d := newDoc(path, hip.Parse(src))
 	b := &Book{Name: filepath.Base(path), Chapters: map[int]map[int]*Verse{}}
 	started := false
 	chapter, verse := 0, 0
@@ -310,7 +329,16 @@ func ParseRef(ref string) (string, []VerseRange, error) {
 // Reading assembles the text of the ranges, starting with the liturgical
 // incipit when the source marks one at the first verse.
 func (b *Book) Reading(ranges []VerseRange) (string, error) {
-	ranges = b.alignStart(ranges)
+	return b.reading(b.alignStart(ranges), true)
+}
+
+// Continuation: the verses of the ranges as they stand, without the
+// liturgical incipit (a later part of a composite reading).
+func (b *Book) Continuation(ranges []VerseRange) (string, error) {
+	return b.reading(ranges, false)
+}
+
+func (b *Book) reading(ranges []VerseRange, incipit bool) (string, error) {
 	var parts []string
 	for i, r := range ranges {
 		for c := r.FromChapter; c <= r.ToChapter; c++ {
@@ -339,21 +367,25 @@ func (b *Book) Reading(ranges []VerseRange) (string, error) {
 					return "", fmt.Errorf("%s: no verse %d:%d", b.Name, c, v)
 				}
 				t := vs.Text
-				if i == 0 && c == r.FromChapter && v == r.FromVerse && r.Mid && vs.Incipit == "" {
+				if incipit && i == 0 && c == r.FromChapter && v == r.FromVerse && r.Mid && vs.Incipit == "" {
 					// "8b": the Slavonic verse division differs; the reading
 					// starts at the next verse, where its incipit is marked.
 					if nx := ch[v+1]; nx != nil && nx.Incipit != "" {
 						continue
 					}
 				}
-				first := i == 0 && c == r.FromChapter && (v == r.FromVerse || (r.Mid && v == r.FromVerse+1 && len(parts) == 0))
+				first := incipit && i == 0 && c == r.FromChapter && (v == r.FromVerse || (r.Mid && v == r.FromVerse+1 && len(parts) == 0))
 				if first && vs.Incipit != "" {
 					rs := []rune(t)
 					rest := ""
 					if vs.Replace <= len(rs) {
 						rest = strings.TrimSpace(string(rs[vs.Replace:]))
 					}
-					t = strings.TrimSpace(vs.Incipit + " " + rest)
+					inc := vs.Incipit
+					if strings.HasSuffix(inc, ";") { // «Рече гдсь своим учеником;» (Jn 13:31): a misprint for «:»
+						inc = strings.TrimSuffix(inc, ";") + ":"
+					}
+					t = strings.TrimSpace(inc + " " + rest)
 				}
 				parts = append(parts, t)
 			}

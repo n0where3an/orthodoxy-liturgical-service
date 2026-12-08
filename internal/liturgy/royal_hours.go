@@ -13,8 +13,15 @@ import (
 // royalHours: the feast whose Royal Hours are sung on the day — on its eve
 // (24 December, 5 January) when that is a weekday; when the feast falls on
 // Sunday or Monday «часы поем прежде в пяток» (the Menaion): the Friday
-// before.
+// before. And Great Friday's («сказание часов святаго и великаго пятка»,
+// the Triodion) — but with the Annunciation (not done yet).
 func royalHours(day calendar.DayContext) string {
+	if day.PaschaOffset == -2 {
+		if m := day.Menaion; m.Month == time.March && m.Day == 25 {
+			return ""
+		}
+		return "great_fri"
+	}
 	m, d, wd := day.Menaion.Month, day.Menaion.Day, day.Weekday
 	weekday := wd >= time.Monday && wd <= time.Friday
 	switch {

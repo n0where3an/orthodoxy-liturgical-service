@@ -1903,6 +1903,15 @@ units:
     file: sluzhebnik/sl/04litur_zlat.hip
     from: "достойно есть яко воистинну, блажити тя"
     to: "величаем."
+  # «Достойно есть» to «и Матерь Бога нашего» (the typika of Great Friday:
+  # then «Пресвятая Богородице, спаси нас», «Честнейшую»).
+  - key: ch.lit.it_is_truly_meet.first
+    book: sluzhebnik
+    kind: hymn
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/04litur_zlat.hip
+    from: "достойно есть яко воистинну, блажити тя"
+    to: "бга нашего."
   - key: sl.lit.anaphora_prayer.6
     book: sluzhebnik
     kind: prayer
@@ -3322,6 +3331,27 @@ units:
     file: sluzhebnik/sl/07otp_vladychn.hip
     from: "иже во иордане креститися"
     to: "спасения,"
+  - key: sl.dismissal.prefix.great_thursday
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/07otp_vladychn.hip
+    from: "иже за превосходящую благость"
+    to: "снизшедый нам,"
+  - key: sl.dismissal.prefix.passion
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/07otp_vladychn.hip
+    from: "иже оплевания, и биения, и заушения"
+    to: "за спасение мира,"
+  - key: sl.dismissal.prefix.great_friday
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/07otp_vladychn.hip
+    from: "иже нас ради человеков и нашего ради спасения страшныя"
+    to: "плотию изволивый,"
   - key: lit.trisagion.baptized
     book: sluzhebnik
     kind: hymn

@@ -147,6 +147,21 @@
     troparion: {from: annunciation_hours, part: troparion}
     kontakion: {from: annunciation_hours, part: kontakion}
 
+- id: hours.great_thursday
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 210
+  # Great Thursday (internal/liturgy/great_thursday.go): the troparion «Егда
+  # славнии ученицы», the kontakion «Хлеб прием»; at the 1st hour the
+  # prophecy (the troparion «Заушенный», the prokeimena, Jeremiah); the
+  # 3rd, 6th and 9th hours «просто». No prostrations.
+  when: triodion_day == "great_thu" && !feast_day
+  slots:
+    troparion: {from: gt_hour_troparion}
+    kontakion: {from: gt_hour_kontakion}
+    royal_hymns: {from: gt_prophecy}
+    royal_prokeimenon: {from: none}
+    royal_readings: {from: none}
+
 - id: hours.holy_week
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 200

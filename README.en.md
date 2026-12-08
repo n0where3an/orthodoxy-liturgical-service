@@ -637,7 +637,7 @@ instead of the kontakion; «Господи, помилуй» 40, «Иже на �
 preparatory weeks have the ordinary hours of the Menaion. The readings of
 the Ladder are not given.
 
-Not ready: the hours of Holy Week.
+Not ready: the hours of Holy Week (but Holy Thursday ²⁴ and Holy Friday ²⁵).
 
 ²⁰ The typika without a liturgy by the Horologion. On a weekday without a
 feast or a saint with a sign (the weekdays of the preparatory weeks too):
@@ -659,7 +659,8 @@ first, then the day's and the saint's; «Слава» «Со святыми уп
 Saturday: the martyrs' «Яко начатки»).
 
 Not ready: the typika on Sunday, a
-feast, an afterfeast, with a saint with a sign, in Holy Week.
+feast, an afterfeast, with a saint with a sign, in Holy Week (but Holy
+Thursday ²⁴ and Holy Friday ²⁵).
 
 ²¹ Palm Sunday (the Triodion, «на литургии»): St John Chrysostom's liturgy
 with the festal antiphons (Ps 114 with «Молитвами Богородицы», Ps 115 with
@@ -753,6 +754,79 @@ zadostoinik «Бог Господь». The beatitudes «on N» count «Слав�
 
 Not ready: Lazarus Saturday, Holy Week and Bright Week.
 
+²⁴ Holy Thursday (the Triodion, the Typikon, ch. 49). Matins: the beginning
+as on Thursday of the 5th week, «Аллилуиа» in the 8th tone, the troparion
+«Егда славнии ученицы» thrice; no kathismata; the Gospel (Lk 22:1–39),
+Psalm 50 without «Спаси, Боже, люди Твоя»; St Cosmas's canon (odes 1, 3–9),
+the irmos twice, the katavasia the irmos; after ode 3 the sessional hymn of
+the 1st tone, «Слава» of the 3rd, «И ныне» of the 4th; after ode 6 the
+kontakion «Хлеб прием» and the ikos; the Magnificat; the exapostilarion
+«Чертог Твой» thrice; the praises read, the idiomela on 4, «Слава, и ныне»
+«Егоже проповеда»; the doxology read; the aposticha with their verses,
+«Слава» «Нрав твой льсти», «И ныне» «Тайноводствуя»; «Благо есть», the
+Trisagion, the troparion, the augmented litany; the 1st hour joined. No
+prostrations (no prayer of St Ephrem). The 1st hour: the troparion, «И
+ныне» «Что Тя наречем»; the prophecy's troparion «Заушенный», a
+prokeimenon, the reading (Jer 11:18–12:15), a prokeimenon; the kontakion
+«Хлеб прием». The 3rd, 6th and 9th hours «просто», with the day's troparion
+and kontakion. The typika: the beatitudes read, «Помяни нас», «Лик
+небесный», the Creed, «Ослаби», the Lord's Prayer, the kontakion, «Господи,
+помилуй» 40, «Всесвятая Троице», the dismissal. Vespers is joined to St
+Basil's liturgy (-service liturgy): «Господи, воззвах» on 10 — five
+idiomela, each twice, «Слава, и ныне» «Рождение ехидново»; the entrance
+with the Gospel, the prokeimenon «Изми мя», three readings (Ex 19:10–19,
+Job 38:1–23, 42:1–5, Is 50:4–11) with a prokeimenon after the first; the
+small litany, the Trisagion; the prokeimenon «Князи людстии», the Apostle (1
+Cor 11:23–32), the alleluia with three verses, the composite Gospel (Mt
+26:1–20, Jn 13:3–17, Mt 26:21–39, Lk 22:43–45, Mt 26:40–27:2); «Вечери Твоея
+тайныя» instead of the Cherubic hymn — twice before the great entrance, the
+third time after it with «аллилуиа» thrice; the zadostoinik the irmos
+«Странствия Владычня»; «Вечери Твоея тайныя» with «аллилуиа» instead of the
+communion verse and of «Да исполнятся»; the dismissal «Иже за
+превосходящую благость» (the Hieratikon). The washing of the feet is not
+included; the readings (homilies, synaxarion) are left out.
+
+²⁵ Holy Friday (the Triodion, the Typikon, ch. 49). Matins of the Holy
+Passion (the Twelve Gospels; sung on Thursday evening): the beginning as on
+Thursday of the 5th week, «Аллилуиа» in the 8th tone, the troparion «Егда славнии ученицы», «Слава» and «И ныне» the same; the small litany and the 1st Gospel (Jn
+13:31–18:1). Fifteen antiphons, each troparion twice, «Слава» the
+theotokion, «И ныне» the same; after every third the small litany with its own exclamation (the
+Богослужебные указания), the sessional hymn («Слава» and «И ныне» the
+same) and a Gospel (the 2nd to the 6th); the beatitudes with troparia
+(tone 4), the small litany, the prokeimenon «Разделиша ризы Моя», the 7th Gospel,
+Psalm 50, the 8th; St Cosmas's three-ode canon (odes 5, 8, 9; the irmos twice, the troparia with the refrain «Слава
+Тебе, Боже наш, слава Тебе», the katavasia the irmos; no Magnificat),
+after ode 5 the litany, the kontakion «Нас ради Распятаго» and the ikos,
+after ode 9 the litany; the exapostilarion «Разбойника благоразумнаго»,
+«Слава» and «И ныне» the same, the 9th Gospel; the praises, the idiomela on 4 (the
+first twice), «Слава», «И ныне», the 10th Gospel; «Слава Тебе, показавшему нам свет» and the doxology read (no «Тебе слава
+подобает»), the litany of supplication, the 11th Gospel; the aposticha, the 12th Gospel;
+«Благо есть», the Trisagion, the troparion «Искупил ны еси», the augmented
+litany, the dismissal «Иже оплевания, и биения» (the Hieratikon). Each Gospel with «И о сподобитися нам» and, by custom, «Слава
+страстем Твоим, Господи» before it and «Слава долготерпению Твоему,
+Господи» after it. The Royal Hours (the Triodion's «сказание часов»): the
+hour's psalms, the troparion, «И ныне» the hour's theotokion; three troparia
+with verses, repeated; a prokeimenon, the prophecy, the Apostle, the Gospel
+(Mt 27:1–56, Mk 15:1–41, Lk 23:32–49, Jn 18:28–19:37; the 9th hour's
+prophecy Jer 11:18–12:15, as on Holy Thursday); the kontakion «Нас ради
+Распятаго». The typika: the beatitudes read, «Помяни нас», «Лик небесный»,
+the Creed, «Ослаби», the Lord's Prayer, the kontakion, «Господи, помилуй» 40,
+«Всесвятая Троице», «Буди имя Господне» thrice, Psalm 33, «Премудрость», «Достойно есть» to
+«и Матерь Бога нашего», «Пресвятая Богородице, спаси нас», «Честнейшую»,
+the dismissal «Иже нас ради человеков… вольное погребение». No liturgy. Vespers: Psalm 103, the great litany, no
+kathisma; «Господи, воззвах» on 6 (the first idiomelon twice), «Слава», «И
+ныне»; the entrance with the Gospel, the prokeimenon, the readings (Ex
+33:11–23, a prokeimenon, Job 42:12–17, Is 52:13–54:1); a prokeimenon, the
+Apostle (1 Cor 1:18–2:2), the alleluia, the composite Gospel (Mt 27:1–38,
+Lk 23:39–43, Mt 27:39–54, Jn 19:31–37, Mt 27:55–61); the augmented litany,
+«Сподоби, Господи», the litany of supplication; the aposticha; «Ныне
+отпущаеши», the Trisagion, «Благообразный Иосиф», «Слава, и ныне»
+«Мироносицам женам»; the dismissal «Иже нас ради человеков… вольное
+погребение плотию изволивый». The bringing out of the shroud during the troparia is given as a rubric
+(a custom, not in the Typikon); the synaxarion, the homilies and small
+compline with the canon «О распятии Господни и на плач Пресвятыя
+Богородицы» are left out.
+
 ⁶ By the Horologion: Pss 50, 69 and 101 (so in the Moscow 1980 Horologion),
 «Слава в вышних», «Сподоби, Господи», the Creed, the Octoechos canon of
 supplication to the Theotokos (Typikon ch. 9) with «Пресвятая Богородице,
@@ -778,8 +852,8 @@ Sunday) is given by its first words only, as in the Horologion.
 | Lazarus Saturday | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ ²¹ | — | ✅ ²¹ |
 | Palm Sunday | ✅ ²¹ | ❌ | ❌ | ✅ ²¹ | ✅ ²¹ | — | ✅ ²¹ |
 | Holy Week: Monday to Wednesday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Holy Thursday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Holy Friday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Holy Thursday | ✅ ²⁴ (with the liturgy) | ❌ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
+| Holy Friday | ✅ ²⁵ | ❌ | ❌ | ✅ ²⁵ (Twelve Gospels) | ✅ Royal ²⁵ | ✅ ²⁵ | — (not served) |
 | Holy Saturday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Pascha and Bright Week (Paschal hours) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Pentecostarion (Thomas Sunday … All Saints), with Ascension and Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -793,7 +867,7 @@ The Triodion is not imported yet; this is the largest remaining part.
 | A Menaion canon at compline (forefeasts, a saint's service moved to compline) | ❌ |
 | Irmologion: the irmoi by tone (to complete the irmoi cited by their first words); the 9th-ode refrains in the afterfeast and on the apodosis | ✅ |
 | Psalter in the Triodion: Meatfare and Cheesefare weeks, Great Lent, its 5th week, Holy Week («Устав о Псалтири») | ⚠️ the kathismata of matins on the weekdays of Great Lent (the 5th week too) ¹⁸; not at the hours and vespers |
-| Liturgy of St Basil | ⚠️ by the Hieratikon: its own secret prayers (of the catechumens, the faithful, the offertory, the anaphora, before the Lord's Prayer, of the bowing of heads, of thanksgiving, of the consumption), the words of institution «Даде святым Своим учеником…», the consecration «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (a feast's zadostoinik on the feast), St Basil's dismissal (typed in: the orthlib Hieratikon lacks it). Served on 1 January, on the Nativity and the Theophany on Sunday and Monday, and on their weekday eves (with vespers). Not ready: the Sundays of Great Lent, Great Thursday and Saturday (the Triodion) |
+| Liturgy of St Basil | ⚠️ by the Hieratikon: its own secret prayers (of the catechumens, the faithful, the offertory, the anaphora, before the Lord's Prayer, of the bowing of heads, of thanksgiving, of the consumption), the words of institution «Даде святым Своим учеником…», the consecration «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (a feast's zadostoinik on the feast), St Basil's dismissal (typed in: the orthlib Hieratikon lacks it). Served on 1 January, on the Nativity and the Theophany on Sunday and Monday, and on their weekday eves (with vespers). Holy Thursday: ²⁴. Not ready: Holy Saturday |
 | Presanctified Liturgy | ❌ |
 | Patronal feast (`temple_feast`): vigil «аще храм» | ❌ (the flag is available to the rules) |
 | Litiya with the temple's stichera at the Sunday vigil (`-typikon`) | ❌ |

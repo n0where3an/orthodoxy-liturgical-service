@@ -62,6 +62,34 @@
   when: feast == "annunciation" && period != "ordinary"
   unsupported: "Благовещение в Лазареву субботу, на Страстной и Светлой седмицах ещё не реализовано"
 
+- id: liturgy.great_thursday
+  service: liturgy
+  priority: 405
+  # Great Thursday: vespers joined to the liturgy of St Basil the Great
+  # (internal/liturgy/great_thursday.go): «Господи, воззвах» on 10, the
+  # entrance with the Gospel, three readings; the Triodion's prokeimenon,
+  # Apostle, alleluia and composite Gospel; «Вечери Твоея тайныя» instead
+  # of the Cherubic hymn, the communion verse and «Да исполнятся»; the irmos
+  # «Странствия Владычня» instead of «Достойно есть». The washing of the
+  # feet (in cathedrals) is not included. (The Annunciation on this day:
+  # liturgy.annunciation_in_lent.)
+  when: triodion_day == "great_thu" && !feast_day
+  slots:
+    eve_vespers: {from: unit, refs: [sl.vespers.title]}
+    eve_lord_i_call: {from: gt_lic}
+    eve_prokeimenon: {from: gt_vespers_prokeimenon}
+    eve_readings: {from: gt_vespers_readings}
+    trisagion: {from: lit_trisagion}
+    prokeimena: {from: gt_lit_prokeimenon}
+    apostles: {from: gt_lit_apostle}
+    alleluia: {from: gt_lit_alleluia}
+    gospels: {from: gt_lit_gospel}
+    cherubic: {from: gt_cherubic}
+    cherubic_after: {from: gt_cherubic, part: after_entrance}
+    truly_meet: {from: gt_truly_meet}
+    kinonik: {from: gt_kinonik}
+    let_our_mouths: {from: gt_let_our_mouths}
+
 - id: liturgy.lenten_weekday
   service: liturgy
   priority: 400
@@ -89,6 +117,14 @@
     truly_meet: {from: unit, refs: [ch.lit.all_of_creation]}
     kinonik: {from: eve, part: kinonik}
     eve_after: {from: eve, part: after}
+
+- id: liturgy.great_friday
+  service: liturgy
+  priority: 406
+  # «Прияхом… в сей святый день великаго пятка не совершати литургии»: the
+  # Royal Hours and the typika (-service typika), the vespers.
+  when: triodion_day == "great_fri"
+  unsupported: "В Великий пяток литургия не совершается: Царские часы, по 9-м часе изобразительны (-service typika), вечерня (-service vespers)"
 
 - id: liturgy.royal_hours_friday
   service: liturgy
@@ -488,6 +524,7 @@
     kinonik: {from: lit_kinonik}
 
 # --- The beginning of the dismissal of the feasts of the Lord ---
+- {id: liturgy.dismissal_prefix.great_thursday, slot: dismissal_prefix, service: liturgy, priority: 50, when: "triodion_day == 'great_thu' && !feast_day", fill: {from: unit, refs: [sl.dismissal.prefix.great_thursday]}}
 - {id: liturgy.dismissal_prefix.meeting, slot: dismissal_prefix, service: liturgy, priority: 50, when: feast == "meeting", fill: {from: unit, refs: [sl.dismissal.prefix.meeting]}}
 - {id: liturgy.dismissal_prefix.nativity, slot: dismissal_prefix, service: liturgy, priority: 50, when: feast == "nativity", fill: {from: unit, refs: [sl.dismissal.prefix.nativity]}}
 - {id: liturgy.dismissal_prefix.theophany, slot: dismissal_prefix, service: liturgy, priority: 50, when: feast == "theophany", fill: {from: unit, refs: [sl.dismissal.prefix.theophany]}}
@@ -498,9 +535,9 @@
 # «аще навечерие… будет в субботу, и неделю… а на самый праздник литургиа
 # поется василиева непременно. такожде бывает и в праздник просвещения»
 # (Минея, 25 декабря); 1 января, в память свт. Василия; the eves on a
-# weekday (with vespers). Not yet: the Sundays of Great Lent, Great Thursday
-# and Saturday (the Triodion).
-- {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && (!feast_day || feast == 'annunciation')", fill: {from: unit, refs: [sl.litb.title]}}
+# weekday (with vespers); the Sundays of Great Lent, Great Thursday (with
+# vespers). Not yet: Great Saturday.
+- {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && (!feast_day || feast == 'annunciation') || triodion_day == 'great_thu' && !feast_day", fill: {from: unit, refs: [sl.litb.title]}}
 - {id: liturgy.eve_water, slot: eve_water, service: liturgy, priority: 50, when: "eve == 'theophany' && weekday >= 1 && weekday <= 5", fill: {from: unit, refs: [sl.vespers.title]}}
 - {id: liturgy.eve_water.none, slot: eve_water, service: liturgy, priority: 10, when: "true", fill: {from: none}}
 - {id: liturgy.basil.none, slot: basil, service: liturgy, priority: 10, when: "true", fill: {from: none}}

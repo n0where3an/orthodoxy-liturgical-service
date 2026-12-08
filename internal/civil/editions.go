@@ -218,6 +218,19 @@ func (ed *Editions) Edition(converted string) (string, bool) {
 	if out == "" || !unicode.IsLetter([]rune(out)[0]) && []rune(out)[0] != '*' {
 		return "", false
 	}
+	// A text the editions print within a longer one («…и́ныя молитвы: досто́йно
+	// есть»): the corpus's capital.
+	if r := []rune(out); unicode.IsLower(r[0]) {
+		for _, c := range converted {
+			if unicode.IsLetter(c) {
+				if unicode.IsUpper(c) {
+					r[0] = unicode.ToUpper(r[0])
+					out = string(r)
+				}
+				break
+			}
+		}
+	}
 	return out, true
 }
 

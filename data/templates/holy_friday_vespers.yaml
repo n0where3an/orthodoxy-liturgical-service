@@ -1,0 +1,157 @@
+# Вечерня Великого пятка, «о десятом часе дне» (Типикон, гл. 49; Триодь
+# постная). Слоты — internal/liturgy/great_friday.go.
+#
+# Псалом 103, великая ектения; кафизмы нет; «Господи, воззвах» на 6, стихиры
+# самогласны, «Слава» и «И ныне» свои; вход с Евангелием, «Свете тихий»,
+# прокимен; паремии: Исход 33:11–23, прокимен, Иов 42:12–17, Исаия
+# 52:13–54:1; прокимен, Апостол (1 Кор 1:18–2:2), аллилуиа, Евангелие
+# сборное (Мф 27:1–38, Лк 23:39–43, Мф 27:39–54, Ин 19:31–37, Мф 27:55–61);
+# сугубая ектения, «Сподоби, Господи», просительная ектения; стиховна;
+# «Ныне отпущаеши», Трисвятое; тропари «Благообразный Иосиф», «Слава, и
+# ныне» «Мироносицам женам» (во время их пения, по обычаю, выносится
+# Плащаница); «Премудрость», отпуст «Иже нас ради человеков…
+# вольное погребение плотию изволивый».
+
+service: vespers
+nodes:
+  - {id: title, ref: sl.vespers.great_title, heading: true}
+  - {id: blessed, ref: sl.exclamation.blessed_is_our_god, performer: priest, voice: aloud, when: priest}
+  - {id: blessed_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: amen_0, ref: common.amen, performer: reader}
+  - {id: glory_to_thee_our_god, ref: common.glory_to_thee_our_god, performer: reader}
+  - {id: heavenly_king, ref: common.heavenly_king, performer: reader}
+  - {id: trisagion_0, include: trisagion_to_our_father}
+  - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
+  - {id: glory_now_0, ref: common.glory_now, performer: reader}
+  - {id: come, include: come_let_us_worship}
+  - {id: lamp_1, ref: sl.vespers.lamp_prayer.1, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_2, ref: sl.vespers.lamp_prayer.2, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_3, ref: sl.vespers.lamp_prayer.3, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_4, ref: sl.vespers.lamp_prayer.4, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_5, ref: sl.vespers.lamp_prayer.5, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_6, ref: sl.vespers.lamp_prayer.6, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_7, ref: sl.vespers.lamp_prayer.7, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: psalm_103, ref: ch.vespers.psalm.103, performer: choir, title: psalm_103}
+  - {id: psalm_103_glory_now, ref: common.glory_now, performer: choir}
+  - {id: psalm_103_alleluia, ref: common.alleluia_glory_to_thee, performer: choir, repeat: 3}
+  - {id: great_litany, include: great_litany}
+
+  # --- Господи, воззвах, на 6 ---
+  - {id: lic_rubric, rubric: lord_i_call_great, audience: kliros}
+  - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
+  - {id: lic_verse_2, ref: ch.vespers.lic.verse.2, performer: choir}
+  - {id: lic_verse_3, ref: ch.vespers.lic.verse.3, performer: choir}
+  - id: lic_verses_sung
+    when: psalmody == "sung"
+    children:
+      - {id: lic_verses_4_c, ref: ch.vespers.lic.verse.4, performer: choir}
+      - {id: lic_verses_5_c, ref: ch.vespers.lic.verse.5, performer: choir}
+      - {id: lic_verses_6_c, ref: ch.vespers.lic.verse.6, performer: choir}
+      - {id: lic_verses_7_c, ref: ch.vespers.lic.verse.7, performer: choir}
+      - {id: lic_verses_8_c, ref: ch.vespers.lic.verse.8, performer: choir}
+      - {id: lic_verses_9_c, ref: ch.vespers.lic.verse.9, performer: choir}
+      - {id: lic_verses_10_c, ref: ch.vespers.lic.verse.10, performer: choir}
+      - {id: lic_verses_11_c, ref: ch.vespers.lic.verse.11, performer: choir}
+      - {id: lic_verses_12_c, ref: ch.vespers.lic.verse.12, performer: choir}
+      - {id: lic_verses_13_c, ref: ch.vespers.lic.verse.13, performer: choir}
+      - {id: lic_verses_14_c, ref: ch.vespers.lic.verse.14, performer: choir}
+      - {id: lic_verses_15_c, ref: ch.vespers.lic.verse.15, performer: choir}
+      - {id: lic_verses_16_c, ref: ch.vespers.lic.verse.16, performer: choir}
+      - {id: lic_verses_17_c, ref: ch.vespers.lic.verse.17, performer: choir}
+      - {id: lic_verses_18_c, ref: ch.vespers.lic.verse.18, performer: choir}
+      - {id: lic_verses_19_c, ref: ch.vespers.lic.verse.19, performer: choir}
+      - {id: lic_verses_20_c, ref: ch.vespers.lic.verse.20, performer: choir}
+      - {id: lic_verses_21_c, ref: ch.vespers.lic.verse.21, performer: choir}
+      - {id: lic_verses_22_c, ref: ch.vespers.lic.verse.22, performer: choir}
+      - {id: lic_verses_23_c, ref: ch.vespers.lic.verse.23, performer: choir}
+      - {id: lic_verses_24_c, ref: ch.vespers.lic.verse.24, performer: choir}
+  - id: lic_verses_read
+    when: psalmody == "read"
+    children:
+      - {id: lic_verses_4_r, ref: ch.vespers.lic.verse.4, performer: reader}
+      - {id: lic_verses_5_r, ref: ch.vespers.lic.verse.5, performer: reader}
+      - {id: lic_verses_6_r, ref: ch.vespers.lic.verse.6, performer: reader}
+      - {id: lic_verses_7_r, ref: ch.vespers.lic.verse.7, performer: reader}
+      - {id: lic_verses_8_r, ref: ch.vespers.lic.verse.8, performer: reader}
+      - {id: lic_verses_9_r, ref: ch.vespers.lic.verse.9, performer: reader}
+      - {id: lic_verses_10_r, ref: ch.vespers.lic.verse.10, performer: reader}
+      - {id: lic_verses_11_r, ref: ch.vespers.lic.verse.11, performer: reader}
+      - {id: lic_verses_12_r, ref: ch.vespers.lic.verse.12, performer: reader}
+      - {id: lic_verses_13_r, ref: ch.vespers.lic.verse.13, performer: reader}
+      - {id: lic_verses_14_r, ref: ch.vespers.lic.verse.14, performer: reader}
+      - {id: lic_verses_15_r, ref: ch.vespers.lic.verse.15, performer: reader}
+      - {id: lic_verses_16_r, ref: ch.vespers.lic.verse.16, performer: reader}
+      - {id: lic_verses_17_r, ref: ch.vespers.lic.verse.17, performer: reader}
+      - {id: lic_verses_18_r, ref: ch.vespers.lic.verse.18, performer: reader}
+      - {id: lic_verses_19_r, ref: ch.vespers.lic.verse.19, performer: reader}
+      - {id: lic_verses_20_r, ref: ch.vespers.lic.verse.20, performer: reader}
+      - {id: lic_verses_21_r, ref: ch.vespers.lic.verse.21, performer: reader}
+      - {id: lic_verses_22_r, ref: ch.vespers.lic.verse.22, performer: reader}
+      - {id: lic_verses_23_r, ref: ch.vespers.lic.verse.23, performer: reader}
+      - {id: lic_verses_24_r, ref: ch.vespers.lic.verse.24, performer: reader}
+  - {id: lic_stichera, slot: lord_i_call, performer: choir}
+  - {id: entrance_prayer, ref: sl.vespers.entrance_prayer, performer: priest, voice: secret, title: vespers_entrance_prayer, during: lic_stichera}
+  - {id: wisdom_aright, ref: lit.wisdom_aright, performer: litanist, voice: aloud}
+  - {id: gladsome_light, ref: ch.vespers.gladsome_light, performer: choir}
+
+  # --- Прокимен; паремии ---
+  - {id: attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: prokeimenon, slot: prokeimenon, performer: choir}
+  - {id: paremias, slot: paremias, performer: reader}
+
+  # --- Апостол, аллилуиа, Евангелие ---
+  - {id: apostle_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: apostle_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: apostle_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: reader}
+  - {id: apostle_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: apostle_prokeimenon, slot: apostle_prokeimenon, performer: reader}
+  - {id: apostle, slot: apostle, performer: reader}
+  - {id: apostle_peace_2, ref: sl.lit.peace_be_to_thee, performer: priest, voice: aloud}
+  - {id: apostle_and_with_thy_spirit_2, ref: lit.response.and_with_thy_spirit, performer: reader}
+  - {id: alleluia, slot: alleluia, performer: choir}
+  - {id: gospel_wisdom, ref: sl.lit.wisdom_aright_gospel, performer: litanist, voice: aloud}
+  - {id: gospel_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: gospel_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: gospel, slot: gospel, performer: priest, title: gospel}
+
+  - {id: let_us_say, ref: lit.augmented.let_us_say, performer: litanist, voice: aloud}
+  - {id: let_us_say_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: almighty, ref: lit.augmented.almighty, performer: litanist, voice: aloud}
+  - {id: almighty_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: augmented, include: augmented_litany}
+  - {id: vouchsafe, ref: ch.vespers.vouchsafe, performer: reader}
+  - {id: evening, include: evening_litany}
+
+  # --- Стиховна; тропари ---
+  - {id: aposticha, slot: aposticha, performer: choir}
+  - {id: nunc_dimittis, ref: ch.vespers.nunc_dimittis, performer: reader}
+  - {id: trisagion, include: trisagion_to_our_father}
+  - {id: epitaphios_rubric, rubric: epitaphios, audience: laity}
+  - {id: troparia, slot: troparia, performer: choir}
+
+  # --- Отпуст ---
+  - id: ending_priest
+    when: priest
+    children:
+      - {id: wisdom_2, ref: lit.wisdom, performer: litanist, voice: aloud}
+      - {id: bless_2, ref: common.bless, performer: choir}
+      - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud}
+      - {id: he_who_is_amen, ref: common.amen, performer: choir}
+      - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
+      - {id: theotokos_save_us, ref: sl.vespers.most_holy_theotokos_save_us, performer: priest, voice: aloud}
+      - {id: more_honorable, ref: common.more_honorable, performer: choir}
+      - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud}
+      - {id: dismissal_glory_now, ref: common.glory_now, performer: choir}
+      - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: dismissal_bless, ref: common.bless, performer: choir}
+      - {id: dismissal_prefix, ref: sl.dismissal.prefix.great_friday, performer: priest, voice: aloud}
+      - {id: dismissal, ref: sl.dismissal.daily, performer: priest, voice: aloud}
+      - {id: dismissal_amen, ref: common.amen, performer: choir}
+  - id: ending_reader
+    when: "!priest"
+    children:
+      - {id: dismissal_reader, ref: common.prayers_of_holy_fathers, performer: reader}
+      - {id: dismissal_reader_amen, ref: common.amen, performer: reader}

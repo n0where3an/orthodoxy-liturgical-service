@@ -70,7 +70,7 @@ func dayEnv() (*cel.Env, error) {
 		cel.Variable("feast_period", cel.BoolType),     // in a forefeast, afterfeast or apodosis of a twelve feast
 		cel.Variable("triodion_day", cel.StringType),   // publican, prodigal, sat_meatfare, meatfare, sat_cheesefare, cheesefare; ""
 		cel.Variable("special_sunday", cel.StringType), // a Sunday or Saturday with readings of its own (specialSunday, specialSaturday), ""
-		cel.Variable("royal_hours", cel.StringType),    // the Royal Hours of nativity / theophany are sung (royalHours), ""
+		cel.Variable("royal_hours", cel.StringType),    // the Royal Hours of nativity / theophany / great_fri are sung (royalHours), ""
 		cel.Variable("eve", cel.StringType),            // the eve of nativity / theophany (24 December, 5 January), ""
 		cel.Variable("bright_week", cel.BoolType),
 		cel.Variable("tone", cel.IntType),
@@ -533,6 +533,24 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, ps...)
+		case "gt_alleluia", "gt_troparia", "gt_gospel", "gt_canon", "gt_sedalen", "gt_kontakion", "gt_exapostilaria",
+			"gt_praises", "gt_aposticha", "gt_end_troparia", "gt_hour_troparion", "gt_hour_kontakion", "gt_prophecy",
+			"gt_lic", "gt_vespers_prokeimenon", "gt_vespers_readings", "gt_lit_prokeimenon", "gt_lit_apostle",
+			"gt_lit_alleluia", "gt_lit_gospel", "gt_cherubic", "gt_truly_meet", "gt_kinonik", "gt_let_our_mouths":
+			gs, err := greatThursdaySlot(sel, f, service)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, gs...)
+		case "gf_alleluia", "gf_gospel", "gf_antiphons", "gf_sedalen", "gf_beatitudes", "gf_prokeimenon", "gf_canon",
+			"gf_kontakion", "gf_exapostilaria", "gf_praises", "gf_aposticha", "gf_end_troparion", "gf_lic",
+			"gf_vespers_prokeimenon", "gf_vespers_readings", "gf_apostle_prokeimenon", "gf_apostle", "gf_alleluia_vespers",
+			"gf_vespers_gospel", "gf_vespers_aposticha", "gf_vespers_troparia":
+			gs, err := greatFridaySlot(sel, f, service)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, gs...)
 		case "lz_troparia", "lz_end_troparia", "lz_sedalen_k1", "lz_sedalen_k2", "lz_canon", "lz_sedalen", "lz_kontakion",
 			"lz_exapostilaria", "lz_praises":
 			as, err := lazarusMatinsSlot(sel, f)

@@ -186,13 +186,30 @@ nodes:
   - {id: f2_amen, ref: common.amen, performer: choir}
 
   # --- Херувимская песнь, великий вход ---
-  - {id: cherubic_prayer, ref: sl.lit.cherubic_prayer, performer: priest, voice: secret, title: cherubic_prayer, during: cherubic_1}
-  - {id: cherubic_1, ref: ch.lit.cherubic.1, performer: choir, title: cherubic_hymn}
+  # Великий четверток: «вместо херувимския песни… Вечери Твоея тайныя»
+  # (слоты cherubic, cherubic_after).
+  - id: cherubic_group
+    unless_slot: cherubic
+    children:
+      - {id: cherubic_prayer, ref: sl.lit.cherubic_prayer, performer: priest, voice: secret, title: cherubic_prayer, during: cherubic_1}
+      - {id: cherubic_1, ref: ch.lit.cherubic.1, performer: choir, title: cherubic_hymn}
+  - id: cherubic_own_group
+    if_slot: cherubic
+    children:
+      - {id: cherubic_own_prayer, ref: sl.lit.cherubic_prayer, performer: priest, voice: secret, title: cherubic_prayer, during: cherubic_own}
+      - {id: cherubic_own, slot: cherubic, performer: choir, title: cherubic_hymn}
   - {id: entrance_hierarchy, ref: lit.entrance.hierarchy, performer: litanist, voice: aloud}
   - {id: entrance_country, ref: lit.entrance.country, performer: priest, voice: aloud}
   - {id: entrance_all, ref: sl.lit.entrance.all_of_you, performer: priest, voice: aloud}
   - {id: entrance_amen, ref: common.amen, performer: choir}
-  - {id: cherubic_2, ref: ch.lit.cherubic.2, performer: choir}
+  - id: cherubic_2_group
+    unless_slot: cherubic
+    children:
+      - {id: cherubic_2, ref: ch.lit.cherubic.2, performer: choir}
+  - id: cherubic_after_group
+    if_slot: cherubic_after
+    children:
+      - {id: cherubic_after, slot: cherubic_after, performer: choir}
 
   # --- Просительная ектения ---
   - {id: off_complete, ref: lit.offertory.complete, performer: litanist, voice: aloud}
@@ -347,7 +364,14 @@ nodes:
   - {id: we_have_seen, ref: ch.lit.we_have_seen, performer: choir, title: we_have_seen}
   - {id: always_now, ref: sl.lit.always_now, performer: priest, voice: aloud}
   - {id: always_amen, ref: common.amen, performer: choir}
-  - {id: let_our_mouths, ref: ch.lit.let_our_mouths, performer: choir}
+  - id: let_our_mouths_group
+    unless_slot: let_our_mouths
+    children:
+      - {id: let_our_mouths, ref: ch.lit.let_our_mouths, performer: choir}
+  - id: let_our_mouths_own_group
+    if_slot: let_our_mouths
+    children:
+      - {id: let_our_mouths_own, slot: let_our_mouths, performer: choir}
 
   # --- Благодарственная ектения ---
   - {id: th_aright, ref: lit.thanksgiving.aright, performer: litanist, voice: aloud}

@@ -638,7 +638,7 @@ Gebet des hl. Ephräm mit Verneigungen (zur 9. Stunde drei große), das Gebet
 der Stunde. Die Werktage der Vorbereitungswochen haben die gewöhnlichen
 Stunden nach dem Menaion. Die Lesungen aus der Leiter werden nicht gegeben.
 
-Nicht fertig: die Stunden der Karwoche.
+Nicht fertig: die Stunden der Karwoche (außer dem Großen Donnerstag ²⁴ und dem Großen Freitag ²⁵).
 
 ²⁰ Typika ohne Liturgie nach dem Horologion. An Werktagen ohne Fest und
 ohne Heiligen mit Zeichen (auch in den Vorbereitungswochen): Psalmen 102 und
@@ -661,7 +661,83 @@ Samstag: das der Märtyrer «Яко начатки»).
 
 Nicht fertig: Typika am Sonntag,
 an Festen, in der Nachfeier, mit einem Heiligen mit Zeichen, in der
-Karwoche.
+Karwoche (außer dem Großen Donnerstag ²⁴ und dem Großen Freitag ²⁵).
+
+²⁴ Großer Donnerstag (Triodion, Typikon, Kap. 49). Orthros: Beginn wie am
+Donnerstag der 5. Woche, «Аллилуиа» im 8. Ton, das Troparion «Егда славнии
+ученицы» dreimal; keine Kathismen; das Evangelium (Lk 22,1–39), Psalm 50
+ohne «Спаси, Боже, люди Твоя»; der Kanon des hl. Kosmas (Oden 1, 3–9), der
+Irmos zweimal, die Katavasia der Irmos; nach der 3. Ode das Sedalion im 1.
+Ton, «Слава» im 3., «И ныне» im 4.; nach der 6. das Kontakion «Хлеб прием»
+und der Ikos; das Magnificat; das Exapostilarion «Чертог Твой» dreimal; die
+Lobpsalmen gelesen, die Idiomela auf 4, «Слава, и ныне» «Егоже проповеда»;
+die Doxologie gelesen; die Aposticha mit ihren Versen, «Слава» «Нрав твой
+льсти», «И ныне» «Тайноводствуя»; «Благо есть», das Trishagion, das
+Troparion, die inständige Ektenie; die 1. Stunde schließt sich an. Keine
+Verneigungen (kein Gebet des hl. Ephräm). Die 1. Stunde: das Troparion, «И
+ныне» «Что Тя наречем»; das Troparion der Prophetie «Заушенный», ein
+Prokimenon, die Lesung (Jer 11,18–12,15), ein Prokimenon; das Kontakion
+«Хлеб прием». Die 3., 6. und 9. Stunde «просто», mit Troparion und
+Kontakion des Tages. Die Typika: die Seligpreisungen gelesen, «Помяни нас»,
+«Лик небесный», das Credo, «Ослаби», das Vaterunser, das Kontakion,
+«Господи, помилуй» 40, «Всесвятая Троице», die Entlassung. Die Vesper ist
+mit der Liturgie des hl. Basilius verbunden (-service liturgy): «Господи,
+воззвах» auf 10 — fünf Idiomela, jedes zweimal, «Слава, и ныне» «Рождение
+ехидново»; der Einzug mit dem Evangelium, das Prokimenon «Изми мя», drei
+Lesungen (Ex 19,10–19, Ijob 38,1–23; 42,1–5, Jes 50,4–11) mit einem
+Prokimenon nach der ersten; die kleine Ektenie, das Trishagion; das
+Prokimenon «Князи людстии», der Apostel (1 Kor 11,23–32), das Alleluja mit
+drei Versen, das zusammengesetzte Evangelium (Mt 26,1–20, Joh 13,3–17, Mt
+26,21–39, Lk 22,43–45, Mt 26,40–27,2); statt des Cherubimhymnus «Вечери
+Твоея тайныя» — zweimal vor dem Großen Einzug, das dritte Mal danach mit
+dreimal «аллилуиа»; als Zadostojnik der Irmos «Странствия Владычня»;
+«Вечери Твоея тайныя» mit «аллилуиа» statt des Kinonikons und statt «Да
+исполнятся»; die Entlassung «Иже за превосходящую благость» (Hieratikon).
+Die Fußwaschung ist nicht enthalten; die Lesungen (Homilien, Synaxarion)
+entfallen.
+
+²⁵ Großer Freitag (Triodion, Typikon, Kap. 49). Orthros der heiligen
+Leiden (Zwölf Evangelien; am Donnerstagabend gesungen): Beginn wie am
+Donnerstag der 5. Woche, «Аллилуиа» im 8. Ton, das Troparion «Егда славнии ученицы», «Слава» und «И ныне» dasselbe; kleine Litanei und 1. Evangelium (Joh 13,31–18,1).
+Fünfzehn Antiphonen, jedes Troparion zweimal, «Слава» das Theotokion, «И
+ныне» dasselbe; nach je drei die kleine Litanei mit eigenem Ausruf (Богослужебные
+указания), das Kathisma-Troparion («Слава» und «И ныне» dasselbe) und ein
+Evangelium (2.–6.); die Seligpreisungen mit Troparien (4. Ton), kleine
+Litanei, das
+Prokimenon «Разделиша ризы Моя», 7. Evangelium, Psalm 50, 8. Evangelium;
+der Dreioden-Kanon des hl. Kosmas (Oden 5, 8, 9; Hirmos zweimal, Troparien mit dem Kehrvers «Слава Тебе,
+Боже наш, слава Тебе», Katavasia der Hirmos; kein Magnificat), nach der 5.
+Ode Litanei, Kondakion «Нас ради Распятаго» und Ikos, nach der 9. Litanei;
+das Exapostilarion «Разбойника благоразумнаго», «Слава» und «И ныне»
+dasselbe, 9. Evangelium; die Lobpsalmen, Stichiren auf 4 (die erste
+zweimal), «Слава», «И ныне», 10. Evangelium; «Слава Тебе, показавшему нам свет» und Doxologie gelesen (ohne «Тебе
+слава подобает»),
+Bittlitanei, 11. Evangelium; die Apostichen, 12. Evangelium; «Благо есть»,
+Trisagion, Troparion «Искупил ны еси», inständige Litanei, Entlassung «Иже
+оплевания, и биения» (Hieratikon). Vor jedem Evangelium «И о сподобитися
+нам» und nach dem Brauch «Слава страстем Твоим, Господи», danach «Слава
+долготерпению Твоему, Господи». Königliche Stunden
+(«сказание часов» des Triodions): Psalmen der Stunde, Troparion, «И ныне»
+das Theotokion der Stunde; drei Troparien mit Versen, wiederholt;
+Prokimenon, Prophetie, Apostel, Evangelium (Mt 27,1–56, Mk 15,1–41, Lk
+23,32–49, Joh 18,28–19,37; die Prophetie der 9. Stunde Jer 11,18–12,15 wie
+am Großen Donnerstag); Kondakion «Нас ради Распятаго». Typika:
+Seligpreisungen gelesen, «Помяни нас», «Лик небесный», Credo, «Ослаби»,
+Vaterunser, Kondakion, «Господи, помилуй» 40, «Всесвятая Троице», «Буди имя Господне» dreimal, Psalm 33, «Премудрость», «Достойно есть» bis
+«и Матерь Бога нашего», «Пресвятая Богородице, спаси нас», «Честнейшую»,
+Entlassung «Иже нас ради человеков… вольное погребение». Keine Liturgie.
+Vesper: Psalm 103, große Litanei, kein Kathisma; «Господи, воззвах» auf 6
+(die erste Stichire zweimal), «Слава», «И ныне»; Einzug mit dem Evangelium,
+Prokimenon, Lesungen (Ex 33,11–23, Prokimenon, Ijob 42,12–17, Jes
+52,13–54,1); Prokimenon, Apostel (1 Kor 1,18–2,2), Alleluja, zusammengesetztes
+Evangelium (Mt 27,1–38, Lk 23,39–43, Mt 27,39–54, Joh 19,31–37, Mt 27,55–61);
+inständige Litanei, «Сподоби, Господи», Bittlitanei; Apostichen; «Ныне
+отпущаеши», Trisagion, «Благообразный Иосиф», «Слава, и ныне» «Мироносицам
+женам»; Entlassung «Иже нас ради человеков… вольное погребение плотию
+изволивый». Die Hinaustragung des Epitaphions während der Troparien steht als
+Rubrik (Brauch, nicht im Typikon); das Synaxarion, die Homilien und die
+Kleine Komplet mit dem Kanon «О распятии Господни и на плач Пресвятыя
+Богородицы» sind nicht enthalten.
 
 ⁶ Nach dem Horologion: Ps 50, 69 und 101 (so im Часослов (Horologion), M., 1980), «Слава в
 вышних», «Сподоби, Господи», «Верую», Bittkanon an die Gottesgebärerin aus dem Oktoechos
@@ -692,8 +768,8 @@ Anfangsworten — so wird es auch ausgegeben.
 | Lazarus-Samstag | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ | — | ✅ ¹⁷ |
 | Palmsonntag | ✅ ¹⁷ | ❌ | ❌ | ✅ ¹⁷ | ✅ ¹⁷ | — | ✅ ¹⁷ |
 | Karwoche: Montag bis Mittwoch | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Großer Donnerstag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Großer Freitag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Großer Donnerstag | ✅ ²⁴ (mit der Liturgie) | ❌ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
+| Großer Freitag | ✅ ²⁵ | ❌ | ❌ | ✅ ²⁵ (Zwölf Evangelien) | ✅ Königliche ²⁵ | ✅ ²⁵ | — (wird nicht gefeiert) |
 | Großer Samstag | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Pascha und Lichte Woche (Osterstunden) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Blumen-Triodion (Pentekostarion, vom Thomassonntag bis zum Sonntag Allerheiligen), mit Himmelfahrt und Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -707,7 +783,7 @@ Das Triodion ist noch nicht importiert — das ist der größte verbleibende Tei
 | Kanon des Menaions in der Komplet (Vorfeiern, in die Komplet verlegter Gottesdienst eines Heiligen) | ❌ |
 | Hirmologion: Hirmen nach Tönen (zur Ergänzung der nur mit Anfangsworten angegebenen Hirmen); Kehrverse der 9. Ode in der Nachfeier und zum Abschluss | ✅ |
 | Psalter in den Tagen des Triodions: Woche des Fleischverzichts und Käsewoche, Große Fastenzeit, deren 5. Woche, Karwoche («Устав о Псалтири») | ⚠️ Kathismen des Orthros an Werktagen der Großen Fastenzeit (einschl. der 5. Woche) ¹⁸; in den Stunden und der Vesper — noch nicht |
-| Liturgie des hl. Basilius des Großen | ⚠️ nach dem Hieratikon (Служебник): eigene leise Gebete (für die Katechumenen, für die Gläubigen, der Darbringung, Anaphora, vor dem «Отче наш», der Hauptneigung, der Danksagung, des Verzehrens der Gaben), Einsetzungsworte «Даде святым Своим учеником…», Heiligung der Gaben «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (am Fest — dessen Zadostojnik), Entlassung des hl. Basilius (eigens erfasst: im Hieratikon von orthlib fehlt sie). Gefeiert am 1. Januar, an Geburt Christi und Theophanie, wenn sie auf Sonntag oder Montag fallen, und an deren werktäglichen Vortagen (mit der Vesper). Nicht fertig: Sonntage der Großen Fastenzeit, Großer Donnerstag und Großer Samstag (Triodion) |
+| Liturgie des hl. Basilius des Großen | ⚠️ nach dem Hieratikon (Служебник): eigene leise Gebete (für die Katechumenen, für die Gläubigen, der Darbringung, Anaphora, vor dem «Отче наш», der Hauptneigung, der Danksagung, des Verzehrens der Gaben), Einsetzungsworte «Даде святым Своим учеником…», Heiligung der Gaben «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (am Fest — dessen Zadostojnik), Entlassung des hl. Basilius (eigens erfasst: im Hieratikon von orthlib fehlt sie). Gefeiert am 1. Januar, an Geburt Christi und Theophanie, wenn sie auf Sonntag oder Montag fallen, und an deren werktäglichen Vortagen (mit der Vesper). Großer Donnerstag: ²⁴. Nicht fertig: Großer Samstag |
 | Liturgie der Vorgeweihten Gaben | ❌ |
 | Patronatsfest (`temple_feast`): Vigil «аще храм» („wenn es das Fest der Kirche ist“) | ❌ (das Merkmal steht den Regeln zur Verfügung) |
 | Litija mit den Stichiren der Kirche bei der sonntäglichen Vigil (`-typikon`) | ❌ |

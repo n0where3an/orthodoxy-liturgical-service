@@ -124,6 +124,33 @@
   when: weekday == 0
   unsupported: "Воскресная вечерня с праздником, попразднством, святым со знаком или в дни Триоди ещё не реализована"
 
+- id: vespers.great_friday
+  service: vespers
+  priority: 261
+  # Great Friday at the 10th hour of the day (internal/liturgy/great_friday.go:
+  # gf_*): «Господи, воззвах» on 6, the entrance with the Gospel, three
+  # readings, the Apostle and the composite Gospel, the aposticha, the troparia
+  # «Благообразный Иосиф», «Мироносицам женам».
+  template: holy_friday_vespers
+  when: triodion_day == "great_fri" && !feast_day
+  slots:
+    lord_i_call: {from: gf_lic}
+    prokeimenon: {from: gf_vespers_prokeimenon}
+    paremias: {from: gf_vespers_readings}
+    apostle_prokeimenon: {from: gf_apostle_prokeimenon}
+    apostle: {from: gf_apostle}
+    alleluia: {from: gf_alleluia_vespers}
+    gospel: {from: gf_vespers_gospel}
+    aposticha: {from: gf_vespers_aposticha}
+    troparia: {from: gf_vespers_troparia}
+
+- id: vespers.great_thursday
+  service: vespers
+  priority: 260
+  # Joined to the liturgy of St Basil the Great (liturgy.great_thursday).
+  when: triodion_day == "great_thu" && !feast_day
+  unsupported: "Вечерня Великого четверга соединена с литургией свт. Василия Великого: см. литургию (-service liturgy)"
+
 - id: vespers.triodion
   service: vespers
   priority: 250

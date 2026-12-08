@@ -1,7 +1,8 @@
 # Rules for the typika (изобразительны). Implemented: after the Royal Hours
-# of the Nativity and the Theophany (the Menaion); the weekdays without a
-# feast (the preparatory weeks too); the Lenten weekdays. Not yet: Sundays,
-# feasts and afterfeasts, Holy Week.
+# of the Nativity, the Theophany (the Menaion) and Great Friday; Great
+# Thursday; the weekdays without a feast (the preparatory weeks too); the
+# Lenten weekdays. Not yet: Sundays, feasts and afterfeasts, the other days
+# of Holy Week.
 
 - id: typika.royal.eve
   service: typika
@@ -20,6 +21,28 @@
   when: royal_hours != ""
   slots:
     kontakion: {from: royal, part: kontakion}
+
+- id: typika.great_friday
+  service: typika
+  priority: 120
+  # Great Friday, after the Royal Hours (the Triodion, Типикон, гл. 49): the
+  # beatitudes read quickly, the kontakion «Нас ради распятаго», «Всесвятая
+  # Троице», «Буди имя Господне», Psalm 33, «Достойно есть», the dismissal
+  # «Иже оплевания». No liturgy that day.
+  template: holy_friday_typika
+  when: triodion_day == "great_fri" && !feast_day
+  slots:
+    kontakion: {from: royal, part: kontakion}
+
+- id: typika.great_thursday
+  service: typika
+  priority: 110
+  # Great Thursday, after the 9th hour (Типикон, гл. 49): the beatitudes read
+  # quickly, the kontakion «Хлеб прием», «Всесвятая Троице», the dismissal.
+  template: holy_thursday_typika
+  when: triodion_day == "great_thu" && !feast_day
+  slots:
+    kontakion: {from: gt_hour_kontakion}
 
 - id: typika.lenten
   service: typika

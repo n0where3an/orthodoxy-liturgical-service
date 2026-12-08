@@ -408,6 +408,71 @@
   when: weekday == 6 && !(period == "ordinary" && feast != "" && !feast_day)
   unsupported: "Субботняя утреня с «Аллилуиа», родительская, в предпразднство и попразднство, со святым со знаком без паремий в Минее ещё не реализована"
 
+# Great Thursday: the matins with «Аллилуиа», the Gospel, St Cosmas's canon,
+# the praises on 4, the aposticha; the 1st hour joined
+# (internal/liturgy/great_thursday.go: gt_*).
+- id: matins.triodion.great_thursday
+  service: matins
+  priority: 323
+  when: triodion_day == "great_thu" && !feast_day
+  template: holy_thursday_matins
+  slots:
+    alleluia: {from: gt_alleluia}
+    troparia: {from: gt_troparia}
+    gospel: {from: gt_gospel}
+    canon_1_3: {from: gt_canon, section: "1-3"}
+    sedalen: {from: gt_sedalen}
+    canon_4_6: {from: gt_canon, section: "4-6"}
+    kontakion: {from: gt_kontakion}
+    canon_7_8: {from: gt_canon, section: "7-8"}
+    canon_9: {from: gt_canon, section: "9"}
+    exapostilaria: {from: gt_exapostilaria}
+    praises: {from: gt_praises}
+    aposticha: {from: gt_aposticha}
+    end_troparia: {from: gt_end_troparia}
+
+# Great Friday: the matins of the Holy Passion (the Twelve Gospels), sung on
+# Thursday evening (internal/liturgy/great_friday.go: gf_*).
+- id: matins.triodion.great_friday
+  service: matins
+  priority: 324
+  when: triodion_day == "great_fri" && !feast_day
+  template: holy_friday_matins
+  slots:
+    alleluia: {from: gf_alleluia}
+    gospel_1: {from: gf_gospel, part: "1"}
+    gospel_2: {from: gf_gospel, part: "2"}
+    gospel_3: {from: gf_gospel, part: "3"}
+    gospel_4: {from: gf_gospel, part: "4"}
+    gospel_5: {from: gf_gospel, part: "5"}
+    gospel_6: {from: gf_gospel, part: "6"}
+    gospel_7: {from: gf_gospel, part: "7"}
+    gospel_8: {from: gf_gospel, part: "8"}
+    gospel_9: {from: gf_gospel, part: "9"}
+    gospel_10: {from: gf_gospel, part: "10"}
+    gospel_11: {from: gf_gospel, part: "11"}
+    gospel_12: {from: gf_gospel, part: "12"}
+    antiphons_1_3: {from: gf_antiphons, section: "1-3"}
+    antiphons_4_6: {from: gf_antiphons, section: "4-6"}
+    antiphons_7_9: {from: gf_antiphons, section: "7-9"}
+    antiphons_10_12: {from: gf_antiphons, section: "10-12"}
+    antiphons_13_15: {from: gf_antiphons, section: "13-15"}
+    sedalen_1: {from: gf_sedalen, part: "1"}
+    sedalen_2: {from: gf_sedalen, part: "2"}
+    sedalen_3: {from: gf_sedalen, part: "3"}
+    sedalen_4: {from: gf_sedalen, part: "4"}
+    sedalen_5: {from: gf_sedalen, part: "5"}
+    beatitudes: {from: gf_beatitudes}
+    prokeimenon: {from: gf_prokeimenon}
+    canon_5: {from: gf_canon, section: "5"}
+    kontakion: {from: gf_kontakion}
+    canon_8: {from: gf_canon, section: "8"}
+    canon_9: {from: gf_canon, section: "9"}
+    exapostilaria: {from: gf_exapostilaria}
+    praises: {from: gf_praises}
+    aposticha: {from: gf_aposticha}
+    end_troparion: {from: gf_end_troparion}
+
 - id: matins.triodion.lenten_weekday
   service: matins
   priority: 260

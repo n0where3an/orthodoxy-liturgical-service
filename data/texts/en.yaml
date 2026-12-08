@@ -56,6 +56,21 @@ units:
   - key: common.in_the_name_of_the_lord_bless
     text: "In the Name of the Lord, Father, bless."
     source: en.project
+  - key: common.glory_to_thy_passion
+    text: "Glory to thy Passion, O Lord."
+    source: en.project
+  - key: sl.matins.exclamation.blessed_and_glorified
+    text: "For blessed and glorified is thine all-honourable and majestic Name, of the Father, and of the Son, and of the Holy Spirit, now, and ever, and unto ages of ages."
+    source: en.project
+  - key: sl.matins.exclamation.all_holy_name
+    text: "For blessed is thine all-holy Name, and glorified is thy Kingdom, of the Father, and of the Son, and of the Holy Spirit, now, and ever, and unto ages of ages."
+    source: en.project
+  - key: ch.lit.it_is_truly_meet.first
+    text: "It is very meet to bless thee, O Theotokos, ever-blessed and most pure, and the Mother of our God."
+    source: en.project
+  - key: common.glory_to_thy_longsuffering
+    text: "Glory to thy long-suffering, O Lord."
+    source: en.project
   - key: common.bless
     text: "Bless."
     source: en.project

@@ -43,3 +43,13 @@ units:
     text: "Neunte Stunde"
   - key: ch.typika.title
     text: "Typika"
+  - key: common.glory_to_thy_longsuffering
+    text: "Ehre sei Deiner Langmut, Herr."
+  - key: common.glory_to_thy_passion
+    text: "Ehre sei Deinem Leiden, Herr."
+  - key: sl.matins.exclamation.blessed_and_glorified
+    text: "Denn gepriesen und verherrlicht ist Dein allehrwürdiger und hocherhabener Name, des Vaters und des Sohnes und des Heiligen Geistes, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
+  - key: sl.matins.exclamation.all_holy_name
+    text: "Denn gepriesen ist Dein allheiliger Name und verherrlicht Dein Reich, des Vaters und des Sohnes und des Heiligen Geistes, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
+  - key: ch.lit.it_is_truly_meet.first
+    text: "Würdig ist es in Wahrheit, dich selig zu preisen, die Gottesgebärerin, die immer Seliggepriesene und Allmakellose und Mutter unseres Gottes."
