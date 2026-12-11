@@ -118,6 +118,34 @@
     kinonik: {from: eve, part: kinonik}
     eve_after: {from: eve, part: after}
 
+- id: liturgy.great_saturday
+  service: liturgy
+  priority: 407
+  # Great Saturday: vespers joined to the liturgy of St Basil the Great
+  # (internal/liturgy/great_saturday.go): «Господи, воззвах» on 8, the
+  # entrance with the Gospel, no prokeimenon, fifteen readings with the songs
+  # of Moses and of the three youths; «Елицы во Христа» instead of the
+  # Trisagion; the prokeimenon «Вся земля», Rom 6:3–11; «Воскресни, Боже»
+  # instead of the alleluia; Mt 28:1–20; «Да молчит всякая плоть» instead of
+  # the Cherubic hymn; «Не рыдай Мене, Мати» instead of «Достойно есть»;
+  # the communion verse «Воста, яко спя, Господь». The blessing of the loaves
+  # and wine after the dismissal is not included.
+  when: triodion_day == "great_sat" && !feast_day
+  slots:
+    eve_vespers: {from: unit, refs: [sl.vespers.title]}
+    eve_lord_i_call: {from: gs_lic}
+    eve_prokeimenon: {from: none}
+    eve_readings: {from: gs_vespers_readings}
+    trisagion: {from: gs_trisagion}
+    prokeimena: {from: gs_lit_prokeimenon}
+    apostles: {from: gs_lit_apostle}
+    alleluia: {from: gs_lit_arise}
+    gospels: {from: gs_lit_gospel}
+    cherubic: {from: gs_cherubic}
+    cherubic_after: {from: gs_cherubic, part: after_entrance}
+    truly_meet: {from: gs_truly_meet}
+    kinonik: {from: gs_kinonik}
+
 - id: liturgy.great_friday
   service: liturgy
   priority: 406
@@ -537,7 +565,7 @@
 # (Минея, 25 декабря); 1 января, в память свт. Василия; the eves on a
 # weekday (with vespers); the Sundays of Great Lent, Great Thursday (with
 # vespers). Not yet: Great Saturday.
-- {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && (!feast_day || feast == 'annunciation') || triodion_day == 'great_thu' && !feast_day", fill: {from: unit, refs: [sl.litb.title]}}
+- {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && (!feast_day || feast == 'annunciation') || triodion_day in ['great_thu', 'great_sat'] && !feast_day", fill: {from: unit, refs: [sl.litb.title]}}
 - {id: liturgy.eve_water, slot: eve_water, service: liturgy, priority: 50, when: "eve == 'theophany' && weekday >= 1 && weekday <= 5", fill: {from: unit, refs: [sl.vespers.title]}}
 - {id: liturgy.eve_water.none, slot: eve_water, service: liturgy, priority: 10, when: "true", fill: {from: none}}
 - {id: liturgy.basil.none, slot: basil, service: liturgy, priority: 10, when: "true", fill: {from: none}}

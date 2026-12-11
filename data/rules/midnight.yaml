@@ -7,7 +7,21 @@
 # дневными» (the Typikon's calendar).
 #
 # Not served after an all-night vigil (a twelve feast, a saint with a vigil).
-# Recognised but not yet implemented: the Triodion (Lent, the Pentecostarion).
+# Recognised but not yet implemented: the Triodion (Lent, the Pentecostarion),
+# except Great Saturday.
+
+- id: midnight.great_saturday
+  service: midnight_office
+  priority: 310
+  # «Полунощницу поем в келлиях, и глаголем кафисму 9-ю» (Типикон, гл. 49):
+  # the Saturday office with the troparion «Благообразный Иосиф» and the
+  # kontakion «Бездну заключивый», without «Помяни, Господи».
+  when: triodion_day == "great_sat" && !feast_day
+  template: holy_saturday_midnight
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
+    troparion: {from: gs_hour_troparion}
+    kontakion: {from: gs_hour_kontakion}
 
 - id: midnight.triodion
   service: midnight_office

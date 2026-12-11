@@ -51,5 +51,7 @@ units:
     text: "Denn gepriesen und verherrlicht ist Dein allehrwürdiger und hocherhabener Name, des Vaters und des Sohnes und des Heiligen Geistes, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
   - key: sl.matins.exclamation.all_holy_name
     text: "Denn gepriesen ist Dein allheiliger Name und verherrlicht Dein Reich, des Vaters und des Sohnes und des Heiligen Geistes, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
+  - key: sl.matins.exclamation.cherubic_throne
+    text: "Denn heilig bist Du, unser Gott, der Du auf dem Thron der Herrlichkeit der Cherubim ruhst, und Dir senden wir die Ehre empor samt Deinem anfanglosen Vater und Deinem allheiligen, guten und lebenschaffenden Geist, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
   - key: ch.lit.it_is_truly_meet.first
     text: "Würdig ist es in Wahrheit, dich selig zu preisen, die Gottesgebärerin, die immer Seliggepriesene und Allmakellose und Mutter unseres Gottes."

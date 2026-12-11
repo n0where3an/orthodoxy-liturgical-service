@@ -38,5 +38,5 @@ nodes:
   - {id: kontakion, slot: kontakion, performer: reader}
   - {id: lhm_40, ref: common.lord_have_mercy, performer: reader, repeat: 40}
   - {id: all_holy_trinity, ref: ch.typika.all_holy_trinity, performer: reader}
-  - {id: before_dismissal, include: glory_lhm_bless}
+  - {id: before_dismissal, include: glory_lhm_bless, when: "!priest"}
   - {id: dismissal, include: dismissal}

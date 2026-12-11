@@ -637,7 +637,7 @@ instead of the kontakion; «Господи, помилуй» 40, «Иже на �
 preparatory weeks have the ordinary hours of the Menaion. The readings of
 the Ladder are not given.
 
-Not ready: the hours of Holy Week (but Holy Thursday ²⁴ and Holy Friday ²⁵).
+Not ready: the hours of Holy Week (but Holy Thursday ²⁴, Holy Friday ²⁵ and Holy Saturday ²⁶).
 
 ²⁰ The typika without a liturgy by the Horologion. On a weekday without a
 feast or a saint with a sign (the weekdays of the preparatory weeks too):
@@ -660,7 +660,7 @@ Saturday: the martyrs' «Яко начатки»).
 
 Not ready: the typika on Sunday, a
 feast, an afterfeast, with a saint with a sign, in Holy Week (but Holy
-Thursday ²⁴ and Holy Friday ²⁵).
+Thursday ²⁴, Holy Friday ²⁵ and Holy Saturday ²⁶).
 
 ²¹ Palm Sunday (the Triodion, «на литургии»): St John Chrysostom's liturgy
 with the festal antiphons (Ps 114 with «Молитвами Богородицы», Ps 115 with
@@ -823,9 +823,59 @@ Lk 23:39–43, Mt 27:39–54, Jn 19:31–37, Mt 27:55–61); the augmented litan
 отпущаеши», the Trisagion, «Благообразный Иосиф», «Слава, и ныне»
 «Мироносицам женам»; the dismissal «Иже нас ради человеков… вольное
 погребение плотию изволивый». The bringing out of the shroud during the troparia is given as a rubric
-(a custom, not in the Typikon); the synaxarion, the homilies and small
-compline with the canon «О распятии Господни и на плач Пресвятыя
-Богородицы» are left out.
+(a custom, not in the Typikon); the synaxarion and the homilies are left out. Small compline with the
+canon «О распятии Господни и на плач Пресвятыя Богородицы»: ²⁶.
+
+²⁶ Holy Saturday (the Triodion, the Typikon, ch. 49). Small compline of Holy
+Friday (on Friday evening): the canon «О распятии Господни и на плач
+Пресвятыя Богородицы» of Symeon the Logothete (tone 6; the irmos twice, the
+troparia with the refrain «Слава Тебе, Боже наш, слава Тебе», «Слава» and «И
+ныне» their own, the katavasia the irmos), after ode 6 the kontakion «Нас
+ради Распятаго» and the ikos; instead of «Достойно есть» the irmos of ode 9
+«Бога человеком невозможно видети»; after the Trisagion the kontakion.
+Matins of the burial (sung on Friday evening): the beginning and the
+hexapsalm as usual, «Бог Господь», the troparion «Благообразный Иосиф»,
+«Слава» «Егда снизшел еси», «И ныне» «Мироносицам женам»; Psalm 118 with the
+Lamentations in three stases (each begun and ended by its first stanza),
+after the 1st and the 2nd small litanies with their own exclamations; the
+Sunday evlogitaria «Ангельский собор», the small litany, the sessional hymn
+«Плащаницею чистою»; Psalm 50; the canon «Волною морскою» (the irmos twice,
+the troparia with «Слава Тебе, Боже наш, слава Тебе», the katavasia the
+irmos; after ode 3 the sessional hymn «Гроб Твой, Спасе», after ode 6 the
+kontakion «Бездну заключивый» and the ikos; no «Честнейшую»); «Свят Господь
+Бог наш» thrice with its verses (Ps 98:5, 9); the praises, the idiomela on
+4, «Слава» «Днешний день тайно», «И ныне» «Преблагословенна еси»; the great
+doxology sung, the procession with the shroud at the Trisagion (a rubric);
+the troparion «Благообразный» once, the prophecy's troparion «Содержай
+концы» (again at «Слава, и ныне»), a prokeimenon, Ezekiel 37:1–14, a
+prokeimenon, the Apostle (1 Cor 5:6–8, Gal 3:13–14), the alleluia «Да
+воскреснет Бог», the Gospel Mt 27:62–66; the augmented litany and the litany
+of supplication, the dismissal «Иже нас ради человеков… вольное погребение»;
+at the veneration of the shroud «Приидите, ублажим Иосифа». The 1st, 3rd,
+6th and 9th hours «просто», with the troparion and the kontakion of the day;
+the typika as on Holy Thursday, but «Господи, помилуй» 12, «Премудрость»,
+«Достойно есть» up to «и Матерь Бога нашего», «Пресвятая Богородице, спаси
+нас», «Честнейшую» and the small dismissal. The midnight office that of
+Saturday (kathisma 9), after the 1st Trisagion the troparion
+«Благообразный», after the 2nd the kontakion «Бездну заключивый», «Господи,
+помилуй» 12 and the dismissal, without «Помяни, Господи». Vespers with the
+liturgy of St Basil: «Господи, воззвах» on 8 (four resurrectional stichera
+of the Octoechos, tone 1, and three idiomela of the Triodion, the first
+twice), «Слава» «Днешний день», «И ныне» the dogmatic theotokion «Всемирную
+славу»; the entrance with the Gospel, no prokeimenon; fifteen readings,
+after the 6th the song of Moses (the reader «Поим Господеви», the choir
+«Славно бо прославися», at the end the reader alone sings the refrain),
+after the 15th the song of the three youths «Господа пойте и превозносите во
+вся веки» (the reader sings the last verse «Хвалим, благословим»); «Елицы во
+Христа» instead of the Trisagion; the prokeimenon «Вся земля», the Apostle
+(Rom 6:3–11), «Воскресни, Боже» with its verses instead of the alleluia, the
+Gospel (Mt 28:1–20); «Да молчит всякая плоть» instead of the Cherubic hymn
+(before the great entrance up to «в снедь верным», after it from «Предходят
+же Сему»), «Не рыдай Мене, Мати» instead of «Достойно», the communion verse
+«Воста, яко спя, Господь». Left out: the synaxarion, the homilies, the
+blessing of the loaves and wine, the prayer for peace in the Holy Land. The
+order is checked against the Богослужебные указания; the liturgy's dismissal
+is the usual one, without «Воскресый из мертвых».
 
 ⁶ By the Horologion: Pss 50, 69 and 101 (so in the Moscow 1980 Horologion),
 «Слава в вышних», «Сподоби, Господи», the Creed, the Octoechos canon of
@@ -853,8 +903,8 @@ Sunday) is given by its first words only, as in the Horologion.
 | Palm Sunday | ✅ ²¹ | ❌ | ❌ | ✅ ²¹ | ✅ ²¹ | — | ✅ ²¹ |
 | Holy Week: Monday to Wednesday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Holy Thursday | ✅ ²⁴ (with the liturgy) | ❌ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
-| Holy Friday | ✅ ²⁵ | ❌ | ❌ | ✅ ²⁵ (Twelve Gospels) | ✅ Royal ²⁵ | ✅ ²⁵ | — (not served) |
-| Holy Saturday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Holy Friday | ✅ ²⁵ | ✅ ²⁶ | ❌ | ✅ ²⁵ (Twelve Gospels) | ✅ Royal ²⁵ | ✅ ²⁵ | — (not served) |
+| Holy Saturday | ✅ ²⁶ (with the liturgy) | ✅ ²⁶ (on Friday evening) | ✅ ²⁶ | ✅ ²⁶ (the burial) | ✅ ²⁶ | ✅ ²⁶ | ✅ ²⁶ |
 | Pascha and Bright Week (Paschal hours) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Pentecostarion (Thomas Sunday … All Saints), with Ascension and Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
@@ -867,7 +917,7 @@ The Triodion is not imported yet; this is the largest remaining part.
 | A Menaion canon at compline (forefeasts, a saint's service moved to compline) | ❌ |
 | Irmologion: the irmoi by tone (to complete the irmoi cited by their first words); the 9th-ode refrains in the afterfeast and on the apodosis | ✅ |
 | Psalter in the Triodion: Meatfare and Cheesefare weeks, Great Lent, its 5th week, Holy Week («Устав о Псалтири») | ⚠️ the kathismata of matins on the weekdays of Great Lent (the 5th week too) ¹⁸; not at the hours and vespers |
-| Liturgy of St Basil | ⚠️ by the Hieratikon: its own secret prayers (of the catechumens, the faithful, the offertory, the anaphora, before the Lord's Prayer, of the bowing of heads, of thanksgiving, of the consumption), the words of institution «Даде святым Своим учеником…», the consecration «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (a feast's zadostoinik on the feast), St Basil's dismissal (typed in: the orthlib Hieratikon lacks it). Served on 1 January, on the Nativity and the Theophany on Sunday and Monday, and on their weekday eves (with vespers). Holy Thursday: ²⁴. Not ready: Holy Saturday |
+| Liturgy of St Basil | ⚠️ by the Hieratikon: its own secret prayers (of the catechumens, the faithful, the offertory, the anaphora, before the Lord's Prayer, of the bowing of heads, of thanksgiving, of the consumption), the words of institution «Даде святым Своим учеником…», the consecration «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (a feast's zadostoinik on the feast), St Basil's dismissal (typed in: the orthlib Hieratikon lacks it). Served on 1 January, on the Nativity and the Theophany on Sunday and Monday, and on their weekday eves (with vespers). Holy Thursday: ²⁴; Holy Saturday: ²⁶. |
 | Presanctified Liturgy | ❌ |
 | Patronal feast (`temple_feast`): vigil «аще храм» | ❌ (the flag is available to the rules) |
 | Litiya with the temple's stichera at the Sunday vigil (`-typikon`) | ❌ |

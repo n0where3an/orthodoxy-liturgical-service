@@ -1,0 +1,40 @@
+# Полунощница Великой субботы: «поем в келлиях, и глаголем кафисму 9-ю»
+# (Типикон, гл. 49, «Во Святый и Великий Пяток вечера»). По 1-м Трисвятом —
+# тропарь «Благообразный Иосиф», по 2-м Трисвятом — кондак «Бездну
+# заключивый», «Господи, помилуй» (12) и отпуст; «Помяни, Господи» не
+# произносится (Богослужебные указания). Прочее — как в субботнюю
+# полунощницу (Часослов). Слоты — internal/liturgy/great_saturday.go.
+
+service: midnight_office
+nodes:
+  - {id: title, ref: ch.midnight.saturday.title, heading: true}
+  - {id: beginning, include: usual_beginning}
+  - {id: psalms_rubric, rubric: psalms}
+  - {id: psalm_50, ref: ch.psalm.50, performer: reader}
+
+  - {id: kathisma_rubric, rubric: kathisma, audience: kliros}
+  - {id: k_stasis_1, slot: kathisma, index: 1, performer: reader}
+  - {id: k_doxology_1, include: stasis_doxology}
+  - {id: k_stasis_2, slot: kathisma, index: 2, performer: reader}
+  - {id: k_doxology_2, include: stasis_doxology}
+  - {id: k_stasis_3, slot: kathisma, index: 3, performer: reader}
+  - {id: k_doxology_3, include: stasis_doxology}
+  - {id: creed, ref: common.creed, performer: reader}
+  - {id: trisagion, include: trisagion_to_our_father}
+
+  - {id: troparion, slot: troparion, performer: reader}
+  - {id: prayers, include: midnight_prayers}
+  - {id: master, ref: ch.midnight.prayer.master, performer: reader}
+  - {id: eustratius, ref: ch.midnight.prayer.eustratius, performer: reader}
+
+  - {id: come, include: come_let_us_worship}
+  - {id: psalms_rubric_2, rubric: psalms}
+  - {id: psalm_120, ref: ch.midnight.psalm.120, performer: reader}
+  - {id: psalm_133, ref: ch.midnight.psalm.133, performer: reader}
+  - {id: glory_now_ps, ref: common.glory_now, performer: reader}
+  - {id: trisagion_2, include: trisagion_to_our_father}
+  - {id: kontakion, slot: kontakion, performer: reader}
+  - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
+  - {id: end_glory_now, ref: common.glory_now, performer: reader, when: "!priest"}
+  - {id: end_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: dismissal, include: dismissal}

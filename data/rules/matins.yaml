@@ -431,6 +431,37 @@
     aposticha: {from: gt_aposticha}
     end_troparia: {from: gt_end_troparia}
 
+# Great Saturday: the matins of the burial (the Lamentations), sung on
+# Friday evening (internal/liturgy/great_saturday.go: gs_*).
+- id: matins.triodion.great_saturday
+  service: matins
+  priority: 325
+  when: triodion_day == "great_sat" && !feast_day
+  template: holy_saturday_matins
+  slots:
+    troparia: {from: gs_troparia}
+    stasis_1: {from: gs_stasis, section: "1"}
+    stasis_2: {from: gs_stasis, section: "2"}
+    stasis_3: {from: gs_stasis, section: "3"}
+    evlogitaria: {from: gs_evlogitaria}
+    sedalen: {from: gs_sedalen}
+    canon_1_3: {from: gs_canon, section: "1,3"}
+    canon_sedalen: {from: gs_canon_sedalen}
+    canon_4_6: {from: gs_canon, section: "4,5,6"}
+    kontakion: {from: gs_kontakion}
+    canon_7_9: {from: gs_canon, section: "7,8,9"}
+    exapostilarion: {from: gs_exapostilarion}
+    praises: {from: gs_praises}
+    end_troparion: {from: gs_end_troparion}
+    prophecy: {from: gs_prophecy}
+    prokeimenon_1: {from: gs_prokeimenon_1}
+    paremia: {from: gs_paremia}
+    prokeimenon_2: {from: gs_prokeimenon_2}
+    apostle: {from: gs_apostle}
+    alleluia: {from: gs_alleluia}
+    gospel: {from: gs_gospel}
+    veneration: {from: gs_veneration}
+
 # Great Friday: the matins of the Holy Passion (the Twelve Gospels), sung on
 # Thursday evening (internal/liturgy/great_friday.go: gf_*).
 - id: matins.triodion.great_friday

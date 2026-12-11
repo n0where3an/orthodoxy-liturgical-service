@@ -65,6 +65,15 @@ units:
   - key: sl.matins.exclamation.all_holy_name
     text: "For blessed is thine all-holy Name, and glorified is thy Kingdom, of the Father, and of the Son, and of the Holy Spirit, now, and ever, and unto ages of ages."
     source: en.project
+  - key: sl.matins.exclamation.cherubic_throne
+    text: "For holy art thou, O our God, who restest upon the throne of glory of the Cherubim, and unto thee we ascribe glory, together with thy Father who is without beginning, and thine all-holy, good, and life-giving Spirit, now, and ever, and unto ages of ages."
+    source: en.project
+  - key: ch.matins.holy_is_the_lord.verse.1
+    text: "Exalt ye the Lord our God, and worship at the footstool of his feet, for he is holy."
+    source: en.project
+  - key: ch.matins.holy_is_the_lord.verse.2
+    text: "Exalt ye the Lord our God, and worship at his holy mountain, for the Lord our God is holy."
+    source: en.project
   - key: ch.lit.it_is_truly_meet.first
     text: "It is very meet to bless thee, O Theotokos, ever-blessed and most pure, and the Mother of our God."
     source: en.project

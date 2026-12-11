@@ -14,7 +14,7 @@ var triodionDays = map[int]string{
 	-70: "publican", -63: "prodigal", -57: "sat_meatfare", -56: "meatfare", -50: "sat_cheesefare", -49: "cheesefare",
 	-43: "sat_lent1", -42: "lent1", -36: "sat_lent2", -35: "lent2", -29: "sat_lent3", -28: "lent3",
 	-22: "sat_lent4", -21: "lent4", -15: "sat_akathist", -14: "lent5",
-	-8: "lazarus", -7: "palm", -3: "great_thu", -2: "great_fri",
+	-8: "lazarus", -7: "palm", -3: "great_thu", -2: "great_fri", -1: "great_sat",
 }
 
 // triodionDay: the day's id in triodionDays, or a weekday of Great Lent

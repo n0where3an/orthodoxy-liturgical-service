@@ -79,10 +79,14 @@ var (
 //     па́ки четвертку̀ вели́кому, и҆ поймѝ въ лꙋцѣ̀…"), the opening words of
 //     that reading in brackets ("[Ꙗ҆ви́сѧ же є҆мꙋ̀ а҆́гг҃лъ съ небесѐ:]");
 //   - reBookVariant: a variant reading in braces after the main one
-//     ("@дрꙋ́же, творѝ на не́же є҆сѝ прише́лъ@{@дрꙋ́же, на сїе́ ли…@}").
+//     ("@дрꙋ́же, творѝ на не́же є҆сѝ прише́лъ@{@дрꙋ́же, на сїе́ ли…@}");
+//     when the main reading holds markup of its own (Mt 28:1: «@Въ ве́черъ
+//     же*{…}*… сꙋббѡ́тный@{@По ве́чери же сꙋббѡ́тнѣмъ@}»), reBookVariantTail
+//     drops the variant alone.
 var (
-	reBookCue     = regexp.MustCompile(`%>(\s*)\[[^\]]*:\]`)
-	reBookVariant = regexp.MustCompile(`([@*])([^@*{}%]*)[@*]\{[@*][^{}%]*[@*]\}`)
+	reBookCue         = regexp.MustCompile(`%>(\s*)\[[^\]]*:\]`)
+	reBookVariant     = regexp.MustCompile(`([@*])([^@*{}%]*)[@*]\{[@*][^{}%]*[@*]\}`)
+	reBookVariantTail = regexp.MustCompile(`@\{@[^{}%@]*@\}`)
 )
 
 func ParseBook(path string) (*Book, error) {
@@ -96,6 +100,7 @@ func ParseBook(path string) (*Book, error) {
 	}
 	src = reBookCue.ReplaceAllString(src, "%>$1")
 	src = reBookVariant.ReplaceAllString(src, "$2")
+	src = reBookVariantTail.ReplaceAllString(src, "")
 	d := newDoc(path, hip.Parse(src))
 	b := &Book{Name: filepath.Base(path), Chapters: map[int]map[int]*Verse{}}
 	started := false

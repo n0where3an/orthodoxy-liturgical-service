@@ -147,6 +147,21 @@
     troparion: {from: annunciation_hours, part: troparion}
     kontakion: {from: annunciation_hours, part: kontakion}
 
+- id: hours.great_saturday
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 211
+  # Great Saturday (Типикон, гл. 49; internal/liturgy/great_saturday.go): the
+  # 1st hour after matins, the 3rd, 6th and 9th together, «просто», «на
+  # нихже глаголем тропарь и кондак дне триоди»: «Благообразный Иосиф»,
+  # «Бездну заключивый». No prostrations.
+  when: triodion_day == "great_sat" && !feast_day
+  slots:
+    troparion: {from: gs_hour_troparion}
+    kontakion: {from: gs_hour_kontakion}
+    royal_hymns: {from: none}
+    royal_prokeimenon: {from: none}
+    royal_readings: {from: none}
+
 - id: hours.great_thursday
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 210

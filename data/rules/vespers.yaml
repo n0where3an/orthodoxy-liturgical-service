@@ -144,6 +144,13 @@
     aposticha: {from: gf_vespers_aposticha}
     troparia: {from: gf_vespers_troparia}
 
+- id: vespers.great_saturday
+  service: vespers
+  priority: 262
+  # Joined to the liturgy of St Basil the Great (liturgy.great_saturday).
+  when: triodion_day == "great_sat" && !feast_day
+  unsupported: "Вечерня Великой субботы соединена с литургией свт. Василия Великого: см. литургию (-service liturgy)"
+
 - id: vespers.great_thursday
   service: vespers
   priority: 260

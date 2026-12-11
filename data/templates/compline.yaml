@@ -27,7 +27,15 @@ nodes:
 
   - {id: canon_rubric, rubric: compline_canon, audience: kliros}
   - {id: canon, slot: canon, performer: reader}
-  - {id: truly_meet, ref: ch.lit.it_is_truly_meet, performer: reader}
+  - id: truly_meet_group
+    unless_slot: truly_meet
+    children:
+      - {id: truly_meet, ref: ch.lit.it_is_truly_meet, performer: reader}
+  # Великий пяток: «за Достойно, ирмос: Бога человеком невозможно видети».
+  - id: truly_meet_own
+    if_slot: truly_meet
+    children:
+      - {id: truly_meet_irmos, slot: truly_meet, performer: choir}
   - {id: trisagion, include: trisagion_to_our_father}
 
   - {id: troparia_rubric, rubric: compline_troparia, audience: kliros}

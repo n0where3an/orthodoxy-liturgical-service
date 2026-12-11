@@ -12,16 +12,33 @@
 # and St Ephrem's prayer.
 #
 # Not served: on the eve of a vigil (a twelve feast, a saint with a vigil) —
-# compline is not sung before the all-night vigil. Recognised but not yet
-# implemented: the other days of the Triodion (the first week with St
-# Andrew's canon, Holy Week, the Annunciation in Lent), a canon of the
-# Menaion sung at compline (forefeasts, a saint's service moved there).
+# compline is not sung before the all-night vigil. Great Friday evening: the
+# canon of the Lament of the Theotokos (compline.great_friday). Recognised
+# but not yet implemented: the other days of the Triodion (the first week
+# with St Andrew's canon, the rest of Holy Week, the Annunciation in
+# Lent), a canon of the Menaion sung at compline (forefeasts, a saint's
+# service moved there).
 
 - id: compline.triodion
   service: compline
   priority: 300
   when: period != "ordinary"
   unsupported: "Повечерие в дни Триоди (великое повечерие Великого поста) ещё не реализовано"
+
+- id: compline.great_friday
+  service: compline
+  priority: 310
+  # Great Friday evening (the Triodion, sub_vel.hip: «повечерие же поем в
+  # келлиах»; internal/liturgy/great_saturday.go): small compline with the
+  # canon «on the Lament of the Most Holy Theotokos» of Symeon the Logothete
+  # (6th tone), sung; after the 6th ode the kontakion «Нас ради распятаго»
+  # and the ikos; instead of «Достойно есть» the 9th ode's irmos «Бога
+  # человеком невозможно видети»; after the Trisagion the kontakion.
+  when: triodion_day == "great_fri" && !feast_day
+  slots:
+    canon: {from: gs_compline_canon}
+    truly_meet: {from: gs_compline_irmos}
+    troparia: {from: gs_compline_kontakion}
 
 - id: compline.great.feast
   service: compline

@@ -551,6 +551,16 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, gs...)
+		case "gs_compline_canon", "gs_compline_irmos", "gs_compline_kontakion", "gs_troparia", "gs_stasis", "gs_evlogitaria",
+			"gs_sedalen", "gs_canon", "gs_canon_sedalen", "gs_kontakion", "gs_exapostilarion", "gs_praises", "gs_end_troparion",
+			"gs_prophecy", "gs_prokeimenon_1", "gs_paremia", "gs_prokeimenon_2", "gs_apostle", "gs_alleluia", "gs_gospel",
+			"gs_veneration", "gs_hour_troparion", "gs_hour_kontakion", "gs_lic", "gs_vespers_readings", "gs_trisagion",
+			"gs_lit_prokeimenon", "gs_lit_apostle", "gs_lit_arise", "gs_lit_gospel", "gs_cherubic", "gs_truly_meet", "gs_kinonik":
+			gs, err := greatSaturdaySlot(sel, f, service)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, gs...)
 		case "lz_troparia", "lz_end_troparia", "lz_sedalen_k1", "lz_sedalen_k2", "lz_canon", "lz_sedalen", "lz_kontakion",
 			"lz_exapostilaria", "lz_praises":
 			as, err := lazarusMatinsSlot(sel, f)

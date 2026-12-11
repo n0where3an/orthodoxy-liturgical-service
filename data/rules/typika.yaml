@@ -34,6 +34,18 @@
   slots:
     kontakion: {from: royal, part: kontakion}
 
+- id: typika.great_saturday
+  service: typika
+  priority: 115
+  # Great Saturday, after the 9th hour (Типикон, гл. 49): «блаженна, во
+  # царствии Твоем, скоро без пения», «Помяни нас», «Лик небесный», «Верую»,
+  # «Ослаби, остави», «Отче наш», the kontakion «Бездну заключивый»,
+  # «Господи, помилуй» 12, «Всесвятая Троице», «Достойно есть», the dismissal.
+  template: holy_saturday_typika
+  when: triodion_day == "great_sat" && !feast_day
+  slots:
+    kontakion: {from: gs_hour_kontakion}
+
 - id: typika.great_thursday
   service: typika
   priority: 110

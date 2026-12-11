@@ -1,0 +1,231 @@
+# Утреня Великой субботы — погребение (Типикон, гл. 49; Триодь постная,
+# sub_vel.hip). Поется в пяток вечера. Слоты — internal/liturgy/great_saturday.go.
+#
+# Начало, царская часть и шестопсалмие — по обычаю; «Бог Господь» (глас 2),
+# тропарь «Благообразный Иосиф», «Слава» «Егда снизшел еси», «И ныне»
+# «Мироносицам женам». Непорочны с похвалами в три статии (каждая начинается
+# и кончается своим первым припевом); по 1-й и 2-й малые ектении со своими
+# возгласами; воскресные тропари «Ангельский собор», малая ектения,
+# седален; псалом 50; канон «Волною морскою» (ирмос дважды, тропари с
+# припевом «Слава Тебе, Боже наш, слава Тебе», катавасия — ирмос; по 3-й
+# песни седален «Гроб Твой, Спасе», по 6-й кондак и икос; «Честнейшую» не
+# поем); «Свят Господь Бог наш» трижды; хвалитны со стихирами на 4;
+# великое славословие поется, при Трисвятом — обнесение плащаницы;
+# тропарь «Благообразный» единожды; тропарь пророчества «Содержай концы»,
+# прокимен, паремия Иезекииля, прокимен, Апостол, аллилуиа, Евангелие;
+# сугубая и просительная ектении, отпуст; при целовании плащаницы —
+# «Приидите, ублажим Иосифа».
+
+service: matins
+nodes:
+  - {id: title, ref: ch.matins.title, heading: true}
+  - {id: beginning, include: usual_beginning}
+
+  # --- Царская часть ---
+  - {id: psalm_19, ref: ch.matins.psalm.19, performer: reader}
+  - {id: psalm_20, ref: ch.matins.psalm.20, performer: reader}
+  - {id: royal_glory_now, ref: common.glory_now, performer: reader}
+  - {id: royal_trisagion, include: trisagion_to_our_father}
+  - {id: royal_troparion, ref: ch.troparion.day.wed, performer: reader}
+  - {id: royal_glory, ref: common.glory, performer: reader}
+  - {id: royal_kontakion, ref: ch.kontakion.day.wed, performer: reader}
+  - {id: royal_now, ref: common.and_now, performer: reader}
+  - {id: royal_theotokion, ref: ch.matins.theotokion.dread, performer: reader}
+  - id: royal_litany
+    when: priest
+    children:
+      - {id: royal_have_mercy, ref: lit.augmented.have_mercy, performer: litanist, voice: aloud}
+      - {id: royal_r1, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: royal_hierarchy, ref: lit.augmented.hierarchy, performer: litanist, voice: aloud}
+      - {id: royal_r2, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: royal_all_christians, ref: lit.matins.all_christians, performer: litanist, voice: aloud}
+      - {id: royal_r3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: royal_exclamation, ref: lit.augmented.exclamation, performer: priest, voice: aloud}
+      - {id: royal_amen, ref: common.amen, performer: choir}
+  - {id: royal_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
+  - {id: in_the_name, ref: common.in_the_name_of_the_lord_bless, performer: reader}
+  - {id: glory_to_trinity, ref: sl.matins.glory_to_trinity, performer: priest, voice: aloud, when: priest}
+  - {id: glory_to_trinity_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: glory_to_trinity_amen, ref: common.amen, performer: reader}
+
+  # --- Шестопсалмие; утренние молитвы ---
+  - {id: hexapsalm_rubric, rubric: hexapsalm, audience: laity}
+  - {id: glory_in_highest, ref: ch.hexapsalm.glory_in_the_highest, performer: reader, repeat: 3, title: hexapsalm}
+  - {id: open_my_lips, ref: ch.hexapsalm.open_my_lips, performer: reader, repeat: 2}
+  - {id: psalm_3, ref: ch.hexapsalm.psalm.3, performer: reader}
+  - {id: psalm_3_verse, ref: ch.hexapsalm.psalm.3.verse, performer: reader}
+  - {id: psalm_37, ref: ch.hexapsalm.psalm.37, performer: reader}
+  - {id: psalm_37_verse, ref: ch.hexapsalm.psalm.37.verse, performer: reader}
+  - {id: psalm_62, ref: ch.hexapsalm.psalm.62, performer: reader}
+  - {id: psalm_62_verse_1, ref: ch.hexapsalm.psalm.62.verse.1, performer: reader}
+  - {id: psalm_62_verse_2, ref: ch.hexapsalm.psalm.62.verse.2, performer: reader}
+  - {id: hexa_glory_now_1, ref: common.glory_now, performer: reader}
+  - {id: hexa_alleluia_1, ref: ch.hexapsalm.alleluia, performer: reader, repeat: 3}
+  - {id: hexa_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 3}
+  - {id: hexa_glory_now_2, ref: common.glory_now, performer: reader}
+  # Утренние молитвы священник читает тайно во время второй половины шестопсалмия.
+  - {id: morning_prayer_1, ref: sl.matins.morning_prayer.1, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_2, ref: sl.matins.morning_prayer.2, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_3, ref: sl.matins.morning_prayer.3, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_4, ref: sl.matins.morning_prayer.4, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_5, ref: sl.matins.morning_prayer.5, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_6, ref: sl.matins.morning_prayer.6, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_7, ref: sl.matins.morning_prayer.7, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_8, ref: sl.matins.morning_prayer.8, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_9, ref: sl.matins.morning_prayer.9, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_10, ref: sl.matins.morning_prayer.10, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_11, ref: sl.matins.morning_prayer.11, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_12, ref: sl.matins.morning_prayer.12, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: psalm_87, ref: ch.hexapsalm.psalm.87, performer: reader, title: hexapsalm_second}
+  - {id: psalm_87_verse_1, ref: ch.hexapsalm.psalm.87.verse.1, performer: reader}
+  - {id: psalm_87_verse_2, ref: ch.hexapsalm.psalm.87.verse.2, performer: reader}
+  - {id: psalm_102, ref: ch.hexapsalm.psalm.102, performer: reader}
+  - {id: psalm_102_verse, ref: ch.hexapsalm.psalm.102.verse, performer: reader}
+  - {id: psalm_142, ref: ch.hexapsalm.psalm.142, performer: reader}
+  - {id: psalm_142_verse_1, ref: ch.hexapsalm.psalm.142.verse.1, performer: reader, repeat: 2}
+  - {id: psalm_142_verse_2, ref: ch.hexapsalm.psalm.142.verse.2, performer: reader}
+  - {id: hexa_glory_now_3, ref: common.glory_now, performer: reader}
+  - {id: hexa_alleluia_2, ref: ch.hexapsalm.alleluia, performer: reader, repeat: 3}
+
+  - {id: great_litany, include: great_litany, when: priest}
+  - {id: great_litany_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
+
+  # --- Бог Господь; тропари ---
+  - {id: god_is_the_lord_v1, ref: ch.matins.god_is_the_lord.verse.1, performer: litanist, voice: aloud}
+  - {id: god_is_the_lord_1, ref: ch.matins.god_is_the_lord, performer: choir}
+  - {id: god_is_the_lord_v2, ref: ch.matins.god_is_the_lord.verse.2, performer: litanist, voice: aloud}
+  - {id: god_is_the_lord_2, ref: ch.matins.god_is_the_lord, performer: choir}
+  - {id: god_is_the_lord_v3, ref: ch.matins.god_is_the_lord.verse.3, performer: litanist, voice: aloud}
+  - {id: god_is_the_lord_3, ref: ch.matins.god_is_the_lord, performer: choir}
+  - {id: god_is_the_lord_v4, ref: ch.matins.god_is_the_lord.verse.4, performer: litanist, voice: aloud}
+  - {id: god_is_the_lord_4, ref: ch.matins.god_is_the_lord, performer: choir}
+  - {id: troparia, slot: troparia, performer: choir}
+
+  # --- Непорочны с похвалами ---
+  - {id: stasis_1, slot: stasis_1, performer: choir}
+  - id: small_litany_1
+    when: priest
+    children:
+      - {id: sl_1, include: small_litany_open}
+      - {id: sl_1_exclamation, ref: sl.matins.exclamation.polyeleos, performer: priest, voice: aloud}
+      - {id: sl_1_amen, ref: common.amen, performer: choir}
+  - {id: sl_1_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: stasis_2, slot: stasis_2, performer: choir}
+  - id: small_litany_2
+    when: priest
+    children:
+      - {id: sl_2, include: small_litany_open}
+      - {id: sl_2_exclamation, ref: sl.matins.exclamation.cherubic_throne, performer: priest, voice: aloud}
+      - {id: sl_2_amen, ref: common.amen, performer: choir}
+  - {id: sl_2_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: stasis_3, slot: stasis_3, performer: choir}
+  - {id: evlogitaria, slot: evlogitaria, performer: choir}
+  - id: small_litany_3
+    when: priest
+    children:
+      - {id: sl_3, include: small_litany_open}
+      - {id: sl_3_exclamation, ref: sl.matins.exclamation.ode6, performer: priest, voice: aloud}
+      - {id: sl_3_amen, ref: common.amen, performer: choir}
+  - {id: sl_3_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: sedalen, slot: sedalen, performer: choir}
+
+  # --- Псалом 50; канон ---
+  - {id: psalm_50, ref: ch.psalm.50, performer: reader}
+  - {id: canon_1_3, slot: canon_1_3, performer: choir}
+  - id: small_litany_ode3
+    when: priest
+    children:
+      - {id: sl_ode3, include: small_litany_open}
+      - {id: sl_ode3_exclamation, ref: sl.matins.exclamation.ode3, performer: priest, voice: aloud}
+      - {id: sl_ode3_amen, ref: common.amen, performer: choir}
+  - {id: sl_ode3_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: canon_sedalen, slot: canon_sedalen, performer: choir}
+  - {id: canon_4_6, slot: canon_4_6, performer: choir}
+  - id: small_litany_ode6
+    when: priest
+    children:
+      - {id: sl_ode6, include: small_litany_open}
+      - {id: sl_ode6_exclamation, ref: sl.matins.exclamation.ode6, performer: priest, voice: aloud}
+      - {id: sl_ode6_amen, ref: common.amen, performer: choir}
+  - {id: sl_ode6_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: kontakion, slot: kontakion, performer: reader}
+  - {id: canon_7_9, slot: canon_7_9, performer: choir}
+  - id: small_litany_ode9
+    when: priest
+    children:
+      - {id: sl_ode9, include: small_litany_open}
+      - {id: sl_ode9_exclamation, ref: sl.matins.exclamation.ode9, performer: priest, voice: aloud}
+      - {id: sl_ode9_amen, ref: common.amen, performer: choir}
+  - {id: sl_ode9_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: exapostilarion, slot: exapostilarion, performer: choir}
+
+  # --- Хвалитны; великое славословие с обнесением плащаницы ---
+  - {id: praises_1, ref: ch.matins.praises.1, performer: choir}
+  - {id: praises_r1, ref: ch.matins.praises.refrain, performer: choir}
+  - {id: praises_2, ref: ch.matins.praises.2, performer: choir}
+  - {id: praises_r2, ref: ch.matins.praises.refrain, performer: choir}
+  - {id: praises_148, ref: ch.matins.praises.148, performer: reader}
+  - {id: praises_149, ref: ch.matins.praises.149, performer: reader}
+  - {id: praises, slot: praises, performer: choir}
+  - {id: gd_who_showed_light, ref: ch.matins.glory_to_thee_who_showed, performer: priest, voice: aloud, when: priest}
+  - {id: gd_1, ref: ch.matins.great_doxology.1, performer: choir}
+  - {id: gd_2, ref: ch.matins.great_doxology.2, performer: choir}
+  - {id: gd_3, ref: ch.matins.great_doxology.3, performer: choir}
+  - {id: gd_4, ref: ch.matins.great_doxology.4, performer: choir}
+  - {id: gd_5, ref: ch.matins.great_doxology.5, performer: choir, repeat: 3}
+  - {id: gd_6, ref: ch.matins.great_doxology.6, performer: choir}
+  - {id: gd_7, ref: ch.matins.great_doxology.7, performer: choir}
+  - {id: procession_rubric, rubric: shroud_procession, audience: laity}
+  - {id: gd_trisagion, ref: common.trisagion, performer: choir, repeat: 3}
+  - {id: gd_glory_now, ref: common.glory_now, performer: choir}
+  - {id: gd_immortal, ref: common.trisagion.immortal, performer: choir}
+  - {id: gd_trisagion_once, ref: common.trisagion, performer: choir}
+
+  # --- Тропарь; пророчество, Апостол, Евангелие ---
+  - {id: wisdom_aright, ref: lit.wisdom_aright, performer: litanist, voice: aloud}
+  - {id: end_troparion, slot: end_troparion, performer: reader}
+  - {id: prophecy, slot: prophecy, performer: choir}
+  - {id: prokeimenon_1_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: prokeimenon_1, slot: prokeimenon_1, performer: reader}
+  - {id: paremia, slot: paremia, performer: reader}
+  - {id: prokeimenon_2_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: prokeimenon_2, slot: prokeimenon_2, performer: reader}
+  - {id: apostle, slot: apostle, performer: reader, title: apostle}
+  - {id: alleluia, slot: alleluia, performer: choir, title: alleluia}
+  - id: gospel_litany
+    when: priest
+    children:
+      - {id: gospel_wisdom, ref: sl.lit.wisdom_aright_gospel, performer: litanist, voice: aloud}
+      - {id: gospel_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+      - {id: gospel_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: gospel, slot: gospel, performer: priest, title: gospel}
+
+  # --- Сугубая и просительная ектении; отпуст ---
+  - id: ending_priest
+    when: priest
+    children:
+      - {id: augmented, include: augmented_litany}
+      - {id: cl, include: complete_litany}
+      - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+      - {id: bless, ref: common.bless, performer: choir}
+      - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud}
+      - {id: he_who_is_amen, ref: common.amen, performer: choir}
+      - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
+      - {id: theotokos_save_us, ref: sl.vespers.most_holy_theotokos_save_us, performer: priest, voice: aloud}
+      - {id: more_honorable, ref: common.more_honorable, performer: choir}
+      - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud}
+      - {id: dismissal_glory_now, ref: common.glory_now, performer: choir}
+      - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: dismissal_bless, ref: common.bless, performer: choir}
+      - {id: dismissal_prefix, ref: sl.dismissal.prefix.great_friday, performer: priest, voice: aloud}
+      - {id: dismissal, ref: sl.dismissal.daily, performer: priest, voice: aloud}
+      - {id: dismissal_amen, ref: common.amen, performer: choir}
+  - id: ending_reader
+    when: "!priest"
+    children:
+      - {id: ending_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 40}
+      - {id: dismissal_reader, ref: common.prayers_of_holy_fathers, performer: reader}
+      - {id: dismissal_reader_amen, ref: common.amen, performer: reader}
+
+  # --- Целование плащаницы ---
+  - {id: veneration, slot: veneration, performer: choir}
