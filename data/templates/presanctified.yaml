@@ -1,0 +1,324 @@
+# Литургия Преждеосвященных Даров — по Служебнику (М., 1896: «Чин
+# божественныя литургии преждеосвященных»), Триоди и Типикону (гл. 49): в
+# среду и пяток Великого поста (и в четверток 5-й седмицы). Вечерня — с
+# Триодью дня, Минеей и (в пяток) Октоихом следующего дня; слоты —
+# internal/liturgy/lenten_vespers.go (lent_vespers). Ектения о
+# готовящихся ко просвещению — от среды Крестопоклонной седмицы
+# (слот illumined). Литургия требует священника; ектении — диакон, без
+# него священник (performer: litanist).
+
+service: liturgy
+nodes:
+  - {id: title, ref: sl.litp.title, heading: true}
+
+  # --- Начало, предначинательный псалом, великая ектения ---
+  - {id: bless_master, ref: lit.deacon.bless_master, performer: deacon, voice: aloud, when: deacon}
+  - {id: blessed_kingdom, ref: sl.lit.blessed_is_the_kingdom, performer: priest, voice: aloud}
+  - {id: amen_0, ref: common.amen, performer: choir}
+  - {id: come, include: come_let_us_worship}
+  # «Светильничныя молитвы с четвертыя, зане три первыя по ектениах глаголются».
+  - {id: lamp_4, ref: sl.vespers.lamp_prayer.4, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_5, ref: sl.vespers.lamp_prayer.5, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_6, ref: sl.vespers.lamp_prayer.6, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: lamp_7, ref: sl.vespers.lamp_prayer.7, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
+  - {id: psalm_103, ref: ch.vespers.psalm.103, performer: reader, title: psalm_103}
+  - {id: psalm_103_glory_now, ref: common.glory_now, performer: reader}
+  - {id: psalm_103_alleluia, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
+  # «Три первыя по ектениах глаголются»: 1-я — во время великой ектении,
+  # 2-я и 3-я — во время малых по 1-м и 2-м антифоне кафисмы.
+  - {id: lamp_1, ref: sl.vespers.lamp_prayer.1, performer: priest, voice: secret, title: antiphon_prayer_1}
+  - {id: great_litany, include: great_litany}
+
+  # --- Кафисма на три статии, по каждой малая ектения ---
+  - {id: kathisma_rubric, rubric: presanctified_kathisma, audience: kliros}
+  - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
+  - {id: glory_now_1, ref: common.glory_now, performer: reader}
+  - {id: alleluia_1, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
+  - {id: lamp_2, ref: sl.vespers.lamp_prayer.2, performer: priest, voice: secret, title: antiphon_prayer_2}
+  - {id: small_litany_1, include: small_litany_open}
+  - {id: small_exclamation_1, ref: lit.small.exclamation, performer: priest, voice: aloud}
+  - {id: small_amen_1, ref: common.amen, performer: choir}
+  - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
+  - {id: glory_now_2, ref: common.glory_now, performer: reader}
+  - {id: alleluia_2, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
+  - {id: lamp_3, ref: sl.vespers.lamp_prayer.3, performer: priest, voice: secret, title: antiphon_prayer_3}
+  - {id: small_litany_2, include: small_litany_open}
+  - {id: small_exclamation_2, ref: sl.lit.small.exclamation.2, performer: priest, voice: aloud}
+  - {id: small_amen_2, ref: common.amen, performer: choir}
+  - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
+  - {id: glory_now_3, ref: common.glory_now, performer: reader}
+  - {id: alleluia_3, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
+  - {id: small_litany_3, include: small_litany_open}
+  - {id: small_exclamation_3, ref: sl.litp.antiphon_exclamation.3, performer: priest, voice: aloud}
+  - {id: small_amen_3, ref: common.amen, performer: choir}
+
+  # --- Господи, воззвах, на 10; вход с кадильницею ---
+  - {id: lic_rubric, rubric: presanctified_lic, audience: kliros}
+  - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
+  - {id: lic_verse_2, ref: ch.vespers.lic.verse.2, performer: choir}
+  - {id: lic_verse_3, ref: ch.vespers.lic.verse.3, performer: choir}
+  - id: lic_verses_sung
+    when: psalmody == "sung"
+    children:
+      - {id: lic_verses_4_c, ref: ch.vespers.lic.verse.4, performer: choir}
+      - {id: lic_verses_5_c, ref: ch.vespers.lic.verse.5, performer: choir}
+      - {id: lic_verses_6_c, ref: ch.vespers.lic.verse.6, performer: choir}
+      - {id: lic_verses_7_c, ref: ch.vespers.lic.verse.7, performer: choir}
+      - {id: lic_verses_8_c, ref: ch.vespers.lic.verse.8, performer: choir}
+      - {id: lic_verses_9_c, ref: ch.vespers.lic.verse.9, performer: choir}
+      - {id: lic_verses_10_c, ref: ch.vespers.lic.verse.10, performer: choir}
+      - {id: lic_verses_11_c, ref: ch.vespers.lic.verse.11, performer: choir}
+      - {id: lic_verses_12_c, ref: ch.vespers.lic.verse.12, performer: choir}
+      - {id: lic_verses_13_c, ref: ch.vespers.lic.verse.13, performer: choir}
+      - {id: lic_verses_14_c, ref: ch.vespers.lic.verse.14, performer: choir}
+      - {id: lic_verses_15_c, ref: ch.vespers.lic.verse.15, performer: choir}
+      - {id: lic_verses_16_c, ref: ch.vespers.lic.verse.16, performer: choir}
+      - {id: lic_verses_17_c, ref: ch.vespers.lic.verse.17, performer: choir}
+      - {id: lic_verses_18_c, ref: ch.vespers.lic.verse.18, performer: choir}
+      - {id: lic_verses_19_c, ref: ch.vespers.lic.verse.19, performer: choir}
+      - {id: lic_verses_20_c, ref: ch.vespers.lic.verse.20, performer: choir}
+  - id: lic_verses_read
+    when: psalmody == "read"
+    children:
+      - {id: lic_verses_4_r, ref: ch.vespers.lic.verse.4, performer: reader}
+      - {id: lic_verses_5_r, ref: ch.vespers.lic.verse.5, performer: reader}
+      - {id: lic_verses_6_r, ref: ch.vespers.lic.verse.6, performer: reader}
+      - {id: lic_verses_7_r, ref: ch.vespers.lic.verse.7, performer: reader}
+      - {id: lic_verses_8_r, ref: ch.vespers.lic.verse.8, performer: reader}
+      - {id: lic_verses_9_r, ref: ch.vespers.lic.verse.9, performer: reader}
+      - {id: lic_verses_10_r, ref: ch.vespers.lic.verse.10, performer: reader}
+      - {id: lic_verses_11_r, ref: ch.vespers.lic.verse.11, performer: reader}
+      - {id: lic_verses_12_r, ref: ch.vespers.lic.verse.12, performer: reader}
+      - {id: lic_verses_13_r, ref: ch.vespers.lic.verse.13, performer: reader}
+      - {id: lic_verses_14_r, ref: ch.vespers.lic.verse.14, performer: reader}
+      - {id: lic_verses_15_r, ref: ch.vespers.lic.verse.15, performer: reader}
+      - {id: lic_verses_16_r, ref: ch.vespers.lic.verse.16, performer: reader}
+      - {id: lic_verses_17_r, ref: ch.vespers.lic.verse.17, performer: reader}
+      - {id: lic_verses_18_r, ref: ch.vespers.lic.verse.18, performer: reader}
+      - {id: lic_verses_19_r, ref: ch.vespers.lic.verse.19, performer: reader}
+      - {id: lic_verses_20_r, ref: ch.vespers.lic.verse.20, performer: reader}
+  - {id: entrance_prayer, ref: sl.vespers.entrance_prayer, performer: priest, voice: secret, title: vespers_entrance_prayer, during: lic}
+  - {id: lic, slot: lord_i_call, performer: choir, title: lic_stichera}
+  - {id: wisdom_aright, ref: lit.wisdom_aright, performer: litanist, voice: aloud}
+  - {id: gladsome_light, ref: ch.vespers.gladsome_light, performer: choir}
+
+  # --- Прокимны и чтения Триоди; «Свет Христов» ---
+  - {id: attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: reader}
+  - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: prokeimenon_1, slot: prokeimenon_1, performer: choir}
+  - {id: reading_1, slot: reading_1, performer: reader}
+  - {id: attend_2, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: prokeimenon_2, slot: prokeimenon_2, performer: choir}
+  # «Священник при служении без диакона слово Повелите не произносит».
+  - {id: command, ref: lit.litp.command, performer: deacon, voice: aloud, when: deacon}
+  - {id: light_rubric, rubric: light_of_christ, audience: laity}
+  - {id: light_wisdom, ref: lit.wisdom_aright, performer: priest, voice: aloud}
+  - {id: light_of_christ, ref: sl.litp.light_of_christ, performer: priest, voice: aloud}
+  - {id: reading_2, slot: reading_2, performer: reader}
+  - {id: peace_to_thee, ref: sl.lit.peace_be_to_thee, performer: priest, voice: aloud}
+  - {id: wisdom_2, ref: lit.wisdom, performer: litanist, voice: aloud}
+
+  # --- Да исправится молитва моя ---
+  - {id: let_my_prayer_rubric, rubric: let_my_prayer, audience: laity}
+  - {id: let_my_prayer, ref: sl.litp.let_my_prayer, performer: reader}
+  - {id: let_my_prayer_choir, ref: sl.litp.let_my_prayer, performer: choir}
+  - {id: let_my_prayer_verse_1, ref: sl.litp.let_my_prayer.verse.1, performer: reader}
+  - {id: let_my_prayer_choir_1, ref: sl.litp.let_my_prayer, performer: choir}
+  - {id: let_my_prayer_verse_2, ref: ch.vespers.lic.verse.4, performer: reader}
+  - {id: let_my_prayer_choir_2, ref: sl.litp.let_my_prayer, performer: choir}
+  - {id: let_my_prayer_verse_3, ref: ch.vespers.lic.verse.5, performer: reader}
+  - {id: let_my_prayer_choir_3, ref: sl.litp.let_my_prayer, performer: choir}
+  - {id: let_my_prayer_first, ref: sl.litp.let_my_prayer.first, performer: reader}
+  - {id: let_my_prayer_second, ref: sl.litp.let_my_prayer.second, performer: choir}
+  - {id: ephrem_rubric, rubric: ephrem_three, audience: kliros}
+  - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud}
+  - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud}
+  - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud}
+
+  # --- Сугубая ектения ---
+  - {id: let_us_say, ref: lit.augmented.let_us_say, performer: litanist, voice: aloud}
+  - {id: let_us_say_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: almighty, ref: lit.augmented.almighty, performer: litanist, voice: aloud}
+  - {id: almighty_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: fervent_prayer, ref: sl.lit.fervent_prayer, performer: priest, voice: secret, title: fervent_prayer}
+  - {id: augmented, include: augmented_litany}
+
+  # --- Ектения об оглашенных ---
+  - {id: cat_pray, ref: lit.catechumens.pray, performer: litanist, voice: aloud}
+  - {id: cat_r1, ref: common.lord_have_mercy, performer: choir}
+  - {id: cat_faithful, ref: lit.catechumens.faithful, performer: litanist, voice: aloud}
+  - {id: cat_r2, ref: common.lord_have_mercy, performer: choir}
+  - {id: cat_word, ref: lit.catechumens.word, performer: litanist, voice: aloud}
+  - {id: cat_r3, ref: common.lord_have_mercy, performer: choir}
+  - {id: cat_gospel, ref: lit.catechumens.gospel, performer: litanist, voice: aloud}
+  - {id: cat_r4, ref: common.lord_have_mercy, performer: choir}
+  - {id: cat_unite, ref: lit.catechumens.unite, performer: litanist, voice: aloud}
+  - {id: cat_r5, ref: common.lord_have_mercy, performer: choir}
+  - {id: cat_save, ref: lit.catechumens.save, performer: litanist, voice: aloud}
+  - {id: cat_r6, ref: common.lord_have_mercy, performer: choir}
+  - {id: cat_bow, ref: lit.catechumens.bow, performer: litanist, voice: aloud}
+  - {id: cat_prayer, ref: sl.litp.catechumens_prayer, performer: priest, voice: secret, title: catechumens_prayer, during: cat_to_thee}
+  - {id: cat_to_thee, ref: lit.response.to_thee_o_lord, performer: choir, title: to_thee_o_lord}
+  - {id: cat_exclamation, ref: sl.lit.catechumens_exclamation, performer: priest, voice: aloud}
+  - {id: cat_amen, ref: common.amen, performer: choir}
+  - id: catechumens_depart
+    unless_slot: illumined
+    children:
+      - {id: cat_depart, ref: lit.catechumens.depart, performer: litanist, voice: aloud}
+      - {id: cat_depart_r, ref: common.lord_have_mercy, performer: choir}
+  # «От среды средопостныя»: ектения о готовящихся ко святому просвещению.
+  - id: illumined
+    if_slot: illumined
+    children:
+      - {id: il_depart_catechumens, ref: lit.illumined.depart_catechumens, performer: litanist, voice: aloud}
+      - {id: il_r0, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_faithful, ref: lit.illumined.faithful, performer: litanist, voice: aloud}
+      - {id: il_r1, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_strengthen, ref: lit.illumined.strengthen, performer: litanist, voice: aloud}
+      - {id: il_r2, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_enlighten, ref: lit.illumined.enlighten, performer: litanist, voice: aloud}
+      - {id: il_r3, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_vouchsafe, ref: lit.illumined.vouchsafe, performer: litanist, voice: aloud}
+      - {id: il_r4, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_regenerate, ref: lit.illumined.regenerate, performer: litanist, voice: aloud}
+      - {id: il_r5, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_perfection, ref: lit.illumined.perfection, performer: litanist, voice: aloud}
+      - {id: il_r6, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_number, ref: lit.illumined.number, performer: litanist, voice: aloud}
+      - {id: il_r7, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_save, ref: lit.catechumens.save, performer: litanist, voice: aloud}
+      - {id: il_r8, ref: common.lord_have_mercy, performer: choir}
+      - {id: il_bow, ref: lit.illumined.bow, performer: litanist, voice: aloud}
+      - {id: il_prayer, ref: sl.litp.illumined_prayer, performer: priest, voice: secret, title: illumined_prayer, during: il_to_thee}
+      - {id: il_to_thee, ref: lit.response.to_thee_o_lord, performer: choir, title: to_thee_o_lord}
+      - {id: il_exclamation, ref: sl.litp.illumined_exclamation, performer: priest, voice: aloud}
+      - {id: il_amen, ref: common.amen, performer: choir}
+      - {id: il_depart, ref: lit.illumined.depart, performer: litanist, voice: aloud}
+      - {id: il_depart_r, ref: common.lord_have_mercy, performer: choir}
+
+  # --- Ектении верных ---
+  - {id: faithful_prayer_1, ref: sl.litp.faithful_prayer.1, performer: priest, voice: secret, title: faithful_prayer_1}
+  - {id: f1_help, ref: lit.help_us, performer: litanist, voice: aloud}
+  - {id: f1_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: f1_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: f1_exclamation, ref: lit.great.exclamation, performer: priest, voice: aloud}
+  - {id: f1_amen, ref: common.amen, performer: choir}
+  - {id: f2_again, ref: lit.again_and_again, performer: litanist, voice: aloud}
+  - {id: f2_r0, ref: common.lord_have_mercy, performer: choir}
+  - id: f2_peace
+    when: deacon
+    children:
+      - {id: f2_above, ref: lit.great.peace_from_above, performer: deacon, voice: aloud}
+      - {id: f2_r1, ref: common.lord_have_mercy, performer: choir}
+      - {id: f2_world, ref: lit.great.whole_world, performer: deacon, voice: aloud}
+      - {id: f2_r2, ref: common.lord_have_mercy, performer: choir}
+      - {id: f2_temple, ref: lit.great.temple, performer: deacon, voice: aloud}
+      - {id: f2_r3, ref: common.lord_have_mercy, performer: choir}
+      - {id: f2_deliverance, ref: lit.great.deliverance, performer: deacon, voice: aloud}
+      - {id: f2_r4, ref: common.lord_have_mercy, performer: choir}
+  - {id: faithful_prayer_2, ref: sl.litp.faithful_prayer.2, performer: priest, voice: secret, title: faithful_prayer_2}
+  - {id: f2_help, ref: lit.help_us, performer: litanist, voice: aloud}
+  - {id: f2_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: f2_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: f2_exclamation, ref: sl.litp.faithful_exclamation.2, performer: priest, voice: aloud}
+  - {id: f2_amen, ref: common.amen, performer: choir}
+
+  # --- Ныне силы небесныя; перенесение Преждеосвященных Даров ---
+  - {id: now_the_powers_1, ref: ch.litp.now_the_powers.1, performer: choir}
+  - {id: great_entrance_rubric, rubric: presanctified_entrance, audience: laity}
+  - {id: now_the_powers_2, ref: ch.litp.now_the_powers.2, performer: choir}
+  # По «Верою и любовию» — три великих поклона, по обычаю с молитвою св. Ефрема.
+  - {id: ephrem_entrance_rubric, rubric: ephrem_three, audience: kliros}
+  - {id: ephrem_entrance_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud}
+  - {id: ephrem_entrance_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud}
+  - {id: ephrem_entrance_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud}
+
+  # --- Просительная ектения, «Отче наш» ---
+  - {id: lp_complete, ref: lit.evening.complete, performer: litanist, voice: aloud}
+  - {id: lp_r1, ref: common.lord_have_mercy, performer: choir}
+  - {id: lp_gifts, ref: lit.litp.presanctified_gifts, performer: litanist, voice: aloud}
+  - {id: lp_r2, ref: common.lord_have_mercy, performer: choir}
+  - {id: lp_that_god, ref: lit.lords_prayer.that_god, performer: litanist, voice: aloud}
+  - {id: lp_r3, ref: common.lord_have_mercy, performer: choir}
+  - {id: lp_deliverance, ref: lit.great.deliverance, performer: litanist, voice: aloud}
+  - {id: lp_r4, ref: common.lord_have_mercy, performer: choir}
+  - {id: lp_prayer, ref: sl.litp.offertory_prayer, performer: priest, voice: secret, title: litp_offertory_prayer}
+  - {id: lp_help, ref: lit.help_us, performer: litanist, voice: aloud}
+  - {id: lp_r5, ref: common.lord_have_mercy, performer: choir}
+  - {id: lp_perfect, ref: lit.evening.perfect, performer: litanist, voice: aloud}
+  - {id: lp_r6, ref: lit.response.grant_o_lord, performer: choir}
+  - {id: lp_angel, ref: lit.evening.angel, performer: litanist, voice: aloud}
+  - {id: lp_r7, ref: lit.response.grant_o_lord, performer: choir}
+  - {id: lp_pardon, ref: lit.evening.pardon, performer: litanist, voice: aloud}
+  - {id: lp_r8, ref: lit.response.grant_o_lord, performer: choir}
+  - {id: lp_good, ref: lit.evening.good_things, performer: litanist, voice: aloud}
+  - {id: lp_r9, ref: lit.response.grant_o_lord, performer: choir}
+  - {id: lp_repentance, ref: lit.evening.peace_repentance, performer: litanist, voice: aloud}
+  - {id: lp_r10, ref: lit.response.grant_o_lord, performer: choir}
+  - {id: lp_ending, ref: lit.evening.christian_ending, performer: litanist, voice: aloud}
+  - {id: lp_r11, ref: lit.response.grant_o_lord, performer: choir}
+  - {id: lp_unity, ref: lit.lords_prayer.unity, performer: litanist, voice: aloud}
+  - {id: lp_r12, ref: lit.response.to_thee_o_lord, performer: choir}
+  - {id: and_vouchsafe, ref: sl.lit.and_vouchsafe, performer: priest, voice: aloud}
+  - {id: our_father, ref: common.our_father, performer: people}
+  - {id: our_father_exclamation, ref: sl.exclamation.for_thine_is_the_kingdom, performer: priest, voice: aloud}
+  - {id: our_father_amen, ref: common.amen, performer: choir}
+  - {id: hb_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: hb_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: hb_bow, ref: lit.bow_your_heads, performer: litanist, voice: aloud}
+  - {id: head_bowing_prayer, ref: sl.litp.head_bowing_prayer, performer: priest, voice: secret, title: head_bowing_prayer, during: hb_to_thee}
+  - {id: hb_to_thee, ref: lit.response.to_thee_o_lord, performer: choir, title: to_thee_o_lord}
+  - {id: hb_exclamation, ref: sl.lit.head_bowing_exclamation, performer: priest, voice: aloud}
+  - {id: hb_amen, ref: common.amen, performer: choir}
+  - {id: elevation_prayer, ref: sl.lit.elevation_prayer, performer: priest, voice: secret, title: elevation_prayer}
+  - {id: elevation_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: holy_things, ref: sl.litp.holy_things, performer: priest, voice: aloud}
+  - {id: one_is_holy, ref: ch.lit.one_is_holy, performer: choir}
+
+  # --- Причастен; причащение ---
+  - {id: kinonik, ref: ch.litp.kinonik, performer: choir, title: kinonik}
+  - {id: clergy_communion, rubric: clergy_communion, audience: laity}
+  - {id: thanksgiving_prayer, ref: sl.litp.thanksgiving_prayer, performer: priest, voice: secret, title: thanksgiving_prayer, during: kinonik}
+  - {id: approach, ref: lit.deacon.approach, performer: litanist, voice: aloud}
+  - {id: i_will_bless, ref: ch.litp.i_will_bless, performer: choir}
+  - {id: save_thy_people, ref: sl.lit.save_o_god_thy_people, performer: priest, voice: aloud}
+  - {id: heavenly_bread, ref: ch.litp.heavenly_bread, performer: choir}
+  - {id: always_now, ref: sl.lit.always_now, performer: priest, voice: aloud}
+  - {id: always_amen, ref: common.amen, performer: choir}
+  - {id: let_our_mouths, ref: ch.lit.let_our_mouths, performer: choir}
+
+  # --- Благодарственная ектения ---
+  - {id: th_aright, ref: lit.thanksgiving.aright, performer: litanist, voice: aloud}
+  - {id: th_r1, ref: common.lord_have_mercy, performer: choir}
+  - {id: th_help, ref: lit.help_us, performer: litanist, voice: aloud}
+  - {id: th_r2, ref: common.lord_have_mercy, performer: choir}
+  - {id: th_evening, ref: lit.litp.thanksgiving_evening, performer: litanist, voice: aloud}
+  - {id: th_to_thee, ref: lit.response.to_thee_o_lord, performer: choir}
+  - {id: th_exclamation, ref: sl.lit.thou_art_our_sanctification, performer: priest, voice: aloud}
+  - {id: th_amen, ref: common.amen, performer: choir}
+
+  # --- Заамвонная молитва, отпуст ---
+  - {id: let_us_depart, ref: sl.lit.let_us_depart, performer: priest, voice: aloud}
+  - {id: in_the_name, ref: ch.lit.in_the_name_of_the_lord, performer: choir}
+  - {id: let_us_pray, ref: lit.let_us_pray_to_the_lord, performer: litanist, voice: aloud}
+  - {id: let_us_pray_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: ambo_prayer, ref: sl.litp.ambo_prayer, performer: priest, voice: aloud}
+  - {id: ambo_amen, ref: common.amen, performer: choir}
+  # Пяток 1-й седмицы: канон св. Феодору Тирону и благословение колива.
+  - id: theodore
+    if_slot: theodore
+    children:
+      - {id: theodore_kolyva, rubric: theodore_kolyva, audience: kliros}
+  - {id: blessed_be_the_name, ref: ch.typika.blessed_be_the_name, performer: choir, repeat: 3}
+  - {id: consumption_prayer, ref: sl.litp.consumption_prayer, performer: priest, voice: secret, title: consumption_prayer, during: psalm_33}
+  - {id: psalm_33, ref: ch.typika.psalm_33, performer: reader, title: psalm_33}
+  - {id: blessing_of_the_lord, ref: sl.lit.blessing_of_the_lord, performer: priest, voice: aloud}
+  - {id: blessing_amen, ref: common.amen, performer: choir}
+  - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud}
+  - {id: dismissal_glory_now, ref: common.glory_now, performer: choir}
+  - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+  - {id: dismissal_bless, ref: common.bless, performer: choir}
+  - {id: dismissal, ref: sl.dismissal.liturgy_presanctified, performer: priest, voice: aloud}
+  - {id: dismissal_amen, ref: common.amen, performer: choir}

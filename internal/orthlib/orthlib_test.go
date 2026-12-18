@@ -110,3 +110,34 @@ func TestMenaionSeptember25(t *testing.T) {
 		t.Errorf("no kontakion")
 	}
 }
+
+// The Lenten days of the Menaion: «Стихиры, глас 4» at the head of the
+// service, without «на Господи, воззвах» — the vespers stichera.
+func TestMenaionMarch18Vespers(t *testing.T) {
+	root := extractedRoot(t)
+	units, err := ParseMenaionDay(filepath.Join(root, MonthDir(3), "18.hip"), 3, "18")
+	if err != nil {
+		t.Fatal(err)
+	}
+	byID := map[string]corpus.Unit{}
+	for _, u := range units {
+		byID[u.ID] = u
+	}
+	for id, prefix := range map[string]string{
+		"me.03.18.vespers.lic.sticheron.1": "яко звезда возсияв",
+		"me.03.18.vespers.lic.sticheron.3": "ум пагубный посрамил еси",
+		"me.03.18.vespers.lic.theotokion":  "покаяние изрядное",
+	} {
+		u, ok := byID[id]
+		if !ok {
+			t.Errorf("%s missing", id)
+			continue
+		}
+		if p := hip.PlainString(u.Body); !strings.HasPrefix(p, prefix) {
+			t.Errorf("%s: %q", id, p)
+		}
+	}
+	if u := byID["me.03.18.vespers.lic.sticheron.1"]; u.Tone != 4 {
+		t.Errorf("tone %d", u.Tone)
+	}
+}

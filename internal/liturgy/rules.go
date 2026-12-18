@@ -101,6 +101,10 @@ func dayEnv() (*cel.Env, error) {
 		cel.Variable("menaion_appended", cel.BoolType),
 		cel.Variable("menaion_exapostilaria", cel.BoolType), // the day's Menaion has its own exapostilaria (its own matins)
 		cel.Variable("menaion_praises", cel.BoolType),       // the day's Menaion has stichera at the praises (the great doxology)
+		// The weekday of Great Lent whose Triodion vespers are sung (Facts.LentVespersDay), "".
+		cel.Variable("lent_vespers", cel.StringType),
+		// The next day is a twelve feast, of a polyeleos or higher, or has great vespers (the Presanctified).
+		cel.Variable("next_festal", cel.BoolType),
 	)
 }
 
@@ -233,6 +237,19 @@ type Facts struct {
 	// FeastMenaion: the Menaion units of the day of the feast (f.Feast), in
 	// its afterfeast (the zadostoinik of the feast).
 	FeastMenaion map[string][]string
+	// LentVespersDay: the weekday of Great Lent (w<N>_<day>) whose Triodion
+	// vespers («в X вечера») are sung: at the daily vespers the eve's (the
+	// vespers of Tuesday: w<N>_mon), at the Presanctified the day's own;
+	// LentVespers: its units tp.<day>.vespers.<suffix> by suffix.
+	LentVespersDay string
+	LentVespers    map[string]string
+	// Headings: the headings of some Menaion units by id (lentHeadings).
+	Headings map[string]string
+	// NextMenaion, NextOctoechos: the Menaion and the Octoechos vespers of the
+	// next day (the vespers of the Presanctified belong to it); NextFestal:
+	// the next day is a great feast (twelve, polyeleos, great vespers).
+	NextMenaion, NextOctoechos map[string][]string
+	NextFestal                 bool
 }
 
 // ofFeast: a hymn of the (fore-, after-) feast, not of the saint.
@@ -286,6 +303,8 @@ func (f Facts) vars() map[string]any {
 		"day":                    int64(f.Day.Menaion.Day),
 		"menaion_troparia":       int64(len(f.Menaion["troparion"])),
 		"menaion_kontakia":       int64(len(f.Menaion["kontakion"])),
+		"lent_vespers":           f.LentVespersDay,
+		"next_festal":            f.NextFestal,
 	}
 }
 
@@ -600,6 +619,12 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, hs...)
+		case "lent_vespers":
+			ls, err := lentenVespersSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, ls...)
 		case "unit":
 			for _, ref := range sel.Refs {
 				ref = strings.NewReplacer("{day}", WeekdayKey(f.Day.Weekday), "{tone}", fmt.Sprint(f.Day.Tone)).Replace(ref)

@@ -219,7 +219,7 @@ nodes:
   - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud, when: priest}
   - {id: he_who_is_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
   - {id: he_who_is_amen, ref: common.amen, performer: choir}
-  - {id: heavenly_king, ref: common.heavenly_king, performer: choir}
+  - {id: heavenly_king, ref: ch.heavenly_king_faith, performer: choir}
   - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
   - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
   - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}

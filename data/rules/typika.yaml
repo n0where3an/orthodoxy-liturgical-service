@@ -90,3 +90,9 @@
   priority: 10
   when: "true"
   unsupported: "Изобразительны в этот день (воскресенье, праздник, попразднство, Страстная седмица) ещё не реализованы"
+
+# Wednesday and Friday of the 1st to 6th weeks of Great Lent and Thursday of
+# the 5th: the typika end with the dismissal, the Presanctified follows (a
+# marker for templates/lenten_typika).
+- {id: typika.presanctified_follows, slot: presanctified_follows, service: typika, priority: 50, when: "triodion_day.matches('^w[1-6]_(wed|fri)$|^w5_thu$')", fill: {from: unit, refs: [sl.litp.title]}}
+- {id: typika.presanctified_follows.none, slot: presanctified_follows, service: typika, priority: 10, when: "true", fill: {from: none}}

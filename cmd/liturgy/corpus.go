@@ -173,7 +173,7 @@ func cmdImport(ctx context.Context, args []string) error {
 	warnings = append(warnings, w...)
 	theot, w := orthlib.ImportDismissalTheotokia(*root)
 	warnings = append(warnings, w...)
-	if ps, err := orthlib.ImportPsalms(*root, 134, 135); err == nil {
+	if ps, err := orthlib.ImportPsalms(*root, 134, 135, 144); err == nil {
 		psalter = append(psalter, ps...)
 	} else {
 		warnings = append(warnings, err.Error())

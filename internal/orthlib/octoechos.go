@@ -25,7 +25,11 @@ var (
 	reGloryNow = regexp.MustCompile(`^слава,? и ныне`)
 	reVerse    = regexp.MustCompile(`^стих:?\s`)
 	reEndVesp  = regexp.MustCompile(`ныне отпущаеши|на повечерии`)
-	reSkipPara = regexp.MustCompile(`^(подобен|ины стихиры|таже|глас |аще [^:]*минеи)`)
+	reSkipPara = regexp.MustCompile(`^(подобен|ины стихиры|таже|глас |аще [^:]*минеи|прокимен дне)`)
+	// «И паки глаголи тужде стихиру», «И паки тойже мученичен», «И паки
+	// глаголи: Щитом веры:» — the sticheron sung again (the previous one,
+	// or the one with the incipit given).
+	reAgain = regexp.MustCompile(`^и паки (глаголи|глаголем|тойже)`)
 	// a label before a sticheron: "мчнчен:", "мертвен:", "подобен, мчнчен:"
 	reLabel = regexp.MustCompile(`^((?:подобен|мчнчен|мученичен|мертвен|покоин|покаянен)(?:,\s*\S+)?):\s*`)
 )
@@ -100,6 +104,26 @@ func parseOctoechosVespers(path string, tone, weekday int) ([]corpus.Unit, error
 		if wantTheotokion != "" {
 			add(wantTheotokion+".theotokion", "theotokion", text, nil)
 			wantTheotokion = ""
+			continue
+		}
+		if reAgain.MatchString(plain) && len(strings.Fields(plain)) <= 10 && section == "lic" && nLIC > 0 {
+			src := prefix + fmt.Sprintf(".lic.sticheron.%d", nLIC)
+			if i := strings.Index(plain, ":"); i > 0 {
+				if inc := strings.Trim(strings.TrimSpace(plain[i+1:]), ":."); inc != "" {
+					for _, u := range units {
+						if strings.Contains(u.ID, ".lic.sticheron.") && strings.HasPrefix(hip.PlainString(u.Body), inc) {
+							src = u.ID
+						}
+					}
+				}
+			}
+			for _, u := range units {
+				if u.ID == src {
+					nLIC++
+					add(fmt.Sprintf("lic.sticheron.%d", nLIC), "sticheron", u.Body, map[string]any{"again": src})
+					break
+				}
+			}
 			continue
 		}
 		body := text

@@ -40,4 +40,33 @@ nodes:
   - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
   - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
   - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
-  - {id: vespers_follows, rubric: vespers_follows, audience: kliros}
+  - id: vespers_follows_group
+    unless_slot: presanctified_follows
+    children:
+      - {id: vespers_follows, rubric: vespers_follows, audience: kliros}
+  # В среду и пяток (четверток 5-й седмицы) — перед Литургией
+  # Преждеосвященных Даров: конечное Трисвятое, «Всесвятая Троице» и
+  # отпуст на солее (Богослужебные указания: «Образец завершения
+  # последования изобразительных в среду и пятницу»).
+  - id: presanctified_follows
+    if_slot: presanctified_follows
+    children:
+      - {id: end_trisagion, include: trisagion_to_our_father}
+      - {id: end_lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
+      - {id: all_holy_trinity, ref: ch.typika.all_holy_trinity, performer: reader}
+      - id: end_priest
+        when: priest
+        children:
+          - {id: end_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+          - {id: truly_meet, ref: ch.lit.it_is_truly_meet.first, performer: choir}
+          - {id: theotokos_save_us, ref: sl.vespers.most_holy_theotokos_save_us, performer: priest, voice: aloud}
+          - {id: more_honorable_end, ref: common.more_honorable, performer: choir}
+          - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud}
+          - {id: end_glory_now, ref: common.glory_now, performer: choir}
+          - {id: end_lhm_3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+          - {id: end_bless, ref: common.bless, performer: choir}
+          - {id: dismissal, ref: sl.dismissal.daily, performer: priest, voice: aloud}
+          - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: dismissal_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+      - {id: dismissal_amen, ref: common.amen, performer: reader, when: "!priest"}
+      - {id: liturgy_follows, rubric: presanctified_follows, audience: kliros}

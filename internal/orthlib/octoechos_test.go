@@ -29,6 +29,15 @@ func TestOctoechosVespers(t *testing.T) {
 		"oc.5.wed.vespers.aposticha.theotokion": "весь восприим мой зрак",
 		// Tone 3, Saturday (Friday evening): labelled stichera, no verses.
 		"oc.3.sat.vespers.aposticha.sticheron.2": "все суетие человеческое",
+		// «И паки глаголи тужде стихиру»: the sticheron sung again.
+		"oc.4.sat.vespers.lic.sticheron.2": "хрста члвеколюбца",
+		// «И паки глаголем тужде стихиру: Плоть предающе ранам:».
+		"oc.2.sat.vespers.lic.sticheron.2": "плоть предающе ранам",
+	}
+	for id, body := range byID {
+		if strings.HasPrefix(body, "и паки") || strings.HasPrefix(body, "прокимен") {
+			t.Errorf("%s: a rubric as a hymn: %q", id, body)
+		}
 	}
 	for id, prefix := range checks {
 		if got, ok := byID[id]; !ok || !strings.HasPrefix(got, prefix) {

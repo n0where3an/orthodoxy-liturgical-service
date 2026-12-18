@@ -20,6 +20,7 @@ type mapCorpus struct {
 	tones map[string]int
 	of    map[string]string // meta "of" (whose hymn)
 	signs map[string]string // meta "sign" of ty.MM.DD.sign.N
+	heads map[string]string // meta "heading"
 }
 
 func (c mapCorpus) UnitMeta(_ context.Context, ids []string, key string) (map[string]string, error) {
@@ -29,6 +30,9 @@ func (c mapCorpus) UnitMeta(_ context.Context, ids []string, key string) (map[st
 			out[id] = v
 		}
 		if v := c.signs[id]; key == "sign" && v != "" {
+			out[id] = v
+		}
+		if v := c.heads[id]; key == "heading" && v != "" {
 			out[id] = v
 		}
 	}

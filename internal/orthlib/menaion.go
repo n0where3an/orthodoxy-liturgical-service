@@ -363,6 +363,10 @@ var (
 	reGreatVespers = regexp.MustCompile(`вход|паремии|чтения|на велицей вечерни|на малей вечерни|лития|литию`)
 	reVespStop     = regexp.MustCompile(`^(тропарь|на утрени|канон|на повечерии|на полунощнице|на велицей вечерни)`)
 	reInyStichery  = regexp.MustCompile(`^ины стихиры`)
+	// The Lenten days of the Menaion (March, April): «Стихиры, глас 4.
+	// Подобен…» at the head of the service, without «на Господи, воззвах».
+	reBareStichery = regexp.MustCompile(`^стихиры,? глас`)
+	reOwnVespers   = regexp.MustCompile(`воззвах|вечерни|^стихиры `)
 	reGlory        = regexp.MustCompile(`^слава`)
 	reAndNow       = regexp.MustCompile(`^и ныне`)
 	reSingOn       = regexp.MustCompile(`на ([ѕдгиз])\x{0483}`)
@@ -394,6 +398,16 @@ func parseMenaionVespers(d *Doc, prefix, path string) []corpus.Unit {
 	pendingVerse := ""
 	great := false
 	octoechosAposticha := false
+	pastVespers := false // a canon, matins… before any vespers section
+	// Bare «Стихиры, глас…» are the vespers' only in a service without
+	// «на Господи, воззвах» (else they belong to another saint of the day).
+	bare := true
+	for _, p := range d.Paras {
+		if red := hip.PlainString(p.RedPrefix()); len([]rune(red)) > 3 && reOwnVespers.MatchString(hip.PlainString(CleanText(p.Text()))) {
+			bare = false
+			break
+		}
+	}
 	for _, p := range d.Paras {
 		text := CleanText(pageRef.ReplaceAllString(p.Text(), ""))
 		plain := hip.PlainString(text)
@@ -406,8 +420,11 @@ func parseMenaionVespers(d *Doc, prefix, path string) []corpus.Unit {
 			case reGreatVespers.MatchString(red):
 				great = true
 			}
+			if reVespStop.MatchString(plain) {
+				pastVespers = true
+			}
 			switch {
-			case reLIC.MatchString(plain):
+			case reLIC.MatchString(plain), bare && section == "" && !pastVespers && reBareStichery.MatchString(plain):
 				section, part, heading = "lic", "sticheron", text
 				if m := reSingOn.FindStringSubmatch(text); m != nil && !seen["lic.on"] {
 					seen["lic.on"] = true

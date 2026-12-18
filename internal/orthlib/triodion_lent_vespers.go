@@ -10,35 +10,50 @@ import (
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
 )
 
-// The vespers of the weekdays of Great Lent, weeks 3–6 (the Triodion, «в
-// понедельник… вечера»), as far as the Annunciation's vespers joined to the
-// liturgy takes them (the Menaion, 25 March: «на гдси, воззвах, поем триоди
-// самогласен дне, дважды, без мученична: и подобны триоди три… прокимен, и
-// чтения дне»). Units under tp.w<N>_<day>.vespers:
+// The vespers of the weekdays of Great Lent, weeks 1–6 (the Triodion, «в
+// понедельник… вечера»): the daily vespers of Monday, Tuesday and Thursday
+// evenings, the vespers of the liturgy of the Presanctified Gifts on
+// Wednesday and Friday (and Thursday of the 5th week). Units under
+// tp.w<N>_<day>.vespers:
 //
-//	lic.prosomoion.<K>   the Triodion's prosomoia at «Господи, воззвах»
-//	lic.idiomelon.<K>    its idiomela there (Wednesday, Friday)
-//	aposticha.idiomelon  the idiomelon of the day at the aposticha
+//	lic.idiomelon.<K>    the idiomelon(s) of the day at «Господи, воззвах»
+//	lic.martyricon       its martyricon there
+//	lic.prosomoion.<K>   the Triodion's prosomoia there
+//	lic.own.<K>          the stichera of the Friday's feast instead of the
+//	                     Menaion's (St Theodore, the Theotokos, Lazarus)
+//	lic.glory, lic.now, lic.glory_now   their own «Слава», «И ныне»
 //	prokeimenon.<N>      (.verse) the two prokeimena, N = 1, 2
 //	reading.<N>          (.title) Genesis, Proverbs
+//	aposticha.idiomelon  the idiomelon of the day at the aposticha
+//	aposticha.idiomelon.2  a second one («единожды»: 5th week)
+//	aposticha.martyricon, aposticha.glory_now  the martyricon, «Слава, и
+//	                     ныне» (the theotokion or the cross-theotokion)
 //
 // The vespers «в X вечера» are served on the day X (before the next day's
-// matins): they are the day X's.
+// matins): they are the day X's. The Octoechos's martyrica of Friday («и д
+// мчнчны октоиха»), «Слава» of the Menaion and the theotokia of the Menaion
+// and the Octoechos are not stored: the selectors take them from their books.
 var (
-	reTVHead   = regexp.MustCompile(`^во? (понедельник|вторник|среду|четверток|пяток)[^.]*вечера`)
-	reTVProk   = regexp.MustCompile(`прокимен,?\s*(?:псалом [^,.:]+[,.]?\s*)?глас (\S+?)[.:,]\s*(.+?)\s*стих:*\s*(.+)$`)
-	reTVRead   = regexp.MustCompile(`^(бытия|притчей) чтение`)
-	reTVRubric = regexp.MustCompile(`^(подобен|и поем|ин[аы]?[.,\s]|глас|слава|и в минеи|и минеи|в минеи|вход|на гдси|на стиховне|аще|зри|мученичен|мчнчен|мчнчны|самогласен|бгородичен|крстобгородичен|таже|стих|стихословим|по обычном)`)
+	reTVHead     = regexp.MustCompile(`^во? (понедельник|вторник|среду|четверток|пяток)[^.]*?вечер`)
+	reTVProk     = regexp.MustCompile(`прокимен(?: в)?[,:]?\s*(?:псалом [^,.:]+[,.]?\s*)?глас (\S+?)[.:,]\s*(.+?)\s*стих:*\s*(.+)$`)
+	reTVRead     = regexp.MustCompile(`^(?:чтец:\s*)?(бытия|притчей) чтение`)
+	reTVRubric   = regexp.MustCompile(`^(подобен|и поем|ин[аы]?[.,\s]|иный|други[йя]|глас|слава|и ныне|и в минеи|и минеи|в минеи|вход|на гдси|аще|зри|ведомо|мученичен|мчнчен|мчнчны|мученичны|самогласен|самогласны|бгородичен|крстобгородичен|таже|стих|стихослов|по обычном|обычное|во светильнич|творение|господина|гдсина|кир|егда)`)
+	reTVGlory    = regexp.MustCompile(`(?:^|[.,:]\s*)слава(?:[,.:\s]|$)`)
+	reTVMartyr   = regexp.MustCompile(`^(?:и\s+)?(?:\S+\s+)?(?:мчнчн|мчничн|мученичн|мчнчен|мученичен)`)
+	reTVOwn      = regexp.MustCompile(`стаго феодора|престыя бцды|лазаря`)
+	reTVTone     = regexp.MustCompile(`^глас \S+?[.:]\s*`)
+	reTVVerseEnd = regexp.MustCompile(`[.;:]\s+(?:и посем|и абие|таже|диакон|сщенник|чтец)`)
 )
 
 var lentVespersFiles = []struct {
 	file string
 	week int
-}{{"3sedm", 3}, {"4sedm", 4}, {"5sedm", 5}, {"sedm_vayi", 6}}
+}{{"pn_1sedm", 1}, {"vt_1sedm", 1}, {"sr_1sedm", 1}, {"cht_1sedm", 1}, {"pt_1sedm", 1},
+	{"2sedm", 2}, {"3sedm", 3}, {"4sedm", 4}, {"5sedm", 5}, {"sedm_vayi", 6}}
 
 var dayIDs = map[string]string{"понедельник": "mon", "вторник": "tue", "среду": "wed", "четверток": "thu", "пяток": "fri"}
 
-// ImportTriodionLentVespers parses the weekday vespers of weeks 3–6.
+// ImportTriodionLentVespers parses the weekday vespers of weeks 1–6.
 func ImportTriodionLentVespers(root string) ([]corpus.Unit, []string) {
 	var units []corpus.Unit
 	var warnings []string
@@ -71,8 +86,12 @@ func parseLentVespers(d *Doc, week int, file string) ([]corpus.Unit, []string) {
 			Body: body, SourceID: "orthlib.triodion_postnaya", Meta: map[string]any{"file": file}})
 	}
 	phase := "" // lic | readings | aposticha
-	kind := ""  // prosomoion | idiomelon | martyricon (at «Господи, воззвах»)
-	tone := 0   // the current tone
+	// kind: what the next hymn is. At «Господи, воззвах»: idiomelon,
+	// martyricon, prosomoion, own, glory, now, glory_now; skip (the Great
+	// Canon's stichera: not stored); "" none. At the aposticha: idiomelon,
+	// martyricon, glory_now; done.
+	kind := ""
+	tone := 0
 	nProk, nRead := 0, 0
 	pendingRead := 0 // the reading whose text follows
 	counts := map[string]int{}
@@ -81,25 +100,42 @@ func parseLentVespers(d *Doc, week int, file string) ([]corpus.Unit, []string) {
 			return
 		}
 		day := strings.TrimSuffix(strings.TrimPrefix(prefix, "tp."), ".vespers.")
-		if nProk < 2 || nRead < 2 || counts["prosomoion"]+counts["idiomelon"] < 1 {
+		if nProk < 2 || nRead < 2 || counts["prosomoion"]+counts["idiomelon"]+counts["own"] < 1 {
 			warnings = append(warnings, fmt.Sprintf("%s %s vespers: %d prokeimena, %d readings, %d prosomoia, %d idiomela",
 				file, day, nProk, nRead, counts["prosomoion"], counts["idiomelon"]))
 		}
 		prefix = ""
 	}
 	hymn := func(text string) {
+		text = capitalizeFirst(strings.TrimSpace(text))
 		switch phase {
 		case "lic":
-			if kind == "martyricon" {
-				return
+			switch kind {
+			case "idiomelon", "prosomoion", "own":
+				counts[kind]++
+				add(fmt.Sprintf("lic.%s.%d", kind, counts[kind]), "sticheron", text, tone)
+			case "martyricon":
+				add("lic.martyricon", "sticheron", text, tone)
+				kind = ""
+			case "glory", "now", "glory_now":
+				add("lic."+kind, "sticheron", text, tone)
+				kind = ""
 			}
-			counts[kind]++
-			add(fmt.Sprintf("lic.%s.%d", kind, counts[kind]), "sticheron", capitalizeFirst(text), tone)
 		case "aposticha":
-			if kind == "idiomelon" {
-				add("aposticha.idiomelon", "sticheron", capitalizeFirst(strings.TrimSpace(text)), tone)
+			switch kind {
+			case "idiomelon":
+				counts["aposticha"]++
+				k := "aposticha.idiomelon"
+				if counts["aposticha"] > 1 {
+					k = fmt.Sprintf("aposticha.idiomelon.%d", counts["aposticha"])
+				}
+				add(k, "sticheron", text, tone)
+			case "martyricon":
+				add("aposticha.martyricon", "sticheron", text, tone)
+			case "glory_now":
+				add("aposticha.glory_now", "sticheron", text, tone)
+				kind = "done"
 			}
-			kind = "done"
 		}
 	}
 	for _, p := range d.Paras {
@@ -108,10 +144,10 @@ func parseLentVespers(d *Doc, week int, file string) ([]corpus.Unit, []string) {
 		if plain == "" {
 			continue
 		}
-		if m := reTVHead.FindStringSubmatch(plain); m != nil {
+		if m := reTVHead.FindStringSubmatch(plain); m != nil && !strings.Contains(plain, "повечери") {
 			finish()
 			prefix = fmt.Sprintf("tp.w%d_%s.vespers.", week, dayIDs[m[1]])
-			phase, kind, tone, nProk, nRead, pendingRead = "lic", "prosomoion", 0, 0, 0, 0
+			phase, kind, tone, nProk, nRead, pendingRead = "lic", "", 0, 0, 0, 0
 			counts = map[string]int{}
 			continue
 		}
@@ -138,83 +174,178 @@ func parseLentVespers(d *Doc, week int, file string) ([]corpus.Unit, []string) {
 			continue
 		}
 		// Prokeimenon (possibly at the end of «и в минеи г. слава… прокимен…»).
-		if i := strings.Index(plain, "прокимен"); i >= 0 {
+		if i := strings.Index(plain, "прокимен"); i >= 0 && phase != "aposticha" && nProk < 2 {
 			if m := reTVProk.FindStringSubmatchIndex(plain[i:]); m != nil {
 				_, pos := hip.Plain(text)
 				nProk++
 				pt := uniNumeral(text, pos, plain, i+m[2], i+m[3])
 				add(fmt.Sprintf("prokeimenon.%d", nProk), "prokeimenon", capitalizeFirst(uni(text, pos, plain, i+m[4], i+m[5])), pt)
-				add(fmt.Sprintf("prokeimenon.%d.verse", nProk), "verse", capitalizeFirst(uni(text, pos, plain, i+m[6], i+m[7])), 0)
+				// «стих: …; и посем возглашает диакон: повелите»: the rubric after the verse.
+				ve := i + m[7]
+				if c := reTVVerseEnd.FindStringIndex(plain[i+m[6] : ve]); c != nil {
+					ve = i + m[6] + c[0] + 1
+				}
+				add(fmt.Sprintf("prokeimenon.%d.verse", nProk), "verse", capitalizeFirst(uni(text, pos, plain, i+m[6], ve)), 0)
 				phase = "readings"
 				continue
 			}
 		}
-		if reTVRead.MatchString(plain) {
+		if m := reTVRead.FindStringSubmatchIndex(plain); m != nil && phase == "readings" {
 			nRead++
-			title := text
-			if j := strings.Index(title, "["); j > 0 {
-				title = strings.TrimSpace(title[:j])
-			}
+			_, pos := hip.Plain(text)
+			title := capitalizeFirst(uni(text, pos, plain, m[2], m[3]+len(" чтение"))) + "."
 			add(fmt.Sprintf("reading.%d.title", nRead), "title", title, 0)
 			pendingRead = nRead
 			continue
 		}
-		if strings.HasPrefix(plain, "на стиховне") {
-			phase, kind = "aposticha", ""
-			if strings.Contains(plain, "самоглас") {
-				kind = "idiomelon"
-			}
-			if b := tlInline(text, plain); b != "" {
-				hymn(b)
+		if phase == "readings" && nRead >= 2 && strings.Contains(plain, "на стиховне") {
+			phase, kind = "aposticha", "idiomelon"
+			h := plain[strings.Index(plain, "на стиховне"):]
+			if i := strings.Index(h, ":"); i >= 0 {
+				if rest := strings.TrimSpace(h[i+1:]); len(strings.Fields(rest)) > 4 {
+					_, pos := hip.Plain(text)
+					hymn(uni(text, pos, plain, len(plain)-len(rest), len(plain)))
+				}
 			}
 			continue
 		}
-		if phase == "readings" || phase == "" {
-			continue
-		}
-		// Headings at «Господи, воззвах» (also «обычное стихословие. на гдси
-		// воззвах…», «по предначинательном стихословим… кафисму»).
-		if reTVRubric.MatchString(plain) || strings.Contains(plain, "на гдси воззвах") ||
-			strings.Contains(plain, "стихослов") || strings.Contains(plain, "кафисм") {
-			switch {
-			case strings.HasPrefix(plain, "слава") || regexp.MustCompile(`[.,:]\s*слава`).MatchString(plain):
-				if phase == "lic" {
-					phase = "" // «Слава, и ныне» ends the stichera
-				}
-				continue
-			case strings.Contains(plain, "на гдси воззвах"):
-				// «…на гдси воззвах, поставим стихов з, и поем настоящыя подобны…»
-				h := plain[strings.Index(plain, "на гдси воззвах"):]
-				kind = "prosomoion"
-				if strings.Contains(h, "самоглас") && !strings.Contains(h, "подоб") {
-					kind = "idiomelon"
-				}
-				if b := tlInline(text, plain); b != "" && strings.HasSuffix(strings.TrimSpace(h), ":") == false {
-					_ = b // the hymn follows in its own paragraph
-				}
-				continue
-			case strings.HasPrefix(plain, "стих"), strings.HasPrefix(plain, "таже"):
-				continue
-			case strings.HasPrefix(plain, "мученичен") || strings.HasPrefix(plain, "мчнчен") ||
-				strings.Contains(plain, "мученичен") && !strings.Contains(plain, "самоглас"):
-				kind = "martyricon"
-			case strings.Contains(plain, "подоб"):
-				kind = "prosomoion"
-			case strings.Contains(plain, "самоглас"), strings.HasPrefix(plain, "ин"):
-				if phase == "lic" && !strings.Contains(plain, "подоб") {
-					kind = "idiomelon"
-				}
-			}
-			// «ин. глас е: <text>», «мученичен: <text>»: the hymn inline.
-			if b := tlInline(text, plain); b != "" && !strings.HasPrefix(plain, "на гдси") && !strings.HasPrefix(plain, "подобен") {
-				hymn(b)
-			}
-			continue
-		}
-		if len(strings.Fields(plain)) >= 12 {
-			hymn(text)
+		switch phase {
+		case "lic":
+			licPara(text, plain, &kind, hymn)
+		case "aposticha":
+			apostichaPara(text, plain, &kind, hymn)
 		}
 	}
 	finish()
 	return units, warnings
+}
+
+// licPara handles a paragraph at «Господи, воззвах»: a heading sets the
+// kind of the next hymns (its text may follow inline), a hymn is stored.
+func licPara(text, plain string, kind *string, hymn func(string)) {
+	lp := strings.TrimSpace(strings.TrimPrefix(strings.TrimPrefix(plain, "таже"), ","))
+	for _, p := range []string{"и поем ", "поем "} {
+		lp = strings.TrimPrefix(lp, p)
+	}
+	// label: the heading before its first colon (the hymn may follow).
+	label := lp
+	if i := strings.Index(lp, ":"); i >= 0 {
+		label = lp[:i]
+	}
+	glory := reTVGlory.FindStringIndex(plain)
+	if glory != nil && glory[0] > 40 {
+		glory = nil // «слава» inside a hymn
+	}
+	if !reTVRubric.MatchString(lp) && !strings.Contains(plain, "на гдси воззвах") && glory == nil &&
+		!reTVMartyr.MatchString(label) && !(reTVOwn.MatchString(label) && len(strings.Fields(plain)) < 25) {
+		if len(strings.Fields(plain)) >= 12 {
+			hymn(text)
+		}
+		return
+	}
+	inline := func() string {
+		if m := reTVTone.FindStringIndex(lp); m != nil && len(strings.Fields(lp[m[1]:])) > 6 {
+			_, pos := hip.Plain(text)
+			return uni(text, pos, plain, len(plain)-len(lp)+m[1], len(plain))
+		}
+		return tlInline(text, plain)
+	}
+	switch {
+	case strings.HasPrefix(lp, "аще") || strings.HasPrefix(lp, "зри") || strings.HasPrefix(lp, "ведомо") ||
+		strings.HasPrefix(lp, "стих:") || strings.HasPrefix(lp, "стих ") || strings.HasPrefix(lp, "стихослов"):
+		if !strings.Contains(plain, "на гдси воззвах") {
+			return
+		}
+	}
+	switch {
+	case strings.Contains(plain, "на гдси воззвах"):
+		// «…на гдси воззвах, поставим стихов з, и поем настоящыя подобны…»
+		h := plain[strings.Index(plain, "на гдси воззвах"):]
+		*kind = "prosomoion"
+		if (strings.Contains(h, "самоглас") || strings.Contains(h, "осмоглас")) && !strings.Contains(h, "подоб") ||
+			strings.Contains(h, "самогласен дне") {
+			*kind = "idiomelon"
+		}
+		return
+	case strings.HasPrefix(lp, "и ныне"):
+		if strings.Contains(label, "бгородичен") || strings.Contains(label, "бцдичен") {
+			*kind = ""
+			return
+		}
+		*kind = "now"
+	case glory != nil:
+		g := label[min(len(label), max(0, glory[0]-(len(plain)-len(lp)))):]
+		*kind = "glory"
+		if strings.Contains(g, "и ныне") {
+			*kind = "glory_now"
+		}
+		if strings.Contains(g, "бгородичен") || strings.Contains(g, "бцдичен") || strings.Contains(g, "покоин") ||
+			strings.Contains(g, "мертвен") || strings.Contains(g, "стаго") || strings.Contains(g, "оцу") {
+			*kind = ""
+			return
+		}
+	case strings.Contains(label, "по алфавиту"):
+		*kind = "skip" // the Great Canon's stichera (Wednesday of the 5th week)
+		return
+	case reTVMartyr.MatchString(label):
+		if strings.Contains(label, "октоих") || strings.Contains(label, "гласа") {
+			*kind = "" // «и д мчнчны октоиха»: the Octoechos's
+			return
+		}
+		*kind = "martyricon"
+	case reTVOwn.MatchString(label):
+		*kind = "own"
+		return
+	case *kind == "own" || *kind == "skip":
+		// «подобен: …»: the cue of the feast's own stichera.
+	case strings.Contains(label, "подоб") || strings.Contains(label, "иосифа") || strings.Contains(label, "феодора") ||
+		strings.Contains(label, "трипеснца"):
+		*kind = "prosomoion"
+	case strings.HasPrefix(lp, "самоглас"):
+		*kind = "idiomelon"
+	case strings.HasPrefix(lp, "ин"):
+		if *kind != "idiomelon" {
+			*kind = "prosomoion"
+		}
+	}
+	// «ин. глас е: <text>», «мчнчен: <text>», «слава, глас з: <text>»: the
+	// hymn inline.
+	if b := inline(); b != "" && !strings.HasPrefix(lp, "подобен") {
+		hymn(b)
+	}
+}
+
+// apostichaPara handles a paragraph at the aposticha.
+func apostichaPara(text, plain string, kind *string, hymn func(string)) {
+	if *kind == "done" {
+		return
+	}
+	lp := strings.TrimSpace(strings.TrimPrefix(strings.TrimPrefix(plain, "таже"), ","))
+	switch {
+	case strings.HasPrefix(lp, "стих") || strings.HasPrefix(lp, "паки") || strings.HasPrefix(lp, "и повторяем") ||
+		strings.HasPrefix(lp, "подобен"):
+		return
+	case strings.HasPrefix(lp, "слава"):
+		*kind = "glory_now"
+	case reTVMartyr.MatchString(lp):
+		*kind = "martyricon"
+	case strings.HasPrefix(lp, "ин") || strings.HasPrefix(lp, "самоглас"):
+		*kind = "idiomelon"
+	case reTVTone.MatchString(lp):
+		// «глас е. <text>»: the idiomelon inline.
+		m := reTVTone.FindStringIndex(lp)
+		if len(strings.Fields(lp[m[1]:])) > 6 {
+			_, pos := hip.Plain(text)
+			hymn(uni(text, pos, plain, len(plain)-len(lp)+m[1], len(plain)))
+		}
+		return
+	default:
+		if len(strings.Fields(plain)) >= 8 {
+			hymn(text)
+		}
+		return
+	}
+	if b := tlInline(text, plain); b != "" {
+		hymn(b)
+	}
 }

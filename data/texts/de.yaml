@@ -1,6 +1,7 @@
 # German texts made for the project, where the OBKD service books have none
 # in their reading text: the titles of the services (set in red there, as
-# headings). The rest of the German texts are cut out of the OBKD books at
+# headings), and a few fixed texts the books lack (the troparia of the
+# Lenten vespers, exclamations and hymns of the Presanctified). The rest of the German texts are cut out of the OBKD books at
 # import (data/german/units.yaml, internal/german).
 
 lang: de
@@ -8,7 +9,7 @@ source:
   id: de.project
   title: "Für dieses Projekt angefertigte Übersetzungen"
   license: public-domain-text
-  note: "Titel der Gottesdienste, in der Terminologie der OBKD-Bücher. Zu prüfen."
+  note: "Titel der Gottesdienste und einige feste Texte, in der Terminologie der OBKD-Bücher. Zu prüfen."
 
 units:
   - key: sl.lit.title
@@ -55,3 +56,20 @@ units:
     text: "Denn heilig bist Du, unser Gott, der Du auf dem Thron der Herrlichkeit der Cherubim ruhst, und Dir senden wir die Ehre empor samt Deinem anfanglosen Vater und Deinem allheiligen, guten und lebenschaffenden Geist, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
   - key: ch.lit.it_is_truly_meet.first
     text: "Würdig ist es in Wahrheit, dich selig zu preisen, die Gottesgebärerin, die immer Seliggepriesene und Allmakellose und Mutter unseres Gottes."
+  # Великопостная вечерня, Литургия Преждеосвященных Даров (по Часослову и Служебнику).
+  - key: sl.litp.title
+    text: "Göttliche Liturgie der vorgeweihten Gaben."
+  - key: ch.vespers.lent.baptist
+    text: "Täufer Christi, gedenke unser aller, damit wir erlöst werden von unseren Gesetzlosigkeiten; denn dir ist die Gnade gegeben, für uns zu bitten."
+  - key: ch.vespers.lent.apostles
+    text: "Bittet für uns, ihr heiligen Apostel und alle Heiligen, damit wir erlöst werden von Gefahren und Trübsalen; denn euch haben wir als warme Fürsprecher beim Erlöser erlangt."
+  - key: ch.heavenly_king_faith
+    text: "Himmlischer König, stärke den Glauben, besänftige die Völker, befriede die Welt, bewahre wohl diesen heiligen Tempel; die vor uns entschlafenen Väter und Brüder lass Wohnung nehmen in den Zelten der Gerechten, und uns nimm an in Buße und Bekenntnis, denn du bist gütig und menschenliebend."
+  - key: ch.typika.all_holy_trinity
+    text: "Allheilige Dreiheit, wesensgleiche Herrschaft, unteilbares Reich, Ursache alles Guten: Erweise dein Wohlgefallen auch an mir Sünder; stärke, erleuchte mein Herz und nimm hinweg all meine Unreinheit. Erleuchte meinen Sinn, damit ich allezeit verherrliche, besinge und anbete und spreche: Einer ist heilig, einer der Herr, Jesus Christus, zur Ehre Gottes des Vaters. Amen."
+  - key: sl.litp.antiphon_exclamation.3
+    text: "Denn Du bist unser Gott, ein Gott des Erbarmens und der Rettung, und Dir senden wir die Ehre empor, dem Vater und dem Sohne und dem Heiligen Geiste, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
+  - key: ch.litp.kinonik
+    text: "Kostet und seht, wie gütig der Herr ist. Alleluja, alleluja, alleluja."
+  - key: lit.litp.thanksgiving_evening
+    text: "Nachdem wir erbeten haben, dass der ganze Abend vollkommen, heilig, friedlich und sündlos sei, lasst uns uns selbst und einander und unser ganzes Leben Christus, unserem Gott, anempfehlen."

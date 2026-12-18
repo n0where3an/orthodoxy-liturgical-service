@@ -90,6 +90,37 @@
     kinonik: {from: gt_kinonik}
     let_our_mouths: {from: gt_let_our_mouths}
 
+# The liturgy of the Presanctified Gifts: Wednesday and Friday of the 1st to
+# 6th weeks of Great Lent and Thursday of the 5th (templates/presanctified,
+# internal/liturgy/lenten_vespers.go). Its vespers belong to the next day:
+# a polyeleos, vigil or feast then (paremias of the saint) and Wednesday of
+# the 5th week (the Great Canon: St Andrew's stichera at «Господи,
+# воззвах») are not implemented yet; nor the polyeleos services of 24
+# February and 9 March (the Apostle and the Gospel are read). Another
+# polyeleos saint of the day itself (St Alexis, 12 February) is moved to a
+# Saturday in parish practice (Богослужебные указания, 12 February 2026):
+# the ordinary Presanctified.
+- id: liturgy.presanctified
+  service: liturgy
+  priority: 402
+  when: >-
+    lent_vespers != "" && lent_vespers != "w5_wed" && !next_festal && !feast_day &&
+    !(month == 2 && day == 24) && !(month == 3 && day == 9)
+  template: presanctified
+  slots:
+    kathisma: {from: lent_vespers, part: kathisma}
+    lord_i_call: {from: lent_vespers, part: presanctified_lic}
+    prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+    reading_1: {from: lent_vespers, part: reading_1}
+    prokeimenon_2: {from: lent_vespers, part: prokeimenon_2}
+    reading_2: {from: lent_vespers, part: reading_2}
+
+- id: liturgy.presanctified.unsupported
+  service: liturgy
+  priority: 401
+  when: lent_vespers != ""
+  unsupported: "Литургия Преждеосвященных Даров в среду 5-й седмицы (стихиры св. Андрея Критского), с полиелейным или бдённым святым в тот или на следующий день (паремии, Апостол и Евангелие) ещё не реализована"
+
 - id: liturgy.lenten_weekday
   service: liturgy
   priority: 400
@@ -567,6 +598,13 @@
 # vespers). Not yet: Great Saturday.
 - {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && (!feast_day || feast == 'annunciation') || triodion_day in ['great_thu', 'great_sat'] && !feast_day", fill: {from: unit, refs: [sl.litb.title]}}
 - {id: liturgy.eve_water, slot: eve_water, service: liturgy, priority: 50, when: "eve == 'theophany' && weekday >= 1 && weekday <= 5", fill: {from: unit, refs: [sl.vespers.title]}}
+# From Wednesday of the 4th week («от среды средопостныя»): the litany for
+# those preparing for holy illumination at the Presanctified (a marker).
+- {id: liturgy.illumined, slot: illumined, service: liturgy, priority: 50, when: "lent_vespers != '' && pascha_offset >= -25", fill: {from: unit, refs: [lit.illumined.bow]}}
+- {id: liturgy.illumined.none, slot: illumined, service: liturgy, priority: 10, when: "true", fill: {from: none}}
+# Friday of the 1st week: St Theodore's canon and kolyva (a marker).
+- {id: liturgy.theodore, slot: theodore, service: liturgy, priority: 50, when: "lent_vespers == 'w1_fri'", fill: {from: unit, refs: [lit.illumined.bow]}}
+- {id: liturgy.theodore.none, slot: theodore, service: liturgy, priority: 10, when: "true", fill: {from: none}}
 - {id: liturgy.eve_water.none, slot: eve_water, service: liturgy, priority: 10, when: "true", fill: {from: none}}
 - {id: liturgy.basil.none, slot: basil, service: liturgy, priority: 10, when: "true", fill: {from: none}}
 

@@ -106,7 +106,7 @@ func stripVerseNumber(s string) string {
 
 // ImportPsalms reads whole psalms from the Psalter (ps.psalm.<N>, one verse
 // per line), for the services that sing them apart from the kathismata:
-// the polyeleos (134, 135).
+// the polyeleos (134, 135), the end of the Lenten vespers (144).
 func ImportPsalms(root string, numbers ...int) ([]corpus.Unit, error) {
 	d, err := LoadDoc(filepath.Join(root, "sledpsalt", "sp", "01ps.hip"))
 	if err != nil {

@@ -5403,3 +5403,310 @@ units:
     file: chasoslov/ch/05chas6.hip
     from: "препрославлена еси бцде дво, поем тя"
     to: "единаго многомлстиваго."
+
+  # --- Великий пост: окончание вечерни (Часослов) ---
+  - key: ch.vespers.lent.baptist
+    book: chasoslov
+    kind: troparion
+    tone: 4
+    source: orthlib.chasoslov
+    file: chasoslov/ch/09vechern.hip
+    from: "крстителю хрстов, всех нас помяни"
+    to: "молитися за ны."
+  - key: ch.vespers.lent.apostles
+    book: chasoslov
+    kind: troparion
+    tone: 4
+    source: orthlib.chasoslov
+    file: chasoslov/ch/09vechern.hip
+    from: "молите за ны стии апсли"
+    to: "стяжахом."
+  - key: ch.vespers.lent.under_thy_compassion
+    book: chasoslov
+    kind: theotokion
+    tone: 4
+    source: orthlib.chasoslov
+    file: chasoslov/ch/09vechern.hip
+    from: "под твое блгоутробие прибегаем"
+    to: "едина блгословенная."
+  - key: ch.lent.o_god_cleanse_me
+    book: chasoslov
+    kind: prayer
+    source: orthlib.chasoslov
+    file: chasoslov/ch/09vechern.hip
+    from: "бже, очисти мя грешнаго"
+    to: "грешнаго."
+  - key: ch.heavenly_king_faith
+    book: chasoslov
+    kind: prayer
+    source: orthlib.chasoslov
+    file: chasoslov/ch/02utren.hip
+    from: "нбсный црю, веру утверди"
+    to: "человеколюбец."
+    drop_brackets: true
+
+  # --- Литургия Преждеосвященных Даров (Служебник) ---
+  - key: sl.litp.title
+    book: sluzhebnik
+    kind: title
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "бжественная служба преждеосщенных"
+    to: "преждеосщенных."
+  - key: sl.litp.antiphon_exclamation.3
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "яко ты еси бг наш, бг миловати и спасати"
+    to: "во веки веков."
+  - key: lit.litp.command
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    after: "вторый прокимен"
+    from: "повелите"
+    to: "повелите."
+  - key: sl.litp.light_of_christ
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "свет хрстов просвещает всех"
+    to: "всех."
+  - key: sl.litp.let_my_prayer
+    book: sluzhebnik
+    kind: verse
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "да исправится млтва моя, яко кадило пред тобою, воздеяние"
+    to: "жертва вечерняя."
+  - key: sl.litp.let_my_prayer.first
+    book: sluzhebnik
+    kind: verse
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    after: "и паки чтец поет"
+    from: "да исправится млтва моя"
+    to: "пред тобою."
+  - key: sl.litp.let_my_prayer.second
+    book: sluzhebnik
+    kind: verse
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "воздеяние руку моею, жертва вечерняя"
+    to: "вечерняя."
+  - key: sl.litp.let_my_prayer.verse.1
+    book: sluzhebnik
+    kind: verse
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "гдси, воззвах к тебе, услыши мя, вонми"
+    to: "к тебе."
+  - key: sl.litp.catechumens_prayer
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "бже бже наш, создателю и содетелю всех"
+    to: ""
+  - key: lit.illumined.depart_catechumens
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "елицы оглашеннии, изыдите: оглашеннии, изыдите: елицы к просвещению"
+    to: "помолитеся иже к просвещению."
+  - key: lit.illumined.faithful
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "вернии, о иже ко стому просвещению готовящихся"
+    to: "гдсу помолимся."
+  - key: lit.illumined.strengthen
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "яко да гдсь бг наш утвердит их"
+    to: "укрепит."
+  - key: lit.illumined.enlighten
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "просветит их просвещением разума"
+    to: "блгочестия."
+  - key: lit.illumined.vouchsafe
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "сподобит их во время блгопотребно"
+    to: "одежди нетления."
+  - key: lit.illumined.regenerate
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "породит их водою и дхом"
+    to: "дхом."
+  - key: lit.illumined.perfection
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "дарует им совершение веры"
+    to: "веры."
+  - key: lit.illumined.number
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "сопричтет их стому своему"
+    to: "стаду."
+  - key: lit.illumined.bow
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "иже ко просвещению, главы вашя гдсви приклоните"
+    to: "приклоните."
+  - key: sl.litp.illumined_prayer
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "яви влдко лице твое, на иже ко стому просвещению"
+    to: ""
+  - key: sl.litp.illumined_exclamation
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "яко ты еси просвещение наше"
+    to: "во веки веков."
+  - key: lit.illumined.depart
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "елицы ко просвещению, изыдите: иже ко просвещению, изыдите"
+    to: "гдсу помолимся."
+  - key: sl.litp.faithful_prayer.1
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "бже великий и хвальный, иже животворящею"
+    to: ""
+  - key: sl.litp.faithful_prayer.2
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "влдко стый преблгий, молим тя"
+    to: ""
+  - key: sl.litp.faithful_exclamation.2
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "по дару хрста твоего"
+    to: "во веки веков."
+  - key: ch.litp.now_the_powers.1
+    book: sluzhebnik
+    kind: hymn
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "ныне силы нбсныя с нами невидимо служат"
+    to: "совершена дориносится"
+    suffix: "."
+  - key: ch.litp.now_the_powers.2
+    book: sluzhebnik
+    kind: hymn
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "верою и любовию приступим"
+    to: "аллилуиа, аллилуиа, аллилуиа."
+  - key: lit.litp.presanctified_gifts
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "о предложенных и преждеосщенных чстных дарех"
+    to: "гдсу помолимся."
+  - key: sl.litp.offertory_prayer
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "иже неизреченных и невидимых таин бже"
+    to: ""
+  - key: sl.litp.head_bowing_prayer
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "бже, единый блгий и блгоутробный, иже в высоких"
+    to: ""
+  - key: sl.litp.holy_things
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "преждеосщенная стая стым"
+    to: "стым."
+  - key: ch.litp.kinonik
+    book: sluzhebnik
+    kind: kinonik
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "вкусите и видите, яко блг гдсь: аллилуиа"
+    to: "аллилуиа, аллилуиа, аллилуиа."
+  - key: sl.litp.thanksgiving_prayer
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "блгодарим тя спса всех бга о всех"
+    to: ""
+  - key: ch.litp.i_will_bless
+    book: sluzhebnik
+    kind: hymn
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "блгословлю гдса на всякое время, хвала его во устех моих: хлеб"
+    to: "во устех моих"
+    suffix: "."
+  # «Хлеб небесный» — по «Спаси, Боже, люди Твоя».
+  - key: ch.litp.heavenly_bread
+    book: sluzhebnik
+    kind: hymn
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "хлеб нбсный, и чашу жизни вкусите"
+    to: "аллилуиа, аллилуиа, аллилуиа."
+  - key: lit.litp.thanksgiving_evening
+    book: sluzhebnik
+    kind: petition
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "вечера всего совершенна, ста, мирна и безгрешна испросивше"
+    to: "предадим."
+  - key: sl.litp.ambo_prayer
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "влдко вседержителю, иже всю тварь премудростию"
+    to: ""
+  - key: sl.litp.consumption_prayer
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/10prejdeosv.hip
+    from: "гдси бже наш, введый нас во всечстныя дни сия"
+    to: ""

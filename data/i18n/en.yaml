@@ -100,6 +100,19 @@ rubrics:
   lenten_beatitudes: "The beatitudes sung slowly in the 8th tone, with “Remember us, O Lord” to every verse."
   lenten_remember_us: "Both choirs together: “Remember us, O Lord…”, with a prostration at each."
   vespers_follows: "And when we have risen, the presiding priest begins vespers: “O come, let us worship”."
+  presanctified_follows: "Then the beginning of the Liturgy of the Presanctified Gifts."
+  # Lenten vespers; the Liturgy of the Presanctified Gifts
+  lord_i_call_lent: "“Lord, I have cried…”: stichera on 6: three prosomoia of the Triodion and three of the Menaion. Glory… Now and ever…"
+  lenten_readings: "The prokeimenon of the Triodion and the reading from Genesis; the second prokeimenon and the reading from Proverbs."
+  lenten_vespers_troparia: "These troparia, in Tone 4, with great prostrations; at the last, none."
+  ephrem_small_bows: "Then twelve small bows, each saying secretly:"
+  ephrem_again: "And when the bows are finished, the whole prayer once more, with one great prostration."
+  presanctified_kathisma: "The appointed kathisma of the Psalter, in three antiphons, a small litany after each. During the first the priest places the Presanctified Lamb on the diskos; during the second he censes it; during the third he carries it to the table of oblation, and all kneel."
+  presanctified_lic: "“Lord, I have cried…”: stichera on 10: the idiomelon of the day twice, the martyricon (on Friday four martyrica of the Octoechos), prosomoia of the Triodion and of the Menaion. Glory… Now and ever… The entrance with the censer."
+  light_of_christ: "The priest, holding a candle and the censer, says this; and all make a prostration to the ground."
+  let_my_prayer: "While “Let my prayer arise” is sung all kneel; the choir repeats it after each verse."
+  presanctified_entrance: "The Holy Gifts are carried to the altar in silence; all prostrate themselves."
+  theodore_kolyva: "The canon of the holy Great-martyr Theodore the Recruit is sung, and the kolyva is blessed."
 titles:
   lamp_prayers: "the prayers of the lamp-lighting"
   psalm_103: "the reading of the Introductory Psalm"
@@ -154,6 +167,12 @@ titles:
   lic_glory_now: "the singing of “Glory… Now and ever…”"
   antiphon_3: "the Third Antiphon"
   theotokos_hymn: "the hymn to the Theotokos"
+  stasis_1: "the reading of the first stasis of the kathisma"
+  stasis_2: "the reading of the second stasis of the kathisma"
+  stasis_3: "the reading of the third stasis of the kathisma"
+  lic_stichera: "the singing of the stichera at “Lord, I have cried”"
+  illumined_prayer: "the Prayer for those preparing for holy Illumination"
+  litp_offertory_prayer: "the Prayer after the Gifts are set upon the altar"
 
 placeholders:
   during: "During DURING, the priest secretly reads TITLE."

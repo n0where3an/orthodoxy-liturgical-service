@@ -415,3 +415,42 @@ units:
   - key: tc.pascha.kontakion
     text: "Though thou didst descend into the grave, O Immortal One, yet didst thou destroy the power of hell, and didst arise as victor, O Christ God, calling to the myrrh-bearing women: Rejoice! and giving peace unto thine Apostles, O thou who grantest resurrection to the fallen."
     source: en.project
+  - key: ch.theotokos_rejoice
+    text: "Rejoice, O Virgin Theotokos, Mary full of grace, the Lord is with thee: blessed art thou among women, and blessed is the fruit of thy womb; for thou hast borne the Saviour of our souls."
+    source: en.project
+  - key: ch.vespers.lent.baptist
+    text: "O Baptist of Christ, remember us all, that we may be delivered from our iniquities: for unto thee is given grace to intercede for us."
+    source: en.project
+  - key: ch.vespers.lent.apostles
+    text: "Pray for us, O holy Apostles, and all ye Saints, that we may be delivered from dangers and afflictions: for we have gained you as fervent intercessors before the Saviour."
+    source: en.project
+  - key: ch.vespers.lent.under_thy_compassion
+    text: "Beneath thy compassion we take refuge, O Theotokos: despise not our supplications in adversity, but deliver us from dangers, O thou who alone art pure, who alone art blessed."
+    source: en.project
+  - key: ch.heavenly_king_faith
+    text: "O Heavenly King, confirm the faith, subdue the nations, give peace unto the world, keep well this holy temple; settle our fathers and brethren who have departed hence in the tabernacles of the righteous, and receive us in repentance and confession; for thou art good and lovest mankind."
+    source: en.project
+  - key: ch.gcompline.ephrem.1
+    text: "O Lord and Master of my life, give me not the spirit of sloth, despondency, lust of power, and idle talking."
+    source: en.project
+  - key: ch.gcompline.ephrem.2
+    text: "But give rather the spirit of chastity, humility, patience, and love unto me thy servant."
+    source: en.project
+  - key: ch.gcompline.ephrem.3
+    text: "Yea, O Lord and King, grant me to see mine own transgressions, and not to judge my brother: for blessed art thou unto ages of ages. Amen."
+    source: en.project
+  - key: ch.lent.o_god_cleanse_me
+    text: "O God, cleanse me a sinner."
+    source: en.project
+  - key: ch.typika.all_holy_trinity
+    text: "O All-holy Trinity, the consubstantial Dominion, the undivided Kingdom, the Cause of all good: Show thy good will even unto me a sinner; establish and give understanding unto my heart, and take away all mine uncleanness; enlighten my mind, that I may ever glorify, hymn, and worship thee, and say: One is holy, one is the Lord, Jesus Christ, to the glory of God the Father. Amen."
+    source: en.project
+  - key: ch.typika.blessed_be_the_name
+    text: "Blessed be the Name of the Lord, from henceforth and for evermore."
+    source: en.project
+  - key: ch.lit.it_is_truly_meet
+    text: "It is truly meet to bless thee, O Theotokos, ever-blessed and most pure, and the Mother of our God. More honourable than the Cherubim, and beyond compare more glorious than the Seraphim, who without corruption gavest birth to God the Word, true Theotokos, we magnify thee."
+    source: en.project
+  - key: sl.matins.he_who_is
+    text: "Christ our God, the Existing One, is blessed, always, now and ever, and unto ages of ages."
+    source: en.project

@@ -877,6 +877,36 @@ blessing of the loaves and wine, the prayer for peace in the Holy Land. The
 order is checked against the Богослужебные указания; the liturgy's dismissal
 is the usual one, without «Воскресый из мертвых».
 
+²⁷ The weekday vespers of Great Lent and the Liturgy of the Presanctified
+Gifts (the Triodion, the Horologion, the Hieratikon, the Typikon, ch. 49).
+Vespers on Monday, Tuesday and Thursday evenings (the vespers of Tuesday,
+Wednesday and Friday): the 18th kathisma (in the 5th week the 10th, the
+19th); «Lord, I have cried» on 6 with prosomoia of the Triodion and the
+Menaion; the prokeimena and readings (Genesis, Proverbs); the aposticha: the
+idiomelon twice, the martyricon, the Triodion's theotokion; the troparia
+«Rejoice, O Virgin Theotokos», «O Baptist of Christ», «Pray for us», «Beneath
+thy compassion»; «O Heavenly King, confirm the faith», the prayer of St
+Ephrem with 16 prostrations, «O All-holy Trinity», Psalms 33 and 144. The
+Presanctified on Wednesday and Friday of the 1st to 6th weeks and Thursday of
+the 5th: three stases of the kathisma with small litanies (the exclamations
+of lamp prayers 1–3); «Lord, I have cried» on 10: the idiomelon twice, the
+martyricon, prosomoia of the Triodion and the next day's Menaion (on Friday
+four martyrica of the Octoechos, «Glory» the saint's or the tone's
+«for the departed», «Now and ever» the dogmatikon; with the saint's own
+«Glory» on Wednesday, «Now and ever» is the minor theotokion in the tone of
+the «Glory»), the Triodion's own stichera on Fridays of the 1st, 5th and 6th
+weeks; lamp prayers 1–3 said secretly during the litanies, the prayer of St
+Ephrem after «Now the powers of heaven»; «The Light of Christ»,
+«Let my prayer arise», the litany for those preparing for illumination from
+Wednesday of the Week of the Cross, «Now the powers of heaven», the
+communion verse «O taste and see», the dismissal with St Gregory the
+Dialogist. Not implemented: Wednesday of the 5th week; the Presanctified and
+vespers with a polyeleos saint or a feast on the next day (paremias) and on
+24 February, 9 March (Apostle and Gospel); a polyeleos saint of the day
+itself (St Alexis, 12 February) does not prevent it — per the liturgical
+directions his service is moved. The Typika before the Presanctified end
+with the dismissal, without «Blessed be the name of the Lord».
+
 ⁶ By the Horologion: Pss 50, 69 and 101 (so in the Moscow 1980 Horologion),
 «Слава в вышних», «Сподоби, Господи», the Creed, the Octoechos canon of
 supplication to the Theotokos (Typikon ch. 9) with «Пресвятая Богородице,
@@ -896,7 +926,7 @@ Sunday) is given by its first words only, as in the Horologion.
 | Period | Vespers | Compline | Midnight<br>Office | Matins | Hours | Typika | Liturgy |
 |---|---|---|---|---|---|---|---|
 | Preparatory weeks (Publican and Pharisee … Cheesefare) | ❌ | ❌ | ❌ | ⚠️ the meatfare Saturday ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
-| Great Lent, weekdays | ❌ | ⚠️ great ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | — (Presanctified ❌ Wed, Fri) |
+| Great Lent, weekdays | ⚠️ ²⁷ | ⚠️ great ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | ⚠️ Presanctified ²⁷ (Wed, Fri; Thu of the 5th week) |
 | Great Lent, Saturdays and Sundays (St Basil's liturgy on Sundays) | ⚠️ Sundays ¹⁷ | ❌ | ❌ | ⚠️ Sundays, Saturdays ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | Annunciation in Lent | ❌ | ❌ | ❌ | ❌ | ⚠️ ²² | ❌ | ⚠️ ²³ |
 | Lazarus Saturday | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ ²¹ | — | ✅ ²¹ |

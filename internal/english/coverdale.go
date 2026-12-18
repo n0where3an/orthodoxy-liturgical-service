@@ -215,7 +215,7 @@ func coverdaleUnits(ps *Psalter) ([]corpus.Unit, []string) {
 		"ch.terce.psalm.16": 16, "ch.terce.psalm.24": 24, "ch.terce.psalm.50": 50,
 		"ch.sext.psalm.53": 53, "ch.sext.psalm.54": 54, "ch.sext.psalm.90": 90,
 		"ch.none.psalm.83": 83, "ch.none.psalm.84": 84, "ch.none.psalm.85": 85,
-		"ch.vespers.psalm.103": 103,
+		"ch.vespers.psalm.103": 103, "ch.typika.psalm_33": 33, "ps.psalm.144": 144,
 	} {
 		add(key, ps.Psalms[n])
 	}

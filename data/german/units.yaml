@@ -1455,3 +1455,161 @@ units:
     to: "als Guter und Menschenliebender."
     drop: [" [der heiligen, herrlichen und allgepriesenen Apostel,]"]
     replace: {"Johannes Chrysostomos, des Erzbischofs von Konstantinopel": "Basilius des Großen, des Erzbischofs von Caesarea in Kappadokien"}
+
+  # --- Liturgie der vorhergeheiligten Gaben ---
+  - key: sl.dismissal.liturgy_presanctified
+    book: Chrysostomos-Liturgie
+    from: "Christus, unser wahrer Gott, auf die Fürbitten seiner allreinen Mutter, [der"
+    to: "als Guter und Menschenliebender."
+    drop: [" [der heiligen, herrlichen und allgepriesenen Apostel,]"]
+    replace: {"Johannes Chrysostomos, des Erzbischofs von Konstantinopel": "Gregorios Dialogos, des Papstes von Rom"}
+  - key: lit.litp.command
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Befiehl, o Gebieter."
+    to: "Befiehl, o Gebieter."
+  - key: sl.litp.light_of_christ
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Licht Christi leuchtet allen."
+    to: "Licht Christi leuchtet allen."
+  - key: sl.litp.let_my_prayer
+    book: Abendgottesdienst
+    from: "Ausgerichtet werde mein Gebet / wie"
+    to: "sei ein Abendopfer"
+    drop: ["/ "]
+    replace: {"Abendopfer": "Abendopfer."}
+  - key: sl.litp.let_my_prayer.first
+    book: Abendgottesdienst
+    from: "Ausgerichtet werde mein Gebet / wie"
+    to: "vor deinem Angesicht"
+    drop: ["/ "]
+    replace: {"Angesicht": "Angesicht."}
+  - key: sl.litp.let_my_prayer.second
+    book: Abendgottesdienst
+    from: "das Erheben meiner Hände / sei"
+    to: "sei ein Abendopfer"
+    drop: ["/ "]
+    replace: {"das Erheben": "Das Erheben", "Abendopfer": "Abendopfer."}
+  - key: sl.litp.let_my_prayer.verse.1
+    book: Abendgottesdienst
+    from: "Herr, ich schrie zu dir, erhöre mich; / merk"
+    to: "wenn ich zu dir schreie;"
+    drop: ["/ "]
+    replace: {"schreie;": "schreie."}
+  - key: sl.litp.catechumens_prayer
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "O Gott, unser Gott, Schöpfer und Bildner von allem"
+    to: "angerufen ist."
+  - key: lit.illumined.depart_catechumens
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Alle Katechumenen, gehet hinaus. Ihr Katechumenen, gehet hinaus. Alle zu Erleuchtenden"
+    to: "[zum Herrn]."
+    drop: [" [zum Herrn]"]
+  - key: lit.illumined.faithful
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Ihr Gläubigen, für die auf die heilige Erleuchtung"
+    to: "beten zum Herrn."
+  - key: lit.illumined.strengthen
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Dass der Herr, unser Gott, sie stütze"
+    to: "und stärke."
+  - key: lit.illumined.enlighten
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Dass Er sie erleuchte mit der Erleuchtung"
+    to: "Frömmigkeit."
+  - key: lit.illumined.vouchsafe
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Dass Er sie zur rechten Zeit des Bades"
+    to: "Unvergänglichkeit würdige."
+  - key: lit.illumined.regenerate
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Dass Er sie durch Wasser und Geist"
+    to: "wiedergebäre."
+  - key: lit.illumined.perfection
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Dass Er ihnen die Vollkommenheit"
+    to: "Glaubens schenke."
+  - key: lit.illumined.number
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Dass Er sie Seiner heiligen und auserwählten Herde"
+    to: "hinzuzähle."
+  - key: lit.illumined.bow
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Ihr zu Erleuchtenden, neigt eure Häupter"
+    to: "dem Herrn."
+  - key: sl.litp.illumined_prayer
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Lass Dein Angesicht erscheinen, Gebieter"
+    to: "gegeben hat."
+  - key: sl.litp.illumined_exclamation
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Denn Du bist unsere Erleuchtung"
+    to: "Ewigkeit der Ewigkeit."
+  - key: lit.illumined.depart
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Alle zu Erleuchtenden, gehet hinaus. Ihr zu Erleuchtenden"
+    to: "‹bleibe›."
+  - key: sl.litp.faithful_prayer.1
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "O großer und gelobter Gott"
+    to: "durch Deine Gnade."
+  - key: sl.litp.faithful_prayer.2
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Heiliger Gebieter, überaus Guter"
+    to: "des Tages werden."
+  - key: sl.litp.faithful_exclamation.2
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Gemäß der Gabe Deines Christus"
+    to: "Ewigkeit der Ewigkeit."
+  - key: ch.litp.now_the_powers.1
+    book: Liturgie der Vorhergeheiligten Gaben
+    after: "Mit Glauben und Sehnsucht"
+    from: "Nun beten die Mächte der Himmel"
+    to: "‹herein› geleitet."
+  - key: ch.litp.now_the_powers.2
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Mit Glauben und Liebe lasst uns hinzutreten"
+    to: "Alleluïa, Alleluïa, Alleluïa."
+  - key: lit.litp.presanctified_gifts
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Für die vorgelegten und vorhergeheiligten"
+    to: "beten zum Herrn."
+  - key: sl.litp.offertory_prayer
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "O Gott der unsagbaren und unschaubaren Mysterien"
+    to: "wohlgefallen haben."
+  - key: sl.litp.head_bowing_prayer
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "O Gott, einzig Guter und Barmherziger"
+    to: "das reiche Erbarmen."
+  - key: sl.litp.holy_things
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Das vorhergeheiligte Heilige"
+    to: "den Heiligen."
+  - key: sl.litp.thanksgiving_prayer
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Wir danken Dir, dem Erretter und Gott aller"
+    to: "Königtums der Himmel."
+  - key: ch.litp.i_will_bless
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Segnen will ich den Herrn zu jeder Zeit"
+    to: "in meinem Mund."
+  - key: ch.litp.heavenly_bread
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Das Brot des Himmels und den Kelch des Lebens"
+    to: "Alleluïa, Alleluïa, Alleluïa."
+  - key: sl.litp.ambo_prayer
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Gebieter, Allherrscher, der du die ganze Schöpfung"
+    to: "Ewigkeit der Ewigkeit."
+  - key: sl.litp.consumption_prayer
+    book: Liturgie der Vorhergeheiligten Gaben
+    from: "Herr, unser Gott, der Du uns in diese allehrwürdigen Tage"
+    to: "Ewigkeit der Ewigkeit. Amen."
+  - key: ch.lent.o_god_cleanse_me
+    book: Apodeipnon
+    from: "Gott, sei mir Sünder gnädig."
+    to: "Gott, sei mir Sünder gnädig."
+  - key: ch.vespers.lent.under_thy_compassion
+    book: Gebetbuch fuer Kinder
+    from: "Unter deine Barmherzigkeit flüchten wir uns, Gottesgebärerin"
+    to: "einzig Gesegnete."

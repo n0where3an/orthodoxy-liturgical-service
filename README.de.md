@@ -788,6 +788,37 @@ Segnung von Broten und Wein, das Gebet um Frieden im Heiligen Land. Die
 Ordnung ist mit den Богослужебные указания abgeglichen; die Entlassung der
 Liturgie ist die übliche, ohne «Воскресый из мертвых».
 
+²⁷ Die Werktagsvesper der Großen Fastenzeit und die Liturgie der
+vorgeweihten Gaben (Triodion, Horologion, Hieratikon, Typikon, Kap. 49).
+Vesper am Montag-, Dienstag- und Donnerstagabend (Vesper des Dienstags,
+Mittwochs und Freitags): das 18. Kathisma (in der 5. Woche das 10., das 19.);
+«Herr, ich rufe» auf 6 mit Prosomia des Triodions und des Menaions; die
+Prokimena und Lesungen (Genesis, Sprichwörter); die Aposticha: das
+Idiomelon zweimal, das Martyrikon, das Theotokion des Triodions; die
+Troparien «Gottesgebärerin, Jungfrau», «Täufer Christi», «Bittet für uns»,
+«Unter deine Barmherzigkeit»; «Himmlischer König, stärke den Glauben», das
+Gebet des hl. Ephräm mit 16 Verneigungen, «Allheilige Dreiheit», Psalmen 33
+und 144. Die vorgeweihten Gaben am Mittwoch und Freitag der 1. bis 6. Woche
+und am Donnerstag der 5.: drei Stasen des Kathismas mit kleinen Litaneien
+(Ausrufe der Lichtgebete 1–3); «Herr, ich rufe» auf 10: das Idiomelon
+zweimal, das Martyrikon, Prosomia des Triodions und des Menaions des
+folgenden Tages (am Freitag vier Martyrika des Oktoechos, «Ehre» des
+Heiligen oder das Totengedenken des Tons, «Jetzt» das Dogmatikon; mit eigenem
+«Ehre» des Heiligen am Mittwoch ist «Jetzt» das kleine Theotokion im Ton der
+«Ehre»), eigene Stichiren des Triodions an den Freitagen der 1., 5. und 6.
+Woche; Lichtgebete 1–3 still während der Litaneien, das Gebet des hl. Ephräm
+nach «Jetzt dienen die himmlischen Mächte»; «Das Licht
+Christi», «Meine Bitte steige auf», die Litanei für die zur Erleuchtung sich
+Vorbereitenden ab Mittwoch der Kreuzverehrungswoche, «Jetzt dienen die
+himmlischen Mächte», Kommunionvers «Kostet und seht», Entlassung mit dem
+hl. Gregor Dialogos. Noch nicht: Mittwoch der 5. Woche; vorgeweihte Gaben
+und Vesper mit einem Polyeleos-Heiligen oder Fest am folgenden Tag (Parömien)
+sowie am 24. Februar und 9. März (Apostel und Evangelium); ein
+Polyeleos-Heiliger des Tages selbst (hl. Alexios, 12. Februar) hindert nicht —
+nach den liturgischen Weisungen wird sein Gottesdienst verlegt. Die Typika
+vor den vorgeweihten Gaben enden mit der Entlassung, ohne «Der Name des
+Herrn sei gepriesen».
+
 ⁶ Nach dem Horologion: Ps 50, 69 und 101 (so im Часослов (Horologion), M., 1980), «Слава в
 вышних», «Сподоби, Господи», «Верую», Bittkanon an die Gottesgebärerin aus dem Oktoechos
 (Kap. 9 des Typikons), mit dem Kehrvers «Пресвятая Богородице, спаси нас» („Allheilige Gottesgebärerin, rette uns“) und dem Sedalion
@@ -811,7 +842,7 @@ Anfangsworten — so wird es auch ausgegeben.
 | Zeitraum | Vesper | Komplet | Mitternachts-<br>gottesdienst | Orthros | Stunden | Typika | Liturgie |
 |---|---|---|---|---|---|---|---|
 | Vorbereitungswochen (vom Sonntag des Zöllners und Pharisäers bis zur Käsewoche) | ❌ | ❌ | ❌ | ⚠️ Samstag vor dem Fleischverzicht ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
-| Große Fastenzeit, Werktage | ❌ | ⚠️ Große ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | — (Vorgeweihte Gaben ❌ Mi und Fr) |
+| Große Fastenzeit, Werktage | ⚠️ ²⁷ | ⚠️ Große ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | ⚠️ Vorgeweihte Gaben ²⁷ (Mi, Fr; Do der 5. Woche) |
 | Große Fastenzeit, Samstage und Sonntage (an Sonntagen Liturgie des hl. Basilius des Großen) | ⚠️ Sonntage ¹⁷ | ❌ | ❌ | ⚠️ Sonntage, Samstage ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | Verkündigung in der Großen Fastenzeit | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Lazarus-Samstag | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ | — | ✅ ¹⁷ |

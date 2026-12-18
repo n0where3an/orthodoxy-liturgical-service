@@ -158,6 +158,37 @@
   when: triodion_day == "great_thu" && !feast_day
   unsupported: "Вечерня Великого четверга соединена с литургией свт. Василия Великого: см. литургию (-service liturgy)"
 
+# The daily vespers of Great Lent: Monday, Tuesday and Thursday evenings of
+# the 1st to 6th weeks (the vespers of Tuesday, Wednesday and Friday; the
+# Triodion's «в понедельник… вечера»; templates/lenten_vespers,
+# internal/liturgy/lenten_vespers.go). The Menaion's polyeleos or vigil
+# and twelve feasts are not implemented with it yet.
+- id: vespers.lenten_weekday
+  service: vespers
+  priority: 255
+  when: lent_vespers.matches("^w[1-6]_(mon|tue|thu)$") && lent_vespers != "w5_thu" && !feast_day && !menaion_paremias && !menaion_great_vespers
+  template: lenten_vespers
+  slots:
+    kathisma: {from: lent_vespers, part: kathisma}
+    lord_i_call: {from: lent_vespers, part: lord_i_call}
+    prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+    readings: {from: lent_vespers, part: readings}
+    aposticha: {from: lent_vespers, part: aposticha}
+
+# Wednesday and Friday evenings (the vespers of Thursday and Saturday):
+# joined with the liturgy of the Presanctified Gifts, served that day.
+- id: vespers.lenten_presanctified
+  service: vespers
+  priority: 254
+  when: lent_vespers.matches("^w[1-6]_(wed|fri)$|^w5_thu$") && !feast_day
+  unsupported: "Эта вечерня соединена с Литургией Преждеосвященных Даров (накануне; в 5-ю седмицу — в четверток): см. -service liturgy"
+
+- id: vespers.lenten_weekday.unsupported
+  service: vespers
+  priority: 253
+  when: lent_vespers != "" && !feast_day
+  unsupported: "Великопостная вечерня с полиелейным или бдённым святым ещё не реализована"
+
 - id: vespers.triodion
   service: vespers
   priority: 250

@@ -105,6 +105,19 @@ rubrics:
   lenten_beatitudes: "Die Seligpreisungen langsam gesungen im 8. Ton, mit „Gedenke unser, Herr“ zu jedem Vers."
   lenten_remember_us: "Beide Chöre zusammen: „Gedenke unser, Herr …“, mit je einer Verneigung."
   vespers_follows: "Wenn wir uns erhoben haben, beginnt der Vorsteher die Vesper: „Kommt, lasst uns anbeten“."
+  presanctified_follows: "Dann der Beginn der Liturgie der vorgeweihten Gaben."
+  # Fastenvesper; Liturgie der vorgeweihten Gaben
+  lord_i_call_lent: "„Herr, ich rufe zu Dir…“: Stichiren auf 6: drei Prosomia des Triodions und drei des Menaions. Ehre… Jetzt…"
+  lenten_readings: "Das Prokimenon des Triodions und die Lesung aus der Genesis; das zweite Prokimenon und die Lesung aus den Sprichwörtern."
+  lenten_vespers_troparia: "Diese Troparien im 4. Ton, mit großen Verneigungen; beim letzten ohne Verneigung."
+  ephrem_small_bows: "Dann zwölf kleine Verneigungen, wobei jeder bei jeder still spricht:"
+  ephrem_again: "Und nach den Verneigungen nochmals das ganze Gebet, mit einer großen Verneigung."
+  presanctified_kathisma: "Das vorgeschriebene Kathisma des Psalters in drei Antiphonen, nach jeder eine kleine Litanei. Während der ersten legt der Priester das vorgeweihte Lamm auf den Diskos, während der zweiten beräuchert er es, während der dritten trägt er es zum Rüsttisch, und alle knien."
+  presanctified_lic: "„Herr, ich rufe zu Dir…“: Stichiren auf 10: das Idiomelon des Tages zweimal, das Martyrikon (am Freitag vier Martyrika des Oktoechos), Prosomia des Triodions und des Menaions. Ehre… Jetzt… Einzug mit dem Rauchfass."
+  light_of_christ: "Der Priester hält Leuchter mit Kerze und Rauchfass und spricht; alle verneigen sich bis zur Erde."
+  let_my_prayer: "Während „Meine Bitte steige auf“ gesungen wird, knien alle; der Chor wiederholt es nach jedem Vers."
+  presanctified_entrance: "Die heiligen Gaben werden in Stille zum Altar getragen; alle werfen sich nieder."
+  theodore_kolyva: "Der Kanon des heiligen Großmärtyrers Theodor Tiron wird gesungen, und die Koliva werden gesegnet."
 titles:
   lamp_prayers: "die Lichtgebete"
   psalm_103: "der Lesung des Vorbereitungspsalms"
@@ -159,6 +172,12 @@ titles:
   lic_glory_now: "des Gesangs „Ehre… Jetzt…“"
   antiphon_3: "der Dritten Antiphon"
   theotokos_hymn: "des Gesangs an die Gottesgebärerin"
+  stasis_1: "der Lesung der ersten Stasis des Kathismas"
+  stasis_2: "der Lesung der zweiten Stasis des Kathismas"
+  stasis_3: "der Lesung der dritten Stasis des Kathismas"
+  lic_stichera: "des Gesangs der Stichiren zu „Herr, ich rufe zu Dir“"
+  illumined_prayer: "das Gebet für die zur heiligen Erleuchtung sich Vorbereitenden"
+  litp_offertory_prayer: "das Gebet nach dem Abstellen der Gaben auf dem Altar"
 
 placeholders:
   during: "Während DURING liest der Priester leise TITLE."

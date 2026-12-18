@@ -3,6 +3,7 @@ package liturgy
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"strings"
 	"time"
 
@@ -262,6 +263,9 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			f.Tones[id] = t
 		}
 	}
+	if err := p.lentVespers(ctx, &f, d, service); err != nil {
+		return nil, err
+	}
 	if f.Temple, err = p.Temples.Find(params.Temple); err != nil {
 		return nil, err
 	}
@@ -436,7 +440,10 @@ func (p *Planner) daySign(ctx context.Context, md calendar.MonthDay) (string, er
 
 // greatFeast: a twelve feast, a sign of the polyeleos or higher in the
 // Typikon, or great vespers in the Menaion (feasts added after the Typikon,
-// as «Всех скорбящих Радость», 24 October).
+// as «Всех скорбящих Радость», 24 October). Only the day's main service
+// counts: the additional ones (files DDp: local saints, as St Cornelius of
+// Pskov-Pechery, 20 February) do not make a great feast; the rank of a
+// general one there is the Typikon's sign.
 func (p *Planner) greatFeast(ctx context.Context, d calendar.JDate) (bool, error) {
 	day := calendar.NewDayContext(d)
 	if p.Feasts != nil {
@@ -448,7 +455,7 @@ func (p *Planner) greatFeast(ctx context.Context, d calendar.JDate) (bool, error
 	if err != nil || signRank[sign] >= signRank["polyeleos"] {
 		return err == nil, err
 	}
-	ids, err := p.Menaion.ListIDs(ctx, fmt.Sprintf("me.%02d.%02d", int(day.Menaion.Month), day.Menaion.Day))
+	ids, err := p.Menaion.ListIDs(ctx, fmt.Sprintf("me.%02d.%02d.", int(day.Menaion.Month), day.Menaion.Day))
 	if err != nil {
 		return false, err
 	}
@@ -489,4 +496,81 @@ func (p *Planner) departed(ctx context.Context, d calendar.JDate) (string, error
 		return "", nil
 	}
 	return "", nil
+}
+
+// reLentPresanctified: the days of the liturgy of the Presanctified Gifts
+// (Wednesday, Friday; Thursday of the 5th week, after the Great Canon).
+var reLentPresanctified = regexp.MustCompile(`^(w[1-6]_(wed|fri)|w5_thu)$`)
+
+// lentVespers loads the Triodion's vespers of a weekday of Great Lent: at
+// vespers the eve's («в понедельник вечера» is the vespers of Tuesday), at
+// the liturgy of the Presanctified the day's own, with the next day's
+// Menaion and Octoechos.
+func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, service string) error {
+	switch service {
+	case "vespers":
+		if eve := triodionDay(calendar.NewDayContext(d.AddDays(-1))); reLentWeekday.MatchString(eve) {
+			f.LentVespersDay = eve
+		}
+	case "liturgy":
+		if reLentPresanctified.MatchString(f.TriodionDay) {
+			f.LentVespersDay = f.TriodionDay
+		}
+	}
+	if f.LentVespersDay == "" {
+		return nil
+	}
+	prefix := "tp." + f.LentVespersDay + ".vespers."
+	ids, err := p.Menaion.ListIDs(ctx, prefix)
+	if err != nil {
+		return err
+	}
+	f.LentVespers = map[string]string{}
+	for _, id := range ids {
+		f.LentVespers[strings.TrimPrefix(id, prefix)] = id
+	}
+	tones, err := p.Menaion.UnitTones(ctx, ids)
+	if err != nil {
+		return err
+	}
+	for id, t := range tones {
+		f.Tones[id] = t
+	}
+	if service != "liturgy" {
+		return p.lentHeadings(ctx, f, f.Menaion)
+	}
+	next := calendar.NewDayContext(d.AddDays(1))
+	if f.NextMenaion, err = MenaionFacts(ctx, p.Menaion, next.Menaion); err != nil {
+		return err
+	}
+	if f.NextOctoechos, err = OctoechosFacts(ctx, p.Menaion, next.Tone, next.Weekday); err != nil {
+		return err
+	}
+	var tids []string
+	for _, k := range toneKinds {
+		tids = append(tids, f.NextMenaion[k]...)
+	}
+	if tones, err = p.Menaion.UnitTones(ctx, tids); err != nil {
+		return err
+	}
+	for id, t := range tones {
+		f.Tones[id] = t
+	}
+	if err = p.lentHeadings(ctx, f, f.NextMenaion); err != nil {
+		return err
+	}
+	f.NextFestal, err = p.greatFeast(ctx, d.AddDays(1))
+	return err
+}
+
+// lentHeadings loads the headings of the Menaion's theotokion at «Господи,
+// воззвах» (is it a prosomoion?) into f.Headings.
+func (p *Planner) lentHeadings(ctx context.Context, f *Facts, men map[string][]string) error {
+	ml, ok := p.Menaion.(metaLister)
+	if !ok {
+		return nil
+	}
+	h, err := ml.UnitMeta(ctx, men["vespers.lic.theotokion"], "heading")
+	f.Headings = h
+	return err
 }
