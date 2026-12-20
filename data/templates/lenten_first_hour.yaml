@@ -17,16 +17,17 @@ nodes:
   - id: kathisma_group
     if_slot: kathisma
     children:
-      - {id: kathisma_rubric, rubric: lenten_hour_kathisma, audience: kliros, when: "!feast_day"}
+      - {id: kathisma_rubric, rubric: lenten_hour_kathisma, audience: kliros, when: "!feast_day && !lent_polyeleos"}
       - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
       - {id: doxology_1, include: stasis_doxology}
       - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
       - {id: doxology_2, include: stasis_doxology}
       - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
       - {id: doxology_3, include: stasis_doxology}
-  - {id: troparion_rubric, rubric: lenten_hour_troparion, audience: kliros, when: "!feast_day"}
+  - {id: troparion_rubric, rubric: lenten_hour_troparion, audience: kliros, when: "!feast_day && !lent_polyeleos"}
   - {id: troparion, slot: troparion}
-  - {id: glory_now, ref: common.glory_now, performer: reader}
+  - {id: glory_now, ref: common.glory_now, performer: reader, when: "!lent_polyeleos"}
+  - {id: polyeleos_now, ref: common.and_now, performer: reader, when: lent_polyeleos}
   - {id: theotokion, ref: ch.prime.theotokion, performer: choir}
   - {id: verse_1, ref: ch.prime.verse.order_my_steps, performer: reader}
   - {id: verse_2, ref: ch.prime.verse.let_my_mouth, performer: reader}
@@ -43,8 +44,9 @@ nodes:
   - {id: exclamation_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
   - {id: amen, ref: common.amen, performer: reader}
   # Молитва святаго Ефрема с поклонами.
+  - {id: polyeleos_bows, include: three_bows, when: lent_polyeleos}
   - id: ephrem_group
-    when: "!feast_day"
+    when: "!feast_day && !lent_polyeleos"
     children:
       - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
       - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}

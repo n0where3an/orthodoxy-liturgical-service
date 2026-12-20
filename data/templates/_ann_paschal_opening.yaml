@@ -1,0 +1,17 @@
+nodes:
+  - {id: clergy, ref: tc.pascha.troparion, performer: priest, voice: aloud, repeat: 3}
+  - {id: choir, ref: tc.pascha.troparion, performer: choir, repeat: 3}
+  - {id: verse_0, ref: tc.pascha.verse.1, performer: priest, voice: aloud}
+  - {id: response_0, ref: tc.pascha.troparion, performer: choir}
+  - {id: verse_1, ref: tc.pascha.verse.2, performer: priest, voice: aloud}
+  - {id: response_1, ref: tc.pascha.troparion, performer: choir}
+  - {id: verse_2, ref: tc.pascha.verse.3, performer: priest, voice: aloud}
+  - {id: response_2, ref: tc.pascha.troparion, performer: choir}
+  - {id: verse_3, ref: tc.pascha.verse.4, performer: priest, voice: aloud}
+  - {id: response_3, ref: tc.pascha.troparion, performer: choir}
+  - {id: first_half, ref: tc.pascha.first_half, performer: priest, voice: aloud}
+  - {id: second_half, ref: tc.pascha.second_half, performer: choir}
+  - {id: glory, ref: common.glory, performer: choir}
+  - {id: ann, ref: me.03.25.troparion.1, performer: choir}
+  - {id: now, ref: common.and_now, performer: choir}
+  - {id: ann_now, ref: me.03.25.troparion.1, performer: choir}

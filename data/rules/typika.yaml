@@ -1,7 +1,7 @@
 # Rules for the typika (изобразительны). Implemented: after the Royal Hours
 # of the Nativity, the Theophany (the Menaion) and Great Friday; Great
 # Thursday; the weekdays without a feast (the preparatory weeks too); the
-# Lenten weekdays. Not yet: Sundays, feasts and afterfeasts, coincidences with the Annunciation.
+# Lenten weekdays. Not yet: Sundays, feasts and afterfeasts.
 
 - id: typika.royal.eve
   service: typika
@@ -95,3 +95,11 @@
 # marker for templates/lenten_typika).
 - {id: typika.presanctified_follows, slot: presanctified_follows, service: typika, priority: 50, when: "pascha_offset in [-6, -5, -4] || triodion_day.matches('^w[1-6]_(wed|fri)$|^w5_thu$')", fill: {from: unit, refs: [sl.litp.title]}}
 - {id: typika.presanctified_follows.none, slot: presanctified_follows, service: typika, priority: 10, when: "true", fill: {from: none}}
+
+- id: typika.annunciation
+  service: typika
+  priority: 425
+  when: feast == "annunciation" && feast_day && (pascha_offset in [-6,-5,-4,-3,-2,-1] || (pascha_offset <= -9 && weekday in [1,2,3,4,5]))
+  template: holy_thursday_typika
+  slots:
+    kontakion: {from: ann_typika}

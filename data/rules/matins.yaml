@@ -54,6 +54,65 @@
 # --- Sunday matins (the vigil after Sunday vespers): the Octoechos with the
 # Menaion (sm_*). See internal/liturgy/sunday_matins.go for the order.
 
+- id: matins.annunciation.saturday_or_palm
+  service: matins
+  priority: 325
+  when: feast == "annunciation" && feast_day && triodion_day in ["sat_lent3","sat_lent4","sat_akathist","lazarus","palm"]
+  template: great_matins
+  slots: &ann_vigil
+    <<: *feast_slots
+    after_gospel: {from: ann_vigil}
+    kathisma_17: {from: none}
+    evlogitaria: {from: none}
+    hypakoe: {from: none}
+    prokeimenon: {from: ann_vigil}
+    gospel: {from: ann_vigil}
+    ps50: {from: ann_vigil}
+    troparia: {from: ann_vigil}
+    sedalny_1: {from: ann_vigil, section: "1"}
+    sedalny_2: {from: ann_vigil, section: "2"}
+    sedalny_3: {from: none}
+    sedalny_p: {from: ann_vigil}
+    canon_1_3: {from: ann_vigil, section: "1-3"}
+    canon_4_6: {from: ann_vigil, section: "4-6"}
+    canon_7_8: {from: ann_vigil, section: "7-8"}
+    canon_9: {from: ann_vigil, section: "9"}
+    kontakion: {from: ann_vigil}
+    sedalen: {from: ann_vigil}
+    exapostilaria: {from: ann_vigil}
+    praises: {from: ann_vigil}
+    end_troparia: {from: ann_vigil}
+
+- id: matins.annunciation.weekday
+  service: matins
+  priority: 425
+  when: feast == "annunciation" && feast_day && pascha_offset <= -9 && weekday in [1,2,3,4,5]
+  template: great_matins
+  slots:
+    <<: *ann_vigil
+    sedalny_1: {from: ann_weekday}
+    sedalny_2: {from: ann_vigil, section: "1"}
+    sedalny_3: {from: ann_vigil, section: "2"}
+    canon_1_3: {from: lm_canon, section: "1-3"}
+    canon_4_6: {from: lm_canon, section: "4-6"}
+    canon_7_8: {from: lm_canon, section: "7-8"}
+    canon_9: {from: lm_canon, section: "9"}
+    aposticha: {from: ann_weekday}
+
+- id: matins.annunciation.sunday
+  service: matins
+  priority: 325
+  when: feast == "annunciation" && feast_day && triodion_day in ["lent3","lent4","lent5"]
+  template: great_matins
+  slots:
+    <<: *ann_vigil
+    sedalny_1: {from: sm_sedalny, section: "1"}
+    sedalny_2: {from: sm_sedalny, section: "2"}
+    stepenna: {from: sm_stepenna}
+    after_gospel: {from: sm_after_gospel}
+    magnificat: {from: unit, refs: [ch.matins.magnificat.1]}
+    end_troparia: {from: sm_end_troparion}
+
 - id: matins.sunday.theotokos_feast
   service: matins
   priority: 315
@@ -141,7 +200,7 @@
   # A saint with a sign whose readings the Menaion (or the General Menaion) gives.
   when: weekday == 0 && period == "ordinary" && feast == "" && menaion_great_vespers && menaion_paremias
   template: great_matins
-  slots:
+  slots: &matins_sunday_saint
     troparia: {from: sm_troparia, part: saint}
     sedalny_1: {from: sm_sedalny, section: "1"}
     sedalny_2: {from: sm_sedalny, section: "2"}
@@ -928,7 +987,7 @@
     weekday == 6 && period == "ordinary" && feast == "" && !feast_period && departed == "" &&
     menaion_great_doxology && menaion_paremias
   template: great_matins
-  slots:
+  slots: &matins_saturday_saint
     <<: *saint_slots
     plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
 
@@ -1069,3 +1128,17 @@
 - {id: matins.kathisma_1.sun, slot: kathisma_1, service: matins, priority: 50, when: "weekday == 0", fill: {from: unit, refs: [ps.kathisma.2.1, ps.kathisma.2.2, ps.kathisma.2.3]}}
 - {id: matins.kathisma_2.sun, slot: kathisma_2, service: matins, priority: 50, when: "weekday == 0", fill: {from: unit, refs: [ps.kathisma.3.1, ps.kathisma.3.2, ps.kathisma.3.3]}}
 - {id: matins.kathisma_3.sun, slot: kathisma_3, service: matins, priority: 50, when: "weekday == 0", fill: {from: none}}
+
+- id: polyeleos.sunday_matins
+  service: matins
+  priority: 425
+  when: lent_saint && weekday == 0
+  template: great_matins
+  slots: *matins_sunday_saint
+
+- id: polyeleos.saturday_matins
+  service: matins
+  priority: 425
+  when: lent_saint && weekday == 6
+  template: great_matins
+  slots: *matins_saturday_saint

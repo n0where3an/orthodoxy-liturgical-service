@@ -178,6 +178,14 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 				tri = append(tri, p)
 			}
 		}
+		if feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(f.Day) && len(tri) == 0 && o != 2 {
+			ode, err := festalCanon(f, fmt.Sprint(o), true)
+			if err != nil {
+				return nil, err
+			}
+			items = append(items, ode...)
+			continue
+		}
 		var men []SlotItem
 		menIrmos := ""
 		if o != 2 {
@@ -187,7 +195,7 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 					// «Поются же ирмосы минеи по каноне, токмо по третией и
 					// шестой песнех, занеже у тех песней первее ирмос не поется».
 					menIrmos = firstMain(f, base+".irmos")
-					if menIrmos != "" && !((o == 3 || o == 6) && len(triode(f, 1, o)) == 0) {
+					if menIrmos != "" && (f.LentSaint || !((o == 3 || o == 6) && len(triode(f, 1, o)) == 0)) {
 						men = append(men, SlotItem{Ref: menIrmos})
 					}
 				}
@@ -213,7 +221,9 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 				men = append(men[:n-2:n-2], reader("common.glory"), men[n-2], reader("common.and_now"), men[n-1])
 			}
 			items = append(items, men...)
-			if (o == 3 || o == 6) && menIrmos != "" {
+			if f.LentSaint && f.Katavasia[o] != "" {
+				items = append(items, reader("ch.canon.katavasia"), choir(f.Katavasia[o]))
+			} else if (o == 3 || o == 6) && menIrmos != "" {
 				items = append(items, reader("ch.canon.katavasia"), SlotItem{Ref: menIrmos})
 			}
 			continue

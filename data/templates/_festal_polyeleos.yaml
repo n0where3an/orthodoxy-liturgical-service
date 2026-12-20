@@ -1,0 +1,41 @@
+nodes:
+  - id: polyeleos
+    unless_slot: kathisma_17
+    children:
+      - {id: polyeleos_rubric, rubric: polyeleos, audience: laity}
+      - {id: polyeleos_134, ref: ps.psalm.134, performer: choir}
+      - {id: polyeleos_135, ref: ps.psalm.135, performer: choir}
+  - {id: magnification, slot: magnification, performer: choir}
+  # В воскресенье — «Ангельский собор» (тропари по непорочнах).
+  - id: evlogitaria_group
+    if_slot: evlogitaria
+    children:
+      - {id: evlogitaria, slot: evlogitaria, performer: choir}
+  - {id: poly_small_litany, include: small_litany_open}
+  - {id: poly_exclamation, ref: sl.matins.exclamation.polyeleos, performer: priest, voice: aloud}
+  - {id: poly_amen, ref: common.amen, performer: choir}
+  # В воскресенье — ипакои гласа.
+  - id: hypakoe_group
+    if_slot: hypakoe
+    children:
+      - {id: hypakoe, slot: hypakoe, performer: reader}
+  - {id: sedalny_poly, slot: sedalny_p, performer: choir}
+
+  # --- Степенна, прокимен, Евангелие ---
+  # В воскресенье — степенны гласа (антифоны); иначе — первый антифон 4-го гласа.
+  - id: stepenna_tone
+    if_slot: stepenna
+    children:
+      - {id: stepenna_tone_rubric, rubric: stepenna_sunday, audience: kliros}
+      - {id: stepenna_tone_hymns, slot: stepenna, performer: choir}
+  - id: stepenna_fixed
+    unless_slot: stepenna
+    children:
+      - {id: stepenna_rubric, rubric: stepenna, audience: kliros}
+      - {id: stepenna_1, ref: oc.stepenna.4.1.1, performer: choir}
+      - {id: stepenna_2, ref: oc.stepenna.4.1.2, performer: choir}
+      - {id: stepenna_glory, ref: common.glory, performer: choir}
+      - {id: stepenna_3, ref: oc.stepenna.4.1.glory, performer: choir}
+      - {id: stepenna_now, ref: common.and_now, performer: choir}
+      - {id: stepenna_4, ref: oc.stepenna.4.1.glory, performer: choir}
+  - {id: festal_gospel, include: festal_gospel}

@@ -1,0 +1,3 @@
+service: mark_chapters
+nodes:
+  - {id: chapters, slot: chapters}

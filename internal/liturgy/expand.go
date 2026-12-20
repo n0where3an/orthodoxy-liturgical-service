@@ -177,8 +177,9 @@ func paramEnv() (*cel.Env, error) {
 		cel.Variable("great_doxology", cel.BoolType), // the great doxology is sung (the red sign; slot great_doxology)
 		cel.Variable("basil", cel.BoolType),          // the liturgy of St Basil the Great (slot basil)
 		cel.Variable("royal", cel.BoolType),          // the Royal Hours (slot royal_psalms)
-		cel.Variable("feast_day", cel.BoolType),      // the day of a twelve feast itself (the Annunciation in Lent)
-		cel.Variable("psalmody", cel.StringType))     // short | sung | read (Params.Psalmody)
+		cel.Variable("lent_polyeleos", cel.BoolType),
+		cel.Variable("feast_day", cel.BoolType),  // the day of a twelve feast itself (the Annunciation in Lent)
+		cel.Variable("psalmody", cel.StringType)) // short | sung | read (Params.Psalmody)
 }
 
 // Expand fills the template with the plan's slots and the loaded texts.
@@ -193,7 +194,7 @@ func Expand(t *Template, plan *Plan, texts map[string]corpus.Text, lang *Lang) (
 		"saturday":       plan.Day.Weekday == time.Saturday.String(),
 		"great_doxology": len(plan.Slots["great_doxology"]) > 0, "psalmody": plan.Params.PsalmodyOrDefault(),
 		"basil": len(plan.Slots["basil"]) > 0, "royal": len(plan.Slots["royal_psalms"]) > 0,
-		"feast_day": plan.Day.FeastDay}
+		"lent_polyeleos": plan.Day.LentPolyeleos, "feast_day": plan.Day.FeastDay}
 	var out []RNode
 	missing := map[string]bool{}
 	titles := map[string]string{}
@@ -267,7 +268,9 @@ func Expand(t *Template, plan *Plan, texts map[string]corpus.Text, lang *Lang) (
 					items = items[n.Index-1 : n.Index]
 				}
 				for _, it := range items {
-					text(n, it.Ref, it.Repeat, it.Performer)
+					node := n
+					node.Heading = node.Heading || it.Heading
+					text(node, it.Ref, it.Repeat, it.Performer)
 				}
 			case n.Rubric != "":
 				s, ok := lang.Rubrics[n.Rubric]

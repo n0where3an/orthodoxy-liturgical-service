@@ -1,0 +1,7 @@
+- id: annunciation.mark_chapters
+  services: [mark_chapters, mark_chapters_all]
+  priority: 600
+  when: "true"
+  template: mark_chapters
+  slots:
+    chapters: {from: mark_chapters}

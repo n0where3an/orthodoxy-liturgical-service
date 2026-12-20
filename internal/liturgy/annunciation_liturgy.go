@@ -145,7 +145,7 @@ func annID(f Facts, k string) string {
 func annunciationLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	day := f.TriodionDay
 	pr, ok := triodionProfiles[day]
-	if !ok || f.Feast == nil || (day != "lent3" && day != "lent4" && day != "lent5" && day != "palm") {
+	if !ok || f.Feast == nil || (day != "lent3" && day != "lent4" && day != "lent5" && day != "palm" && day != "lazarus") {
 		return nil, fmt.Errorf("no liturgy of the Annunciation on %q", day)
 	}
 	feast := SlotSelector{From: sel.From, Section: sel.Section, Part: "feast"}
@@ -180,7 +180,7 @@ func annunciationLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 			return nil, err
 		}
 		switch day {
-		case "lent3": // the feast's, then the Cross's once
+		case "lent3", "lazarus": // the feast's, then the Cross's once
 			return append(men, once(own)...), nil
 		case "palm": // Palm's, then the feast's
 			return append(own, once(men)...), nil
@@ -225,7 +225,7 @@ func annunciationLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		var own []string
 		switch day {
-		case "palm":
+		case "palm", "lazarus":
 			if k := f.Triodion["lit.kinonik"]; k != "" {
 				own = []string{k}
 			}
@@ -315,6 +315,12 @@ func annunciationBeatitudes(f Facts) ([]SlotItem, error) {
 			return nil, fmt.Errorf("Octoechos tone %d: no Sunday beatitudes on 6", f.Day.Tone)
 		}
 		troparia = append(append(troparia, oct[:6]...), fill(feast3, 4)...)
+	case "lazarus":
+		sixth := append(ode("canon.ode.6.troparion", 2), ode("canon2.ode.6.troparion", 2)...)
+		if len(sixth) != 4 {
+			return nil, fmt.Errorf("Triodion lazarus: incomplete sixth ode")
+		}
+		troparia = append(fill(feast3, 4), sixth...)
 	case "palm":
 		palm := ode("canon.ode.6.troparion", 4)
 		if len(palm) == 0 {
@@ -344,14 +350,14 @@ func annunciationTroparia(f Facts, pr triodionProfile) ([]SlotItem, error) {
 	if ft == "" || fk == "" {
 		return nil, fmt.Errorf("the Annunciation: no troparion or kontakion")
 	}
-	if f.Day.Weekday != time.Sunday {
+	if f.Day.Weekday != time.Sunday && f.TriodionDay != "lazarus" {
 		return nil, fmt.Errorf("the Annunciation: not a Sunday")
 	}
 	t, k := pr.unit(f, pr.troparion), pr.unit(f, pr.kontakion)
 	switch f.TriodionDay {
-	case "palm": // the feast's, «Общее воскресение»; «Слава» «На престоле»; «И ныне» «Взбранной»
+	case "palm", "lazarus": // the feast's, «Общее воскресение»; «Слава» «На престоле»; «И ныне» «Взбранной»
 		if t == "" || k == "" {
-			return nil, fmt.Errorf("Triodion palm: no troparion or kontakion")
+			return nil, fmt.Errorf("Triodion %s: no troparion or kontakion", f.TriodionDay)
 		}
 		return []SlotItem{choir(ft), choir(t), choir("common.glory"), choir(k), choir("common.and_now"), choir(fk)}, nil
 	}

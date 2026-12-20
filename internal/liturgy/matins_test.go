@@ -122,7 +122,7 @@ func TestMatinsUnsupported(t *testing.T) {
 		rule string
 	}{
 		{calendar.MustJDate(2026, time.October, 25), "matins.saturday.unsupported"}, // Dimitrievskaya
-		{calendar.Pascha(2027).AddDays(-25), "matins.triodion"},                     // Wednesday of the Cross: its own canon
+		{calendar.Pascha(2026).AddDays(-25), "matins.triodion"},                     // Wednesday of the Cross: its own canon
 	} {
 		_, err := planMatins(t, matinsCorpus(c.d, 1), c.d)
 		var ue *UnsupportedError

@@ -13,6 +13,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/calendar"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/markchapters"
 )
 
 // Rule fills slots of a service when its condition holds. Rules are data.
@@ -63,6 +64,7 @@ type Rules struct {
 // dayEnv declares the variables rules may use.
 func dayEnv() (*cel.Env, error) {
 	return cel.NewEnv(
+		cel.Variable("lent_saint", cel.BoolType), cel.Variable("next_lent_saint", cel.BoolType),
 		cel.Variable("weekday", cel.IntType), // 0 = Sunday
 		cel.Variable("period", cel.StringType),
 		cel.Variable("pascha_offset", cel.IntType),
@@ -165,9 +167,10 @@ func LoadRules(dataDir string) (*Rules, error) {
 
 // Facts are the day context plus corpus availability, as seen by rules.
 type Facts struct {
-	Day     calendar.DayContext
-	Menaion map[string][]string // kind -> unit ids of the day, in order
-	Feast   *Feast              // twelve feast whose period (feast..apodosis) contains the day
+	LentSaint, NextLentSaint bool
+	Day                      calendar.DayContext
+	Menaion                  map[string][]string // kind -> unit ids of the day, in order
+	Feast                    *Feast              // twelve feast whose period (feast..apodosis) contains the day
 	// Octoechos daily-vespers units of the day's tone and weekday.
 	Octoechos map[string][]string
 	// SundayOctoechos: the Sunday matins of the tone, for the canon of the
@@ -290,21 +293,22 @@ func (f Facts) vars() map[string]any {
 		"menaion_praises":        len(mainMenaion(f, "matins.praises.sticheron")) > 0,
 		"weekday":                int64(f.Day.Weekday),
 		"period":                 f.Day.Period.String(),
-		"pascha_offset":          int64(f.Day.PaschaOffset),
-		"departed":               f.Day.Departed,
-		"feast_period":           f.inFeastPeriod(),
-		"special_sunday":         f.Special,
-		"triodion_day":           f.TriodionDay,
-		"royal_hours":            f.RoyalHours,
-		"eve":                    f.EveOf,
-		"bright_week":            f.Day.BrightWeek,
-		"tone":                   int64(f.Day.Tone),
-		"month":                  int64(f.Day.Menaion.Month),
-		"day":                    int64(f.Day.Menaion.Day),
-		"menaion_troparia":       int64(len(f.Menaion["troparion"])),
-		"menaion_kontakia":       int64(len(f.Menaion["kontakion"])),
-		"lent_vespers":           f.LentVespersDay,
-		"next_festal":            f.NextFestal,
+		"lent_saint":             f.LentSaint, "next_lent_saint": f.NextLentSaint,
+		"pascha_offset":    int64(f.Day.PaschaOffset),
+		"departed":         f.Day.Departed,
+		"feast_period":     f.inFeastPeriod(),
+		"special_sunday":   f.Special,
+		"triodion_day":     f.TriodionDay,
+		"royal_hours":      f.RoyalHours,
+		"eve":              f.EveOf,
+		"bright_week":      f.Day.BrightWeek,
+		"tone":             int64(f.Day.Tone),
+		"month":            int64(f.Day.Menaion.Month),
+		"day":              int64(f.Day.Menaion.Day),
+		"menaion_troparia": int64(len(f.Menaion["troparion"])),
+		"menaion_kontakia": int64(len(f.Menaion["kontakion"])),
+		"lent_vespers":     f.LentVespersDay,
+		"next_festal":      f.NextFestal,
 	}
 }
 
@@ -499,6 +503,66 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, es...)
+		case "ann_weekday":
+			if name == "aposticha" {
+				id, m := f.Triodion["matins.aposticha.idiomelon"], f.Triodion["matins.aposticha.martyricon"]
+				if id == "" || m == "" {
+					return nil, fmt.Errorf("%s: incomplete aposticha", f.TriodionDay)
+				}
+				return []SlotItem{choir(id), reader("ch.matins.aposticha.verse.2"), choir(id), reader("ch.matins.aposticha.verse.3"), choir(m), reader("common.glory_now"), choir(annVigil + "praises.glory")}, nil
+			}
+			if f.TriodionDay == "w5_thu" {
+				return matinsSedalny(f, 1)
+			}
+			for _, section := range []string{"2", "3"} {
+				a, err := lentenMatinsSlot(SlotSelector{From: "lm_sedalny", Section: section}, f)
+				if err != nil {
+					return nil, err
+				}
+				items = append(items, a...)
+			}
+			return items, nil
+		case "ann_typika":
+			var day string
+			switch f.Day.PaschaOffset {
+			case -6, -5, -4, -1:
+				day = "tp." + f.TriodionDay + ".kontakion"
+			case -2:
+				day = "rh.great_fri.kontakion"
+			}
+			if day != "" {
+				items = append(items, reader(day), reader("common.glory_now"))
+			}
+			return append(items, reader(f.Feast.Kontakion)), nil
+		case "mark_chapters":
+			md := f.Day.Menaion
+			all := service == "mark_chapters_all"
+			if !all && (md.Month != 3 || md.Day < 24 || md.Day > 26) {
+				return nil, fmt.Errorf("Марковы главы Благовещения выбираются на 24–26 марта по старому стилю")
+			}
+			chapters := markchapters.Annunciation
+			if !all {
+				chapters = markchapters.Select(md.Day, f.Day.PaschaOffset)
+			}
+			for _, ch := range chapters {
+				for i := ch.First; i <= ch.Last; i++ {
+					items = append(items, SlotItem{Ref: ch.ID(i), Performer: Reader, Heading: ch.Heading(i)})
+				}
+			}
+		case "lent_monday":
+			return lentMondayVespers(name, f)
+		case "lent_saint":
+			return lentSaintSlot(name, f)
+		case "thomas":
+			return thomasSlot(name, f)
+		case "paschal":
+			return paschalSlot(name, service, f)
+		case "ann_vigil":
+			as, err := annunciationVigil(name, sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, as...)
 		case "annunciation":
 			as, err := annunciationVespersSlot(sel, f)
 			if err != nil {

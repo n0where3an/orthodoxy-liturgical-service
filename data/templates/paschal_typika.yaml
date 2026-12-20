@@ -1,0 +1,38 @@
+service: typika
+nodes:
+  - {id: title, ref: ch.typika.title, heading: true}
+  - {id: risen, ref: tc.pascha.troparion, performer: choir, repeat: 3}
+  - {id: resurrection, ref: tc.pascha.resurrection, performer: choir}
+  - {id: hypakoe, ref: tc.pascha.hypakoe, performer: choir}
+  - {id: glory, ref: common.glory, performer: choir}
+  - {id: kontakion, ref: tc.pascha.kontakion, performer: choir}
+  - {id: now, ref: common.and_now, performer: choir}
+  - {id: only_begotten, ref: ch.typika.only_begotten, performer: choir}
+  - {id: beatitudes, slot: beatitudes, performer: choir}
+  - {id: apostles, slot: apostles, performer: reader}
+  - {id: gospels, slot: gospels, performer: reader}
+  - {id: remember_us_1, ref: ch.typika.remember_us.1, performer: reader}
+  - {id: remember_us_2, ref: ch.typika.remember_us.2, performer: reader}
+  - {id: remember_us_3, ref: ch.typika.remember_us.3, performer: reader}
+  - {id: heavenly_choir, ref: ch.typika.heavenly_choir, performer: choir}
+  - {id: approach, ref: ch.typika.approach, performer: reader}
+  - {id: heavenly_choir_2, ref: ch.typika.heavenly_choir, performer: choir}
+  - {id: glory_3, ref: common.glory, performer: choir}
+  - {id: choir_of_angels, ref: ch.typika.choir_of_angels, performer: choir}
+  - {id: and_now_3, ref: common.and_now, performer: choir}
+  - {id: creed, ref: common.creed, performer: people}
+  - {id: absolve, ref: ch.typika.absolve, performer: reader}
+  - {id: our_father, ref: common.our_father, performer: reader}
+  - {id: exclamation, ref: sl.exclamation.for_thine_is_the_kingdom, performer: priest, voice: aloud, when: priest}
+  - {id: exclamation_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: amen, ref: common.amen, performer: reader}
+  - {id: second_kontakion, ref: tc.pascha.kontakion, performer: choir}
+  - {id: glory_now, ref: common.glory_now, performer: choir}
+  - {id: theotokion, ref: tc.pascha.theotokion, performer: choir}
+  - {id: lhm, ref: common.lord_have_mercy, performer: choir, repeat: 40}
+  - {id: holy, ref: ch.lit.one_is_holy, performer: choir}
+  - {id: again, ref: tc.pascha.troparion, performer: choir, repeat: 3}
+  - {id: psalm_33, ref: ch.typika.psalm_33, performer: reader}
+  - {id: dismissal, ref: tc.pascha.dismissal, performer: priest, voice: aloud, when: "priest"}
+  - {id: dismissal_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: dismissal_amen, ref: common.amen, performer: choir}

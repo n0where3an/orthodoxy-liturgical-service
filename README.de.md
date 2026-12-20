@@ -607,11 +607,15 @@ Chrysostomus mit den Festantiphonen (Ps 114, 115, 117), Einzugsvers «Благо
 wiederholt; die Lesungen (Homilien, Synaxarion) entfallen; kein Megalynarion (weder Triodion noch
 Typikon geben eines).
 
-Nicht fertig: zweiter Kanon des hl. Theodor,
-Stichiren des Hierarchen bei den Lobpsalmen des 2. Sonntags (gesungen werden die Stichiren des Oktoechos), Vesper
-der Samstage (am Freitagabend — Fastenvesper mit den Parömien des Freitags,
-gewöhnlich mit der Liturgie der Vorgeweihten Gaben), Troparien des Oktoechos zu den Seligpreisungen der Gedenksamstage
-(Seligpreisungen ohne Troparien), Verkündigung, Vesper des Lazarus-Samstags.
+Der Orthros enthält beide Kanones des hl. Theodor. Am zweiten Sonntag
+folgen auf fünf Auferstehungsstichiren drei Stichiren des hl. Gregor Palamas
+und das Idiomelon mit Vers und Wiederholung bei Ehre. An den Gedenksamstagen
+erklingen die Troparien des Oktoechos zu den Seligpreisungen. Für alle sechs
+Samstage einschließlich des Lazarus-Samstags liefert `-service vespers` die
+Freitagsvesper mit den Lesungen und der Liturgie der Vorgeweihten Gaben.
+Bei Mariä Verkündigung am Samstag folgen fünf Festlesungen und nach der
+Liturgie das Große Apodeipnon mit Litia. Am Sonntag beginnt die Vigil mit
+der Großen Vesper. Der Orthros verbindet Fest und Triodion.
 
 ¹⁸ Orthros an den Werktagen der Großen Fastenzeit (Montag bis Freitag der sechs Wochen) — mit
 «Аллилуиа» nach dem Typikon (Kap. 49, «сице да бывает утреня … во всю святую
@@ -661,7 +665,7 @@ Gebet des hl. Ephräm mit Verneigungen (zur 9. Stunde drei große), das Gebet
 der Stunde. Die Werktage der Vorbereitungswochen haben die gewöhnlichen
 Stunden nach dem Menaion. Die Lesungen aus der Leiter werden nicht gegeben.
 
-Am Großen Montag, Dienstag und Mittwoch erklingt in allen vier Stunden das Kondakion des Tages. Zur dritten und sechsten Stunde werden die Kathismen 7 und 8, 12 und 13 bzw. 19 und 20 gelesen. Die sechste Stunde enthält eine Lesung aus Ezechiel. Die neun Evangelienlesungen zur dritten, sechsten und neunten Stunde reichen von Matthäus bis Joh 13,32. Das Zusammentreffen mit Mariä Verkündigung wird noch nicht unterstützt.
+Am Großen Montag, Dienstag und Mittwoch erklingt in allen vier Stunden das Kondakion des Tages. Zur dritten und sechsten Stunde werden die Kathismen 7 und 8, 12 und 13 bzw. 19 und 20 gelesen. Die sechste Stunde enthält eine Lesung aus Ezechiel. Die neun Evangelienlesungen zur dritten, sechsten und neunten Stunde reichen von Matthäus bis Joh 13,32. Zur Verkündigung siehe ³².
 
 ²⁰ Typika ohne Liturgie nach dem Horologion. An Werktagen ohne Fest und
 ohne Heiligen mit Zeichen (auch in den Vorbereitungswochen): Psalmen 102 und
@@ -692,8 +696,7 @@ An diesen drei Tagen liefern `vespers` und `liturgy` für das jeweilige Datum di
 Vesper mit der Liturgie der vorgeweihten Gaben. Auf das 18. Kathisma, zehn
 Stichiren, den Einzug mit dem Evangelium und die Lesungen aus Exodus und Ijob
 folgen „Mein Gebet steige auf“ und Mt 24,3–35, 24,36–26,2 bzw. 26,6–16.
-Eine separate Vesper und das Zusammentreffen mit Mariä Verkündigung werden
-noch nicht unterstützt.
+Eine separate Vesper fehlt noch. Zur Verkündigung siehe ³².
 
 Die Typika an Sonntagen, Festen, in der Nachfeier und bei Heiligen mit Zeichen fehlen noch.
 
@@ -845,11 +848,8 @@ nach «Jetzt dienen die himmlischen Mächte»; «Das Licht
 Christi», «Meine Bitte steige auf», die Litanei für die zur Erleuchtung sich
 Vorbereitenden ab Mittwoch der Kreuzverehrungswoche, «Jetzt dienen die
 himmlischen Mächte», Kommunionvers «Kostet und seht», Entlassung mit dem
-hl. Gregor Dialogos. Noch nicht: Mittwoch der 5. Woche; vorgeweihte Gaben
-und Vesper mit einem Polyeleos-Heiligen oder Fest am folgenden Tag (Parömien)
-sowie am 24. Februar und 9. März (Apostel und Evangelium); ein
-Polyeleos-Heiliger des Tages selbst (hl. Alexios, 12. Februar) hindert nicht —
-nach den liturgischen Weisungen wird sein Gottesdienst verlegt. Die Typika
+hl. Gregor Dialogos. Der Mittwoch der fünften Woche und einige weitere Festkombinationen fehlen noch.
+Die Typika
 vor den vorgeweihten Gaben enden mit der Entlassung, ohne «Der Name des
 Herrn sei gepriesen».
 
@@ -892,18 +892,74 @@ Anfangsworten — so wird es auch ausgegeben.
 |---|---|---|---|---|---|---|---|
 | Vorbereitungswochen (vom Sonntag des Zöllners und Pharisäers bis zur Käsewoche) | ❌ | ❌ | ❌ | ⚠️ Samstag vor dem Fleischverzicht ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
 | Große Fastenzeit, Werktage | ⚠️ ²⁷ | ⚠️ Große ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | ⚠️ Vorgeweihte Gaben ²⁷ (Mi, Fr; Do der 5. Woche) |
-| Große Fastenzeit, Samstage und Sonntage (an Sonntagen Liturgie des hl. Basilius des Großen) | ⚠️ Sonntage ¹⁷ | ❌ | ❌ | ⚠️ Sonntage, Samstage ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
-| Verkündigung in der Großen Fastenzeit | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Lazarus-Samstag | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ | — | ✅ ¹⁷ |
+| Große Fastenzeit, Samstage und Sonntage (an Sonntagen Liturgie des hl. Basilius des Großen) | ✅ ¹⁷ | ❌ | ❌ | ⚠️ Sonntage, Samstage ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
+| Erste und zweite Auffindung des Hauptes Johannes des Täufers und die 40 Märtyrer von Sebaste in der Fastenzeit | ⚠️ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ✅ ³¹ | ⚠️ ³¹ |
+| Verkündigung — Markuskapitel | ⚠️ ³² | ⚠️ ³² | ⚠️ ³² | ⚠️ ³² | ✅ ³² | ⚠️ ³² | ⚠️ ³² |
+| Lazarus-Samstag | ✅ ¹⁷ | ❌ | ❌ | ✅ ¹⁷ | ✅ | — | ✅ ¹⁷ |
 | Palmsonntag | ✅ ¹⁷ | ❌ | ❌ | ✅ ¹⁷ | ✅ ¹⁷ | — | ✅ ¹⁷ |
 | Karwoche: Montag bis Mittwoch | ✅ ²⁰ | ❌ | ❌ | ✅ ²⁸ | ✅ ¹⁹ | ✅ ²⁰ | ✅ Vorgeweihte Gaben ²⁰ |
 | Großer Donnerstag | ✅ ²⁴ (mit der Liturgie) | ❌ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
 | Großer Freitag | ✅ ²⁵ | ✅ ²⁶ | ❌ | ✅ ²⁵ (Zwölf Evangelien) | ✅ Königliche ²⁵ | ✅ ²⁵ | — (wird nicht gefeiert) |
 | Großer Samstag | ✅ ²⁶ (mit der Liturgie) | ✅ ²⁶ (am Freitagabend) | ✅ ²⁶ | ✅ ²⁶ (Grablegung) | ✅ ²⁶ | ✅ ²⁶ | ✅ ²⁶ |
-| Pascha und Lichte Woche (Osterstunden) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Blumen-Triodion (Pentekostarion, vom Thomassonntag bis zum Sonntag Allerheiligen), mit Himmelfahrt und Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ Gedenksamstag vor Pfingsten ⁴ |
+| Pascha und Lichte Woche (Osterstunden) | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ |
+| Thomassonntag (Antipascha) | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ |
+| Sonntage von den Myrrhenträgerinnen bis zum Blindgeborenen | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Wochentage nach dem Thomassonntag bis zum Abschluss des Paschafestes | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Mittpfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Abschluss des Paschafestes | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Vorfeier der Himmelfahrt | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Christi Himmelfahrt | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Nachfeier und Abschluss der Himmelfahrt | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Sonntag der Väter des Ersten Ökumenischen Konzils | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Wochentage zwischen Himmelfahrt und dem Gedenksamstag vor Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Gedenksamstag vor Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ ⁴ |
+| Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Nachfeier und Abschluss des Pfingstfestes | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Sonntag Allerheiligen | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-Das Triodion ist noch nicht importiert — das ist der größte verbleibende Teil.
+²⁹ **Pascha und Lichte Woche.** Für den Mitternachtsgottesdienst mit dem
+Kanon des Großen Samstags, den Orthros mit der Osterpredigt des hl. Johannes
+Chrysostomos, die Stunden und die Liturgie gilt das Datum des Ostersonntags.
+Das Apodeipnon und ab Montag der Mitternachtsgottesdienst folgen den
+Osterstunden. Die Typika enthalten die Lesungen des Tages. Am Freitag kommen
+Gesänge und Lesungen der Lebenspendenden Quelle hinzu. Für die Vesper gilt
+in dieser Woche das Datum des Abends. Am Ostersonntag wird Joh 20,19–25
+gelesen. Am Donnerstag werden die acht Verse auf vier Auferstehungsstichiren
+und vier Stichiren der Quelle verteilt, deren erste wiederholt wird.
+Am Samstagabend beginnt der Thomassonntag. Mit `-typikon` werden um Mitternacht
+zwölf Troparien je Ode mit den Versen der biblischen Oden gesungen. Zur Verkündigung siehe ³². Artosritus und Wasserweihe fehlen noch.
+
+³⁰ **Thomassonntag (Antipascha).** Für die Vesper der Nachtwache gilt das Datum des
+Lichten Samstags (2027-05-08), für die Matutin und die Gottesdienste am Sonntag
+das Sonntagsdatum (2027-05-09). Die Vesper am Sonntagabend verwendet das
+Menäon vom Montag. In der kleinen Komplet ersetzt Josephs Triodion die Oden
+1, 8 und 9 des Kanons der Gottesmutter. Nach dem Neubauen die neuen Texte
+mit `var/liturgy import -v` einlesen.
+
+³¹ **Polyeleos in der Fastenzeit.** Im julianischen Kalender gelten der
+24. Februar und der 9. März. Für den Orthros der Auffindung gilt
+`-date 2026-03-09 -service matins`, für die Liturgie der vorgeweihten Gaben
+am Fest der 40 Märtyrer `-date 2027-03-22 -service liturgy`. 2028 wird
+ihr Gottesdienst auf den 21. März verlegt.
+
+Für die Märtyrer gilt nach Kapitel 48 des Typikons Matthäus §50 (im
+Menaion §80). Fällt die Auffindung auf Dienstag bis Freitag der ersten
+Woche, ist der Theodorsamstag als Variante gewählt. Die Kombination der
+Kanones an besonderen Samstagen und Sonntagen ist teilweise umgesetzt.
+Prüfen Sie bei Verlegungen auch den ursprünglichen Tag. Nach dem Neubau
+aktualisiert `var/liturgy import -v` den Textbestand.
+
+³² **Markuskapitel zur Verkündigung.** Nach dem Neubau `var/liturgy import -v`
+ausführen. Für den 24.–26. März nach julianischem Kalender wählt
+`-service mark_chapters` die passenden kirchenslawischen Rubriken aus
+Kapitel 48 des Typikons. Mit `-service mark_chapters_all` erscheint der
+gesamte Abschnitt. Der 7. April 2026 entspricht dem Großen Dienstag,
+der 7. April 1991 der Kyriopascha. Stunden und Liturgie wurden für alle
+35 möglichen Termine geprüft. An Kyriopascha folgt das Festevangelium im
+Orthros auf die sechste Ode, am Montag bis Mittwoch der Lichten Woche
+steht es vor dem Kanon. Vesper, Orthros der Karwoche und automatische
+Verlegungen auf andere Tage einschließlich des Großen Kanons sind teilweise
+umgesetzt.
 
 ### Was außerhalb des Kalenders noch fehlt
 

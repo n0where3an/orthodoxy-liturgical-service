@@ -70,7 +70,7 @@ func TestRuleSelection(t *testing.T) {
 	}{
 		{civil(2026, time.November, 12), "hours.ordinary", false}, // Thursday
 		{civil(2026, time.November, 14), "hours.ordinary", false}, // Saturday
-		{calendar.Pascha(2027).AddDays(3), "hours.bright_week", true},
+		{calendar.Pascha(2027).AddDays(3), "hours.bright_week", false},
 		{calendar.Pascha(2027).AddDays(-40), "hours.lenten.ninth", false}, // Tuesday of Lent
 		{calendar.Pascha(2027).AddDays(-9), "hours.lenten.ninth", false},  // Friday of the 6th week
 		{calendar.Pascha(2027).AddDays(-53), "hours.lenten.ninth", false}, // Wednesday of the cheesefare week

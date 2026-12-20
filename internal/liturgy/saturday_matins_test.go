@@ -157,7 +157,7 @@ func TestLentSaturdayMatins(t *testing.T) {
 	for _, o := range odeOrder {
 		b := fmt.Sprintf("%scanon.3.ode.%d.", sun, o)
 		c.ids = append(c.ids, b+"troparion.1", b+"irmos", fmt.Sprintf("%scanon.1.ode.%d.irmos", sun, o),
-			fmt.Sprintf("%scanon.ode.%d.troparion.1", tp, o), fmt.Sprintf("me.03.26.matins.canon.2.ode.%d.irmos", o))
+			fmt.Sprintf("%scanon.ode.%d.troparion.1", tp, o), fmt.Sprintf("%scanon2.ode.%d.troparion.1", tp, o), fmt.Sprintf("me.03.26.matins.canon.2.ode.%d.irmos", o))
 	}
 	c.ids = append(c.ids, "me.02.17.troparion.1", tp+"kontakion", tp+"ikos", tp+"matins.sedalen.1", tp+"matins.k_sedalen.2.1",
 		tp+"matins.exapostilarion.1", tp+"matins.exapostilarion.theotokion", tp+"matins.praises.sticheron.1",
@@ -182,7 +182,7 @@ func TestLentSaturdayMatins(t *testing.T) {
 		"kontakion": tp + "kontakion," + tp + "ikos",
 	})
 	c13 := refs(plan.Slots["canon_1_3"])
-	if !strings.Contains(c13, sun+"canon.3.ode.1.troparion.1,"+tp+"canon.ode.1.troparion.1") ||
+	if !strings.Contains(c13, sun+"canon.3.ode.1.troparion.1,"+tp+"canon.ode.1.troparion.1,"+tp+"canon2.ode.1.troparion.1") ||
 		!strings.Contains(c13, "ch.canon.katavasia,me.03.26.matins.canon.2.ode.1.irmos") {
 		t.Errorf("canon: %s", c13)
 	}

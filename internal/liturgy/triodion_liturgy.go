@@ -31,7 +31,7 @@ func triodionDay(day calendar.DayContext) string {
 type triodionProfile struct {
 	// beatitudes: "tone+6" (the tone's on 6, the Triodion's 6th ode on 4),
 	// "tone+3" (its 3rd ode on 4), "3+6" (the 3rd and 6th odes on 8),
-	// "tone" (the tone's alone), "plain" (the verses alone).
+	// "tone" (the tone's alone), "saturday" (Saturday tone on six).
 	beatitudes string
 	// troparion, kontakion: the day's (a tp.<id>. suffix, else a unit id);
 	// saintKontakion: sung before «Слава» (lent2: St Gregory's).
@@ -64,9 +64,9 @@ var triodionProfiles = map[string]triodionProfile{
 	// Great Lent: the Saturdays (St Theodore, the three parental ones, the
 	// Akathist) and the Sundays (the liturgy of St Basil the Great).
 	"sat_lent1":    {beatitudes: "3+6", troparion: "me.02.17.troparion.1", kontakion: "kontakion", prokeimenon: "own", kinonik: []string{"sl.kinonik.tue"}},
-	"sat_lent2":    {beatitudes: "plain", departed: true},
-	"sat_lent3":    {beatitudes: "plain", departed: true},
-	"sat_lent4":    {beatitudes: "plain", departed: true},
+	"sat_lent2":    {beatitudes: "saturday", departed: true},
+	"sat_lent3":    {beatitudes: "saturday", departed: true},
+	"sat_lent4":    {beatitudes: "saturday", departed: true},
 	"sat_akathist": {beatitudes: "3+6", troparion: "troparion", kontakion: "me.03.25.kontakion.1", prokeimenon: "own", kinonik: []string{"sl.kinonik.wed"}},
 	"lent1":        {beatitudes: "tone+6", troparion: "troparion", kontakion: "kontakion", prokeimenon: "own", kinonik: []string{"sl.kinonik.sun", "sl.kinonik.sat"}},
 	"lent2": {beatitudes: "tone", troparion: "me.11.14p.troparion.1", kontakion: "kontakion", saintKontakion: "me.11.14p.kontakion.1",
@@ -217,12 +217,8 @@ func triodionBeatitudes(f Facts, pr triodionProfile) ([]SlotItem, error) {
 		}
 		return beatitudesWithTroparia(append(append(third[:4], sixth[:2]...), glory, now)), nil
 	}
-	if pr.beatitudes == "plain" {
-		var items []SlotItem
-		for i := 0; i <= 10; i++ {
-			items = append(items, verse(i))
-		}
-		return append(items, choir("common.glory_now")), nil
+	if pr.beatitudes == "saturday" {
+		return saturdayBeatitudes(f, nil)
 	}
 	if pr.beatitudes == "tone" {
 		return sundayBeatitudes(f)

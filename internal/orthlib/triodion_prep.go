@@ -153,7 +153,9 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 	// twoCanons: the second canon («Иный») of each ode is read too, under
 	// canon2.ode.<N> (Lazarus Saturday: the beatitudes take its 6th ode and
 	// the glory and theotokion of its 3rd).
-	twoCanons, canon2 := strings.HasSuffix(prefix, ".lazarus"), false
+	lazarus := strings.HasSuffix(prefix, ".lazarus")
+	theodore := strings.HasSuffix(prefix, ".sat_lent1")
+	twoCanons, canon2 := lazarus || theodore, false
 	odesDone := map[int]bool{}
 	expect := "" // the next paragraph's text: kontakion | troparion | ikos | a matins key
 	expectTone := 0
@@ -192,9 +194,16 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 			expect = ""
 			continue
 		}
+		if section == "palamas" {
+			if strings.HasPrefix(plain, "и поем самогласен") {
+				expect, expectTone = "matins.praises.glory", toneOf(text)
+				section = ""
+				continue
+			}
+		}
 		// Lazarus Saturday: the sessional hymns after the kathismata («По а-м
 		// стихословии седален, глас а:», «…потом седален, глас е.»).
-		if twoCanons && ode == 0 && lastOde == 0 {
+		if lazarus && ode == 0 && lastOde == 0 {
 			switch {
 			case strings.Contains(plain, "стихословии седален"):
 				expect, expectTone = "matins.sedalen.k1", toneOf(text)
@@ -277,6 +286,10 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 				}
 			}
 			switch {
+			case section == "praises" && strings.HasSuffix(prefix, ".lent2") && strings.HasPrefix(plain, "и глаголем стих:"):
+				add("matins.praises.extra_verse", "verse", afterColon(text, 3), 0, nil)
+				section = "palamas"
+				done = true
 			case twoCanons && section == "praises" && strings.HasPrefix(plain, "и ныне") && strings.Contains(plain, "преблгословенна еси"):
 				// «И ныне: Преблагословенна еси, Богородице Дево: Таже,
 				// Славословие великое» — the Sunday theotokion, cited.
@@ -376,6 +389,20 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 			}
 			continue
 		}
+		if (prefix == "tp.lent4" || prefix == "tp.lent5") && strings.HasPrefix(plain, "и поем самогласен, глас") && lastOde == 9 {
+			if body := afterColon(text, 6); body != "" {
+				add("matins.praises.glory", "sticheron", body, toneOf(text), nil)
+			} else {
+				expect, expectTone = "matins.praises.glory", toneOf(text)
+			}
+			section = ""
+			continue
+		}
+		if strings.HasSuffix(prefix, ".lent2") && strings.HasPrefix(plain, "на хвалитех поставим стихов") {
+			// Five resurrectional stichera, three of St Gregory and a final idiomelon.
+			section, nSec = "praises", 0
+			continue
+		}
 		if strings.HasPrefix(plain, "на хвалитех") && (strings.Contains(plain, "триоди") || strings.Contains(plain, "трипеснц") ||
 			strings.Contains(plain, "поставим стихи") || twoCanons && strings.Contains(plain, "поставим стихов")) && !seen["matins.praises.sticheron.1"] {
 			section, nSec = "praises", 0
@@ -402,7 +429,10 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 			// The numeral from the Unicode text (ѕ = 6, з = 7: one letter in plain).
 			m := reTPOde.FindStringSubmatchIndex(plain)
 			_, pos := hip.Plain(text)
-			ode, n, canon2 = uniNumeral(text, pos, plain, m[2], m[3]), 0, false
+			nextOde := uniNumeral(text, pos, plain, m[2], m[3])
+			// Theodore's second canon repeats the heading of ode 1.
+			canon2 = theodore && canon2 && ode == nextOde
+			ode, n = nextOde, 0
 			if odesDone[ode] {
 				ode = 0 // a second canon's ode: not the Triodion's first
 			}

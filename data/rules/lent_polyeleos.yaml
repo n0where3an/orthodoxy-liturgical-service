@@ -1,0 +1,207 @@
+# Типикон, гл. 48. 24 февраля и 9 марта.
+
+- id: polyeleos.first_hour
+  service: first_hour
+  priority: 425
+  template: lenten_first_hour
+  when: &weekday lent_saint && weekday >= 1 && weekday <= 5
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: lent_saint}
+    kontakion: {from: lent_saint}
+
+- id: polyeleos.third_hour
+  service: third_hour
+  priority: 425
+  template: lenten_third_hour
+  when: lent_saint && weekday >= 1 && weekday <= 5
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: lent_saint}
+    kontakion: {from: lent_saint}
+
+- id: polyeleos.sixth_hour
+  service: sixth_hour
+  priority: 425
+  template: lenten_sixth_hour
+  when: lent_saint && weekday >= 1 && weekday <= 5
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: lent_saint}
+    kontakion: {from: lent_saint}
+    prophecy: {from: lh_prophecy}
+
+- id: polyeleos.ninth_hour
+  service: ninth_hour
+  priority: 425
+  template: lenten_ninth_hour
+  when: lent_saint && weekday >= 1 && weekday <= 5
+  slots:
+    kathisma: {from: lh_kathisma}
+    troparion: {from: lent_saint}
+    kontakion: {from: lent_saint}
+
+- id: polyeleos.midnight
+  service: midnight_office
+  priority: 425
+  when: *weekday
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
+
+- id: polyeleos.compline
+  service: compline
+  priority: 425
+  when: *weekday
+  template: great_compline
+  slots:
+    troparia_1: {from: lent_saint}
+    troparia_2: {from: unit, refs: [ch.gcompline.have_mercy.1, common.glory, ch.gcompline.have_mercy.2, common.and_now, ch.gcompline.have_mercy.3]}
+    canon: {from: none}
+    kontakion: {from: lent_saint}
+
+- id: polyeleos.typika
+  service: typika
+  priority: 425
+  when: *weekday
+  template: lenten_typika
+  slots:
+    beatitudes: {from: ty_beatitudes}
+    kontakion: {from: ty_kontakia}
+    presanctified_follows: {from: unit, refs: [sl.litp.title]}
+
+- id: polyeleos.matins
+  service: matins
+  priority: 425
+  when: *weekday
+  template: great_matins
+  slots:
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    troparia: {from: gm_troparia}
+    sedalny_1: {from: lent_saint}
+    sedalny_2: {from: lent_saint}
+    sedalny_3: {from: lent_saint}
+    sedalny_p: {from: gm_sedalny, section: "p"}
+    magnification: {from: gm_magnification}
+    prokeimenon: {from: gm_prokeimenon}
+    gospel: {from: gm_gospel}
+    ps50: {from: gm_ps50}
+    canon_1_3: {from: lm_canon, section: "1-3"}
+    sedalen: {from: gm_sedalen}
+    canon_4_6: {from: lm_canon, section: "4-6"}
+    kontakion: {from: lm_kontakion}
+    canon_7_8: {from: lm_canon, section: "7-8"}
+    magnificat: {from: unit, refs: [common.more_honorable]}
+    canon_9: {from: lm_canon, section: "9"}
+    exapostilaria: {from: gm_exapostilaria}
+    praises: {from: gm_praises}
+    aposticha: {from: lent_saint}
+    end_troparia: {from: lent_saint}
+
+- id: polyeleos.vespers
+  service: vespers
+  priority: 425
+  when: lent_saint && lent_vespers != ""
+  template: lenten_vespers
+  slots:
+    kathisma: {from: lent_vespers, part: kathisma}
+    lord_i_call: {from: lent_vespers, part: lord_i_call}
+    prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+    readings: {from: lent_vespers, part: readings}
+    paremias: {from: gv_paremias}
+    aposticha: {from: lent_vespers, part: aposticha}
+    troparia: {from: lent_saint}
+
+- id: polyeleos.presanctified_eve
+  service: liturgy
+  priority: 425
+  when: next_lent_saint && lent_vespers != ""
+  template: presanctified
+  slots:
+    <<: &presanctified
+      kathisma: {from: lent_vespers, part: kathisma}
+      lord_i_call: {from: lent_saint}
+      prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+      reading_1: {from: lent_vespers, part: reading_1}
+      prokeimenon_2: {from: lent_vespers, part: prokeimenon_2}
+      reading_2: {from: lent_vespers, part: reading_2}
+    feast_readings: {from: lent_saint}
+
+- id: polyeleos.presanctified
+  service: liturgy
+  priority: 425
+  when: *weekday
+  template: presanctified
+  slots:
+    <<: *presanctified
+    gospel: {from: lent_saint}
+    kinonik: {from: lent_saint}
+
+- id: polyeleos.monday_vespers
+  service: vespers
+  priority: 425
+  when: lent_saint && weekday == 1
+  template: great_vespers
+  slots:
+    title: {from: unit, refs: [sl.vespers.great_title]}
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    kathisma: {from: unit, refs: [ps.kathisma.1.1]}
+    lord_i_call: {from: lent_monday}
+    lord_i_call_glory_now: {from: lent_monday}
+    prokeimenon: {from: lent_monday}
+    prokeimenon_verse: {from: lent_monday}
+    paremias: {from: gv_paremias}
+    aposticha: {from: lent_monday}
+    troparia: {from: lent_saint}
+
+- id: polyeleos.saturday_hours
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 425
+  when: lent_saint && weekday == 6
+  slots:
+    troparion: {from: menaion, kind: troparion}
+    kontakion: {from: menaion, kind: kontakion}
+
+- id: polyeleos.sunday_hours
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 425
+  when: lent_saint && weekday == 0
+  slots:
+    troparion_first: {from: sunday_hours, part: troparion_first}
+    troparion: {from: sunday_hours, part: troparion}
+    kontakion: {from: sunday_hours, part: kontakion}
+
+- id: polyeleos.saturday_midnight
+  service: midnight_office
+  priority: 425
+  when: lent_saint && weekday == 6
+  template: midnight_saturday
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
+
+- id: polyeleos.sunday_midnight
+  service: midnight_office
+  priority: 425
+  when: lent_saint && weekday == 0
+  template: midnight_sunday
+  slots:
+    canon: {from: midnight_canon}
+    hypakoe: {from: midnight_hypakoe}
+
+- id: polyeleos.weekend_compline
+  service: compline
+  priority: 425
+  when: lent_saint && weekday in [0,6]
+  template: compline
+  slots:
+    canon: {from: compline_canon}
+    troparia: {from: compline_troparia}
+
+- id: polyeleos.weekend_typika
+  service: typika
+  priority: 425
+  when: lent_saint && weekday in [0,6]
+  template: festal_typika
+  slots:
+    apostles: {from: lit_apostles}
+    gospels: {from: lit_gospels}
+    kontakion: {from: lent_saint}

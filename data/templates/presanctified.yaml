@@ -30,29 +30,32 @@ nodes:
   - {id: great_litany, include: great_litany}
 
   # --- Кафисма на три статии, по каждой малая ектения ---
-  - {id: kathisma_rubric, rubric: presanctified_kathisma, audience: kliros}
-  - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
-  - {id: glory_now_1, ref: common.glory_now, performer: reader}
-  - {id: alleluia_1, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
-  - {id: lamp_2, ref: sl.vespers.lamp_prayer.2, performer: priest, voice: secret, title: antiphon_prayer_2}
-  - {id: small_litany_1, include: small_litany_open}
-  - {id: small_exclamation_1, ref: lit.small.exclamation, performer: priest, voice: aloud}
-  - {id: small_amen_1, ref: common.amen, performer: choir}
-  - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
-  - {id: glory_now_2, ref: common.glory_now, performer: reader}
-  - {id: alleluia_2, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
-  - {id: lamp_3, ref: sl.vespers.lamp_prayer.3, performer: priest, voice: secret, title: antiphon_prayer_3}
-  - {id: small_litany_2, include: small_litany_open}
-  - {id: small_exclamation_2, ref: sl.lit.small.exclamation.2, performer: priest, voice: aloud}
-  - {id: small_amen_2, ref: common.amen, performer: choir}
-  - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
-  - {id: glory_now_3, ref: common.glory_now, performer: reader}
-  - {id: alleluia_3, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
-  - {id: small_litany_3, include: small_litany_open}
-  - {id: small_exclamation_3, ref: sl.litp.antiphon_exclamation.3, performer: priest, voice: aloud}
-  - {id: small_amen_3, ref: common.amen, performer: choir}
+  - id: psalter
+    if_slot: kathisma
+    children:
+      - {id: kathisma_rubric, rubric: presanctified_kathisma, audience: kliros}
+      - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
+      - {id: glory_now_1, ref: common.glory_now, performer: reader}
+      - {id: alleluia_1, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
+      - {id: lamp_2, ref: sl.vespers.lamp_prayer.2, performer: priest, voice: secret, title: antiphon_prayer_2}
+      - {id: small_litany_1, include: small_litany_open}
+      - {id: small_exclamation_1, ref: lit.small.exclamation, performer: priest, voice: aloud}
+      - {id: small_amen_1, ref: common.amen, performer: choir}
+      - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
+      - {id: glory_now_2, ref: common.glory_now, performer: reader}
+      - {id: alleluia_2, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
+      - {id: lamp_3, ref: sl.vespers.lamp_prayer.3, performer: priest, voice: secret, title: antiphon_prayer_3}
+      - {id: small_litany_2, include: small_litany_open}
+      - {id: small_exclamation_2, ref: sl.lit.small.exclamation.2, performer: priest, voice: aloud}
+      - {id: small_amen_2, ref: common.amen, performer: choir}
+      - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
+      - {id: glory_now_3, ref: common.glory_now, performer: reader}
+      - {id: alleluia_3, ref: common.alleluia_glory_to_thee, performer: reader, repeat: 3}
+      - {id: small_litany_3, include: small_litany_open}
+      - {id: small_exclamation_3, ref: sl.litp.antiphon_exclamation.3, performer: priest, voice: aloud}
+      - {id: small_amen_3, ref: common.amen, performer: choir}
 
-  # --- Господи, воззвах, на 10; вход с кадильницею, в Страстную седмицу с Евангелием ---
+      # --- Господи, воззвах, на 10; вход с кадильницею, в Страстную седмицу с Евангелием ---
   - {id: lic_rubric, rubric: presanctified_lic, audience: kliros, when: "pascha_offset < -6"}
   - {id: holy_week_lic, rubric: holy_week_lic, audience: kliros, when: "pascha_offset in [-6, -5, -4]"}
   - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
@@ -118,6 +121,10 @@ nodes:
   - {id: light_wisdom, ref: lit.wisdom_aright, performer: priest, voice: aloud}
   - {id: light_of_christ, ref: sl.litp.light_of_christ, performer: priest, voice: aloud}
   - {id: reading_2, slot: reading_2, performer: reader}
+  - id: annunciation_readings
+    if_slot: feast_readings
+    children:
+      - {id: feast_readings, slot: feast_readings, performer: reader}
   - {id: peace_to_thee, ref: sl.lit.peace_be_to_thee, performer: priest, voice: aloud}
   - {id: wisdom_2, ref: lit.wisdom, performer: litanist, voice: aloud}
 
@@ -286,6 +293,10 @@ nodes:
   # --- Причастен; причащение ---
   - {id: kinonik, ref: ch.litp.kinonik, performer: choir, title: kinonik}
   - {id: clergy_communion, rubric: clergy_communion, audience: laity}
+  - id: saint_communion
+    if_slot: kinonik
+    children:
+      - {id: saint_kinonik, slot: kinonik, performer: choir}
   - {id: thanksgiving_prayer, ref: sl.litp.thanksgiving_prayer, performer: priest, voice: secret, title: thanksgiving_prayer, during: kinonik}
   - {id: approach, ref: lit.deacon.approach, performer: litanist, voice: aloud}
   - {id: i_will_bless, ref: ch.litp.i_will_bless, performer: choir}

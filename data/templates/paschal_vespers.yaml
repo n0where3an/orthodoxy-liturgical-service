@@ -1,0 +1,86 @@
+service: vespers
+nodes:
+  - {id: title, ref: sl.vespers.great_title, heading: true}
+  - {id: blessed, ref: sl.exclamation.blessed_is_our_god, performer: priest, voice: aloud}
+  - {id: amen, ref: common.amen, performer: choir}
+  - {id: paschal_opening, include: paschal_opening}
+  - {id: great_litany, include: great_litany}
+  - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
+  - {id: lic_verse_2, ref: ch.vespers.lic.verse.2, performer: choir}
+  - {id: lic_verse_3, ref: ch.vespers.lic.verse.3, performer: choir}
+  # От «Положи, Господи, хранение» до стиха первой стихиры — по практике
+  # (-psalmody): сокращается (short), поётся (sung) или читается (read).
+  - id: lic_verses_sung
+    when: psalmody == "sung"
+    children:
+      - {id: lic_verses_4_c, ref: ch.vespers.lic.verse.4, performer: choir}
+      - {id: lic_verses_5_c, ref: ch.vespers.lic.verse.5, performer: choir}
+      - {id: lic_verses_6_c, ref: ch.vespers.lic.verse.6, performer: choir}
+      - {id: lic_verses_7_c, ref: ch.vespers.lic.verse.7, performer: choir}
+      - {id: lic_verses_8_c, ref: ch.vespers.lic.verse.8, performer: choir}
+      - {id: lic_verses_9_c, ref: ch.vespers.lic.verse.9, performer: choir}
+      - {id: lic_verses_10_c, ref: ch.vespers.lic.verse.10, performer: choir}
+      - {id: lic_verses_11_c, ref: ch.vespers.lic.verse.11, performer: choir}
+      - {id: lic_verses_12_c, ref: ch.vespers.lic.verse.12, performer: choir}
+      - {id: lic_verses_13_c, ref: ch.vespers.lic.verse.13, performer: choir}
+      - {id: lic_verses_14_c, ref: ch.vespers.lic.verse.14, performer: choir}
+      - {id: lic_verses_15_c, ref: ch.vespers.lic.verse.15, performer: choir}
+      - {id: lic_verses_16_c, ref: ch.vespers.lic.verse.16, performer: choir}
+      - {id: lic_verses_17_c, ref: ch.vespers.lic.verse.17, performer: choir}
+      - {id: lic_verses_18_c, ref: ch.vespers.lic.verse.18, performer: choir}
+      - {id: lic_verses_19_c, ref: ch.vespers.lic.verse.19, performer: choir}
+      - {id: lic_verses_20_c, ref: ch.vespers.lic.verse.20, performer: choir}
+  - id: lic_verses_read
+    when: psalmody == "read"
+    children:
+      - {id: lic_verses_4_r, ref: ch.vespers.lic.verse.4, performer: reader}
+      - {id: lic_verses_5_r, ref: ch.vespers.lic.verse.5, performer: reader}
+      - {id: lic_verses_6_r, ref: ch.vespers.lic.verse.6, performer: reader}
+      - {id: lic_verses_7_r, ref: ch.vespers.lic.verse.7, performer: reader}
+      - {id: lic_verses_8_r, ref: ch.vespers.lic.verse.8, performer: reader}
+      - {id: lic_verses_9_r, ref: ch.vespers.lic.verse.9, performer: reader}
+      - {id: lic_verses_10_r, ref: ch.vespers.lic.verse.10, performer: reader}
+      - {id: lic_verses_11_r, ref: ch.vespers.lic.verse.11, performer: reader}
+      - {id: lic_verses_12_r, ref: ch.vespers.lic.verse.12, performer: reader}
+      - {id: lic_verses_13_r, ref: ch.vespers.lic.verse.13, performer: reader}
+      - {id: lic_verses_14_r, ref: ch.vespers.lic.verse.14, performer: reader}
+      - {id: lic_verses_15_r, ref: ch.vespers.lic.verse.15, performer: reader}
+      - {id: lic_verses_16_r, ref: ch.vespers.lic.verse.16, performer: reader}
+      - {id: lic_verses_17_r, ref: ch.vespers.lic.verse.17, performer: reader}
+      - {id: lic_verses_18_r, ref: ch.vespers.lic.verse.18, performer: reader}
+      - {id: lic_verses_19_r, ref: ch.vespers.lic.verse.19, performer: reader}
+      - {id: lic_verses_20_r, ref: ch.vespers.lic.verse.20, performer: reader}
+  # Стихи 21–30 — в слоте, перед каждой стихирой (на 8, на 10…).
+  - {id: lic_stichera, slot: lord_i_call, performer: choir}
+  - {id: entrance_prayer, ref: sl.vespers.entrance_prayer, performer: priest, voice: secret, title: vespers_entrance_prayer, during: lic_glory_now}
+  - {id: lic_glory_now, slot: lord_i_call_glory_now, performer: choir, title: lic_glory_now}
+  - {id: wisdom_aright, ref: lit.wisdom_aright, performer: litanist, voice: aloud}
+  - {id: gladsome_light, ref: ch.vespers.gladsome_light, performer: choir}
+
+  # --- Прокимен, паремии ---
+  - {id: attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: prokeimenon_rubric, rubric: prokeimenon, audience: kliros}
+  - {id: prokeimenon, slot: prokeimenon, performer: choir}
+  - id: evening_gospel
+    if_slot: gospel
+    children:
+      - {id: vouchsafe_gospel, ref: lit.matins.vouchsafe_gospel, performer: litanist, voice: aloud}
+      - {id: vouchsafe_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: gospel_wisdom, ref: sl.lit.wisdom_aright_gospel, performer: litanist, voice: aloud}
+      - {id: gospel_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+      - {id: gospel_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+      - {id: gospel, slot: gospel, performer: priest, title: gospel}
+      - {id: glory_after, ref: sl.lit.glory_to_thee_o_lord, performer: choir}
+  - {id: augmented_litany, include: augmented_litany}
+  - {id: vouchsafe, ref: ch.vespers.vouchsafe, performer: reader}
+  - {id: evening_litany, include: evening_litany}
+  - {id: aposticha, slot: aposticha, performer: choir}
+  - {id: wisdom_end, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: bless, ref: common.bless, performer: choir}
+  - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud}
+  - {id: he_who_is_amen, ref: common.amen, performer: choir}
+  - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
+  - {id: paschal_dismissal, include: paschal_dismissal}

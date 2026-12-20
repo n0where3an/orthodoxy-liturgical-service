@@ -1,0 +1,8 @@
+nodes:
+  - {id: feast_ephrem_rubric, rubric: ephrem_three, audience: kliros}
+  - {id: feast_ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+  - {id: feast_ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+  - {id: feast_ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+  - {id: feast_ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+  - {id: feast_ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+  - {id: feast_ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}

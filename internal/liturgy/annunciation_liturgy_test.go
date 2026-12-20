@@ -1,7 +1,6 @@
 package liturgy
 
 import (
-	"errors"
 	"strings"
 	"testing"
 	"time"
@@ -142,12 +141,19 @@ func TestAnnunciationLiturgy(t *testing.T) {
 			}
 		})
 	}
-	t.Run("Lazarus Saturday: not yet", func(t *testing.T) {
+	t.Run("Lazarus Saturday", func(t *testing.T) {
 		d := ann(2085)
-		_, err := planLiturgy(t, annunciationCorpus(d, "lazarus"), d)
-		var u *UnsupportedError
-		if !errors.As(err, &u) || u.Rule != "liturgy.annunciation_in_lent" {
-			t.Fatalf("err %v", err)
+		c := annunciationCorpus(d, "lazarus")
+		c.ids = append(c.ids, "tp.lazarus.canon2.ode.6.troparion.1", "tp.lazarus.canon2.ode.6.troparion.2", "tp.lazarus.lit.kinonik")
+		p, err := planLiturgy(t, c, d)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := refs(p.Slots["troparia"]); got != "me.03.25.troparion.1,tp.lazarus.troparion,common.glory,tp.lazarus.kontakion,common.and_now,me.03.25.kontakion.1" {
+			t.Error(got)
+		}
+		if got := refs(p.Slots["antiphon_3"]); !strings.Contains(got, "tp.lazarus.canon2.ode.6.troparion.2") {
+			t.Error(got)
 		}
 	})
 }

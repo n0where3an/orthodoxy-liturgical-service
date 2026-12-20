@@ -2,6 +2,7 @@ package liturgy
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -162,9 +163,37 @@ func greatSaturdaySlot(sel SlotSelector, f Facts, service string) ([]SlotItem, e
 			if err := need(b + "irmos"); err != nil {
 				return nil, err
 			}
-			items = append(items, reader("ch.canon.ode."+o), SlotItem{Ref: tp(b + "irmos"), Repeat: 2, Performer: Choir})
-			for _, t := range numbered(f.Triodion, b+"troparion.") {
-				items = append(items, refrain, choir(t))
+			items = append(items, reader("ch.canon.ode."+o))
+			ann := service == "midnight_office" && feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(f.Day)
+			if ann {
+				key := "matins.canon.1.ode." + o
+				ir := firstMain(f, key+".irmos")
+				trops := mainMenaion(f, key+".troparion")
+				if ir == "" || len(trops) == 0 {
+					return nil, fmt.Errorf("Annunciation: no midnight ode %s", o)
+				}
+				items = append(items, SlotItem{Ref: ir, Repeat: 2, Performer: Choir})
+				for _, id := range fill(trops, 4) {
+					items = append(items, choir("sl.vespers.most_holy_theotokos_save_us"), choir(id))
+				}
+			}
+			items = append(items, SlotItem{Ref: tp(b + "irmos"), Repeat: 2, Performer: Choir})
+			tr := numbered(f.Triodion, b+"troparion.")
+			ode, _ := strconv.Atoi(o)
+			if ann {
+				for _, t := range fill(tr, 6) {
+					items = append(items, refrain, choir(t))
+				}
+			} else if service == "midnight_office" && len(f.OdeVerses[ode]) > 0 {
+				var hymns []SlotItem
+				for _, t := range fill(tr, 12) {
+					hymns = append(hymns, choir(t))
+				}
+				items = append(items, versesBefore(f.OdeVerses[ode], hymns, "")...)
+			} else {
+				for _, t := range tr {
+					items = append(items, refrain, choir(t))
+				}
 			}
 			items = append(items, reader("ch.canon.katavasia"), choir(tp(b+"irmos"))) // «ирмос оба лика вкупе»
 		}

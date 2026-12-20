@@ -53,14 +53,22 @@
 # The liturgy of St Basil the Great: the feasts of the Nativity and the
 # Theophany on Sunday and Monday, 1 January (slot basil below).
 
-# The Annunciation in the days of the Triodion (the Menaion, 25 March;
-# internal/liturgy/annunciation_liturgy.go). Lazarus Saturday, Holy Week,
-# Bright Week: not done yet.
-- id: liturgy.annunciation_in_lent
+# March 25, Mark chapters. annMarkLiturgy combines the two orders.
+- id: liturgy.annunciation.great_friday
   service: liturgy
-  priority: 410
-  when: feast == "annunciation" && period != "ordinary"
-  unsupported: "Благовещение в Лазареву субботу, на Страстной и Светлой седмицах ещё не реализовано"
+  priority: 420
+  when: feast == "annunciation" && feast_day && pascha_offset == -2
+  slots:
+    eve_vespers: {from: unit, refs: [sl.vespers.title]}
+    eve_prokeimenon: {from: gf_vespers_prokeimenon}
+    eve_readings: {from: gf_vespers_readings}
+    trisagion: {from: lit_trisagion}
+    prokeimena: {from: gf_apostle_prokeimenon}
+    apostles: {from: gf_apostle}
+    alleluia: {from: gf_alleluia_vespers}
+    gospels: {from: gf_vespers_gospel}
+    truly_meet: {from: lit_truly_meet, part: feast}
+    kinonik: {from: lit_kinonik, part: feast}
 
 - id: liturgy.great_thursday
   service: liturgy
@@ -71,9 +79,8 @@
   # Apostle, alleluia and composite Gospel; «Вечери Твоея тайныя» instead
   # of the Cherubic hymn, the communion verse and «Да исполнятся»; the irmos
   # «Странствия Владычня» instead of «Достойно есть». The washing of the
-  # feet (in cathedrals) is not included. (The Annunciation on this day:
-  # liturgy.annunciation_in_lent.)
-  when: triodion_day == "great_thu" && !feast_day
+  # feet (in cathedrals) is not included.
+  when: triodion_day == "great_thu"
   slots:
     eve_vespers: {from: unit, refs: [sl.vespers.title]}
     eve_lord_i_call: {from: gt_lic}
@@ -110,13 +117,26 @@
 # The liturgy of the Presanctified Gifts: Wednesday and Friday of the 1st to
 # 6th weeks of Great Lent and Thursday of the 5th (templates/presanctified,
 # internal/liturgy/lenten_vespers.go). Its vespers belong to the next day:
-# a polyeleos, vigil or feast then (paremias of the saint) and Wednesday of
-# the 5th week (the Great Canon: St Andrew's stichera at «Господи,
-# воззвах») are not implemented yet; nor the polyeleos services of 24
-# February and 9 March (the Apostle and the Gospel are read). Another
+# lent_polyeleos.yaml handles 24 February and 9 March, including the
+# preceding evening. Wednesday of week five (the Great Canon) and other
+# unhandled festal combinations are excluded below. Another
 # polyeleos saint of the day itself (St Alexis, 12 February) is moved to a
 # Saturday in parish practice (Богослужебные указания, 12 February 2026):
 # the ordinary Presanctified.
+- id: liturgy.presanctified.annunciation_eve
+  service: liturgy
+  priority: 416
+  when: month == 3 && day == 24 && lent_vespers in ["w3_fri","w4_fri","w5_fri","w6_fri"]
+  template: presanctified
+  slots:
+    kathisma: {from: none}
+    lord_i_call: {from: ann_vigil, part: friday}
+    prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+    reading_1: {from: lent_vespers, part: reading_1}
+    prokeimenon_2: {from: lent_vespers, part: prokeimenon_2}
+    reading_2: {from: lent_vespers, part: reading_2}
+    feast_readings: {from: ann_vigil}
+
 - id: liturgy.presanctified
   service: liturgy
   priority: 402
@@ -136,7 +156,7 @@
   service: liturgy
   priority: 401
   when: lent_vespers != ""
-  unsupported: "Литургия Преждеосвященных Даров в среду 5-й седмицы (стихиры св. Андрея Критского), с полиелейным или бдённым святым в тот или на следующий день (паремии, Апостол и Евангелие) ещё не реализована"
+  unsupported: "Литургия Преждеосвященных Даров в среду 5-й седмицы (стихиры св. Андрея Критского), при данном сочетании служб с полиелейным или бдённым святым в тот или на следующий день (паремии, Апостол и Евангелие) ещё не реализована"
 
 - id: liturgy.lenten_weekday
   service: liturgy
@@ -178,7 +198,7 @@
   # the Cherubic hymn; «Не рыдай Мене, Мати» instead of «Достойно есть»;
   # the communion verse «Воста, яко спя, Господь». The blessing of the loaves
   # and wine after the dismissal is not included.
-  when: triodion_day == "great_sat" && !feast_day
+  when: triodion_day == "great_sat"
   slots:
     eve_vespers: {from: unit, refs: [sl.vespers.title]}
     eve_lord_i_call: {from: gs_lic}
@@ -233,6 +253,22 @@
     truly_meet: {from: lit_truly_meet, part: feast}
     kinonik: {from: lit_kinonik, part: feast}
 
+- id: liturgy.annunciation.holy_week
+  service: liturgy
+  priority: 420
+  when: feast == "annunciation" && feast_day && pascha_offset in [-6,-5,-4]
+  slots:
+    eve_vespers: {from: unit, refs: [sl.vespers.title]}
+    eve_prokeimenon: {from: annunciation, part: prokeimenon}
+    eve_readings: {from: annunciation, part: readings}
+    trisagion: {from: lit_trisagion}
+    prokeimena: {from: lit_prokeimena, part: feast}
+    apostles: {from: lit_apostles, part: feast}
+    alleluia: {from: lit_alleluia, part: feast}
+    gospels: {from: lit_gospels, part: feast}
+    truly_meet: {from: lit_truly_meet, part: feast}
+    kinonik: {from: lit_kinonik, part: feast}
+
 - id: liturgy.annunciation.lent_weekday
   service: liturgy
   priority: 415
@@ -263,7 +299,7 @@
   priority: 415
   # The 3rd, 4th, 5th Sundays (St Basil's liturgy, slot basil) and Palm
   # Sunday (St John Chrysostom's): the day's and the feast's.
-  when: feast == "annunciation" && feast_day && triodion_day in ["lent3", "lent4", "lent5", "palm"]
+  when: feast == "annunciation" && feast_day && triodion_day in ["lent3", "lent4", "lent5", "palm", "lazarus"]
   slots:
     antiphon_1: {from: lit_antiphon, section: "1", part: annunciation}
     antiphon_2: {from: lit_antiphon, section: "2", part: annunciation}
@@ -503,7 +539,6 @@
   # beatitudes from the 3rd and 6th odes, «Общее воскресение», «Слава, и
   # ныне» «Всех радость Христос», «Елицы во Христа», the Triodion's
   # prokeimenon, readings, alleluia and communion verse «Из уст младенец».
-  # (The Annunciation on this day: liturgy.annunciation_in_lent.)
   when: triodion_day == "lazarus"
   slots: *triodion_slots
 
@@ -571,7 +606,7 @@
   priority: 150
   # A saint with great vespers in the Menaion (polyeleos, vigil).
   when: (menaion_paremias && !lections_omitted) || (special_sunday == "sat_before_exaltation" && day == 13)
-  slots:
+  slots: &liturgy_saturday_saint
     antiphon_1: {from: lit_antiphon, section: "1", part: saint}
     antiphon_2: {from: lit_antiphon, section: "2", part: saint}
     antiphon_3: {from: lit_antiphon, section: "3", part: saint}
@@ -629,7 +664,7 @@
 # (Минея, 25 декабря); 1 января, в память свт. Василия; the eves on a
 # weekday (with vespers); the Sundays of Great Lent, Great Thursday (with
 # vespers). Not yet: Great Saturday.
-- {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && (!feast_day || feast == 'annunciation') || triodion_day in ['great_thu', 'great_sat'] && !feast_day", fill: {from: unit, refs: [sl.litb.title]}}
+- {id: liturgy.basil, slot: basil, service: liturgy, priority: 50, when: "(month == 1 && day == 1) || eve != '' && weekday >= 1 && weekday <= 5 || ((month == 12 && day == 25) || (month == 1 && day == 6)) && (weekday == 0 || weekday == 1) || triodion_day in ['lent1', 'lent2', 'lent3', 'lent4', 'lent5'] && (!feast_day || feast == 'annunciation') || triodion_day in ['great_thu', 'great_sat']", fill: {from: unit, refs: [sl.litb.title]}}
 - {id: liturgy.eve_water, slot: eve_water, service: liturgy, priority: 50, when: "eve == 'theophany' && weekday >= 1 && weekday <= 5", fill: {from: unit, refs: [sl.vespers.title]}}
 # From Wednesday of the 4th week («от среды средопостныя»): the litany for
 # those preparing for holy illumination at the Presanctified (a marker).
@@ -642,3 +677,15 @@
 - {id: liturgy.basil.none, slot: basil, service: liturgy, priority: 10, when: "true", fill: {from: none}}
 
 - {id: liturgy.dismissal_prefix.none, slot: dismissal_prefix, service: liturgy, priority: 10, when: "true", fill: {from: none}}
+
+- id: polyeleos.saturday_liturgy
+  service: liturgy
+  priority: 425
+  when: lent_saint && weekday == 6
+  slots: *liturgy_saturday_saint
+
+- id: polyeleos.sunday_liturgy
+  service: liturgy
+  priority: 425
+  when: lent_saint && weekday == 0
+  slots: *sunday_slots

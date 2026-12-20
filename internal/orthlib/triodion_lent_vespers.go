@@ -68,7 +68,8 @@ func ImportTriodionLentVespers(root string) ([]corpus.Unit, []string) {
 		units = append(units, got...)
 		warnings = append(warnings, w...)
 	}
-	return units, warnings
+	eve, w := lentPolyeleosEvenings(root)
+	return append(units, eve...), append(warnings, w...)
 }
 
 func parseLentVespers(d *Doc, week int, file string) ([]corpus.Unit, []string) {

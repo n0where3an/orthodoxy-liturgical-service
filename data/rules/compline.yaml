@@ -18,6 +18,19 @@
 # Lent), a canon of the Menaion sung at compline (forefeasts, a saint's
 # service moved there).
 
+- id: compline.annunciation.saturday
+  service: compline
+  priority: 320
+  when: feast == "annunciation" && feast_day && ((weekday in [2,3,4,5,6] && pascha_offset <= -8) || pascha_offset in [-5,-4,-3])
+  template: great_compline
+  slots:
+    troparia_1: {from: unit, refs: [me.03.25.troparion.1]}
+    troparia_2: {from: unit, refs: [me.03.25.kontakion.1]}
+    litiya: {from: ann_vigil}
+    aposticha: {from: ann_vigil}
+    troparion: {from: ann_vigil, part: loaves}
+    loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+
 - id: compline.triodion
   service: compline
   priority: 300

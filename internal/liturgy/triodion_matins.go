@@ -65,10 +65,13 @@ func triodionView(f Facts) Facts {
 	for k, id := range f.Triodion {
 		parts := strings.Split(k, ".")
 		switch {
-		case strings.HasPrefix(k, "canon.ode."):
+		case strings.HasPrefix(k, "canon.ode."), f.TriodionDay == "sat_lent1" && strings.HasPrefix(k, "canon2.ode."):
 			// canon.ode.N.troparion.K | canon.ode.N.glory | canon.ode.N.theotokion | canon.ode.N.katavasia
 			ode := parts[2]
 			base := "matins.canon.1.ode." + ode
+			if parts[0] == "canon2" {
+				base = "matins.canon.2.ode." + ode
+			}
 			switch parts[3] {
 			case "troparion":
 				n, _ := strconv.Atoi(parts[4])
@@ -100,7 +103,7 @@ func triodionView(f Facts) Facts {
 		v.Menaion[it.kind] = append(v.Menaion[it.kind], it.id)
 	}
 	// «Слава, паки тойже»: the idiomelon sung at «Слава» is not among the four.
-	if glorySrc != "" {
+	if glorySrc != "" && f.TriodionDay != "lent2" {
 		if st := v.Menaion["matins.praises.sticheron"]; len(st) > 1 {
 			v.Menaion["matins.praises.sticheron"] = st[:len(st)-1]
 		}
@@ -175,6 +178,20 @@ func triodionMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		return []SlotItem{reader(tm.after6)}, nil
 	case "sm_praises":
+		if f.TriodionDay == "lent2" {
+			st := v.Menaion["matins.praises.sticheron"]
+			oct := f.Octoechos["matins.praises.sticheron"]
+			g, verse := f.Triodion["matins.praises.glory"], f.Triodion["matins.praises.extra_verse"]
+			if len(st) != 3 || len(oct) < 5 || g == "" || verse == "" {
+				return nil, fmt.Errorf("incomplete praises for St Gregory Palamas")
+			}
+			hymns := append(append([]string{}, oct[:5]...), st...)
+			var items []SlotItem
+			for i, v := range praisesVerses[len(praisesVerses)-8:] {
+				items = append(items, reader(v), choir(hymns[i]))
+			}
+			return append(items, reader(verse), choir(g), reader("common.glory"), choir(g), reader("common.and_now"), choir("oc.sun.praises.now")), nil
+		}
 		items, err := sundayMatinsSlot(at("saint"), v)
 		if err != nil {
 			return nil, err

@@ -7,6 +7,7 @@ import (
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/markchapters"
 )
 
 // The Annunciation (the Menaion, 25 March) falls always in the days of the
@@ -109,13 +110,63 @@ func ImportAnnunciation(root string) ([]corpus.Unit, []string) {
 			section = "done"
 		}
 	}
+	// The vigil shared by Saturday and Sunday combinations. The ordinary
+	// Menaion importer also encounters later rubrics in the praises section.
+	if len(d.Paras) < 149 || !strings.HasPrefix(hip.PlainString(d.Paras[15].Text()), "бытия чтение") || !strings.HasPrefix(hip.PlainString(d.Paras[148].Text()), "еже от века") {
+		return units, []string{"03.25: unexpected vigil boundaries"}
+	}
+	for j, i := range []int{15, 17, 19, 25, 27} {
+		k := fmt.Sprintf("vigil.paremia.%d", j+1)
+		add(k+".title", "title", d.Paras[i].Text(), 0, nil)
+		add(k, "paremia", stripChapter(d.Paras[i+1].Text()), 0, nil)
+	}
+	for _, v := range []struct {
+		key     string
+		i, tone int
+	}{
+		{"praises.glory", 151, 8}, {"litiya.1", 33, 1}, {"litiya.2", 35, 1}, {"litiya.3", 36, 1}, {"litiya.glory", 39, 8}, {"litiya.now", 41, 2},
+		{"sedalen.1", 60, 1}, {"sedalen.2", 63, 3}, {"sedalen.3", 66, 4}, {"sedalen.now", 68, 8},
+		{"praises.1", 143, 1}, {"praises.2", 144, 1}, {"praises.3", 145, 1}, {"praises.4", 146, 1}, {"praises.now", 148, 2},
+	} {
+		kind := "sticheron"
+		if strings.HasPrefix(v.key, "sedalen") {
+			kind = "sedalen"
+		}
+		add("vigil."+v.key, kind, strings.ReplaceAll(d.Paras[v.i].Text(), " * ", " "), v.tone, nil)
+	}
 	var warnings []string
 	for _, k := range []string{"lit.rubric", "lent.lic.3", "lent.lic.archangel.3", "lent.paremia.1", "lent.paremia.2"} {
 		if !seen[k] {
 			warnings = append(warnings, "03.25: no "+k)
 		}
 	}
-	return units, warnings
+	// Keep the full Mark chapters, including alternatives and cross-references.
+	doc, err := LoadDoc(filepath.Join(root, "tipikon", "tipik", "Типикон", "48_03.hip"))
+	if err != nil {
+		return units, append(warnings, err.Error())
+	}
+	if len(doc.Paras) <= 266 {
+		return units, append(warnings, "Typikon 48: incomplete March")
+	}
+	for i, needle := range map[int]string{142: "предпразднство", 172: "блговещение", 235: "кириопасха", 266: "отдания"} {
+		if !strings.Contains(hip.PlainString(doc.Paras[i].Text()), needle) {
+			return units, append(warnings, fmt.Sprintf("Typikon 48: unexpected March paragraph %d", i))
+		}
+	}
+	for _, ch := range markchapters.Annunciation {
+		for i := ch.First; i <= ch.Last; i++ {
+			body := CleanText(doc.Paras[i].Text())
+			body = strings.ReplaceAll(body, "[[комм.]]", "")
+			body = strings.TrimSpace(strings.TrimPrefix(body, `М\р`))
+			if body == "" {
+				warnings = append(warnings, "empty "+ch.ID(i))
+				continue
+			}
+			units = append(units, corpus.Unit{ID: ch.ID(i), Body: body, Kind: "rubric", Lang: "cu", SourceID: "orthlib.tipikon", Book: "typikon", Meta: map[string]any{"file": "48_03.hip", "paragraph": i}})
+		}
+	}
+	triodes, w := annunciationTriodes(root)
+	return append(units, triodes...), append(warnings, w...)
 }
 
 // stripChapter drops a leading «[глава г]» of a reading.
@@ -127,4 +178,71 @@ func stripChapter(text string) string {
 		}
 	}
 	return t
+}
+
+// On these days the ordinary Triodion importer skips the special service
+// of the Cross or the Great Canon. March 25 retains the weekday triodes.
+func annunciationTriodes(root string) ([]corpus.Unit, []string) {
+	var units []corpus.Unit
+	for _, s := range []struct {
+		day, file string
+		// Ode number, first and second series, end (exclusive), katavasia.
+		odes [3][5]int
+	}{
+		{"w4_wed", "4sedm", [3][5]int{{3, 214, 220, 226, 226}, {8, 266, 271, 278, 278}, {9, 286, 291, 297, 297}}},
+		{"w4_fri", "4sedm", [3][5]int{{5, 466, 471, 477, 477}, {8, 501, 506, 513, 513}, {9, 522, 527, 533, 533}}},
+		{"w5_thu", "5sedm", [3][5]int{{4, 454, 459, 464, 453}, {8, 613, 618, 623, 612}, {9, 654, 659, 664, 653}}},
+	} {
+		d, err := LoadDoc(filepath.Join(root, "triodion", "pt", s.file+".hip"))
+		if err != nil {
+			return units, []string{err.Error()}
+		}
+		if len(d.Paras) <= s.odes[2][4] {
+			return units, []string{s.file + ": incomplete Annunciation triodes"}
+		}
+		text := func(i int) string { return CleanText(pageRef.ReplaceAllString(d.Paras[i].Text(), "")) }
+		add := func(key string, i int, body string) {
+			units = append(units, corpus.Unit{ID: "tp." + s.day + "." + key, Body: body, Kind: "hymn", Lang: "cu", SourceID: "orthlib.triodion_postnaya", Book: "triodion", Meta: map[string]any{"file": s.file + ".hip", "paragraph": i}})
+		}
+		if s.day == "w4_wed" {
+			for key, i := range map[string]int{"sedalen.k2.1": 189, "sedalen.k2.theotokion": 191, "sedalen.k3.1": 194, "sedalen.k3.theotokion": 197, "aposticha.idiomelon": 303} {
+				add("matins."+key, i, text(i))
+			}
+			add("matins.aposticha.martyricon", 304, afterColon(text(304), 1))
+		}
+		for _, row := range s.odes {
+			o, a, b, end, k := row[0], row[1], row[2], row[3], row[4]
+			if !strings.HasPrefix(hip.PlainString(text(k)), "ирмос:") {
+				return units, []string{fmt.Sprintf("%s: unexpected katavasia %d", s.day, k)}
+			}
+			add(fmt.Sprintf("canon.2.ode.%d.katavasia", o), k, afterColon(text(k), 1))
+			for c, start := range []int{a, b} {
+				stop := end
+				if c == 0 {
+					stop = a + 4
+				}
+				for i := start; i < stop; i++ {
+					body := text(i)
+					plain := hip.PlainString(body)
+					kind := "troparion"
+					switch {
+					case strings.HasPrefix(plain, "трочен:"):
+						kind = "triadikon"
+						body = afterColon(body, 1)
+					case strings.HasPrefix(plain, "бгородичен:") || strings.HasPrefix(plain, "и ныне:"):
+						kind = "theotokion"
+						body = afterColon(body, 1)
+					case strings.HasPrefix(plain, "бгородичен "):
+						kind = "theotokion"
+					case strings.HasPrefix(plain, "слава тебе бже наш") || strings.HasPrefix(plain, "блгословим оца"):
+						kind = "refrain"
+					case i == 274 && s.day == "w4_wed" || i == 509 && s.day == "w4_fri":
+						kind = "triadikon"
+					}
+					add(fmt.Sprintf("canon.%d.ode.%d.%d.%s", c+1, o, i-start+1, kind), i, body)
+				}
+			}
+		}
+	}
+	return units, nil
 }

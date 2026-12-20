@@ -1,0 +1,20 @@
+nodes:
+  - {id: pk_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: pk_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: pk_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: pk_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: prokeimenon, slot: prokeimenon, performer: choir}
+  - {id: pk_let_us_pray, ref: lit.let_us_pray_to_the_lord, performer: litanist, voice: aloud}
+  - {id: pk_lhm, ref: common.lord_have_mercy, performer: choir}
+  - {id: pk_exclamation, ref: sl.matins.exclamation.prokeimenon, performer: priest, voice: aloud}
+  - {id: pk_amen, ref: common.amen, performer: choir}
+  - {id: every_breath, ref: lit.matins.every_breath, performer: litanist, voice: aloud}
+  - {id: every_breath_choir, ref: lit.matins.every_breath, performer: choir}
+  - {id: every_breath_verse, ref: lit.matins.every_breath.verse, performer: litanist, voice: aloud}
+  - {id: every_breath_choir_2, ref: lit.matins.every_breath, performer: choir}
+  - {id: vouchsafe_gospel, ref: lit.matins.vouchsafe_gospel, performer: litanist, voice: aloud}
+  - {id: vouchsafe_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+  - {id: gospel_wisdom, ref: sl.lit.wisdom_aright_gospel, performer: litanist, voice: aloud}
+  - {id: gospel_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: gospel_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: gospel, slot: gospel, performer: priest, title: gospel}

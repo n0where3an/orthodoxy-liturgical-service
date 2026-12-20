@@ -165,20 +165,24 @@ nodes:
           - {id: canon_rubric, rubric: compline_canon, audience: kliros}
           - {id: canon, slot: canon, performer: reader}
       - {id: trisagion_3, include: trisagion_to_our_father}
-      - {id: lord_of_hosts, ref: ch.gcompline.lord_of_hosts, performer: choir}
-      - {id: lord_of_hosts_2, ref: ch.gcompline.lord_of_hosts, performer: choir}
-      - {id: praise_1, ref: ch.gcompline.praise.1, performer: choir}
-      - {id: praise_2, ref: ch.gcompline.praise.2, performer: choir}
-      - {id: praise_3, ref: ch.gcompline.praise.3, performer: choir}
-      - {id: praise_4, ref: ch.gcompline.praise.4, performer: choir}
-      - {id: praise_5, ref: ch.gcompline.praise.5, performer: choir}
-      - {id: praise_1_both, ref: ch.gcompline.praise.1, performer: choir}
-      - {id: if_we_had_glory, ref: common.glory, performer: choir}
-      - {id: if_we_had, ref: ch.gcompline.if_we_had, performer: choir}
-      - {id: many_now, ref: common.and_now, performer: choir}
-      - {id: many_multitudes, ref: ch.gcompline.many_multitudes, performer: choir}
-      - {id: all_holy, ref: ch.gcompline.all_holy, performer: choir}
-      - {id: all_my_hope, ref: ch.gcompline.all_my_hope, performer: choir}
+      - {id: polyeleos_kontakion, slot: kontakion, performer: reader, when: lent_polyeleos}
+      - id: lord_of_hosts_group
+        when: "!lent_polyeleos"
+        children:
+          - {id: lord_of_hosts, ref: ch.gcompline.lord_of_hosts, performer: choir}
+          - {id: lord_of_hosts_2, ref: ch.gcompline.lord_of_hosts, performer: choir}
+          - {id: praise_1, ref: ch.gcompline.praise.1, performer: choir}
+          - {id: praise_2, ref: ch.gcompline.praise.2, performer: choir}
+          - {id: praise_3, ref: ch.gcompline.praise.3, performer: choir}
+          - {id: praise_4, ref: ch.gcompline.praise.4, performer: choir}
+          - {id: praise_5, ref: ch.gcompline.praise.5, performer: choir}
+          - {id: praise_1_both, ref: ch.gcompline.praise.1, performer: choir}
+          - {id: if_we_had_glory, ref: common.glory, performer: choir}
+          - {id: if_we_had, ref: ch.gcompline.if_we_had, performer: choir}
+          - {id: many_now, ref: common.and_now, performer: choir}
+          - {id: many_multitudes, ref: ch.gcompline.many_multitudes, performer: choir}
+          - {id: all_holy, ref: ch.gcompline.all_holy, performer: choir}
+          - {id: all_my_hope, ref: ch.gcompline.all_my_hope, performer: choir}
       - {id: lhm_40_3, ref: common.lord_have_mercy, performer: reader, repeat: 40}
       - {id: prayer_of_hours, ref: common.prayer_of_the_hours, performer: reader}
       - {id: lhm_3_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
@@ -189,6 +193,7 @@ nodes:
       - {id: god_be_merciful_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
       - {id: amen_3, ref: common.amen, performer: reader}
       # В Великий пост — молитва св. Ефрема с поклонами.
+      - {id: bows, include: three_bows, when: lent_polyeleos}
       - id: lent_ephrem
         if_slot: lent
         children:
@@ -205,11 +210,15 @@ nodes:
       - {id: end_glory_now, ref: common.glory_now, performer: reader}
       - {id: end_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
       - {id: end_bless, ref: common.bless, performer: reader}
-      - {id: merciful_master, ref: ch.gcompline.merciful_master, performer: priest, voice: aloud, when: priest}
-      - id: forgiveness
-        when: priest
+      - {id: short_dismissal, include: dismissal, when: lent_polyeleos}
+      - id: long_dismissal
+        when: "!lent_polyeleos"
         children:
-          - {id: forgive_me, ref: ch.gcompline.forgive_me, performer: priest, voice: aloud}
-          - {id: god_forgive, ref: ch.gcompline.god_forgive, performer: choir}
-          - {id: litany, include: midnight_litany}
-      - {id: prayer_enemies, ref: ch.gcompline.prayer.enemies, performer: reader}
+          - {id: merciful_master, ref: ch.gcompline.merciful_master, performer: priest, voice: aloud, when: priest}
+          - id: forgiveness
+            when: priest
+            children:
+              - {id: forgive_me, ref: ch.gcompline.forgive_me, performer: priest, voice: aloud}
+              - {id: god_forgive, ref: ch.gcompline.god_forgive, performer: choir}
+              - {id: litany, include: midnight_litany}
+          - {id: prayer_enemies, ref: ch.gcompline.prayer.enemies, performer: reader}

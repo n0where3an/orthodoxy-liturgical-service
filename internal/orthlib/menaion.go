@@ -330,6 +330,9 @@ func parseServiceFile(path, prefix, service string) ([]corpus.Unit, error) {
 		units = append(units, parseMenaionGreatVespersOf(d, whole, prefix, path)...)
 		units = append(units, parseMenaionFeastMatins(d, prefix, path)...)
 	}
+	if prefix == "me.02.24" || prefix == "me.03.09" {
+		return lentPolyeleosMenaion(whole, prefix, units)
+	}
 	if prefix == "me.09.13" {
 		units = append(units, renewalSunday(whole)...)
 	}

@@ -15,6 +15,11 @@ import (
 // alleluia when given.
 func triodionCorpus(d calendar.JDate, id string, own bool) mapCorpus {
 	c := sundayCorpus(d, nil)
+	if triodionProfiles[id].departed {
+		for _, k := range []string{"1", "2", "3", "4", "glory", "now"} {
+			c.ids = append(c.ids, fmt.Sprintf("oc.%d.sat.lit.beatitudes.%s", calendar.NewDayContext(d).Tone, k))
+		}
+	}
 	tp := "tp." + id + "."
 	for _, o := range []string{"3", "6"} {
 		for k := 1; k <= 3; k++ {
@@ -138,6 +143,9 @@ func TestLentWeekends(t *testing.T) {
 			"gospels":  "lect.gos.38.6.announce,sl.lit.glory_to_thee_o_lord,lit.let_us_attend,lect.gos.38.6,lect.zach.jn.16",
 			"kinonik":  "sl.kinonik.sat,sl.kinonik.sat.dead,common.alleluia.thrice",
 		})
+		if b := refs(p.Slots["antiphon_3"]); strings.Count(b, ".sat.lit.beatitudes.") != 6 {
+			t.Error(b)
+		}
 		if pk := refs(p.Slots["prokeimena"]); !strings.HasSuffix(pk, "lit.prokeimenon.tone.6,sl.prokeimenon.sat.dead,sl.prokeimenon.sat.dead") {
 			t.Errorf("prokeimena: %s", pk)
 		}

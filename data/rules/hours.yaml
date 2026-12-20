@@ -10,9 +10,11 @@
 
 - id: hours.bright_week
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
-  priority: 300
+  priority: 500
   when: bright_week
-  unsupported: "Светлая седмица: вместо часов — пасхальные часы (ещё не реализовано)"
+  template: paschal_hours
+  slots:
+    title: {from: paschal}
 
 - id: hours.royal
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
@@ -41,7 +43,7 @@
   priority: 200
   template: lenten_first_hour
   when: >-
-    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    (pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5 ||
     pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     kathisma: {from: lh_kathisma}
@@ -53,7 +55,7 @@
   priority: 200
   template: lenten_third_hour
   when: >-
-    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    (pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5 ||
     pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     kathisma: {from: lh_kathisma}
@@ -66,7 +68,7 @@
   priority: 200
   template: lenten_sixth_hour
   when: >-
-    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    (pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5 ||
     pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     kathisma: {from: lh_kathisma}
@@ -80,7 +82,7 @@
   priority: 200
   template: lenten_ninth_hour
   when: >-
-    (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
+    (pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5 ||
     pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     kathisma: {from: lh_kathisma}
@@ -100,7 +102,7 @@
   services: [first_hour]
   priority: 205
   template: lenten_first_hour
-  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5
   slots:
     kathisma: {from: lh_kathisma}
     troparion: {from: annunciation_hours, part: lenten_troparion}
@@ -110,31 +112,34 @@
   services: [third_hour]
   priority: 205
   template: lenten_third_hour
-  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5
   slots:
     kathisma: {from: lh_kathisma}
     troparion: {from: annunciation_hours, part: lenten_troparion}
+    gospel: {from: lh_gospel}
     kontakion: {from: annunciation_hours, part: lenten_kontakion}
 
 - id: hours.annunciation.lenten.sixth
   services: [sixth_hour]
   priority: 205
   template: lenten_sixth_hour
-  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5
   slots:
     kathisma: {from: lh_kathisma}
     troparion: {from: annunciation_hours, part: lenten_troparion}
     prophecy: {from: lh_prophecy}
+    gospel: {from: lh_gospel}
     kontakion: {from: annunciation_hours, part: lenten_kontakion}
 
 - id: hours.annunciation.lenten.ninth
   services: [ninth_hour]
   priority: 205
   template: lenten_ninth_hour
-  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5
+  when: feast == "annunciation" && feast_day && pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5
   slots:
     kathisma: {from: lh_kathisma}
     troparion: {from: annunciation_hours, part: lenten_troparion}
+    gospel: {from: lh_gospel}
     kontakion: {from: annunciation_hours, part: lenten_kontakion}
 
 - id: hours.annunciation
@@ -142,8 +147,7 @@
   priority: 170
   # The Annunciation on a Saturday or a Sunday of Great Lent, on Lazarus
   # Saturday, on Palm Sunday (the Menaion, 25 March;
-  # internal/liturgy/annunciation_hours.go). In Holy Week and in Bright
-  # Week: hours.holy_week, hours.bright_week.
+  # internal/liturgy/annunciation_hours.go).
   when: feast == "annunciation" && feast_day && pascha_offset >= -48 && pascha_offset <= -7
   slots:
     troparion_first: {from: annunciation_hours, part: troparion_first}
@@ -157,7 +161,7 @@
   # 1st hour after matins, the 3rd, 6th and 9th together, «просто», «на
   # нихже глаголем тропарь и кондак дне триоди»: «Благообразный Иосиф»,
   # «Бездну заключивый». No prostrations.
-  when: triodion_day == "great_sat" && !feast_day
+  when: triodion_day == "great_sat"
   slots:
     troparion: {from: gs_hour_troparion}
     kontakion: {from: gs_hour_kontakion}
@@ -172,20 +176,13 @@
   # славнии ученицы», the kontakion «Хлеб прием»; at the 1st hour the
   # prophecy (the troparion «Заушенный», the prokeimena, Jeremiah); the
   # 3rd, 6th and 9th hours «просто». No prostrations.
-  when: triodion_day == "great_thu" && !feast_day
+  when: triodion_day == "great_thu"
   slots:
     troparion: {from: gt_hour_troparion}
     kontakion: {from: gt_hour_kontakion}
     royal_hymns: {from: gt_prophecy}
     royal_prokeimenon: {from: none}
     royal_readings: {from: none}
-
-- id: hours.holy_week
-  services: [first_hour, third_hour, sixth_hour, ninth_hour]
-  priority: 200
-  # Annunciation during Holy Week.
-  when: period == "lenten-triodion" && pascha_offset >= -6 && pascha_offset <= -3 && feast_day
-  unsupported: "Совпадение Страстной седмицы с праздником ещё не реализовано"
 
 - id: hours.triodion
   services: [first_hour, third_hour, sixth_hour, ninth_hour]

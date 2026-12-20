@@ -1,0 +1,107 @@
+# Цветная Триодь, Пасха и Светлая седмица. Часы в hours.yaml.
+- id: pascha.hours
+  services: [compline, midnight_office]
+  priority: 500
+  when: bright_week
+  template: paschal_hours
+  slots:
+    title: {from: paschal}
+
+- id: pascha.midnight
+  service: midnight_office
+  priority: 501
+  when: pascha_offset == 0
+  template: paschal_midnight
+  slots:
+    opening_prayers: {from: none}
+    canon_1_3: {from: gs_canon, section: "1,3"}
+    canon_sedalen: {from: gs_canon_sedalen}
+    canon_4_6: {from: gs_canon, section: "4,5,6"}
+    kontakion: {from: gs_kontakion}
+    canon_7_9: {from: gs_canon, section: "7,8,9"}
+    troparion: {from: unit, refs: [tp.great_sat.troparion.glory]}
+
+- id: pascha.matins
+  service: matins
+  priority: 500
+  when: bright_week
+  template: paschal_matins
+  slots:
+    procession: {from: paschal}
+    ode_1: {from: paschal}
+    ode_3: {from: paschal}
+    after_3: {from: paschal}
+    ode_4: {from: paschal}
+    ode_5: {from: paschal}
+    ode_6: {from: paschal}
+    after_6: {from: paschal}
+    ode_7: {from: paschal}
+    ode_8: {from: paschal}
+    ode_9: {from: paschal}
+    source_light: {from: paschal}
+    praises: {from: paschal}
+    homily: {from: paschal}
+
+- id: pascha.vespers
+  service: vespers
+  priority: 500
+  when: pascha_offset >= 0 && pascha_offset < 6
+  template: paschal_vespers
+  slots:
+    lord_i_call: {from: paschal}
+    lord_i_call_glory_now: {from: paschal}
+    prokeimenon: {from: paschal}
+    gospel: {from: paschal}
+    aposticha: {from: paschal}
+
+- id: pascha.thomas_eve
+  service: vespers
+  priority: 500
+  when: pascha_offset == 6
+  template: great_vespers
+  slots:
+    title: {from: unit, refs: [sl.vespers.great_title]}
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    paschal: {from: unit, refs: [tc.pascha.troparion]}
+    kathisma: {from: unit, refs: [ps.kathisma.1.1, ps.kathisma.1.2, ps.kathisma.1.3]}
+    lord_i_call: {from: paschal}
+    lord_i_call_glory_now: {from: paschal}
+    prokeimenon: {from: unit, refs: [ch.vespers.prokeimenon.sun]}
+    prokeimenon_verse: {from: sv_prokeimenon_verses}
+    paremias: {from: none}
+    litiya: {from: unit, refs: [tc.pascha.thomas.8, tc.pascha.thomas.9, common.glory_now, tc.pascha.thomas.10]}
+    aposticha: {from: paschal}
+    troparia: {from: unit, refs: [tc.pascha.thomas.17], repeat: 3}
+    loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+
+- id: pascha.typika
+  service: typika
+  priority: 500
+  when: bright_week
+  template: paschal_typika
+  slots:
+    beatitudes: {from: paschal}
+    apostles: {from: paschal}
+    gospels: {from: paschal}
+
+- id: pascha.liturgy
+  service: liturgy
+  priority: 500
+  when: bright_week
+  template: liturgy
+  slots:
+    paschal: {from: unit, refs: [tc.pascha.troparion]}
+    risen_response: {from: unit, refs: [tc.pascha.troparion]}
+    antiphon_1: {from: paschal}
+    antiphon_2: {from: paschal}
+    antiphon_3: {from: paschal}
+    entrance: {from: unit, refs: [tc.pascha.entrance]}
+    troparia: {from: unit, refs: [tc.pascha.troparion, tc.pascha.hypakoe, common.glory_now, tc.pascha.kontakion]}
+    trisagion: {from: unit, refs: [lit.trisagion.baptized, lit.trisagion.baptized, lit.trisagion.baptized, common.glory_now, lit.trisagion.baptized]}
+    prokeimena: {from: paschal}
+    apostles: {from: paschal}
+    alleluia: {from: paschal}
+    gospels: {from: paschal}
+    truly_meet: {from: unit, refs: [tc.pascha.angel, tc.pascha.ode.9.irmos]}
+    kinonik: {from: paschal}
+    let_our_mouths: {from: unit, refs: [tc.pascha.troparion]}

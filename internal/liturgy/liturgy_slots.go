@@ -188,15 +188,8 @@ func litBeatitudes(f Facts, part string) ([]SlotItem, error) {
 	// Typikon ch. 12: the saint on four before the tone on four,
 	// otherwise the tone alone on six.
 	if part == "" && f.Day.Weekday == time.Saturday && f.Feast == nil {
-		oct := f.Octoechos["lit.beatitudes"]
-		glory, now := first(f.Octoechos, "lit.beatitudes.glory"), first(f.Octoechos, "lit.beatitudes.now")
-		if len(oct) == 4 && glory != "" && now != "" {
-			hymns := fill(troparia, 4)
-			if len(hymns) > 0 {
-				oct = oct[2:]
-			}
-			hymns = append(hymns, oct...)
-			return beatitudesWithTroparia(append(hymns, glory, now)), nil
+		if len(f.Octoechos["lit.beatitudes"]) > 0 {
+			return saturdayBeatitudes(f, troparia)
 		}
 	}
 	if part == "" || len(troparia) == 0 {
@@ -570,4 +563,18 @@ func litKinonik(f Facts, feast bool) ([]SlotItem, error) {
 		items = append(items, choir("sl.kinonik.sat.dead"))
 	}
 	return append(items, choir("common.alleluia.thrice")), nil
+}
+
+func saturdayBeatitudes(f Facts, troparia []string) ([]SlotItem, error) {
+	oct := f.Octoechos["lit.beatitudes"]
+	glory, now := first(f.Octoechos, "lit.beatitudes.glory"), first(f.Octoechos, "lit.beatitudes.now")
+	if len(oct) == 4 && glory != "" && now != "" {
+		hymns := fill(troparia, 4)
+		if len(hymns) > 0 {
+			oct = oct[2:]
+		}
+		hymns = append(hymns, oct...)
+		return beatitudesWithTroparia(append(hymns, glory, now)), nil
+	}
+	return nil, fmt.Errorf("Octoechos tone %d: incomplete Saturday beatitudes", f.Day.Tone)
 }

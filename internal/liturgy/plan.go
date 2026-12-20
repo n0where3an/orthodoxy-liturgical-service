@@ -46,6 +46,7 @@ func (p Params) PsalmodyOrDefault() string {
 
 // SlotItem references one text unit placed into a slot.
 type SlotItem struct {
+	Heading   bool      `json:"heading,omitempty"`
 	Ref       string    `json:"ref"`
 	Repeat    int       `json:"repeat,omitempty"`
 	Performer Performer `json:"performer,omitempty"` // overrides the slot node's performer
@@ -74,7 +75,8 @@ type DaySummary struct {
 	Tone         int    `json:"tone"`
 	Feast        string `json:"feast,omitempty"`
 	// FeastDay: the day of the feast itself (not its forefeast, afterfeast).
-	FeastDay bool `json:"feast_day,omitempty"`
+	LentPolyeleos bool `json:"lent_polyeleos,omitempty"`
+	FeastDay      bool `json:"feast_day,omitempty"`
 }
 
 // Planner builds plans.
@@ -93,14 +95,27 @@ func (e *UnsupportedError) Error() string { return fmt.Sprintf("%s (rule %s)", e
 
 // toneKinds: the Menaion units whose tones the selectors need (theotokia
 // by the tone of «Слава», prokeimena).
-var toneKinds = []string{"gvespers.lic.glory", "gvespers.lic.now", "gvespers.litiya.glory", "gvespers.aposticha.glory", "gvespers.lic.sticheron",
+var toneKinds = []string{"presanctified.glory", "gvespers.lic.glory", "gvespers.lic.now", "gvespers.litiya.glory", "gvespers.aposticha.glory", "gvespers.lic.sticheron",
 	"gvespers.litiya.sticheron", "gvespers.aposticha.sticheron", "lit.prokeimenon", "lit.alleluia.verse", "matins.prokeimenon",
 	"vespers.lic.glory", "vespers.lic.glory_now", "vespers.aposticha.glory"}
 
 // Plan resolves service on liturgical day d.
 func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, params Params) (*Plan, error) {
 	day := calendar.NewDayContext(d)
-	men, err := MenaionFacts(ctx, p.Menaion, day.Menaion)
+	// The Friday Presanctified contains the entire Saturday vespers.
+	// Use Friday's plan, including its readings, litany and dismissal.
+	if service == "vespers" && day.Weekday == time.Saturday && day.PaschaOffset >= -43 && day.PaschaOffset <= -8 {
+		return p.Plan(ctx, d.AddDays(-1), "liturgy", params)
+	}
+	md, poly := lentSaintDay(day)
+	nextPoly := false
+	if service == "liturgy" && day.PaschaOffset >= -50 && day.PaschaOffset <= -10 {
+		_, nextPoly = lentSaintDay(calendar.NewDayContext(d.AddDays(1)))
+	}
+	if service == "vespers" && poly && (day.Weekday == time.Thursday || (day.Weekday == time.Friday && day.PaschaOffset == -16)) {
+		return p.Plan(ctx, d.AddDays(-1), "liturgy", params)
+	}
+	men, err := MenaionFacts(ctx, p.Menaion, md)
 	if err != nil {
 		return nil, err
 	}
@@ -108,7 +123,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err != nil {
 		return nil, err
 	}
-	f := Facts{Day: day, Menaion: men, Octoechos: oct}
+	f := Facts{Day: day, Menaion: men, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly}
+	if md != day.Menaion {
+		f.MainPrefix = fmt.Sprintf("me.%02d.%02d.", md.Month, md.Day)
+	}
 	toneIDs := append([]string{}, men["troparion"]...)
 	for _, k := range toneKinds {
 		toneIDs = append(toneIDs, men[k]...)
@@ -144,6 +162,21 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		}
 	}
 	f.TriodionDay = triodionDay(day)
+	if service == "vespers" && day.PaschaOffset == 7 {
+		if f.NextMenaion, err = MenaionFacts(ctx, p.Menaion, calendar.NewDayContext(d.AddDays(1)).Menaion); err != nil {
+			return nil, err
+		}
+	}
+	if day.PaschaOffset == 0 && service == "midnight_office" {
+		// The office before the Paschal procession still uses the Holy
+		// Saturday canon. Its twelve troparia take the festal ode verses.
+		f.TriodionDay = "great_sat"
+		if params.Typikon {
+			if f.OdeVerses, err = odeVerses(ctx, p.Menaion, "sunday"); err != nil {
+				return nil, err
+			}
+		}
+	}
 	if service == "liturgy" && day.Departed == calendar.DepartedTrinity {
 		f.TriodionDay = "sat_trinity"
 	}
@@ -314,6 +347,8 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		switch {
 		case day.Weekday == time.Sunday:
 			f.OdeSet = "sunday"
+		case f.LentSaint && reLentWeekday.MatchString(f.TriodionDay):
+			f.OdeSet = "lent"
 		case f.festalOdes():
 			f.OdeSet = "feast"
 		case reLentWeekday.MatchString(f.TriodionDay):
@@ -374,7 +409,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	}
 	// The Saturdays of Great Lent with «Бог Господь» (St Theodore): the
 	// Saturday order with the Triodion for the Menaion (triodionView).
-	if service == "matins" && triodionSaturdayMatins[f.TriodionDay] {
+	if service == "matins" && f.LentSaint && p.Katavasia != nil {
+		f.Katavasia, f.KatavasiaFixed = p.Katavasia.Default, true
+	}
+	if service == "matins" && !f.LentSaint && triodionSaturdayMatins[f.TriodionDay] {
 		f = triodionView(f)
 		f.ForceTheotokosCanon = true
 		if p.Katavasia != nil { // «катавасиа: отверзу уста моя»
@@ -391,6 +429,27 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	slots, err := r.Fill(f, service)
 	if err != nil {
 		return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+	}
+	if feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(day) && day.PaschaOffset >= -6 && day.PaschaOffset <= 3 {
+		if service == "liturgy" {
+			if err := annMarkLiturgy(f, slots); err != nil {
+				return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+			}
+		} else if service == "matins" && day.PaschaOffset >= 0 {
+			if err := annBrightMatins(f, slots); err != nil {
+				return nil, err
+			}
+		} else if service == "midnight_office" && day.PaschaOffset == 0 {
+			slots["canon_sedalen"] = []SlotItem{choir(f.Feast.Kontakion), reader(annFeast + "matins.ikos.1"), choir(f.Triodion["canon.sedalen"]), reader("common.glory_now"), choir(annFeast + "matins.sedalen.1")}
+			slots["troparion"] = append(slots["troparion"], reader("common.glory_now"), choir(annTroparion))
+		} else if HourPosition(service) > 0 && day.PaschaOffset < 0 {
+			annMarkHours(f, service, slots)
+		}
+	}
+	if f.LentSaint && (day.Weekday == time.Saturday || day.Weekday == time.Sunday) {
+		if err := lentWeekend(f, service, slots); err != nil {
+			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+		}
 	}
 	if err := p.Rules.FillSlotRules(service, f, slots); err != nil {
 		return nil, err
@@ -415,7 +474,8 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		Day: DaySummary{
 			Weekday: weekdayName(day.Weekday), Period: day.Period.String(),
 			PaschaOffset: day.PaschaOffset, Tone: day.Tone, Feast: feastID(f.Feast),
-			FeastDay: f.Feast != nil && f.Feast.IsFeastDay(f.Day),
+			LentPolyeleos: (f.LentSaint || service == "matins" && feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(day)) && reLentWeekday.MatchString(f.TriodionDay),
+			FeastDay:      f.Feast != nil && f.Feast.IsFeastDay(f.Day),
 		},
 		Slots: slots,
 	}, nil
@@ -532,7 +592,7 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 			f.LentVespersDay = eve
 		}
 	case "liturgy":
-		if reLentPresanctified.MatchString(f.TriodionDay) {
+		if reLentPresanctified.MatchString(f.TriodionDay) || f.LentSaint && reLentWeekday.MatchString(f.TriodionDay) {
 			f.LentVespersDay = f.TriodionDay
 		}
 	}
@@ -559,7 +619,8 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 		return p.lentHeadings(ctx, f, f.Menaion)
 	}
 	next := calendar.NewDayContext(d.AddDays(1))
-	if f.NextMenaion, err = MenaionFacts(ctx, p.Menaion, next.Menaion); err != nil {
+	nextMD, _ := lentSaintDay(next)
+	if f.NextMenaion, err = MenaionFacts(ctx, p.Menaion, nextMD); err != nil {
 		return err
 	}
 	if f.NextOctoechos, err = OctoechosFacts(ctx, p.Menaion, next.Tone, next.Weekday); err != nil {
@@ -579,6 +640,11 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 		return err
 	}
 	f.NextFestal, err = p.greatFeast(ctx, d.AddDays(1))
+	// A fixed saint's service is displaced by the Saturdays with their
+	// own hymns (Theodore, the Akathist and Lazarus).
+	if (next.PaschaOffset == -43 || next.PaschaOffset == -15 || next.PaschaOffset == -8) && !(next.Menaion.Month == time.March && next.Menaion.Day == 25) {
+		f.NextFestal = false
+	}
 	return err
 }
 

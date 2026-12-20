@@ -43,6 +43,12 @@ func typikaSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		// «Помяни нас, Господи» to every verse; the cheesefare week reads them.
 		const refrain = "ch.typika.remember_us.1"
 		items := []SlotItem{choir("ch.typika.beatitudes.0")}
+		if f.LentSaint {
+			for v := 1; v <= 10; v++ {
+				items = append(items, reader(fmt.Sprintf("ch.typika.beatitudes.%d", v)))
+			}
+			return append(items, reader("common.glory_now")), nil
+		}
 		if cheesefareHourDays[f.Day.PaschaOffset] != "" {
 			for v := 1; v <= 10; v++ {
 				items = append(items, reader(fmt.Sprintf("ch.typika.beatitudes.%d", v)))
@@ -62,6 +68,14 @@ func typikaKontakia(f Facts) []SlotItem {
 	temple := litTemple(f, nil)
 	day := dayKontakia[f.Day.Weekday]
 	switch {
+	case f.LentSaint:
+		now := "ch.kontakion.protection"
+		if temple != nil && temple.Kind == TempleTheotokos {
+			now = temple.Kontakion
+		} else if temple != nil && temple.Kontakion != "" {
+			items = append(items, reader(temple.Kontakion))
+		}
+		return append(items, reader("common.glory"), reader(firstMain(f, "kontakion")), reader("common.and_now"), reader(now))
 	case earlyHolyWeek[f.Day.PaschaOffset].id != "":
 		// Triodion, Great Wednesday: «кондак Великия среды, и храма
 		// святаго… И ныне, храма Богородицы».

@@ -1,0 +1,103 @@
+# Неделя Антипасхи. Вечерня накануне — в pascha.yaml.
+- id: thomas.hours
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 500
+  when: pascha_offset == 7
+  slots:
+    troparion: &troparion {from: unit, refs: [tc.pascha.thomas.17]}
+    kontakion: &kontakion {from: unit, refs: [tc.pascha.thomas.kontakion]}
+
+- id: thomas.midnight
+  service: midnight_office
+  priority: 500
+  when: pascha_offset == 7
+  template: midnight_sunday
+  slots:
+    opening_prayers: &opening {from: unit, refs: [tc.pascha.troparion], repeat: 3}
+    canon: {from: midnight_canon}
+    hypakoe: *troparion
+
+- id: thomas.matins
+  service: matins
+  priority: 500
+  when: pascha_offset == 7
+  template: great_matins
+  slots:
+    plain_beginning: {from: none}
+    troparia: {from: unit, refs: [tc.pascha.thomas.17], repeat: 3}
+    sedalny_1: {from: unit, refs: [tc.pascha.thomas.sedalen.1, common.glory_now, tc.pascha.thomas.sedalen.1]}
+    sedalny_2: {from: unit, refs: [tc.pascha.thomas.sedalen.2, common.glory_now, tc.pascha.thomas.sedalen.2]}
+    magnification: {from: none}
+    sedalny_3: {from: none}
+    sedalny_p: {from: unit, refs: [tc.pascha.thomas.sedalen.p, common.glory_now, tc.pascha.thomas.sedalen.p]}
+    prokeimenon: {from: thomas}
+    gospel: {from: thomas}
+    after_gospel: {from: unit, refs: [oc.1.sun.matins.resurrection_beheld], repeat: 3}
+    ps50: {from: sm_ps50}
+    canon_1_3: {from: thomas}
+    sedalen: {from: unit, refs: [tc.pascha.thomas.hypakoe]}
+    canon_4_6: {from: thomas}
+    kontakion: {from: unit, refs: [tc.pascha.thomas.kontakion, tc.pascha.thomas.ikos]}
+    canon_7_8: {from: thomas}
+    magnificat: {from: none}
+    canon_9: {from: thomas}
+    exapostilaria: {from: unit, refs: [tc.pascha.thomas.light.1, common.glory_now, tc.pascha.thomas.light.2]}
+    praises: {from: thomas}
+    end_troparia: *troparion
+
+- id: thomas.liturgy
+  service: liturgy
+  priority: 500
+  when: pascha_offset == 7
+  slots:
+    risen_response: {from: unit, refs: [tc.pascha.troparion]}
+    antiphon_1: {from: lit_antiphon, section: "1", part: sunday}
+    antiphon_2: {from: lit_antiphon, section: "2", part: sunday}
+    antiphon_3: {from: thomas}
+    entrance: {from: lit_entrance, part: sunday}
+    troparia: {from: unit, refs: [tc.pascha.thomas.17, common.glory_now, tc.pascha.thomas.kontakion]}
+    trisagion: {from: lit_trisagion}
+    prokeimena: {from: thomas}
+    apostles: {from: thomas}
+    alleluia: {from: thomas}
+    gospels: {from: thomas}
+    truly_meet: {from: unit, refs: [tc.pascha.angel, tc.pascha.ode.9.irmos]}
+    kinonik: {from: unit, refs: [tc.pascha.thomas.kinonik, common.alleluia.thrice]}
+
+- id: thomas.typika
+  service: typika
+  priority: 500
+  when: pascha_offset == 7
+  template: festal_typika
+  slots:
+    beatitudes: {from: thomas}
+    apostles: {from: thomas}
+    gospels: {from: thomas}
+    kontakion: *kontakion
+
+- id: thomas.vespers
+  service: vespers
+  priority: 500
+  when: pascha_offset == 7
+  template: great_vespers
+  slots:
+    title: {from: unit, refs: [sl.vespers.great_title]}
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    paschal: *opening
+    kathisma: {from: none}
+    paremias: {from: none}
+    lord_i_call: {from: thomas}
+    lord_i_call_glory_now: {from: thomas}
+    prokeimenon: {from: unit, refs: [tc.pascha.eve.0.prok.1]}
+    prokeimenon_verse: {from: thomas}
+    aposticha: {from: unit, refs: [tc.pascha.thomas.eve.aposticha.1, ch.vespers.aposticha.verse.1, tc.pascha.thomas.eve.aposticha.2, ch.vespers.aposticha.verse.2, tc.pascha.thomas.eve.aposticha.3, common.glory_now, tc.pascha.thomas.eve.aposticha.glory]}
+    troparia: {from: thomas}
+
+- id: thomas.compline
+  service: compline
+  priority: 500
+  when: pascha_offset == 7
+  slots:
+    opening_prayers: *opening
+    canon: {from: compline_canon}
+    troparia: *kontakion

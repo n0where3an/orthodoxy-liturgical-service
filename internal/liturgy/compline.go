@@ -51,6 +51,10 @@ func octoechosReadCanon(f Facts, sub, refrainRef string) ([]SlotItem, error) {
 	for _, o := range odeOrder {
 		b := fmt.Sprintf("%s%d.", p, o)
 		items = append(items, reader(fmt.Sprintf("ch.canon.ode.%d", o)))
+		if sub == "compline" && f.Day.PaschaOffset == 7 && (o == 1 || o == 8 || o == 9) {
+			items = append(items, thomasComplineOde(o)...)
+			continue
+		}
 		if ir := first(f.Octoechos, b+"irmos"); ir != "" {
 			items = append(items, reader(ir))
 		}

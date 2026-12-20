@@ -1,0 +1,24 @@
+nodes:
+  - {id: who_showed_light, ref: ch.matins.glory_to_thee_who_showed, performer: reader}
+  - {id: doxology_1, ref: ch.matins.doxology.1, performer: reader}
+  - {id: doxology_2, ref: ch.matins.doxology.2, performer: reader}
+  - {id: doxology_3, ref: ch.matins.doxology.3, performer: reader}
+  - {id: doxology_4, ref: ch.matins.doxology.4, performer: reader}
+  - {id: doxology_5, ref: ch.matins.doxology.5, performer: reader}
+  - {id: doxology_6, ref: ch.matins.doxology.6, performer: reader}
+
+  # --- Просительная ектения ---
+  - id: complete_litany
+    when: priest
+    children:
+      - {id: cl, include: complete_litany}
+  - {id: cl_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
+
+  # --- Стиховна ---
+  - {id: aposticha_rubric, rubric: matins_aposticha_lent, audience: kliros}
+  - {id: aposticha, slot: aposticha, performer: choir}
+  - {id: it_is_good, ref: ch.matins.it_is_good, performer: reader}
+  - {id: end_trisagion, include: trisagion_to_our_father}
+  - {id: end_troparia, slot: end_troparia, performer: choir}
+  - {id: augmented, include: augmented_litany, when: priest}
+  - {id: bows, include: three_bows}

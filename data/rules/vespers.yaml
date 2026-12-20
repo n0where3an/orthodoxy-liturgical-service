@@ -92,6 +92,22 @@
     troparia: {from: sv_combined_troparia, part: feast}
     loaves: {from: sv_combined_loaves}
 
+- id: vespers.annunciation.sunday
+  service: vespers
+  priority: 326
+  when: feast == "annunciation" && feast_day && triodion_day in ["lent3","lent4","lent5","palm"]
+  template: great_vespers
+  slots:
+    <<: *sunday_combined_slots
+    kathisma: {from: unit, refs: [ps.kathisma.1.1, ps.kathisma.1.2, ps.kathisma.1.3]}
+    lord_i_call: {from: ann_vigil}
+    lord_i_call_glory_now: {from: ann_vigil}
+    paremias: {from: ann_vigil}
+    litiya: {from: ann_vigil}
+    aposticha: {from: ann_vigil}
+    troparia: {from: ann_vigil, part: loaves}
+    loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+
 - id: vespers.sunday.renewal
   service: vespers
   priority: 310
@@ -127,7 +143,7 @@
   # General Menaion) gives.
   when: weekday == 0 && period == "ordinary" && feast == "" && menaion_great_vespers && menaion_paremias
   template: great_vespers
-  slots:
+  slots: &vespers_sunday_saint
     <<: *sunday_combined_slots
     lord_i_call: {from: sv_combined_lic, part: saint}
     lord_i_call_glory_now: {from: sv_combined_glory_now, part: saint}
@@ -470,3 +486,10 @@
   priority: 50
   when: weekday == 6
   fill: {from: unit, refs: [ps.kathisma.18.1, ps.kathisma.18.2, ps.kathisma.18.3]}
+
+- id: polyeleos.sunday_vespers
+  service: vespers
+  priority: 425
+  when: lent_saint && weekday == 0
+  template: great_vespers
+  slots: *vespers_sunday_saint

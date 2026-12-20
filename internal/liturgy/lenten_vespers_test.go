@@ -3,6 +3,7 @@ package liturgy
 import (
 	"context"
 	"fmt"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -260,6 +261,32 @@ func TestHolyWeekPresanctified(t *testing.T) {
 				}
 				html = after
 			}
+		}
+	}
+}
+
+func TestSaturdayVespersUsesFridayReadings(t *testing.T) {
+	for wk := 1; wk <= 6; wk++ {
+		d := lentDay(wk, 5)
+		id := fmt.Sprintf("w%d_fri", wk)
+		keys := []string{"lic.idiomelon.1"}
+		if wk == 1 || wk >= 5 {
+			keys = append(keys, "lic.glory", "lic.now", "lic.glory_now")
+			for i := 1; i <= map[int]int{1: 4, 5: 3, 6: 5}[wk]; i++ {
+				keys = append(keys, "lic.own."+itoa(i))
+			}
+		}
+		c := lentVespersCorpus(id, keys, d.AddDays(1), calendar.NewDayContext(d.AddDays(1)).Tone)
+		friday, e := planLent(t, c, d, "liturgy")
+		if e != nil {
+			t.Fatal(e)
+		}
+		sat, e := planLent(t, c, d.AddDays(1), "vespers")
+		if e != nil {
+			t.Fatal(e)
+		}
+		if !reflect.DeepEqual(friday, sat) || !strings.Contains(refs(sat.Slots["reading_2"]), "tp."+id+".vespers.reading.2") {
+			t.Errorf("week %d: %s", wk, refs(sat.Slots["reading_2"]))
 		}
 	}
 }

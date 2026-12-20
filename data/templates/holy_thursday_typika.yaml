@@ -29,7 +29,7 @@ nodes:
   - {id: glory_3, ref: common.glory, performer: choir}
   - {id: choir_of_angels, ref: ch.typika.choir_of_angels, performer: choir}
   - {id: and_now_3, ref: common.and_now, performer: choir}
-  - {id: creed, ref: common.creed, performer: people}
+  - {id: creed, ref: common.creed, performer: people, when: "!feast_day || pascha_offset >= -3"}
   - {id: absolve, ref: ch.typika.absolve, performer: reader}
   - {id: our_father, ref: common.our_father, performer: reader}
   - {id: exclamation, ref: sl.exclamation.for_thine_is_the_kingdom, performer: priest, voice: aloud, when: priest}
@@ -37,6 +37,9 @@ nodes:
   - {id: amen, ref: common.amen, performer: reader}
   - {id: kontakion, slot: kontakion, performer: reader}
   - {id: lhm_40, ref: common.lord_have_mercy, performer: reader, repeat: 40}
+  - {id: ann_glory_now, ref: common.glory_now, performer: reader, when: feast_day && pascha_offset <= -4}
+  - {id: ann_more_honorable, ref: common.more_honorable, performer: reader, when: feast_day && pascha_offset <= -4}
+  - {id: ann_bows, include: three_bows, when: feast_day && pascha_offset <= -4}
   - {id: all_holy_trinity, ref: ch.typika.all_holy_trinity, performer: reader}
   - {id: before_dismissal, include: glory_lhm_bless, when: "!priest"}
   - {id: dismissal, include: dismissal}

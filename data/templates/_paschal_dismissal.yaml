@@ -1,0 +1,12 @@
+nodes:
+  - {id: first_half, ref: tc.pascha.first_half, performer: priest, voice: aloud}
+  - {id: second_half, ref: tc.pascha.second_half, performer: choir}
+  - {id: dismissal, ref: tc.pascha.dismissal, performer: priest, voice: aloud}
+  - {id: greeting_0, ref: tc.pascha.greeting, performer: priest, voice: aloud}
+  - {id: response_0, ref: tc.pascha.response, performer: choir}
+  - {id: greeting_1, ref: tc.pascha.greeting, performer: priest, voice: aloud}
+  - {id: response_1, ref: tc.pascha.response, performer: choir}
+  - {id: greeting_2, ref: tc.pascha.greeting, performer: priest, voice: aloud}
+  - {id: response_2, ref: tc.pascha.response, performer: choir}
+  - {id: troparion, ref: tc.pascha.troparion, performer: choir, repeat: 3}
+  - {id: final, ref: tc.pascha.final, performer: choir}

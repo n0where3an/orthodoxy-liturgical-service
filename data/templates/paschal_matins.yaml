@@ -1,0 +1,109 @@
+service: matins
+nodes:
+  - {id: title, ref: ch.matins.title, heading: true}
+  - {id: procession, slot: procession, performer: choir}
+  - {id: glory, ref: sl.matins.glory_to_trinity, performer: priest, voice: aloud}
+  - {id: amen, ref: common.amen, performer: choir}
+  - {id: paschal_opening, include: paschal_opening, when: "!feast_day"}
+  - {id: ann_opening, include: ann_paschal_opening, when: feast_day}
+  - {id: great_litany, include: great_litany}
+  - id: bright_annunciation
+    when: feast_day && pascha_offset > 0
+    children:
+      - {id: bright_poly, include: festal_polyeleos}
+      - {id: bright_resurrection, ref: tc.pascha.resurrection, performer: choir, repeat: 3}
+      - {id: bright_glory, ref: common.glory, performer: choir}
+      - {id: bright_prayers, ref: ch.matins.ps50.now, performer: choir}
+      - {id: bright_now, ref: common.and_now, performer: choir}
+      - {id: bright_prayers_now, ref: ch.matins.ps50.now, performer: choir}
+      - {id: bright_verse, ref: me.03.25.matins.prokeimenon, performer: choir}
+      - {id: bright_sticheron, ref: me.03.25.vespers.lic.glory_now, performer: choir}
+      - {id: save_o_god, ref: lit.litiya.save_o_god, performer: litanist, voice: aloud}
+      - {id: save_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 12}
+      - {id: after_ps50_exclamation, ref: sl.matins.exclamation.after_ps50, performer: priest, voice: aloud}
+      - {id: after_ps50_amen, ref: common.amen, performer: choir}
+
+  - {id: ode_1, slot: ode_1, performer: choir}
+  - {id: litany_1, include: small_litany_open}
+  - {id: exclamation_1, ref: tc.pascha.ode.1.exclamation, performer: priest, voice: aloud}
+  - {id: amen_1, ref: common.amen, performer: choir}
+
+  - {id: ode_3, slot: ode_3, performer: choir}
+  - {id: litany_3, include: small_litany_open}
+  - {id: exclamation_3, ref: tc.pascha.ode.3.exclamation, performer: priest, voice: aloud}
+  - {id: amen_3, ref: common.amen, performer: choir}
+  - {id: after_3, slot: after_3, performer: choir}
+
+  - {id: ode_4, slot: ode_4, performer: choir}
+  - {id: litany_4, include: small_litany_open}
+  - {id: exclamation_4, ref: tc.pascha.ode.4.exclamation, performer: priest, voice: aloud}
+  - {id: amen_4, ref: common.amen, performer: choir}
+
+  - {id: ode_5, slot: ode_5, performer: choir}
+  - {id: litany_5, include: small_litany_open}
+  - {id: exclamation_5, ref: tc.pascha.ode.5.exclamation, performer: priest, voice: aloud}
+  - {id: amen_5, ref: common.amen, performer: choir}
+
+  - {id: ode_6, slot: ode_6, performer: choir}
+  - {id: litany_6, include: small_litany_open}
+  - {id: exclamation_6, ref: tc.pascha.ode.6.exclamation, performer: priest, voice: aloud}
+  - {id: amen_6, ref: common.amen, performer: choir}
+  - {id: after_6, slot: after_6, performer: choir}
+  - {id: kyriopascha_gospel, include: festal_gospel, when: feast_day && pascha_offset == 0}
+  - {id: resurrection, ref: tc.pascha.resurrection, performer: choir, repeat: 3, when: "!feast_day || pascha_offset == 0"}
+  - {id: risen, ref: tc.pascha.risen, performer: choir, repeat: 3}
+
+  - {id: ode_7, slot: ode_7, performer: choir}
+  - {id: litany_7, include: small_litany_open}
+  - {id: exclamation_7, ref: tc.pascha.ode.7.exclamation, performer: priest, voice: aloud}
+  - {id: amen_7, ref: common.amen, performer: choir}
+
+  - {id: ode_8, slot: ode_8, performer: choir}
+  - {id: litany_8, include: small_litany_open}
+  - {id: exclamation_8, ref: tc.pascha.ode.8.exclamation, performer: priest, voice: aloud}
+  - {id: amen_8, ref: common.amen, performer: choir}
+
+  - {id: ode_9, slot: ode_9, performer: choir}
+  - {id: litany_9, include: small_litany_open}
+  - {id: exclamation_9, ref: tc.pascha.ode.9.exclamation, performer: priest, voice: aloud}
+  - {id: amen_9, ref: common.amen, performer: choir}
+  - {id: light, ref: tc.pascha.light, performer: choir, repeat: 3, when: "!feast_day"}
+  - {id: light_once, ref: tc.pascha.light, performer: choir, when: feast_day}
+  - {id: light_fest, ref: me.03.25.matins.exapostilarion.1, performer: choir, repeat: 2, when: feast_day}
+  - {id: source_light, slot: source_light, performer: choir}
+  - {id: praises_1, ref: ch.matins.praises.1, performer: choir}
+  - {id: praises_r1, ref: ch.matins.praises.refrain, performer: choir}
+  - {id: praises_2, ref: ch.matins.praises.2, performer: choir}
+  - {id: praises_r2, ref: ch.matins.praises.refrain, performer: choir}
+  # Начало хвалитных поётся; далее по практике (-psalmody): сокращается до
+  # стиха первой стихиры (short), поётся (sung) или читается (read).
+  - {id: praises_148_sung, ref: ch.matins.praises.148, performer: choir, when: psalmody == "sung"}
+  - {id: praises_149_sung, ref: ch.matins.praises.149, performer: choir, when: psalmody == "sung"}
+  - {id: praises_148, ref: ch.matins.praises.148, performer: reader, when: psalmody == "read"}
+  - {id: praises_149, ref: ch.matins.praises.149, performer: reader, when: psalmody == "read"}
+  - {id: praises, slot: praises, performer: choir}
+  - {id: verse_1, ref: tc.pascha.verse.1, performer: reader}
+  - {id: sticheron_1, ref: tc.pascha.sticheron.1, performer: choir}
+  - {id: verse_2, ref: tc.pascha.verse.2, performer: reader}
+  - {id: sticheron_2, ref: tc.pascha.sticheron.2, performer: choir}
+  - {id: verse_3, ref: tc.pascha.verse.3, performer: reader}
+  - {id: sticheron_3, ref: tc.pascha.sticheron.3, performer: choir}
+  - {id: verse_4, ref: tc.pascha.verse.4, performer: reader}
+  - {id: sticheron_4, ref: tc.pascha.sticheron.4, performer: choir}
+  - {id: glory_now, ref: common.glory_now, performer: choir, when: "!feast_day"}
+  - {id: glory_ann, ref: common.glory, performer: choir, when: feast_day}
+  - {id: glory_sticheron, ref: me.03.25.vigil.praises.glory, performer: choir, when: feast_day}
+  - {id: now_ann, ref: common.and_now, performer: choir, when: feast_day}
+  - {id: last, ref: tc.pascha.sticheron.glory_now, performer: choir}
+  - {id: troparion, ref: tc.pascha.troparion, performer: choir, repeat: 3}
+  - {id: end_ann_glory, ref: common.glory_now, performer: choir, when: feast_day && pascha_offset > 0}
+  - {id: end_ann, ref: me.03.25.troparion.1, performer: choir, when: feast_day && pascha_offset > 0}
+  - {id: homily, slot: homily, performer: priest}
+  - {id: augmented_litany, include: augmented_litany}
+  - {id: complete_litany, include: complete_litany}
+  - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: bless, ref: common.bless, performer: choir}
+  - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud}
+  - {id: he_who_is_amen, ref: common.amen, performer: choir}
+  - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
+  - {id: paschal_dismissal, include: paschal_dismissal}

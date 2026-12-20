@@ -22,6 +22,11 @@ nodes:
       - {id: bless_master, ref: lit.deacon.bless_master, performer: deacon, voice: aloud, when: deacon}
       - {id: blessed_kingdom, ref: sl.lit.blessed_is_the_kingdom, performer: priest, voice: aloud}
       - {id: amen_0, ref: common.amen, performer: choir}
+      - {id: thomas_opening, ref: tc.pascha.troparion, performer: priest, voice: aloud, repeat: 3, when: pascha_offset == 7}
+      - id: paschal_beginning
+        if_slot: paschal
+        children:
+          - {id: paschal_opening, include: paschal_opening}
       - {id: great_litany, include: great_litany}
 
       # --- Антифон первый (изобразительный: псалом 102) ---
@@ -354,14 +359,28 @@ nodes:
   - {id: kinonik, slot: kinonik, performer: choir, title: kinonik}
   - {id: clergy_communion, rubric: clergy_communion, audience: laity}
   - {id: approach, ref: lit.deacon.approach, performer: litanist, voice: aloud}
-  - {id: blessed_is_he, ref: ch.lit.blessed_is_he, performer: choir}
+  - id: blessed_is_he_ordinary
+    unless_slot: paschal
+    children:
+      - {id: blessed_is_he, ref: ch.lit.blessed_is_he, performer: choir}
+  - id: blessed_is_he_paschal
+    if_slot: paschal
+    children:
+      - {id: blessed_is_he_risen, ref: tc.pascha.troparion, performer: choir}
   - {id: communion_prayer_1, ref: sl.lit.communion_prayer.1, performer: priest, voice: aloud}
   - {id: communion_prayer_2, ref: sl.lit.communion_prayer.2, performer: priest, voice: aloud}
   - {id: communion_prayer_3, ref: sl.lit.communion_prayer.3, performer: priest, voice: aloud}
   - {id: body_of_christ, ref: ch.lit.body_of_christ, performer: choir}
   - {id: save_thy_people, ref: sl.lit.save_o_god_thy_people, performer: priest, voice: aloud}
   - {id: be_thou_exalted, ref: sl.lit.be_thou_exalted, performer: priest, voice: secret, title: secret_prayers, during: we_have_seen}
-  - {id: we_have_seen, ref: ch.lit.we_have_seen, performer: choir, title: we_have_seen}
+  - id: we_have_seen_ordinary
+    unless_slot: risen_response
+    children:
+      - {id: we_have_seen, ref: ch.lit.we_have_seen, performer: choir, title: we_have_seen}
+  - id: we_have_seen_paschal
+    if_slot: risen_response
+    children:
+      - {id: we_have_seen_risen, slot: risen_response, performer: choir}
   - {id: always_now, ref: sl.lit.always_now, performer: priest, voice: aloud}
   - {id: always_amen, ref: common.amen, performer: choir}
   - id: let_our_mouths_group
@@ -396,20 +415,38 @@ nodes:
     if_slot: eve_water
     children:
       - {id: eve_water_chin, include: great_blessing_of_water}
-  - {id: blessed_be_the_name, ref: ch.typika.blessed_be_the_name, performer: choir, repeat: 3}
+  - id: blessed_be_the_name_ordinary
+    unless_slot: paschal
+    children:
+      - {id: blessed_be_the_name, ref: ch.typika.blessed_be_the_name, performer: choir, repeat: 3}
+  - id: blessed_be_the_name_paschal
+    if_slot: paschal
+    children:
+      - {id: blessed_be_the_name_risen, ref: tc.pascha.troparion, performer: choir, repeat: 12}
   - {id: consumption_prayer, ref: sl.lit.consumption_prayer, performer: priest, voice: secret, title: consumption_prayer, during: psalm_33, when: "!basil"}
   - {id: consumption_prayer_basil, ref: sl.litb.consumption_prayer, performer: priest, voice: secret, title: consumption_prayer, during: psalm_33, when: basil}
-  - {id: psalm_33, ref: ch.typika.psalm_33, performer: reader, title: psalm_33}
+  - id: psalm_33_ordinary
+    unless_slot: paschal
+    children:
+      - {id: psalm_33, ref: ch.typika.psalm_33, performer: reader, title: psalm_33}
   - {id: blessing_of_the_lord, ref: sl.lit.blessing_of_the_lord, performer: priest, voice: aloud}
   - {id: blessing_amen, ref: common.amen, performer: choir}
-  - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud}
-  - {id: dismissal_glory_now, ref: common.glory_now, performer: choir}
-  - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
-  - {id: dismissal_bless, ref: common.bless, performer: choir}
-  - {id: dismissal_prefix, slot: dismissal_prefix, performer: priest, voice: aloud}
-  - {id: dismissal, ref: sl.dismissal.liturgy_chrysostom, performer: priest, voice: aloud, when: "!basil"}
-  - {id: dismissal_basil, ref: sl.dismissal.liturgy_basil, performer: priest, voice: aloud, when: basil}
-  - {id: dismissal_amen, ref: common.amen, performer: choir}
+  - id: ordinary_dismissal
+    unless_slot: paschal
+    children:
+      - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud}
+      - {id: dismissal_glory_now, ref: common.glory_now, performer: choir, when: pascha_offset != 7}
+      - {id: thomas_dismissal, ref: tc.pascha.troparion, performer: choir, repeat: 3, when: pascha_offset == 7}
+      - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: dismissal_bless, ref: common.bless, performer: choir}
+      - {id: dismissal_prefix, slot: dismissal_prefix, performer: priest, voice: aloud}
+      - {id: dismissal, ref: sl.dismissal.liturgy_chrysostom, performer: priest, voice: aloud, when: "!basil"}
+      - {id: dismissal_basil, ref: sl.dismissal.liturgy_basil, performer: priest, voice: aloud, when: basil}
+      - {id: dismissal_amen, ref: common.amen, performer: choir}
+  - id: bright_dismissal
+    if_slot: paschal
+    children:
+      - {id: paschal_dismissal, include: paschal_dismissal}
 
   # Навечерие Рождества: по отпусте литургии свеча среди церкви, оба лика
   # поют тропарь и кондак праздника. Навечерие Богоявления: великое

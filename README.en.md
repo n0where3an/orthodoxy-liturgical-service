@@ -155,7 +155,9 @@ come from is told in "Sources and rules".
 | Saint with a sign whose readings the Menaion does not give (≈10 days) | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
 
 ¹ Readings missing in the Menaion are taken from the General Menaion by the
-saint's rank. ² Needs the matins Gospel in the Menaion (or «евангелие
+saint's rank.
+
+² Needs the matins Gospel in the Menaion (or «евангелие
 святительское / преподобническое»). The canon by the Typikon, ch. 11 («аще ли
 поется стаго полиелей: тогда не поется октоих»): the canon of the Theotokos
 (the third canon of the tone's Sunday matins) with its irmos, then the
@@ -597,12 +599,14 @@ great doxology, the troparion, the litanies, the dismissal. The commentary
 on John and the synaxarion are not read; the canon follows Psalm 50 directly
 (the Typikon: «и прочая по обычаю»).
 
-Not ready: St Theodore's second canon, St Gregory's stichera at the praises (the Octoechos's are sung),
-the
-Saturdays' vespers (Friday evening: Lenten, with Friday's paremias, usually
-with the Presanctified liturgy), the Octoechos troparia at the
-beatitudes of the parental Saturdays (the verses alone), the Annunciation;
-the vespers of Lazarus Saturday.
+Matins includes both canons of St Theodore. On the second Sunday the praises
+include five resurrectional stichera and three of St Gregory Palamas, then the
+idiomelon with its verse and again at Glory. On parental Saturdays the beatitudes
+include the Octoechos troparia. For all six Saturdays including Lazarus Saturday,
+`-service vespers` on Saturday returns Friday's vespers with its readings and
+the Presanctified liturgy. For the Annunciation on Saturday, five feast readings
+are added and Great Compline with Litiya follows. On Sunday the vigil starts
+with Great Vespers. Matins combines the feast and the Triodion.
 
 ¹⁸ The matins of the weekdays of Great Lent (Monday to Friday of the six
 weeks) — with «Alleluia», by the Typikon (ch. 49, «thus let matins be … all
@@ -657,7 +661,7 @@ instead of the kontakion; «Господи, помилуй» 40, «Иже на �
 preparatory weeks have the ordinary hours of the Menaion. The readings of
 the Ladder are not given.
 
-On Holy Monday through Wednesday all four hours use the kontakion of the day. Terce and Sext have kathismata 7 and 8, 12 and 13, and 19 and 20 respectively. Sext includes a reading from Ezekiel. Nine Gospel readings at Terce, Sext and None cover Matthew through John 13:32. Coincidence with the Annunciation is unsupported.
+On Holy Monday through Wednesday all four hours use the kontakion of the day. Terce and Sext have kathismata 7 and 8, 12 and 13, and 19 and 20 respectively. Sext includes a reading from Ezekiel. Nine Gospel readings at Terce, Sext and None cover Matthew through John 13:32. For the Annunciation see ³².
 
 ²⁰ The typika without a liturgy by the Horologion. On a weekday without a
 feast or a saint with a sign (the weekdays of the preparatory weeks too):
@@ -687,7 +691,7 @@ For these three dates both `vespers` and `liturgy` give Vespers with the
 Liturgy of the Presanctified Gifts on the day itself. Kathisma 18, ten
 stichera, the entrance with the Gospel and readings from Exodus and Job
 precede “Let my prayer arise” and Matthew 24:3–35, 24:36–26:2 or 26:6–16
-respectively. Separate Vespers and coincidence with the Annunciation are unsupported.
+respectively. Separate Vespers are unsupported. For the Annunciation see ³².
 
 Typika on Sundays, feasts, afterfeasts and days of ranked saints are pending.
 
@@ -737,7 +741,7 @@ it); the troparion «Общее воскресение», «Слава, и ны�
 «Господь просвещение мое», the Apostle (Heb 12:28–13:8), the alleluia
 «Господь воцарися», the Gospel (John 11:1–45), «Достойно есть», the communion
 verse «Из уст младенец»; the ordinary dismissal. At the hours the day's
-troparion and kontakion. Matins: ¹⁷; vespers: not ready.
+troparion and kontakion. See ¹⁷ for matins and vespers.
 
 ²² The Annunciation in Great Lent, the hours (the Menaion, 25 March, «аще
 случится…»). On a weekday: the Lenten hours with their kathismata and the
@@ -752,8 +756,7 @@ Cross's at the 1st). On the 4th and 5th Sundays: the resurrectional troparion,
 Lazarus Saturday and Palm Sunday: the feast's troparion, «Слава» «Общее
 воскресение»; the feast's and the day's kontakia alternately.
 
-Not ready: Holy
-Week and Bright Week.
+For Holy Week and Bright Week see ³².
 
 ²³ The Annunciation in Great Lent, the liturgy (the Menaion, 25 March). On a
 weekday: vespers joined to St John Chrysostom's liturgy: at «Господи,
@@ -781,7 +784,7 @@ feast's zadostoinik. On Palm Sunday: the beatitudes of the feast's 3rd ode on
 feast's Apostle, alleluia, Gospel and communion verse, then Palm Sunday's; the
 zadostoinik «Бог Господь». The beatitudes «on N» count «Слава» and «И ныне».
 
-Not ready: Lazarus Saturday, Holy Week and Bright Week.
+On Lazarus Saturday the feast’s readings precede those of Lazarus. For Holy Week and Bright Week see ³².
 
 ²⁴ Holy Thursday (the Triodion, the Typikon, ch. 49). Matins: the beginning
 as on Thursday of the 5th week, «Аллилуиа» in the 8th tone, the troparion
@@ -929,11 +932,8 @@ Ephrem after «Now the powers of heaven»; «The Light of Christ»,
 «Let my prayer arise», the litany for those preparing for illumination from
 Wednesday of the Week of the Cross, «Now the powers of heaven», the
 communion verse «O taste and see», the dismissal with St Gregory the
-Dialogist. Not implemented: Wednesday of the 5th week; the Presanctified and
-vespers with a polyeleos saint or a feast on the next day (paremias) and on
-24 February, 9 March (Apostle and Gospel); a polyeleos saint of the day
-itself (St Alexis, 12 February) does not prevent it — per the liturgical
-directions his service is moved. The Typika before the Presanctified end
+Dialogist. Wednesday of week five and some other festal combinations remain unsupported.
+The Typika before the Presanctified end
 with the dismissal, without «Blessed be the name of the Lord».
 
 ²⁸ Bridegroom Matins (Triodion, Typikon ch. 49). Select Holy Monday,
@@ -970,18 +970,69 @@ Sunday) is given by its first words only, as in the Horologion.
 |---|---|---|---|---|---|---|---|
 | Preparatory weeks (Publican and Pharisee … Cheesefare) | ❌ | ❌ | ❌ | ⚠️ the meatfare Saturday ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
 | Great Lent, weekdays | ⚠️ ²⁷ | ⚠️ great ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | ⚠️ Presanctified ²⁷ (Wed, Fri; Thu of the 5th week) |
-| Great Lent, Saturdays and Sundays (St Basil's liturgy on Sundays) | ⚠️ Sundays ¹⁷ | ❌ | ❌ | ⚠️ Sundays, Saturdays ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
-| Annunciation in Lent | ❌ | ❌ | ❌ | ❌ | ⚠️ ²² | ❌ | ⚠️ ²³ |
-| Lazarus Saturday | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ ²¹ | — | ✅ ²¹ |
+| Great Lent, Saturdays and Sundays (St Basil's liturgy on Sundays) | ✅ ¹⁷ | ❌ | ❌ | ⚠️ Sundays, Saturdays ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
+| First and Second Finding of the Head of St John the Baptist and the Forty Martyrs of Sebaste in Lent | ⚠️ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ✅ ³¹ | ⚠️ ³¹ |
+| Annunciation — Mark chapters | ⚠️ ³² | ⚠️ ³² | ⚠️ ³² | ⚠️ ³² | ✅ ³² | ⚠️ ³² | ⚠️ ³² |
+| Lazarus Saturday | ✅ ¹⁷ | ❌ | ❌ | ✅ ¹⁷ | ✅ ²¹ | — | ✅ ²¹ |
 | Palm Sunday | ✅ ²¹ | ❌ | ❌ | ✅ ²¹ | ✅ ²¹ | — | ✅ ²¹ |
 | Holy Week: Monday to Wednesday | ✅ ²⁰ | ❌ | ❌ | ✅ ²⁸ | ✅ ¹⁹ | ✅ ²⁰ | ✅ Presanctified ²⁰ |
 | Holy Thursday | ✅ ²⁴ (with the liturgy) | ❌ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
 | Holy Friday | ✅ ²⁵ | ✅ ²⁶ | ❌ | ✅ ²⁵ (Twelve Gospels) | ✅ Royal ²⁵ | ✅ ²⁵ | — (not served) |
 | Holy Saturday | ✅ ²⁶ (with the liturgy) | ✅ ²⁶ (on Friday evening) | ✅ ²⁶ | ✅ ²⁶ (the burial) | ✅ ²⁶ | ✅ ²⁶ | ✅ ²⁶ |
-| Pascha and Bright Week (Paschal hours) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Pentecostarion (Thomas Sunday … All Saints), with Ascension and Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ Trinity Saturday ⁴ |
+| Pascha and Bright Week (Paschal hours) | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ |
+| Thomas Sunday (Antipascha) | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ |
+| Sundays from the Myrrhbearers through the Blind Man | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Weekday services after Thomas Sunday until the leave-taking of Pascha | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Mid-Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Leave-taking of Pascha | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Forefeast of the Ascension | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Ascension | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Afterfeast and leave-taking of the Ascension | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Sunday of the Fathers of the First Ecumenical Council | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Weekday services between Ascension and Trinity Saturday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Trinity Saturday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ ⁴ |
+| Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Afterfeast and leave-taking of Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| All Saints Sunday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-The Triodion is not imported yet; this is the largest remaining part.
+²⁹ **Pascha and Bright Week.** Use Pascha Sunday’s date for the midnight
+office with the Great Saturday canon, Paschal Matins with St John Chrysostom’s
+homily, the hours and the liturgy. Compline and, from Monday, the midnight
+office use the Paschal hours. Typika includes the readings for the day.
+Bright Friday includes the Life-giving Spring. Select the actual evening date
+for vespers throughout this week. Pascha evening includes John 20:19–25.
+On Thursday the eight verses are divided equally between the resurrectional
+stichera and those of the Spring, repeating the first of the latter. The
+Pentecostarion prints more hymns than the eight verses specified. Saturday
+evening begins Thomas Sunday. Use `-typikon` for twelve troparia per ode with the
+biblical canticles at midnight. For the Annunciation see ³². The Artos rite and the blessing of water are omitted.
+
+³⁰ **Thomas Sunday (Antipascha).** Use Bright Saturday’s date (2027-05-08) for vigil Vespers
+and Sunday’s date (2027-05-09) for Matins and the daytime services.
+Sunday evening Vespers uses Monday’s Menaion. At Small Compline Joseph’s
+three odes replace odes 1, 8 and 9 of the Theotokos canon. After rebuilding,
+run `var/liturgy import -v` again to load the new Pentecostarion texts.
+
+³¹ **Polyeleos in Lent.** The Julian dates are 24 February and 9 March.
+Use `-date 2026-03-09 -service matins` for the Finding and
+`-date 2027-03-22 -service liturgy` for the Presanctified on the feast of
+the Forty Martyrs. In 2028 their service moves to 21 March.
+
+For the Martyrs the Gospel is Matthew §50 per Typikon ch. 48 (the Menaion
+gives §80). When the Finding falls on Tuesday through Friday of week one,
+the selected option is St Theodore’s Saturday. Combined canons on special
+Saturdays and Sundays are partially supported. Check the original day’s
+service after a transfer. After rebuilding, run `var/liturgy import -v`.
+
+³² **Annunciation Mark chapters.** After rebuilding, run `var/liturgy import -v`.
+Use `-service mark_chapters` for the applicable Church Slavonic rubrics
+of Typikon ch. 48 for March 24–26 Julian, or `-service mark_chapters_all`
+for the entire section. The civil dates 2026-04-07 and 1991-04-07 give Holy
+Tuesday and Kyriopascha respectively. The Hours and Liturgy were tested
+for all 35 possible dates relative to Pascha. On Kyriopascha the festal
+Matins Gospel follows ode six. On Bright Monday through Wednesday it precedes
+the canon. Vespers, Holy Week Matins and automatic transfers to other days,
+including the Great Canon, are partially implemented.
 
 ### Still to do outside the calendar
 

@@ -31,7 +31,14 @@ nodes:
     children:
       - {id: blessed, slot: plain_beginning, performer: priest, voice: aloud}
       - {id: amen_0, ref: common.amen, performer: reader}
-      - {id: come, include: come_let_us_worship}
+      - id: come_ordinary
+        unless_slot: paschal
+        children:
+          - {id: come, include: come_let_us_worship}
+      - id: come_paschal
+        if_slot: paschal
+        children:
+          - {id: risen, ref: tc.pascha.troparion, performer: choir, repeat: 3}
   - {id: lamp_1, ref: sl.vespers.lamp_prayer.1, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
   - {id: lamp_2, ref: sl.vespers.lamp_prayer.2, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
   - {id: lamp_3, ref: sl.vespers.lamp_prayer.3, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103}
