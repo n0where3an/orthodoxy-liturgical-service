@@ -1,0 +1,31 @@
+nodes:
+  - id: kathisma_1
+    if_slot: kathisma_1
+    children:
+      - {id: k1_stasis_1, slot: kathisma_1, index: 1, performer: reader}
+      - {id: k1_doxology_1, include: stasis_doxology}
+      - {id: k1_stasis_2, slot: kathisma_1, index: 2, performer: reader}
+      - {id: k1_doxology_2, include: stasis_doxology}
+      - {id: k1_stasis_3, slot: kathisma_1, index: 3, performer: reader}
+      - {id: k1_doxology_3, include: stasis_doxology}
+      - {id: k1_sedalny, slot: sedalny_1, performer: choir}
+  - id: kathisma_2
+    if_slot: kathisma_2
+    children:
+      - {id: k2_stasis_1, slot: kathisma_2, index: 1, performer: reader}
+      - {id: k2_doxology_1, include: stasis_doxology}
+      - {id: k2_stasis_2, slot: kathisma_2, index: 2, performer: reader}
+      - {id: k2_doxology_2, include: stasis_doxology}
+      - {id: k2_stasis_3, slot: kathisma_2, index: 3, performer: reader}
+      - {id: k2_doxology_3, include: stasis_doxology}
+      - {id: k2_sedalny, slot: sedalny_2, performer: choir}
+  - id: kathisma_3
+    if_slot: kathisma_3
+    children:
+      - {id: k3_stasis_1, slot: kathisma_3, index: 1, performer: reader}
+      - {id: k3_doxology_1, include: stasis_doxology}
+      - {id: k3_stasis_2, slot: kathisma_3, index: 2, performer: reader}
+      - {id: k3_doxology_2, include: stasis_doxology}
+      - {id: k3_stasis_3, slot: kathisma_3, index: 3, performer: reader}
+      - {id: k3_doxology_3, include: stasis_doxology}
+      - {id: k3_sedalny, slot: sedalny_3, performer: choir}

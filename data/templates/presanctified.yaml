@@ -52,8 +52,9 @@ nodes:
   - {id: small_exclamation_3, ref: sl.litp.antiphon_exclamation.3, performer: priest, voice: aloud}
   - {id: small_amen_3, ref: common.amen, performer: choir}
 
-  # --- Господи, воззвах, на 10; вход с кадильницею ---
-  - {id: lic_rubric, rubric: presanctified_lic, audience: kliros}
+  # --- Господи, воззвах, на 10; вход с кадильницею, в Страстную седмицу с Евангелием ---
+  - {id: lic_rubric, rubric: presanctified_lic, audience: kliros, when: "pascha_offset < -6"}
+  - {id: holy_week_lic, rubric: holy_week_lic, audience: kliros, when: "pascha_offset in [-6, -5, -4]"}
   - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
   - {id: lic_verse_2, ref: ch.vespers.lic.verse.2, performer: choir}
   - {id: lic_verse_3, ref: ch.vespers.lic.verse.3, performer: choir}
@@ -136,6 +137,11 @@ nodes:
   - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud}
   - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud}
   - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud}
+
+  - id: holy_week_gospel
+    if_slot: gospel
+    children:
+      - {id: gospel, slot: gospel}
 
   # --- Сугубая ектения ---
   - {id: let_us_say, ref: lit.augmented.let_us_say, performer: litanist, voice: aloud}
@@ -320,5 +326,6 @@ nodes:
   - {id: dismissal_glory_now, ref: common.glory_now, performer: choir}
   - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
   - {id: dismissal_bless, ref: common.bless, performer: choir}
+  - {id: holy_week_prefix, ref: sl.dismissal.prefix.holy_week, performer: priest, voice: aloud, when: "pascha_offset in [-6, -5, -4]"}
   - {id: dismissal, ref: sl.dismissal.liturgy_presanctified, performer: priest, voice: aloud}
   - {id: dismissal_amen, ref: common.amen, performer: choir}

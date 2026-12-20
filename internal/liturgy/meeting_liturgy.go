@@ -336,6 +336,10 @@ func meetingAfterfeastBeatitudes(f Facts, sunday, fathers, apodosis bool) ([]Slo
 	default:
 		troparia = fill(troparia, feast, 6)
 	}
+	return beatitudesWithTroparia(troparia), nil
+}
+
+func beatitudesWithTroparia(troparia []string) []SlotItem {
 	start := 13 - len(troparia) // the last two at «Слава» and «И ныне»
 	var items []SlotItem
 	for i := 0; i < start; i++ {
@@ -345,7 +349,7 @@ func meetingAfterfeastBeatitudes(f Facts, sunday, fathers, apodosis bool) ([]Slo
 		items = append(items, choir(fmt.Sprintf("ch.typika.beatitudes.%d", i)), choir(troparia[i-start]))
 	}
 	n := len(troparia)
-	return append(items, choir("common.glory"), choir(troparia[n-2]), choir("common.and_now"), choir(troparia[n-1])), nil
+	return append(items, choir("common.glory"), choir(troparia[n-2]), choir("common.and_now"), choir(troparia[n-1]))
 }
 
 // rowOde: the feast's ode of the day in the afterfeast («песнь рядовая»):

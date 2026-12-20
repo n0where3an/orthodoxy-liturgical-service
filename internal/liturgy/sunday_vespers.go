@@ -162,7 +162,10 @@ func sundayCombinedSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return svCombinedAposticha(f, sel.Part)
 	case "sv_combined_troparia":
 		return svCombinedTroparia(f, sel.Part)
-	case "sv_combined_paremias": // when the Menaion has them
+	case "sv_combined_paremias":
+		if sel.Part == "renewal" {
+			return menaionParemias(f, "renewal.paremia")
+		} // when the Menaion has them
 		if len(mainMenaion(f, "gvespers.paremia")) == 0 {
 			return nil, nil
 		}
@@ -185,6 +188,13 @@ func svCombinedLIC(f Facts, part string) ([]SlotItem, error) {
 		return nil, fmt.Errorf("Octoechos tone %d: %d Sunday stichera at «Господи, воззвах», want 7", f.Day.Tone, len(oct))
 	}
 	men := mainMenaion(f, menVespers(f)+"lic.sticheron")
+	if part == "renewal" {
+		renewal, cross := mainMenaion(f, "renewal.lic"), mainMenaion(f, "vespers.aposticha.sticheron")
+		if len(renewal) != 3 || len(cross) != 3 {
+			return nil, fmt.Errorf("expected three stichera each for the Renewal and the Cross")
+		}
+		men = append(renewal, cross...)
+	}
 	if len(men) == 0 {
 		return nil, fmt.Errorf("no Menaion stichera at «Господи, воззвах» for %02d.%02d", int(f.Day.Menaion.Month), f.Day.Menaion.Day)
 	}
@@ -221,6 +231,9 @@ func svCombinedGloryNow(f Facts, part string) ([]SlotItem, error) {
 		return nil, fmt.Errorf("Octoechos tone %d: no dogmatikon", f.Day.Tone)
 	}
 	glory, now, gloryNow := menGloryNow(f, "lic")
+	if part == "renewal" {
+		glory = firstMain(f, "renewal.lic.glory")
+	}
 	lordAfterfeast := part == "afterfeast" && f.Feast != nil && !theotokosFeasts[f.Feast.ID]
 	if !lordAfterfeast {
 		now = dog
@@ -260,6 +273,9 @@ func svCombinedAposticha(f Facts, part string) ([]SlotItem, error) {
 		return append(items, gn...), err
 	}
 	glory, now, gloryNow := menGloryNow(f, "aposticha")
+	if part == "renewal" {
+		now = firstMain(f, "renewal.aposticha.now")
+	}
 	if part == "saint" {
 		now = "" // the theotokion in the tone of «Слава»
 	}

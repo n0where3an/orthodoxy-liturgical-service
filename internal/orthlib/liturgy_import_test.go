@@ -114,3 +114,19 @@ func TestMeetingRubric(t *testing.T) {
 		t.Errorf("entrance %q", entrance)
 	}
 }
+
+func TestTrinitySaturdayReadings(t *testing.T) {
+	units, _, err := ImportZachala(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]bool{"lect.zach.ap.51": true, "lect.zach.ap.51.announce": true, "lect.zach.ap.163": true, "lect.zach.jn.67": true, "lect.zach.jn.67.announce": true, "lect.zach.jn.21": true}
+	for _, u := range units {
+		if u.Body != "" {
+			delete(want, u.ID)
+		}
+	}
+	if len(want) > 0 {
+		t.Errorf("missing readings: %v", want)
+	}
+}

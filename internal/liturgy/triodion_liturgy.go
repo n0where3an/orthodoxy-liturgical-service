@@ -58,6 +58,7 @@ var triodionProfiles = map[string]triodionProfile{
 	"prodigal":       {beatitudes: "tone+6", kontakion: "kontakion", prokeimenon: "tone", kinonik: []string{"sl.kinonik.sun"}},
 	"meatfare":       {beatitudes: "tone+6", kontakion: "kontakion", prokeimenon: "own", kinonik: []string{"sl.kinonik.sun"}},
 	"cheesefare":     {beatitudes: "tone+6", kontakion: "kontakion", prokeimenon: "own", menaion: true, kinonik: []string{"sl.kinonik.sun"}},
+	"sat_trinity":    {beatitudes: "3+6", troparion: "troparion", kontakion: "kontakion", prokeimenon: "own", ownProk: "sl.prokeimenon.sat.dead", ownTone: 6, kinonik: []string{"sl.kinonik.sat.dead"}},
 	"sat_meatfare":   {beatitudes: "3+6", troparion: "troparion", kontakion: "kontakion", prokeimenon: "own", ownProk: "sl.prokeimenon.sat.dead", ownTone: 6, kinonik: []string{"sl.kinonik.sat.dead"}},
 	"sat_cheesefare": {beatitudes: "3+6", troparion: "troparion", kontakion: "kontakion", prokeimenon: "own", kinonik: []string{"sl.kinonik.sat"}},
 	// Great Lent: the Saturdays (St Theodore, the three parental ones, the
@@ -208,6 +209,14 @@ func triodionBeatitudes(f Facts, pr triodionProfile) ([]SlotItem, error) {
 		}
 	}
 	verse := func(i int) SlotItem { return choir(fmt.Sprintf("ch.typika.beatitudes.%d", i)) }
+	if f.TriodionDay == "sat_trinity" {
+		third, sixth := ode(3), ode(6)
+		glory, now := f.Triodion["canon.ode.6.glory"], f.Triodion["canon.ode.6.theotokion"]
+		if len(third) < 4 || len(sixth) < 2 || glory == "" || now == "" {
+			return nil, fmt.Errorf("Triodion %s: incomplete beatitudes", f.TriodionDay)
+		}
+		return beatitudesWithTroparia(append(append(third[:4], sixth[:2]...), glory, now)), nil
+	}
 	if pr.beatitudes == "plain" {
 		var items []SlotItem
 		for i := 0; i <= 10; i++ {
@@ -294,7 +303,7 @@ func triodionTroparia(f Facts, pr triodionProfile) ([]SlotItem, error) {
 	}
 	if f.Day.Weekday != time.Sunday {
 		switch f.TriodionDay {
-		case "sat_meatfare": // «Глубиною мудрости… Со святыми упокой… Тебе и стену»
+		case "sat_meatfare", "sat_trinity": // «Глубиною мудрости… Со святыми упокой… Тебе и стену»
 			return []SlotItem{choir(t), choir("common.glory"), choir(k), choir("common.and_now"), choir(f.Triodion["theotokion"])}, nil
 		case "sat_akathist": // «Повеленное тайно», «Взбранной Воеводе»
 			return []SlotItem{choir(t), choir("common.glory_now"), choir(k)}, nil
@@ -411,6 +420,9 @@ func triodionAlleluia(f Facts, pr triodionProfile) ([]SlotItem, error) {
 	if v1 := f.Triodion["lit.alleluia.verse.1"]; v1 != "" && f.Tones[v1] > 0 {
 		return block(f.Tones[v1], v1, f.Triodion["lit.alleluia.verse.2"]), nil
 	}
+	if f.TriodionDay == "sat_trinity" {
+		return block(4, "sl.alleluia.sat.dead.verse", ""), nil
+	}
 	if f.TriodionDay == "sat_meatfare" { // «аллилуиа, глас ѕ: блжени, яже избрал»
 		return block(6, "sl.alleluia.sat.dead.verse", ""), nil
 	}
@@ -452,6 +464,12 @@ func triodionReadings(f Facts, pr triodionProfile, which string) ([]SlotItem, er
 	}
 	if len(list) == 1 {
 		switch {
+		case f.TriodionDay == "sat_trinity":
+			// Both pairs are specified in troicsubb.hip.
+			list = []string{"lect.zach.ap.51", "lect.zach.ap.163"}
+			if which == "gospel" {
+				list = []string{"lect.zach.jn.67", "lect.zach.jn.21"}
+			}
 		case pr.departed || f.TriodionDay == "sat_meatfare":
 			list = append(list, map[string]string{"apostle": departedApostle, "gospel": departedGospel}[which])
 		case pr.hierarch:

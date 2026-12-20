@@ -71,6 +71,14 @@ func litanist(ref string) SlotItem { return SlotItem{Ref: ref, Performer: Litani
 func priest(ref string) SlotItem   { return SlotItem{Ref: ref, Performer: Priest} }
 
 func liturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
+	if sel.Part == "circumcision" {
+		return circumcisionSlot(sel, f)
+	}
+	if f.Special == "sat_before_exaltation" && f.Feast == nil && (sel.From == "lit_prokeimena" || sel.From == "lit_alleluia") {
+		if items, ok, err := specialSundayLiturgySlot(sel, f); ok || err != nil {
+			return items, err
+		}
+	}
 	if sel.Part == "afterfeast" {
 		return afterfeastLiturgySlot(sel, f)
 	}
@@ -177,6 +185,20 @@ func litBeatitudes(f Facts, part string) ([]SlotItem, error) {
 	var items []SlotItem
 	verse := func(i int) SlotItem { return choir(fmt.Sprintf("ch.typika.beatitudes.%d", i)) }
 	troparia := mainMenaion(f, "lit.beatitudes")
+	// Typikon ch. 12: the saint on four before the tone on four,
+	// otherwise the tone alone on six.
+	if part == "" && f.Day.Weekday == time.Saturday && f.Feast == nil {
+		oct := f.Octoechos["lit.beatitudes"]
+		glory, now := first(f.Octoechos, "lit.beatitudes.glory"), first(f.Octoechos, "lit.beatitudes.now")
+		if len(oct) == 4 && glory != "" && now != "" {
+			hymns := fill(troparia, 4)
+			if len(hymns) > 0 {
+				oct = oct[2:]
+			}
+			hymns = append(hymns, oct...)
+			return beatitudesWithTroparia(append(hymns, glory, now)), nil
+		}
+	}
 	if part == "" || len(troparia) == 0 {
 		for i := 0; i <= 10; i++ {
 			items = append(items, verse(i))
@@ -440,7 +462,7 @@ func litReadings(f Facts, feast bool, which string) ([]SlotItem, error) {
 	// A Saturday before or after the Nativity, the Theophany, the Exaltation
 	// (specialSaturday): its own reading, then the ordinary one (when the
 	// lectionary appoints it), then the saint's.
-	if own := f.SpecialUnits["lit."+which]; own != "" && !feast && f.Day.Weekday != time.Sunday {
+	if own := f.SpecialUnits["lit."+which]; own != "" && (!feast || f.Special == "sat_before_exaltation") && f.Day.Weekday != time.Sunday {
 		items, err := specialSundayReadings(f, which, false)
 		return items, err
 	}

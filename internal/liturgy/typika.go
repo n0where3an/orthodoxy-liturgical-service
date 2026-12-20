@@ -62,6 +62,14 @@ func typikaKontakia(f Facts) []SlotItem {
 	temple := litTemple(f, nil)
 	day := dayKontakia[f.Day.Weekday]
 	switch {
+	case earlyHolyWeek[f.Day.PaschaOffset].id != "":
+		// Triodion, Great Wednesday: «кондак Великия среды, и храма
+		// святаго… И ныне, храма Богородицы».
+		items = append(items, reader("tp."+f.TriodionDay+".kontakion"))
+		if f.Temple != nil && f.Temple.Kind == TempleSaint {
+			items = append(items, reader(f.Temple.Kontakion))
+		}
+		temple = f.Temple
 	case temple != nil && temple.Kind == TempleLord:
 		items = append(items, reader(temple.Kontakion))
 		for _, k := range day {

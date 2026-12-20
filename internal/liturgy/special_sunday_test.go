@@ -3,6 +3,7 @@ package liturgy
 import (
 	"context"
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -84,6 +85,9 @@ func TestFathersSunday(t *testing.T) {
 	c.ids = append(c.ids, ms+"troparion", ms+"kontakion", ms+"kontakion.forefeast", ms+"lit.prokeimenon",
 		ms+"lit.prokeimenon.verse", ms+"lit.alleluia.verse.1", ms+"lit.apostle", ms+"lit.gospel", ms+"lit.kinonik")
 	c.tones[ms+"lit.prokeimenon"], c.tones[ms+"lit.alleluia.verse.1"] = 4, 4
+	for i := 1; i <= 4; i++ {
+		c.ids = append(c.ids, ms+"lit.beatitudes."+itoa(i), me+"matins.canon.1.ode.6.troparion."+itoa(i))
+	}
 	kontakia := []string{ms + "kontakion.forefeast", me + "kontakion.3", ms + "kontakion.forefeast", me + "kontakion.3"}
 	for i, s := range hourServices {
 		p := planHour(t, c, d, s)
@@ -97,6 +101,10 @@ func TestFathersSunday(t *testing.T) {
 	}
 	if plan.Rule != "liturgy.sunday.special" {
 		t.Fatalf("rule %s", plan.Rule)
+	}
+	b := refs(plan.Slots["antiphon_3"])
+	if strings.Count(b, ms+"lit.beatitudes.") != 4 || strings.Count(b, oc+"lit.beatitudes.") != 4 || !strings.HasSuffix(b, "common.and_now,"+me+"matins.canon.1.ode.6.troparion.4") {
+		t.Errorf("Fathers in the forefeast: %s", b)
 	}
 	check(t, plan, map[string]string{
 		"troparia": oc + "troparion," + ms + "troparion," + me + "troparion.2," + oc + "kontakion,common.glory," +
@@ -153,5 +161,81 @@ func TestTheotokosFeastSundayHours(t *testing.T) {
 		if got := refs(p.Slots["troparion_first"]) + "|" + refs(p.Slots["troparion"]) + "|" + refs(p.Slots["kontakion"]); got != oc+"troparion|"+me+"troparion.1|"+want[i] {
 			t.Errorf("%s: %s", s, got)
 		}
+	}
+}
+
+func TestNativitySundayBeatitudes(t *testing.T) {
+	for _, tc := range []struct {
+		year, day, oct int
+		special, ode   string
+	}{
+		{2028, 18, 6, "fathers", ""},
+		{2029, 24, 4, "fathers", "me.12.24.matins.canon.1.ode.6."},
+		{2029, 31, 4, "after_nativity", "me.12.25.matins.canon.1.ode.9."},
+	} {
+		d := calendar.MustJDate(tc.year, time.December, tc.day)
+		c := sundayCorpus(d, nil, "kontakion.1")
+		ms := "ms." + tc.special + "."
+		for _, key := range []string{"troparion", "kontakion", "kontakion.forefeast", "lit.apostle", "lit.gospel"} {
+			c.ids = append(c.ids, ms+key)
+		}
+		for i := 1; i <= 4; i++ {
+			c.ids = append(c.ids, ms+"lit.beatitudes."+itoa(i))
+		}
+		if tc.ode != "" {
+			c.ids = append(c.ids, tc.ode+"troparion.1", tc.ode+"theotokion")
+		}
+		plan, err := planSundayLiturgy(t, c, d, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		b := refs(plan.Slots["antiphon_3"])
+		if strings.Count(b, "sun.lit.beatitudes.") != tc.oct || strings.Count(b, ms+"lit.beatitudes.") != 4 || tc.ode != "" && strings.Count(b, tc.ode) != 4 {
+			t.Errorf("%v: %s", d, b)
+		}
+		if tc.day == 24 && (len(plan.Slots["basil"]) > 0 || len(plan.Slots["eve_vespers"]) > 0 || strings.Contains(refs(plan.Slots["apostles"]), "lect.")) {
+			t.Error("wrong Sunday eve liturgy")
+		}
+	}
+}
+
+func TestCircumcisionSpecialReadings(t *testing.T) {
+	for _, year := range []int{2024, 2025, 2030, 2034} {
+		d := calendar.MustJDate(year, time.January, 1)
+		wd := calendar.NewDayContext(d).Weekday
+		c := sundayCorpus(d, map[string]int{"lit.alleluia.verse.1": 8}, "matins.canon.1.ode.3.troparion.1", "matins.canon.2.ode.6.troparion.1", "lit.alleluia.verse.1")
+		p, err := planSundayLiturgy(t, c, d, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(p.Slots["basil"]) == 0 || refs(p.Slots["truly_meet"]) != "ch.lit.all_of_creation" {
+			t.Errorf("%d: expected St Basil", year)
+		}
+		for slot, kind := range map[string]string{"apostles": "apostle", "gospels": "gospel"} {
+			want := "ms.before_theophany.lit." + kind + ",me.01.01.lit." + kind
+			if wd == time.Saturday {
+				want = "me.01.01.lit." + kind + ",ms.sat_before_theophany.lit." + kind
+			}
+			if got := refs(p.Slots[slot]); !strings.HasSuffix(got, want) || strings.Contains(got, "lect.") {
+				t.Errorf("%d: %s", year, got)
+			}
+		}
+		b := refs(p.Slots["antiphon_3"])
+		if (strings.Count(b, "sun.lit.beatitudes.") == 4) != (wd == time.Sunday) || strings.Count(b, "canon.2.ode.6.") != 4 || strings.Count(b, "canon.1.ode.3.") != 4 {
+			t.Errorf("%d: %s", year, b)
+		}
+	}
+}
+
+func TestSaturdayBeforeExaltationApodosis(t *testing.T) {
+	d := calendar.MustJDate(2027, time.September, 12)
+	c := afterfeastSaturdayCorpus("09.12", "09.08", "sat_before_exaltation", "lit.prokeimenon", "lit.alleluia.verse.1")
+	c.ids = append(c.ids, "me.09.08.lit.apostle", "me.09.08.lit.gospel")
+	p, err := planLiturgy(t, c, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasSuffix(refs(p.Slots["apostles"]), "ms.sat_before_exaltation.lit.apostle,me.09.08.lit.apostle") || !strings.Contains(refs(p.Slots["prokeimena"]), "me.09.08.lit.prokeimenon") {
+		t.Errorf("unexpected apodosis readings: %v", p.Slots["apostles"])
 	}
 }

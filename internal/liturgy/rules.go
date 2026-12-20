@@ -533,7 +533,7 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, ts...)
-		case "lh_kathisma", "lh_troparion", "lh_prophecy", "lh_kontakion":
+		case "lh_kathisma", "lh_troparion", "lh_prophecy", "lh_kontakion", "lh_gospel":
 			ls, err := lentenHoursSlot(sel, f, service)
 			if err != nil {
 				return nil, fmt.Errorf("slot %s: %w", name, err)
@@ -552,6 +552,8 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, ps...)
+		case "bridegroom":
+			return bridegroomSlot(sel, f)
 		case "gt_alleluia", "gt_troparia", "gt_gospel", "gt_canon", "gt_sedalen", "gt_kontakion", "gt_exapostilaria",
 			"gt_praises", "gt_aposticha", "gt_end_troparia", "gt_hour_troparion", "gt_hour_kontakion", "gt_prophecy",
 			"gt_lic", "gt_vespers_prokeimenon", "gt_vespers_readings", "gt_lit_prokeimenon", "gt_lit_apostle",
@@ -673,6 +675,8 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, ms...)
+		case "great_canon":
+			return greatCanonSlot(sel, f)
 		case "compline_canon", "compline_troparia":
 			cs, err := complineSlot(sel, f)
 			if err != nil {

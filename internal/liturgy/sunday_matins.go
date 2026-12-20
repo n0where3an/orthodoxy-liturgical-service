@@ -51,7 +51,7 @@ func sundayMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	case "sm_troparia":
 		return smTroparia(f, part)
 	case "sm_sedalny":
-		return smSedalny(f, sel.Section)
+		return smSedalny(f, sel.Section, part)
 	case "sm_evlogitaria":
 		v := "oc.sun.evlogitaria.verse"
 		var items []SlotItem
@@ -128,6 +128,8 @@ func smTroparia(f Facts, part string) ([]SlotItem, error) {
 	}
 	items := []SlotItem{{Ref: res, Repeat: 2, Performer: Choir}}
 	switch part {
+	case "renewal":
+		return append(items, reader("common.glory"), choir(firstMain(f, "troparion")), reader("common.and_now"), choir(firstMain(f, "renewal.troparion"))), nil
 	case "feast":
 		t := mainMenaion(f, "troparion")
 		if len(t) == 0 {
@@ -154,7 +156,7 @@ func smTroparia(f Facts, part string) ([]SlotItem, error) {
 	return append(items, reader("common.glory"), choir(t), reader("common.and_now"), choir(th)), nil
 }
 
-func smSedalny(f Facts, k string) ([]SlotItem, error) {
+func smSedalny(f Facts, k, part string) ([]SlotItem, error) {
 	base := "matins.sedalen." + k
 	hymns := f.Octoechos[base]
 	if len(hymns) == 0 {
@@ -171,7 +173,11 @@ func smSedalny(f Facts, k string) ([]SlotItem, error) {
 		}
 		items = append(items, choir(id))
 	}
-	if th := first(f.Octoechos, base+".theotokion"); th != "" {
+	th := first(f.Octoechos, base+".theotokion")
+	if part == "renewal" {
+		th = firstMain(f, "matins.k_sedalen."+k)
+	}
+	if th != "" {
 		items = append(items, reader("common.glory_now"), choir(th))
 	}
 	return items, nil
@@ -423,6 +429,13 @@ func smPraises(f Facts, part string) ([]SlotItem, error) {
 		}
 	}
 	verses := praisesVerses[len(praisesVerses)-8:]
+	if part == "renewal" {
+		st[6], st[7] = firstMain(f, "matins.praises.glory"), firstMain(f, "matins.praises.now")
+		verses = append(append([]string{}, verses[:6]...), mainMenaion(f, "renewal.verse")...)
+		if len(verses) != 8 {
+			return nil, fmt.Errorf("missing Renewal praise verses")
+		}
+	}
 	var items []SlotItem
 	for i, v := range verses {
 		items = append(items, reader(v), choir(st[i]))

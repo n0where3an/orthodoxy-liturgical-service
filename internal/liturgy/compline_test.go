@@ -118,7 +118,6 @@ func TestComplineNotServed(t *testing.T) {
 		rule string
 	}{
 		{calendar.MustJDate(2026, time.September, 8), "compline.vigil"}, // a twelve feast
-		{calendar.MustJDate(2027, time.March, 3), "compline.triodion"},  // Great Lent
 	} {
 		_, err := planCompline(t, complineCorpus(c.d), c.d, "")
 		var ue *UnsupportedError
@@ -183,7 +182,6 @@ func TestGreatCompline(t *testing.T) {
 	}{
 		{-40, "compline.great.lent.mon_wed"}, // Tuesday of the 2nd week (Monday evening)
 		{-39, "compline.great.lent.tue_thu"},
-		{-46, "compline.triodion"}, // the 1st week: St Andrew's canon
 		{-36, "compline.triodion"}, // Saturday
 	} {
 		d := pascha.AddDays(c.offset)

@@ -42,7 +42,7 @@
   template: lenten_first_hour
   when: >-
     (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
-    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+    pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     kathisma: {from: lh_kathisma}
     troparion: {from: lh_troparion}
@@ -54,10 +54,11 @@
   template: lenten_third_hour
   when: >-
     (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
-    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+    pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     kathisma: {from: lh_kathisma}
     troparion: {from: lh_troparion}
+    gospel: {from: lh_gospel}
     kontakion: {from: lh_kontakion}
 
 - id: hours.lenten.sixth
@@ -66,11 +67,12 @@
   template: lenten_sixth_hour
   when: >-
     (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
-    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+    pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     kathisma: {from: lh_kathisma}
     troparion: {from: lh_troparion}
     prophecy: {from: lh_prophecy}
+    gospel: {from: lh_gospel}
     kontakion: {from: lh_kontakion}
 
 - id: hours.lenten.ninth
@@ -79,10 +81,11 @@
   template: lenten_ninth_hour
   when: >-
     (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
-    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+    pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     kathisma: {from: lh_kathisma}
     troparion: {from: lh_troparion}
+    gospel: {from: lh_gospel}
     kontakion: {from: lh_kontakion}
 
 # The Annunciation on a weekday of Great Lent (the Menaion, 25 March: «час
@@ -180,9 +183,9 @@
 - id: hours.holy_week
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 200
-  # Monday..Thursday of Holy Week.
-  when: period == "lenten-triodion" && pascha_offset >= -6 && pascha_offset <= -3
-  unsupported: "Часы Страстной седмицы ещё не реализованы"
+  # Annunciation during Holy Week.
+  when: period == "lenten-triodion" && pascha_offset >= -6 && pascha_offset <= -3 && feast_day
+  unsupported: "Совпадение Страстной седмицы с праздником ещё не реализовано"
 
 - id: hours.triodion
   services: [first_hour, third_hour, sixth_hour, ninth_hour]

@@ -27,7 +27,7 @@ import (
 //	matins.aposticha.idiomelon, .martyricon, .theotokion
 //
 // Not imported: Wednesday and Friday of the 4th week (the Cross's own
-// canon) and Thursday of the 5th (the Great Canon).
+// canon) and Thursday of the 5th (handled by ImportGreatCanon).
 var triodionLentFiles = []struct {
 	file string
 	week int

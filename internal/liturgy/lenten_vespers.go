@@ -72,6 +72,20 @@ func lentenVespersSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 			return nil, err
 		}
 		return append(items, gn...), nil
+	case "holy_week_lic":
+		st := list("lic.sticheron")
+		want := 6
+		if f.LentVespersDay == "great_wed" {
+			want = 10
+		}
+		glory := lu("lic.glory_now")
+		if len(st) != want || glory == "" {
+			return nil, fmt.Errorf("Triodion %s: incomplete stichera at «Господи, воззвах»", f.LentVespersDay)
+		}
+		// Monday and Tuesday: the first four twice. Wednesday: ten distinct hymns.
+		return append(licWithVerses(f, fill(st, 10)), choir("common.glory_now"), choir(glory)), nil
+	case "holy_week_gospel":
+		return holyWeekGospel("lect." + f.LentVespersDay + ".vespers.gospel"), nil
 	case "presanctified_lic":
 		return presanctifiedLIC(f, list)
 	case "prokeimenon_1", "prokeimenon_2":

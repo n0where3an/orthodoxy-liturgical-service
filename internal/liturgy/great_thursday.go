@@ -60,11 +60,7 @@ func greatThursdaySlot(sel SlotSelector, f Facts, service string) ([]SlotItem, e
 	switch sel.From {
 	// --- Matins ---
 	case "gt_alleluia":
-		items := []SlotItem{litanist("lit.alleluia.tone.8")}
-		for v := 1; v <= 4; v++ {
-			items = append(items, litanist(fmt.Sprintf("ch.matins.alleluia.verse.%d", v)), choir("common.alleluia.thrice"))
-		}
-		return items, nil
+		return matinsAlleluia(8), nil
 	case "gt_troparia":
 		return []SlotItem{{Ref: troparion, Repeat: 3, Performer: Choir}}, nil
 	case "gt_gospel":

@@ -27,6 +27,10 @@ nodes:
   - {id: troparion, slot: troparion}
   - {id: glory_now, ref: common.glory_now, performer: reader}
   - {id: theotokion, ref: ch.terce.theotokion, performer: choir}
+  - id: gospel_group
+    if_slot: gospel
+    children:
+      - {id: gospel, slot: gospel}
   - {id: verse_1, ref: ch.terce.verse.blessed_is_the_lord, performer: reader}
   - {id: trisagion, include: trisagion_to_our_father}
   # Вместо кондака — тропари поста.

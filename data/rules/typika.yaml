@@ -1,8 +1,7 @@
 # Rules for the typika (изобразительны). Implemented: after the Royal Hours
 # of the Nativity, the Theophany (the Menaion) and Great Friday; Great
 # Thursday; the weekdays without a feast (the preparatory weeks too); the
-# Lenten weekdays. Not yet: Sundays, feasts and afterfeasts, the other days
-# of Holy Week.
+# Lenten weekdays. Not yet: Sundays, feasts and afterfeasts, coincidences with the Annunciation.
 
 - id: typika.royal.eve
   service: typika
@@ -65,7 +64,7 @@
   template: lenten_typika
   when: >-
     (pascha_offset >= -48 && pascha_offset <= -9 && weekday >= 1 && weekday <= 5 ||
-    pascha_offset == -53 || pascha_offset == -51) && !feast_day
+    pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
     beatitudes: {from: ty_beatitudes}
     kontakion: {from: ty_kontakia}
@@ -94,5 +93,5 @@
 # Wednesday and Friday of the 1st to 6th weeks of Great Lent and Thursday of
 # the 5th: the typika end with the dismissal, the Presanctified follows (a
 # marker for templates/lenten_typika).
-- {id: typika.presanctified_follows, slot: presanctified_follows, service: typika, priority: 50, when: "triodion_day.matches('^w[1-6]_(wed|fri)$|^w5_thu$')", fill: {from: unit, refs: [sl.litp.title]}}
+- {id: typika.presanctified_follows, slot: presanctified_follows, service: typika, priority: 50, when: "pascha_offset in [-6, -5, -4] || triodion_day.matches('^w[1-6]_(wed|fri)$|^w5_thu$')", fill: {from: unit, refs: [sl.litp.title]}}
 - {id: typika.presanctified_follows.none, slot: presanctified_follows, service: typika, priority: 10, when: "true", fill: {from: none}}

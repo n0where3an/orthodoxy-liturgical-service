@@ -361,7 +361,9 @@ func (b *Book) reading(ranges []VerseRange, incipit bool) (string, error) {
 			for v := from; v <= to; v++ {
 				vs := ch[v]
 				if vs == nil {
-					if to == 1<<30 {
+					// An intermediate chapter can also have a verse printed
+					// with its predecessor. Keep reading past that gap.
+					if to == 1<<30 && ch[v+1] == nil {
 						break
 					}
 					// A verse whose number is missing in the source is printed

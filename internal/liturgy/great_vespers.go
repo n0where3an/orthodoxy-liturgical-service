@@ -122,7 +122,11 @@ func gvGloryNow(f Facts, section string) ([]SlotItem, error) {
 }
 
 func gvParemias(f Facts) ([]SlotItem, error) {
-	texts := mainMenaion(f, "gvespers.paremia")
+	return menaionParemias(f, "gvespers.paremia")
+}
+
+func menaionParemias(f Facts, key string) ([]SlotItem, error) {
+	texts := mainMenaion(f, key)
 	if len(texts) == 0 {
 		return nil, fmt.Errorf("no readings (paremias) for %02d.%02d", int(f.Day.Menaion.Month), f.Day.Menaion.Day)
 	}
@@ -130,7 +134,7 @@ func gvParemias(f Facts) ([]SlotItem, error) {
 	for _, id := range texts {
 		n := id[strings.LastIndex(id, ".")+1:]
 		items = append(items, SlotItem{Ref: "lit.wisdom", Performer: Litanist})
-		if title := id + ".title"; containsID(f.Menaion, "gvespers.paremia."+n+".title", title) {
+		if title := id + ".title"; containsID(f.Menaion, key+"."+n+".title", title) {
 			items = append(items, reader(title))
 		}
 		items = append(items, SlotItem{Ref: "lit.let_us_attend", Performer: Litanist}, reader(id))

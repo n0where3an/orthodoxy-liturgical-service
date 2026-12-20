@@ -57,3 +57,10 @@ func TestOctoechosSaturdayMatinsImport(t *testing.T) {
 		}
 	}
 }
+
+func TestSaturdayBeatitudes(t *testing.T) {
+	units, w := ImportSaturdayBeatitudes(extractedRoot(t))
+	if len(w) > 0 || len(units) != 48 {
+		t.Fatalf("%d: %v", len(units), w)
+	}
+}

@@ -53,4 +53,8 @@ func TestTypika(t *testing.T) {
 	if b := refs(plan(-53, nil).Slots["beatitudes"]); strings.Count(b, "ch.typika.remember_us.1") != 1 {
 		t.Errorf("cheesefare beatitudes = %s", b)
 	}
+	saint := &Temple{ID: "saint", Kind: TempleSaint, Kontakion: "me.x.saint.kontakion"}
+	check(t, plan(-6, lord), map[string]string{"kontakion": "tp.great_mon.kontakion" + tail + "ch.kontakion.protection"})
+	check(t, plan(-5, saint), map[string]string{"kontakion": "tp.great_tue.kontakion,me.x.saint.kontakion" + tail + "ch.kontakion.protection"})
+	check(t, plan(-4, theotokos), map[string]string{"kontakion": "tp.great_wed.kontakion" + tail + "me.x.theotokos.kontakion"})
 }

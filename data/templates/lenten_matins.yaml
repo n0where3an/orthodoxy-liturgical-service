@@ -14,118 +14,33 @@
 service: matins
 nodes:
   - {id: title, ref: ch.matins.title, heading: true}
-  - {id: beginning, include: usual_beginning}
-
-  # --- Царская часть ---
-  - {id: psalm_19, ref: ch.matins.psalm.19, performer: reader}
-  - {id: psalm_20, ref: ch.matins.psalm.20, performer: reader}
-  - {id: royal_glory_now, ref: common.glory_now, performer: reader}
-  - {id: royal_trisagion, include: trisagion_to_our_father}
-  - {id: royal_troparion, ref: ch.troparion.day.wed, performer: reader}
-  - {id: royal_glory, ref: common.glory, performer: reader}
-  - {id: royal_kontakion, ref: ch.kontakion.day.wed, performer: reader}
-  - {id: royal_now, ref: common.and_now, performer: reader}
-  - {id: royal_theotokion, ref: ch.matins.theotokion.dread, performer: reader}
-  - id: royal_litany
-    when: priest
-    children:
-      - {id: royal_have_mercy, ref: lit.augmented.have_mercy, performer: litanist, voice: aloud}
-      - {id: royal_r1, ref: common.lord_have_mercy, performer: choir, repeat: 3}
-      - {id: royal_hierarchy, ref: lit.augmented.hierarchy, performer: litanist, voice: aloud}
-      - {id: royal_r2, ref: common.lord_have_mercy, performer: choir, repeat: 3}
-      - {id: royal_all_christians, ref: lit.matins.all_christians, performer: litanist, voice: aloud}
-      - {id: royal_r3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
-      - {id: royal_exclamation, ref: lit.augmented.exclamation, performer: priest, voice: aloud}
-      - {id: royal_amen, ref: common.amen, performer: choir}
-  - {id: royal_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
-  - {id: in_the_name, ref: common.in_the_name_of_the_lord_bless, performer: reader}
-  - {id: glory_to_trinity, ref: sl.matins.glory_to_trinity, performer: priest, voice: aloud, when: priest}
-  - {id: glory_to_trinity_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
-  - {id: glory_to_trinity_amen, ref: common.amen, performer: reader}
-
-  # --- Шестопсалмие; утренние молитвы ---
-  - {id: hexapsalm_rubric, rubric: hexapsalm, audience: laity}
-  - {id: glory_in_highest, ref: ch.hexapsalm.glory_in_the_highest, performer: reader, repeat: 3, title: hexapsalm}
-  - {id: open_my_lips, ref: ch.hexapsalm.open_my_lips, performer: reader, repeat: 2}
-  - {id: psalm_3, ref: ch.hexapsalm.psalm.3, performer: reader}
-  - {id: psalm_3_verse, ref: ch.hexapsalm.psalm.3.verse, performer: reader}
-  - {id: psalm_37, ref: ch.hexapsalm.psalm.37, performer: reader}
-  - {id: psalm_37_verse, ref: ch.hexapsalm.psalm.37.verse, performer: reader}
-  - {id: psalm_62, ref: ch.hexapsalm.psalm.62, performer: reader}
-  - {id: psalm_62_verse_1, ref: ch.hexapsalm.psalm.62.verse.1, performer: reader}
-  - {id: psalm_62_verse_2, ref: ch.hexapsalm.psalm.62.verse.2, performer: reader}
-  - {id: hexa_glory_now_1, ref: common.glory_now, performer: reader}
-  - {id: hexa_alleluia_1, ref: ch.hexapsalm.alleluia, performer: reader, repeat: 3}
-  - {id: hexa_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 3}
-  - {id: hexa_glory_now_2, ref: common.glory_now, performer: reader}
-  # Утренние молитвы священник читает тайно во время второй половины шестопсалмия.
-  - {id: morning_prayer_1, ref: sl.matins.morning_prayer.1, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_2, ref: sl.matins.morning_prayer.2, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_3, ref: sl.matins.morning_prayer.3, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_4, ref: sl.matins.morning_prayer.4, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_5, ref: sl.matins.morning_prayer.5, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_6, ref: sl.matins.morning_prayer.6, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_7, ref: sl.matins.morning_prayer.7, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_8, ref: sl.matins.morning_prayer.8, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_9, ref: sl.matins.morning_prayer.9, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_10, ref: sl.matins.morning_prayer.10, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_11, ref: sl.matins.morning_prayer.11, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: morning_prayer_12, ref: sl.matins.morning_prayer.12, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
-  - {id: psalm_87, ref: ch.hexapsalm.psalm.87, performer: reader, title: hexapsalm_second}
-  - {id: psalm_87_verse_1, ref: ch.hexapsalm.psalm.87.verse.1, performer: reader}
-  - {id: psalm_87_verse_2, ref: ch.hexapsalm.psalm.87.verse.2, performer: reader}
-  - {id: psalm_102, ref: ch.hexapsalm.psalm.102, performer: reader}
-  - {id: psalm_102_verse, ref: ch.hexapsalm.psalm.102.verse, performer: reader}
-  - {id: psalm_142, ref: ch.hexapsalm.psalm.142, performer: reader}
-  - {id: psalm_142_verse_1, ref: ch.hexapsalm.psalm.142.verse.1, performer: reader, repeat: 2}
-  - {id: psalm_142_verse_2, ref: ch.hexapsalm.psalm.142.verse.2, performer: reader}
-  - {id: hexa_glory_now_3, ref: common.glory_now, performer: reader}
-  - {id: hexa_alleluia_2, ref: ch.hexapsalm.alleluia, performer: reader, repeat: 3}
-
-  - {id: great_litany, include: great_litany, when: priest}
-  - {id: great_litany_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
-
+  - {id: matins_royal_hexapsalm, include: matins_royal_hexapsalm}
   # --- Аллилуиа; троичны ---
   - {id: alleluia_rubric, rubric: lenten_alleluia, audience: kliros}
   - {id: alleluia, slot: alleluia, performer: choir}
   - {id: troparia, slot: troparia, performer: choir}
 
   # --- Кафизмы с седальнами ---
-  - {id: kathisma_rubric, rubric: matins_kathismata_lent, audience: kliros}
-  - id: kathisma_1
-    if_slot: kathisma_1
+  - id: kathisma_rubric_group
+    unless_slot: life_1
     children:
-      - {id: k1_stasis_1, slot: kathisma_1, index: 1, performer: reader}
-      - {id: k1_doxology_1, include: stasis_doxology}
-      - {id: k1_stasis_2, slot: kathisma_1, index: 2, performer: reader}
-      - {id: k1_doxology_2, include: stasis_doxology}
-      - {id: k1_stasis_3, slot: kathisma_1, index: 3, performer: reader}
-      - {id: k1_doxology_3, include: stasis_doxology}
-      - {id: k1_sedalny, slot: sedalny_1, performer: choir}
-  - id: kathisma_2
-    if_slot: kathisma_2
+      - {id: kathisma_rubric, rubric: matins_kathismata_lent, audience: kliros}
+  - {id: matins_three_kathismata, include: matins_three_kathismata}
+  - id: first_reading
+    if_slot: life_1
     children:
-      - {id: k2_stasis_1, slot: kathisma_2, index: 1, performer: reader}
-      - {id: k2_doxology_1, include: stasis_doxology}
-      - {id: k2_stasis_2, slot: kathisma_2, index: 2, performer: reader}
-      - {id: k2_doxology_2, include: stasis_doxology}
-      - {id: k2_stasis_3, slot: kathisma_2, index: 3, performer: reader}
-      - {id: k2_doxology_3, include: stasis_doxology}
-      - {id: k2_sedalny, slot: sedalny_2, performer: choir}
-  - id: kathisma_3
-    if_slot: kathisma_3
-    children:
-      - {id: k3_stasis_1, slot: kathisma_3, index: 1, performer: reader}
-      - {id: k3_doxology_1, include: stasis_doxology}
-      - {id: k3_stasis_2, slot: kathisma_3, index: 2, performer: reader}
-      - {id: k3_doxology_2, include: stasis_doxology}
-      - {id: k3_stasis_3, slot: kathisma_3, index: 3, performer: reader}
-      - {id: k3_doxology_3, include: stasis_doxology}
-      - {id: k3_sedalny, slot: sedalny_3, performer: choir}
-
+      - {id: life_1_label, rubric: mary_first}
+      - {id: life_1, slot: life_1, performer: reader}
   # --- Псалом 50; канон ---
   - {id: psalm_50, ref: ch.psalm.50, performer: reader}
-  - {id: canon_rubric, rubric: matins_canon_lent, audience: kliros}
+  - id: canon_rubric_group
+    unless_slot: life_1
+    children:
+      - {id: canon_rubric, rubric: matins_canon_lent, audience: kliros}
+  - id: andrew_label_group
+    if_slot: life_1
+    children:
+      - {id: andrew_label, rubric: great_canon}
   - {id: canon_1_3, slot: canon_1_3, performer: choir}
   - id: small_litany_3
     when: priest
@@ -134,8 +49,17 @@ nodes:
       - {id: sl3_exclamation, ref: sl.matins.exclamation.ode3, performer: priest, voice: aloud}
       - {id: sl3_amen, ref: common.amen, performer: choir}
   - {id: sl3_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
-  - {id: sedalen_rubric, rubric: sedalen_menaion, audience: kliros}
+  - id: sedalen_rubric_group
+    unless_slot: life_1
+    children:
+      - {id: sedalen_rubric, rubric: sedalen_menaion, audience: kliros}
   - {id: sedalen, slot: sedalen, performer: choir}
+  - id: second_reading
+    if_slot: life_2
+    children:
+      - {id: life_2_label, rubric: mary_second}
+      - {id: life_2, slot: life_2, performer: reader}
+      - {id: triodes_label, rubric: andrew_triodes}
   - {id: canon_4_6, slot: canon_4_6, performer: choir}
   - id: small_litany_6
     when: priest
@@ -149,6 +73,13 @@ nodes:
     if_slot: kontakion
     children:
       - {id: kontakion, slot: kontakion, performer: reader}
+  - id: after_sixth
+    if_slot: synaxarion
+    children:
+      - {id: synaxarion_label, rubric: andrew_synaxarion}
+      - {id: synaxarion, slot: synaxarion, performer: reader}
+      - {id: beatitudes_label, rubric: andrew_beatitudes}
+      - {id: beatitudes, slot: beatitudes, performer: reader}
   - {id: canon_7_8, slot: canon_7_8, performer: choir}
 
   # --- Песнь Богородицы ---
@@ -166,7 +97,10 @@ nodes:
   - {id: magnificat_6, ref: ch.matins.magnificat.6, performer: choir}
   - {id: magnificat_r6, ref: common.more_honorable, performer: choir}
   - {id: canon_9, slot: canon_9, performer: choir}
-  - {id: truly_meet, ref: ch.lit.it_is_truly_meet, performer: choir}
+  - id: truly_meet_group
+    unless_slot: life_1
+    children:
+      - {id: truly_meet, ref: ch.lit.it_is_truly_meet, performer: choir}
   - id: small_litany_9
     when: priest
     children:
@@ -206,32 +140,4 @@ nodes:
 
   # --- Стиховна ---
   - {id: aposticha_rubric, rubric: matins_aposticha_lent, audience: kliros}
-  - {id: aposticha, slot: aposticha, performer: choir}
-  - {id: it_is_good, ref: ch.matins.it_is_good, performer: reader, repeat: 2}
-  - {id: end_trisagion, include: trisagion_to_our_father}
-  - {id: end_troparia, slot: end_troparia, performer: choir}
-
-  # --- Окончание: без сугубой ектении ---
-  - {id: lhm_40, ref: common.lord_have_mercy, performer: choir, repeat: 40}
-  - {id: end_glory_now, ref: common.glory_now, performer: choir}
-  - {id: more_honorable, ref: common.more_honorable, performer: choir}
-  - {id: in_the_name_end, ref: common.in_the_name_of_the_lord_bless, performer: choir, when: priest}
-  - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud, when: priest}
-  - {id: he_who_is_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
-  - {id: he_who_is_amen, ref: common.amen, performer: choir}
-  - {id: heavenly_king, ref: ch.heavenly_king_faith, performer: choir}
-  - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
-  - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
-  - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
-  - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
-  - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
-  - id: joined
-    when: "!standalone"
-    children:
-      - {id: first_hour_follows, rubric: first_hour_follows}
-  - id: dismissal_standalone
-    when: standalone
-    children:
-      - {id: dismissal, include: dismissal}
+  - {id: matins_lenten_end, include: matins_lenten_end}

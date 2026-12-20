@@ -1,0 +1,71 @@
+nodes:
+  - {id: beginning, include: usual_beginning}
+
+  # --- Царская часть ---
+  - {id: psalm_19, ref: ch.matins.psalm.19, performer: reader}
+  - {id: psalm_20, ref: ch.matins.psalm.20, performer: reader}
+  - {id: royal_glory_now, ref: common.glory_now, performer: reader}
+  - {id: royal_trisagion, include: trisagion_to_our_father}
+  - {id: royal_troparion, ref: ch.troparion.day.wed, performer: reader}
+  - {id: royal_glory, ref: common.glory, performer: reader}
+  - {id: royal_kontakion, ref: ch.kontakion.day.wed, performer: reader}
+  - {id: royal_now, ref: common.and_now, performer: reader}
+  - {id: royal_theotokion, ref: ch.matins.theotokion.dread, performer: reader}
+  - id: royal_litany
+    when: priest
+    children:
+      - {id: royal_have_mercy, ref: lit.augmented.have_mercy, performer: litanist, voice: aloud}
+      - {id: royal_r1, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: royal_hierarchy, ref: lit.augmented.hierarchy, performer: litanist, voice: aloud}
+      - {id: royal_r2, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: royal_all_christians, ref: lit.matins.all_christians, performer: litanist, voice: aloud}
+      - {id: royal_r3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: royal_exclamation, ref: lit.augmented.exclamation, performer: priest, voice: aloud}
+      - {id: royal_amen, ref: common.amen, performer: choir}
+  - {id: royal_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
+  - {id: in_the_name, ref: common.in_the_name_of_the_lord_bless, performer: reader}
+  - {id: glory_to_trinity, ref: sl.matins.glory_to_trinity, performer: priest, voice: aloud, when: priest}
+  - {id: glory_to_trinity_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: glory_to_trinity_amen, ref: common.amen, performer: reader}
+
+  # --- Шестопсалмие; утренние молитвы ---
+  - {id: hexapsalm_rubric, rubric: hexapsalm, audience: laity}
+  - {id: glory_in_highest, ref: ch.hexapsalm.glory_in_the_highest, performer: reader, repeat: 3, title: hexapsalm}
+  - {id: open_my_lips, ref: ch.hexapsalm.open_my_lips, performer: reader, repeat: 2}
+  - {id: psalm_3, ref: ch.hexapsalm.psalm.3, performer: reader}
+  - {id: psalm_3_verse, ref: ch.hexapsalm.psalm.3.verse, performer: reader}
+  - {id: psalm_37, ref: ch.hexapsalm.psalm.37, performer: reader}
+  - {id: psalm_37_verse, ref: ch.hexapsalm.psalm.37.verse, performer: reader}
+  - {id: psalm_62, ref: ch.hexapsalm.psalm.62, performer: reader}
+  - {id: psalm_62_verse_1, ref: ch.hexapsalm.psalm.62.verse.1, performer: reader}
+  - {id: psalm_62_verse_2, ref: ch.hexapsalm.psalm.62.verse.2, performer: reader}
+  - {id: hexa_glory_now_1, ref: common.glory_now, performer: reader}
+  - {id: hexa_alleluia_1, ref: ch.hexapsalm.alleluia, performer: reader, repeat: 3}
+  - {id: hexa_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 3}
+  - {id: hexa_glory_now_2, ref: common.glory_now, performer: reader}
+  # Утренние молитвы священник читает тайно во время второй половины шестопсалмия.
+  - {id: morning_prayer_1, ref: sl.matins.morning_prayer.1, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_2, ref: sl.matins.morning_prayer.2, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_3, ref: sl.matins.morning_prayer.3, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_4, ref: sl.matins.morning_prayer.4, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_5, ref: sl.matins.morning_prayer.5, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_6, ref: sl.matins.morning_prayer.6, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_7, ref: sl.matins.morning_prayer.7, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_8, ref: sl.matins.morning_prayer.8, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_9, ref: sl.matins.morning_prayer.9, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_10, ref: sl.matins.morning_prayer.10, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_11, ref: sl.matins.morning_prayer.11, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: morning_prayer_12, ref: sl.matins.morning_prayer.12, performer: priest, voice: secret, title: morning_prayers, during: psalm_87, when: priest}
+  - {id: psalm_87, ref: ch.hexapsalm.psalm.87, performer: reader, title: hexapsalm_second}
+  - {id: psalm_87_verse_1, ref: ch.hexapsalm.psalm.87.verse.1, performer: reader}
+  - {id: psalm_87_verse_2, ref: ch.hexapsalm.psalm.87.verse.2, performer: reader}
+  - {id: psalm_102, ref: ch.hexapsalm.psalm.102, performer: reader}
+  - {id: psalm_102_verse, ref: ch.hexapsalm.psalm.102.verse, performer: reader}
+  - {id: psalm_142, ref: ch.hexapsalm.psalm.142, performer: reader}
+  - {id: psalm_142_verse_1, ref: ch.hexapsalm.psalm.142.verse.1, performer: reader, repeat: 2}
+  - {id: psalm_142_verse_2, ref: ch.hexapsalm.psalm.142.verse.2, performer: reader}
+  - {id: hexa_glory_now_3, ref: common.glory_now, performer: reader}
+  - {id: hexa_alleluia_2, ref: ch.hexapsalm.alleluia, performer: reader, repeat: 3}
+
+  - {id: great_litany, include: great_litany, when: priest}
+  - {id: great_litany_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}

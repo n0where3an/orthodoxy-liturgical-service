@@ -26,6 +26,14 @@ nodes:
       - {id: festal_bless, ref: lit.deacon.bless_master, performer: deacon, voice: aloud, when: deacon}
   - {id: beginning, include: usual_beginning}
 
+  # Триодь первой седмицы предписывает Пс 69 здесь и вновь в третьей части.
+  - id: first_week
+    if_slot: great_canon
+    children:
+      - {id: first_psalm_69, ref: ch.compline.psalm.69, performer: reader}
+      - {id: great_canon_rubric, rubric: great_canon}
+      - {id: great_canon, slot: great_canon, performer: reader}
+
   # --- Часть первая ---
   - {id: psalms_rubric, rubric: psalms}
   - {id: psalm_4, ref: ch.gcompline.psalm.4, performer: reader}
@@ -151,8 +159,11 @@ nodes:
       - {id: vouchsafe, ref: ch.compline.vouchsafe, performer: reader}
       - {id: doxology_5, ref: ch.compline.doxology.5, performer: reader}
       - {id: doxology_6, ref: ch.compline.doxology.6, performer: reader}
-      - {id: canon_rubric, rubric: compline_canon, audience: kliros}
-      - {id: canon, slot: canon, performer: reader}
+      - id: octoechos_canon
+        unless_slot: great_canon
+        children:
+          - {id: canon_rubric, rubric: compline_canon, audience: kliros}
+          - {id: canon, slot: canon, performer: reader}
       - {id: trisagion_3, include: trisagion_to_our_father}
       - {id: lord_of_hosts, ref: ch.gcompline.lord_of_hosts, performer: choir}
       - {id: lord_of_hosts_2, ref: ch.gcompline.lord_of_hosts, performer: choir}

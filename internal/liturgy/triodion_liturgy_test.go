@@ -216,3 +216,40 @@ func TestLentSundayMatins(t *testing.T) {
 		t.Errorf("praises: %s", pr)
 	}
 }
+
+func TestTrinitySaturday(t *testing.T) {
+	d := calendar.Pascha(2027).AddDays(48)
+	c := triodionCorpus(d, "sat_trinity", false)
+	const tp = "tp.sat_trinity."
+	c.ids = append(c.ids, tp+"canon.ode.3.troparion.4")
+	p, err := planLiturgy(t, c, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	check(t, p, map[string]string{
+		"troparia": tp + "troparion,common.glory," + tp + "kontakion,common.and_now," + tp + "theotokion",
+		"apostles": "lit.wisdom,lect.zach.ap.51.announce,lit.let_us_attend,lect.zach.ap.51,lect.zach.ap.163",
+		"gospels":  "lect.zach.jn.67.announce,sl.lit.glory_to_thee_o_lord,lit.let_us_attend,lect.zach.jn.67,lect.zach.jn.21",
+		"alleluia": "lit.alleluia.tone.4,common.alleluia.thrice,sl.alleluia.sat.dead.verse,common.alleluia.thrice",
+		"kinonik":  "sl.kinonik.sat.dead,common.alleluia.thrice",
+	})
+	b := refs(p.Slots["antiphon_3"])
+	if strings.Count(b, tp) != 8 || !strings.Contains(b, "beatitudes.5,"+tp+"canon.ode.3.troparion.1") || !strings.Contains(b, "beatitudes.9,"+tp+"canon.ode.6.troparion.1") {
+		t.Error(b)
+	}
+}
+
+func TestOrdinarySaturdayBeatitudes(t *testing.T) {
+	f := Facts{Day: calendar.NewDayContext(calendar.Pascha(2027).AddDays(90)), Octoechos: map[string][]string{"lit.beatitudes": {"a", "b", "c", "d"}, "lit.beatitudes.glory": {"g"}, "lit.beatitudes.now": {"n"}}}
+	for _, tc := range []struct{ men, want []string }{
+		{nil, []string{"a", "b", "c", "d", "g", "n"}},
+		{[]string{"1", "2", "3"}, []string{"1", "1", "2", "3", "c", "d", "g", "n"}},
+	} {
+		f.MainPrefix = "me."
+		f.Menaion = map[string][]string{"lit.beatitudes": tc.men}
+		got, err := litBeatitudes(f, "")
+		if err != nil || refs(got) != refs(beatitudesWithTroparia(tc.want)) {
+			t.Errorf("%v %v", refs(got), err)
+		}
+	}
+}

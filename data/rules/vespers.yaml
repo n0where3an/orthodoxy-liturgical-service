@@ -92,6 +92,22 @@
     troparia: {from: sv_combined_troparia, part: feast}
     loaves: {from: sv_combined_loaves}
 
+- id: vespers.sunday.renewal
+  service: vespers
+  priority: 310
+  when: special_sunday == "before_exaltation" && day == 13 && weekday == 0
+  template: great_vespers
+  slots:
+    <<: *sunday_combined_slots
+    kathisma: {from: unit, refs: [ps.kathisma.1.1, ps.kathisma.1.2, ps.kathisma.1.3]}
+    lord_i_call: {from: sv_combined_lic, part: renewal}
+    lord_i_call_glory_now: {from: sv_combined_glory_now, part: renewal}
+    paremias: {from: sv_combined_paremias, part: renewal}
+    litiya: {from: unit, refs: [me.09.13.renewal.temple, me.09.13.matins.praises.sticheron.4, me.09.13.matins.praises.sticheron.6, me.09.13.matins.praises.sticheron.3, common.glory, me.09.13.renewal.litiya.glory, common.and_now, me.09.13.renewal.litiya.now]}
+    aposticha: {from: sv_combined_aposticha, part: renewal}
+    troparia: {from: unit, refs: [ch.theotokos_rejoice, ch.theotokos_rejoice, me.09.13.troparion.1]}
+    loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+
 - id: vespers.sunday.afterfeast
   service: vespers
   priority: 305

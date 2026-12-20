@@ -148,7 +148,7 @@ come from is told in "Sources and rules".
 | Sunday, saint without a sign | ✅ vigil, without litiya | ✅ (where there is no vigil) | ✅ Sunday | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sunday, saint with a sign | ✅ vigil (litiya if the Menaion has one) | ✅ / — before a vigil | ✅ Sunday / — after a saint's vigil | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sunday in an afterfeast or on the apodosis | ✅ vigil | ✅ the feast's kontakion | ✅ Sunday | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
-| Sunday with its own readings (before/after the Exaltation, the Nativity — of the Fathers —, the Theophany) | ⚠️ not before the Exaltation (forefeast with the Renewal) | ✅ | ✅ Sunday | ⚠️ not before the Exaltation | ✅ ¹⁰ | ❌ | ⚠️ ¹¹ |
+| Sunday with its own readings (before/after the Exaltation, the Nativity — of the Fathers —, the Theophany) | ✅ | ✅ | ✅ Sunday | ✅ | ✅ ¹⁰ | ❌ | ✅ ¹¹ |
 | Feast of the Lord on Sunday (Exaltation, Meeting, Transfiguration) | ✅ vigil | — | — | ✅ festal | ✅ | ❌ | ✅ |
 | Feast of the Theotokos on Sunday | ✅ vigil | — | — | ✅ ³ | ✅ the resurrectional troparion, «Слава» the feast's; the resurrectional and the feast's kontakia alternately (the resurrectional at the 1st hour) | ❌ | ✅ |
 | Nativity of Christ, Theophany and their eves (Royal Hours) | ✅ the eve: on a weekday with the liturgy, on Saturday and Sunday apart ¹³ | ✅ great, with the litiya ¹⁴ | — on the feast | ✅ ¹⁵ | ✅ Royal ¹³ | ✅ after the Royal Hours ¹³ | ✅ the feast ¹², the eve ¹³ |
@@ -174,10 +174,15 @@ verse before the day's. On Dimitrievskaya parental Saturday (the last
 Saturday before 26 October; a Saturday earlier when it falls on a great feast —
 polyeleos or higher in the Typikon, great vespers in the Menaion), after the day's, for the departed: the
 prokeimenon «Души их», the Apostle (1 Thess, зач. 270), the Gospel (John,
-зач. 16), the alleluia verse and communion verse «Блажени, яже избрал». Not
-yet: the Octoechos troparia at the beatitudes (in the corpus for tones 2 and
-8 only), the Trinity parental Saturday (the Triodion; the Meatfare one: note ¹⁶), Saturday
-in an afterfeast.
+зач. 16), the alleluia verse and communion verse «Блажени, яже избрал».
+
+At the Beatitudes, six Octoechos troparia are available in all eight tones.
+When the Menaion prescribes an ode, four of the saint’s troparia precede
+four from the Octoechos. For Saturdays in an afterfeast see ⁸.
+
+Trinity Saturday uses the Pentecostarion for the Liturgy, with odes 3 and 6
+at the Beatitudes following the pattern of Meatfare Saturday ¹⁶.
+The readings are Acts 51, 1 Cor 163 and John 67 and 21 (pericope numbers).
 
 ⁵ As the Menaion of the afterfeast day gives it: at «Бог Господь» the feast's
 troparion twice, «Слава» the saint's, «И ныне» the feast's (thrice the
@@ -302,11 +307,17 @@ the feast's and the saints', «Слава» the saints' kontakion, «И ныне
 feast's. In the afterfeast of the Nativity and the Theophany their
 zadostoiniks («Любити убо нам», «Недоумеет всяк язык»).
 
-Not ready: the
-beatitudes from the canon of the Fathers and of the saints (the Octoechos's
-are sung with the canon of the saint of the day), the Sunday before the
-Theophany on the Circumcision (1 January: St Basil's liturgy) and on the
-eves, the Saturdays before and after these feasts.
+The Sunday of the Fathers combines the resurrectional Beatitudes with
+ode 3 of the Fathers and, on December 20–24, ode 6 of the forefeast.
+The Sunday after the Nativity uses the resurrectional Beatitudes, the
+appointed ode of the feast and ode 6 of David, Joseph and James.
+
+When the Sunday before Theophany falls on January 1, St Basil’s liturgy
+has the Sunday readings followed by those of the Circumcision. On Saturday
+the Circumcision readings come first. The Menaion for December 26 specifies
+the transfers. On the Saturday before the Exaltation, the Saturday readings
+precede those of the feast on the apodosis of the Nativity of the Theotokos.
+See ⁸ for Saturdays after the feasts and ¹³ for the eves.
 
 ¹² By the Menaion (12.25, 01.06): the liturgy of St John Chrysostom on the
 feast itself when the eve is a weekday (St Basil's is served on the eve
@@ -352,8 +363,8 @@ the troparion «Во Иордане», the sprinkling, «Слава, и ныне
 вернии»; then «Буди имя Господне». The texts are cut from the Menaion
 (wb.*). On the feast itself the Typikon has no blessing of water.
 
-Not ready:
-the polychronion at the 9th Royal Hour.
+The polychronion at the 9th Royal Hour is still missing.
+
 The eve on Saturday or Sunday (the Royal Hours on Friday): St John
 Chrysostom's liturgy at its time — on Sunday the Sunday's of the Fathers or
 before the Theophany (note ¹¹), on Saturday the day's, with the Apostle and
@@ -389,8 +400,11 @@ Great Lent, from the 2nd to the 6th week, Monday to Thursday evenings:
 prayer with the prostrations, «Нескверная», «И даждь нам», the forgiveness,
 the litany «Помолимся о великом господине».
 
-Not ready: the first week (St
-Andrew's canon), Holy Week, the Annunciation in Lent, a Menaion canon at
+On Monday through Thursday evenings of the first week, Psalm 69 and the
+day’s portion of St Andrew’s Great Canon precede Psalm 4. The Octoechos
+canon is omitted. Enter the following liturgical date, Tuesday through Friday.
+
+Not ready: Holy Week, the Annunciation in Lent, a Menaion canon at
 compline.
 
 ¹⁵ Matins of the Nativity and the Theophany by the Menaion, as festal
@@ -614,9 +628,15 @@ idiomelon «Having completed the soul-profiting», «Both now» the same);
 «Christ our God, the Existing One», «O Heavenly King», the prayer of St
 Ephrem — and the first hour.
 
+On Thursday of week five, matins includes Kathisma 8, the Life of St Mary
+of Egypt in two readings, the Great Canon, the triodes, the Triodion
+synaxarion and the Beatitudes. The extraction script also needs
+`hiptexts/zhitia/01mar.rar`. Transfers for the Annunciation and the Menaion
+synaxarion are not implemented.
+
 Not ready: the days of saints with a sign
 (doxology, polyeleos) in Lent, the Wednesday and Friday of the Cross (the
-Cross's canon), the 5th Thursday (the Great Canon), the Annunciation and its
+Cross's canon), the Annunciation and its
 afterfeast; the martyrs' sessional hymn after the 6th ode where the saint has
 no kontakion; the readings at the kathismata; the prostrations.
 
@@ -637,7 +657,7 @@ instead of the kontakion; «Господи, помилуй» 40, «Иже на �
 preparatory weeks have the ordinary hours of the Menaion. The readings of
 the Ladder are not given.
 
-Not ready: the hours of Holy Week (but Holy Thursday ²⁴, Holy Friday ²⁵ and Holy Saturday ²⁶).
+On Holy Monday through Wednesday all four hours use the kontakion of the day. Terce and Sext have kathismata 7 and 8, 12 and 13, and 19 and 20 respectively. Sext includes a reading from Ezekiel. Nine Gospel readings at Terce, Sext and None cover Matthew through John 13:32. Coincidence with the Annunciation is unsupported.
 
 ²⁰ The typika without a liturgy by the Horologion. On a weekday without a
 feast or a saint with a sign (the weekdays of the preparatory weeks too):
@@ -658,9 +678,18 @@ first, then the day's and the saint's; «Слава» «Со святыми уп
 ныне» «Предстательство» (a church of the Theotokos: its kontakion;
 Saturday: the martyrs' «Яко начатки»).
 
-Not ready: the typika on Sunday, a
-feast, an afterfeast, with a saint with a sign, in Holy Week (but Holy
-Thursday ²⁴, Holy Friday ²⁵ and Holy Saturday ²⁶).
+On Holy Monday through Wednesday the Typika include the day's kontakion,
+then the patron saint's if applicable. In a church dedicated to the Theotokos
+her kontakion follows “Now and ever”. On Wednesday the prayer “O most merciful
+Master” and the rite of forgiveness replace the usual dismissal.
+
+For these three dates both `vespers` and `liturgy` give Vespers with the
+Liturgy of the Presanctified Gifts on the day itself. Kathisma 18, ten
+stichera, the entrance with the Gospel and readings from Exodus and Job
+precede “Let my prayer arise” and Matthew 24:3–35, 24:36–26:2 or 26:6–16
+respectively. Separate Vespers and coincidence with the Annunciation are unsupported.
+
+Typika on Sundays, feasts, afterfeasts and days of ranked saints are pending.
 
 ²¹ Palm Sunday (the Triodion, «на литургии»): St John Chrysostom's liturgy
 with the festal antiphons (Ps 114 with «Молитвами Богородицы», Ps 115 with
@@ -907,6 +936,20 @@ itself (St Alexis, 12 February) does not prevent it — per the liturgical
 directions his service is moved. The Typika before the Presanctified end
 with the dismissal, without «Blessed be the name of the Lord».
 
+²⁸ Bridegroom Matins (Triodion, Typikon ch. 49). Select Holy Monday,
+Tuesday or Wednesday even when the service takes place the evening before.
+“Behold, the Bridegroom comes” is sung three times. The kathismata and
+Gospel are 4–6 and Mt 21:18–43 on Monday, 9–11 and Mt 22:15–23:39
+on Tuesday, 14–16 and Jn 12:17–50 on Wednesday. Each kathisma has its
+sessional hymn. Psalm 50 and “O God, save Thy people” follow the Gospel.
+St Cosmas’s canon begins with ode 1 on Monday and ode 3 on Wednesday.
+On Tuesday the little litany, kontakion and ikos precede the two odes.
+All three days have odes 8 and 9 without the Magnificat, “Thy bridal chamber”
+three times and four stichera at the praises. Kassia’s hymn ends Wednesday’s
+aposticha. With `-typikon` the synaxarion is read and the troparia of each
+ode are repeated to make twelve. Gospel commentaries, patristic homilies
+and coincidence with the Annunciation are not included.
+
 ⁶ By the Horologion: Pss 50, 69 and 101 (so in the Moscow 1980 Horologion),
 «Слава в вышних», «Сподоби, Господи», the Creed, the Octoechos canon of
 supplication to the Theotokos (Typikon ch. 9) with «Пресвятая Богородице,
@@ -931,12 +974,12 @@ Sunday) is given by its first words only, as in the Horologion.
 | Annunciation in Lent | ❌ | ❌ | ❌ | ❌ | ⚠️ ²² | ❌ | ⚠️ ²³ |
 | Lazarus Saturday | ❌ | ❌ | ❌ | ✅ ¹⁷ | ✅ ²¹ | — | ✅ ²¹ |
 | Palm Sunday | ✅ ²¹ | ❌ | ❌ | ✅ ²¹ | ✅ ²¹ | — | ✅ ²¹ |
-| Holy Week: Monday to Wednesday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Holy Week: Monday to Wednesday | ✅ ²⁰ | ❌ | ❌ | ✅ ²⁸ | ✅ ¹⁹ | ✅ ²⁰ | ✅ Presanctified ²⁰ |
 | Holy Thursday | ✅ ²⁴ (with the liturgy) | ❌ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
 | Holy Friday | ✅ ²⁵ | ✅ ²⁶ | ❌ | ✅ ²⁵ (Twelve Gospels) | ✅ Royal ²⁵ | ✅ ²⁵ | — (not served) |
 | Holy Saturday | ✅ ²⁶ (with the liturgy) | ✅ ²⁶ (on Friday evening) | ✅ ²⁶ | ✅ ²⁶ (the burial) | ✅ ²⁶ | ✅ ²⁶ | ✅ ²⁶ |
 | Pascha and Bright Week (Paschal hours) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Pentecostarion (Thomas Sunday … All Saints), with Ascension and Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Pentecostarion (Thomas Sunday … All Saints), with Ascension and Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ Trinity Saturday ⁴ |
 
 The Triodion is not imported yet; this is the largest remaining part.
 
@@ -946,9 +989,9 @@ The Triodion is not imported yet; this is the largest remaining part.
 |---|---|
 | A Menaion canon at compline (forefeasts, a saint's service moved to compline) | ❌ |
 | Irmologion: the irmoi by tone (to complete the irmoi cited by their first words); the 9th-ode refrains in the afterfeast and on the apodosis | ✅ |
-| Psalter in the Triodion: Meatfare and Cheesefare weeks, Great Lent, its 5th week, Holy Week («Устав о Псалтири») | ⚠️ the kathismata of matins on the weekdays of Great Lent (the 5th week too) ¹⁸; not at the hours and vespers |
+| Psalter in the Triodion: Meatfare and Cheesefare weeks, Great Lent, its 5th week, Holy Week («Устав о Псалтири») | ⚠️ the kathismata of matins on the weekdays of Great Lent (the 5th week too) ¹⁸; hours ¹⁹ and vespers ²⁷, including Holy Monday through Wednesday ²⁰ |
 | Liturgy of St Basil | ⚠️ by the Hieratikon: its own secret prayers (of the catechumens, the faithful, the offertory, the anaphora, before the Lord's Prayer, of the bowing of heads, of thanksgiving, of the consumption), the words of institution «Даде святым Своим учеником…», the consecration «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (a feast's zadostoinik on the feast), St Basil's dismissal (typed in: the orthlib Hieratikon lacks it). Served on 1 January, on the Nativity and the Theophany on Sunday and Monday, and on their weekday eves (with vespers). Holy Thursday: ²⁴; Holy Saturday: ²⁶. |
-| Presanctified Liturgy | ❌ |
+| Presanctified Liturgy | ⚠️ Great Lent ²⁷ and Holy Monday through Wednesday ²⁰ |
 | Patronal feast (`temple_feast`): vigil «аще храм» | ❌ (the flag is available to the rules) |
 | Litiya with the temple's stichera at the Sunday vigil (`-typikon`) | ❌ |
 | Dismissal of an afterfeast of the Lord on Sunday («Воскресый из мертвых» + the feast's) | ⚠️ only «Воскресый из мертвых» |

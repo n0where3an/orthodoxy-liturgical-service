@@ -1,6 +1,7 @@
 package liturgy
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/calendar"
@@ -51,5 +52,39 @@ func TestLentenHours(t *testing.T) {
 	// Wednesday of the cheesefare week: the Lenten hours without a kathisma.
 	if pl := plan(-53, "third_hour"); pl.Rule != "hours.lenten.third" || len(pl.Slots["kathisma"]) != 0 {
 		t.Errorf("cheesefare Wednesday: rule %s, kathisma %s", pl.Rule, refs(pl.Slots["kathisma"]))
+	}
+}
+
+func TestHolyWeekHours(t *testing.T) {
+	rules, feasts := mustRules(t), mustFeasts(t)
+	for i, day := range []string{"great_mon", "great_tue", "great_wed"} {
+		d := calendar.Pascha(2027).AddDays(i - 6)
+		c := matinsCorpus(d, 1)
+		for _, key := range []string{"troparion", "prokeimenon.1", "reading.title", "reading", "prokeimenon.2"} {
+			c.ids = append(c.ids, "tp."+day+".hour6."+key)
+		}
+		planner := Planner{Rules: rules, Feasts: feasts, Menaion: c}
+		for j, service := range []string{"first_hour", "third_hour", "sixth_hour", "ninth_hour"} {
+			pl, err := planner.Plan(t.Context(), d, service, Params{Priest: true})
+			if err != nil {
+				t.Fatal(err)
+			}
+			check(t, pl, map[string]string{"kontakion": "tp." + day + ".kontakion"})
+			k := [3][4]int{{0, 7, 8, 0}, {0, 12, 13, 0}, {0, 19, 20, 0}}[i][j]
+			want := ""
+			if k > 0 {
+				want = fmt.Sprintf("ps.kathisma.%[1]d.1,ps.kathisma.%[1]d.2,ps.kathisma.%[1]d.3", k)
+			}
+			if got := refs(pl.Slots["kathisma"]); got != want {
+				t.Errorf("%s %s: %s, want %s", day, service, got, want)
+			}
+			gospel := pl.Slots["gospel"]
+			if j == 0 && len(gospel) != 0 || j > 0 && (len(gospel) != 8 || gospel[6].Ref != fmt.Sprintf("lect.%s.hour%d.gospel", day, 3*j)) {
+				t.Errorf("%s %s: %v", day, service, gospel)
+			}
+			if (len(pl.Slots["prophecy"]) > 0) != (j == 2) {
+				t.Errorf("%s %s: prophecy", day, service)
+			}
+		}
 	}
 }

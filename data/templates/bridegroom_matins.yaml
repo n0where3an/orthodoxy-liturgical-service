@@ -1,0 +1,87 @@
+# Утреня Жениха. Триодь, Великие понедельник, вторник и среда.
+service: matins
+nodes:
+  - {id: title, ref: ch.matins.title, heading: true}
+  - {id: matins_royal_hexapsalm, include: matins_royal_hexapsalm}
+  - {id: alleluia_rubric, rubric: holy_thursday_alleluia, audience: kliros}
+  - {id: alleluia, slot: alleluia, performer: choir}
+  - {id: troparia, slot: troparia, performer: choir}
+
+  - {id: matins_three_kathismata, include: matins_three_kathismata}
+  # --- Евангелие ---
+  - id: gospel_litany
+    when: priest
+    children:
+      - {id: vouchsafe_gospel, ref: lit.matins.vouchsafe_gospel, performer: litanist, voice: aloud}
+      - {id: vouchsafe_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: gospel_wisdom, ref: sl.lit.wisdom_aright_gospel, performer: litanist, voice: aloud}
+      - {id: gospel_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+      - {id: gospel_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: gospel_title, slot: gospel, index: 1, performer: priest, when: priest}
+  - {id: gospel_title_reader, slot: gospel, index: 1, performer: reader, when: "!priest"}
+  - {id: gospel_glory, ref: sl.lit.glory_to_thee_o_lord, performer: choir}
+  - {id: gospel_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud, when: priest}
+  - {id: gospel, slot: gospel, index: 2, performer: priest, title: gospel, when: priest}
+  - {id: gospel_reader, slot: gospel, index: 2, performer: reader, title: gospel, when: "!priest"}
+  - {id: gospel_glory_end, ref: sl.lit.glory_to_thee_o_lord, performer: choir}
+
+  # --- Псалом 50; канон ---
+  - {id: psalm_50, ref: ch.psalm.50, performer: reader}
+  - id: after_ps50
+    when: priest
+    children:
+      - {id: save_o_god, ref: lit.litiya.save_o_god, performer: litanist, voice: aloud}
+      - {id: save_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 12}
+      - {id: after_ps50_exclamation, ref: sl.matins.exclamation.after_ps50, performer: priest, voice: aloud}
+      - {id: after_ps50_amen, ref: common.amen, performer: choir}
+  - {id: save_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
+
+  # Во вторник малая ектения сразу после «Милостию и щедротами».
+  - {id: first_ode, slot: first_ode, performer: choir}
+  - id: small_litany_6
+    when: priest
+    children:
+      - {id: sl6, include: small_litany_open}
+      - {id: sl6_exclamation, ref: sl.matins.exclamation.ode6, performer: priest, voice: aloud}
+      - {id: sl6_amen, ref: common.amen, performer: choir}
+  - {id: sl6_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: kontakion, slot: kontakion, performer: reader}
+  - {id: canon_8, slot: canon_8, performer: choir}
+  # Вместо «Достойно есть» повторяется ирмос девятой песни.
+  - {id: canon_9, slot: canon_9, performer: choir}
+  - id: small_litany_9
+    when: priest
+    children:
+      - {id: sl9, include: small_litany_open}
+      - {id: sl9_exclamation, ref: sl.matins.exclamation.ode9, performer: priest, voice: aloud}
+      - {id: sl9_amen, ref: common.amen, performer: choir}
+  - {id: sl9_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: exapostilaria, slot: exapostilaria, performer: choir}
+
+  # --- Хвалитны читаются, стихиры на 4 ---
+  - {id: praises_1, ref: ch.matins.praises.1, performer: reader}
+  - {id: praises_r1, ref: ch.matins.praises.refrain, performer: reader}
+  - {id: praises_2, ref: ch.matins.praises.2, performer: reader}
+  - {id: praises_r2, ref: ch.matins.praises.refrain, performer: reader}
+  - {id: praises_148, ref: ch.matins.praises.148, performer: reader}
+  - {id: praises_149, ref: ch.matins.praises.149, performer: reader}
+  - {id: praises, slot: praises, performer: choir}
+
+  # --- Славословие читается ---
+  - {id: to_thee_glory, ref: ch.matins.to_thee_glory, performer: reader}
+  - {id: who_showed_light, ref: ch.matins.glory_to_thee_who_showed, performer: reader}
+  - {id: doxology_1, ref: ch.matins.doxology.1, performer: reader}
+  - {id: doxology_2, ref: ch.matins.doxology.2, performer: reader}
+  - {id: doxology_3, ref: ch.matins.doxology.3, performer: reader}
+  - {id: doxology_4, ref: ch.matins.doxology.4, performer: reader}
+  - {id: doxology_5, ref: ch.matins.doxology.5, performer: reader}
+  - {id: doxology_6, ref: ch.matins.doxology.6, performer: reader}
+
+  # --- Просительная ектения ---
+  - id: complete_litany
+    when: priest
+    children:
+      - {id: cl, include: complete_litany}
+  - {id: cl_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
+
+  - {id: matins_lenten_end, include: matins_lenten_end}

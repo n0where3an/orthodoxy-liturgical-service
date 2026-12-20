@@ -63,6 +63,11 @@ func ImportPsalter(root string) ([]corpus.Unit, []string) {
 		if kathisma == 0 || stasis > 3 {
 			continue
 		}
+		// Psalm 150 ends with the full doxology before Psalm 151
+		// and the rule for reading the Psalter.
+		if kathisma == 20 && stasis == 3 && strings.HasPrefix(plain, "слава, и ныне") {
+			break
+		}
 		if reStasis.MatchString(plain) {
 			flush()
 			stasis++

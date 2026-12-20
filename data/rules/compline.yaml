@@ -7,15 +7,14 @@
 #
 # Great compline (data/templates/great_compline.yaml): the Nativity and the
 # Theophany, with the litiya, by the Menaion (the vigil: matins follows);
-# Great Lent from its second week to the sixth, Monday to Thursday evenings
-# (dated Tuesday to Friday), with the canon of the Theotokos of the Octoechos
-# and St Ephrem's prayer.
+# Great Lent from its first week to the sixth, Monday to Thursday evenings
+# (dated Tuesday to Friday), with St Andrew’s canon in week one and the
+# canon of the Theotokos of the Octoechos in weeks two to six.
 #
 # Not served: on the eve of a vigil (a twelve feast, a saint with a vigil) —
 # compline is not sung before the all-night vigil. Great Friday evening: the
 # canon of the Lament of the Theotokos (compline.great_friday). Recognised
-# but not yet implemented: the other days of the Triodion (the first week
-# with St Andrew's canon, the rest of Holy Week, the Annunciation in
+# but not yet implemented: the other days of the Triodion (the rest of Holy Week, the Annunciation in
 # Lent), a canon of the Menaion sung at compline (forefeasts, a saint's
 # service moved there).
 
@@ -85,12 +84,33 @@
     period == "lenten-triodion" && pascha_offset >= -40 && pascha_offset <= -9 &&
     (weekday == 3 || weekday == 5) && !(month == 3 && (day == 24 || day == 25)) && !menaion_litiya
   template: great_compline
-  slots:
+  slots: &lent_tue_thu
     <<: *lent_slots
     troparia_1:
       from: unit
       refs: [ch.gcompline.troparion.b.1, ch.gcompline.troparion.b.verse, ch.gcompline.troparion.b.2, common.glory,
         ch.gcompline.troparion.b.3, common.and_now, ch.gcompline.troparion.b.theotokion]
+
+# Monday–Thursday evenings of the first week, dated Tuesday–Friday.
+- id: compline.great.andrew.mon_wed
+  service: compline
+  priority: 306
+  when: pascha_offset in [-47, -45]
+  template: great_compline
+  slots:
+    <<: *lent_slots
+    canon: {from: none}
+    great_canon: {from: great_canon, section: compline}
+
+- id: compline.great.andrew.tue_thu
+  service: compline
+  priority: 306
+  when: pascha_offset in [-46, -44]
+  template: great_compline
+  slots:
+    <<: *lent_tue_thu
+    canon: {from: none}
+    great_canon: {from: great_canon, section: compline}
 
 - id: compline.vigil
   service: compline

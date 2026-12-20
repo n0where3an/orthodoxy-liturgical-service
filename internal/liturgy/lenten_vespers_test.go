@@ -221,3 +221,45 @@ func TestPresanctified(t *testing.T) {
 		}
 	})
 }
+
+func TestHolyWeekPresanctified(t *testing.T) {
+	rules, feasts := mustRules(t), mustFeasts(t)
+	for i, day := range []string{"great_mon", "great_tue", "great_wed"} {
+		d := calendar.Pascha(2027).AddDays(i - 6)
+		keys := []string{"lic.glory_now"}
+		n := []int{6, 6, 10}[i]
+		for j := 1; j <= n; j++ {
+			keys = append(keys, fmt.Sprintf("lic.sticheron.%d", j))
+		}
+		c := lentVespersCorpus(day, keys, d, 1)
+		g := Generator{DataDir: dataDir(), Planner: &Planner{Rules: rules, Feasts: feasts, Menaion: c}, Texts: fakeCorpus{}}
+		for _, service := range []string{"vespers", "liturgy", "typika"} {
+			var buf strings.Builder
+			pl, err := g.Generate(t.Context(), Request{Date: d, Service: service, Params: Params{Priest: true}, Lang: "cu", Mode: "laity"}, &buf)
+			if err != nil {
+				t.Fatalf("%s %s: %v", day, service, err)
+			}
+			html := buf.String()
+			if service == "typika" {
+				if !strings.Contains(html, "tp."+day+".kontakion") || strings.Contains(html, "tp.great_wed.typika.forgive") != (i == 2) || strings.Contains(html, "sl.dismissal.daily") != (i != 2) {
+					t.Errorf("%s: wrong typika ending", day)
+				}
+				continue
+			}
+			check(t, pl, map[string]string{"kathisma": "ps.kathisma.18.1,ps.kathisma.18.2,ps.kathisma.18.3"})
+			prefix := "tp." + day + ".vespers."
+			lic := refs(pl.Slots["lord_i_call"])
+			if strings.Count(lic, prefix+"lic.sticheron.") != 10 || !strings.HasSuffix(lic, "common.glory_now,"+prefix+"lic.glory_now") || strings.Count(lic, prefix+"lic.sticheron.4") != []int{2, 2, 1}[i] {
+				t.Error(day, lic)
+			}
+			for _, key := range []string{prefix + "reading.1.title", "sl.litp.light", prefix + "reading.2.title", "sl.litp.let_my_prayer.second", "lect." + day + ".vespers.gospel.announce", "BODY lect." + day + ".vespers.gospel<", "lit.augmented.let_us_say", "sl.dismissal.prefix.holy_week"} {
+				_, after, ok := strings.Cut(html, key)
+				if !ok {
+					t.Errorf("%s %s: missing or out of order %s", day, service, key)
+					break
+				}
+				html = after
+			}
+		}
+	}
+}

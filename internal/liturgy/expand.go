@@ -171,7 +171,8 @@ func (l *Lang) RepeatLabel(n int) string {
 func paramEnv() (*cel.Env, error) {
 	return cel.NewEnv(cel.Variable("priest", cel.BoolType), cel.Variable("standalone", cel.BoolType),
 		cel.Variable("typikon", cel.BoolType), cel.Variable("deacon", cel.BoolType),
-		cel.Variable("sunday", cel.BoolType),         // the liturgical day is a Sunday (its vespers: Saturday evening)
+		cel.Variable("sunday", cel.BoolType), // the liturgical day is a Sunday (its vespers: Saturday evening)
+		cel.Variable("pascha_offset", cel.IntType),
 		cel.Variable("saturday", cel.BoolType),       // the liturgical day is a Saturday
 		cel.Variable("great_doxology", cel.BoolType), // the great doxology is sung (the red sign; slot great_doxology)
 		cel.Variable("basil", cel.BoolType),          // the liturgy of St Basil the Great (slot basil)
@@ -188,6 +189,7 @@ func Expand(t *Template, plan *Plan, texts map[string]corpus.Text, lang *Lang) (
 	}
 	vars := map[string]any{"priest": plan.Params.Priest, "standalone": plan.Params.Standalone, "typikon": plan.Params.Typikon,
 		"deacon": plan.Params.Deacon, "sunday": plan.Day.Weekday == time.Sunday.String(),
+		"pascha_offset":  plan.Day.PaschaOffset,
 		"saturday":       plan.Day.Weekday == time.Saturday.String(),
 		"great_doxology": len(plan.Slots["great_doxology"]) > 0, "psalmody": plan.Params.PsalmodyOrDefault(),
 		"basil": len(plan.Slots["basil"]) > 0, "royal": len(plan.Slots["royal_psalms"]) > 0,

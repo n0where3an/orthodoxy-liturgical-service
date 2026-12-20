@@ -52,3 +52,24 @@ func TestImportLentenSixthHour(t *testing.T) {
 		}
 	}
 }
+
+func TestHolyWeekHours(t *testing.T) {
+	units, w := ImportHolyWeekHours(extractedRoot(t))
+	if len(w) > 0 || len(units) != 42 {
+		t.Fatalf("%d units: %v", len(units), w)
+	}
+	starts := map[string]string{"great_mon": "иаков рыдаше", "great_tue": "час душе", "great_wed": "паче блудницы"}
+	for _, u := range units {
+		day := strings.Split(u.ID, ".")[1]
+		text := strings.ToLower(hip.PlainString(u.Body))
+		if u.Kind == "kontakion" && (!strings.HasPrefix(text, starts[day]) || u.Tone == 0) {
+			t.Errorf("%s tone %d: %s", u.ID, u.Tone, text)
+		}
+		if strings.HasSuffix(u.ID, "hour6.reading.title") && !strings.Contains(text, "иезекиилева") {
+			t.Error(u.ID, text)
+		}
+		if strings.HasSuffix(u.ID, ".gospel") && len(text) < 20000 {
+			t.Error(u.ID, len(text))
+		}
+	}
+}

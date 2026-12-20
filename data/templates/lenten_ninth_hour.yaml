@@ -7,6 +7,13 @@ service: ninth_hour
 nodes:
   - {id: title, ref: ch.none.title, heading: true}
   - {id: beginning, include: usual_beginning, when: standalone}
+  # Великая среда, Триодь: «девятый же час начинаем от Трисвятаго».
+  - id: wednesday_beginning
+    when: "!standalone && pascha_offset == -4"
+    children:
+      - {id: trisagion_start, include: trisagion_to_our_father}
+      - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
+      - {id: glory_now_start, ref: common.glory_now, performer: reader}
   - {id: come, include: come_let_us_worship, when: "!standalone"}
   - {id: psalms_rubric, rubric: psalms}
   - {id: psalm_1, ref: ch.none.psalm.83, performer: reader}
@@ -30,6 +37,10 @@ nodes:
   - {id: troparion, slot: troparion}
   - {id: glory_now, ref: common.glory_now, performer: reader}
   - {id: theotokion, ref: ch.none.theotokion, performer: choir}
+  - id: gospel_group
+    if_slot: gospel
+    children:
+      - {id: gospel, slot: gospel}
   - {id: verse_1, ref: ch.none.do_not_deliver_us, performer: reader}
   - {id: trisagion, include: trisagion_to_our_father}
   # Вместо кондака — тропари поста.

@@ -76,7 +76,7 @@ func TestRuleSelection(t *testing.T) {
 		{calendar.Pascha(2027).AddDays(-53), "hours.lenten.ninth", false}, // Wednesday of the cheesefare week
 		{calendar.Pascha(2027).AddDays(-54), "hours.ordinary", false},     // Tuesday of the cheesefare week
 		{calendar.Pascha(2027).AddDays(-68), "hours.ordinary", false},     // Tuesday after the Publican
-		{calendar.Pascha(2027).AddDays(-5), "hours.holy_week", true},      // Tuesday of Holy Week
+		{calendar.Pascha(2027).AddDays(-5), "hours.lenten.ninth", false},  // Tuesday of Holy Week
 		{calendar.Pascha(2027).AddDays(20), "hours.triodion_day", true},   // Pentecostarion weekday
 	}
 	for _, tt := range tests {

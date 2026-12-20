@@ -33,6 +33,10 @@ nodes:
     if_slot: prophecy
     children:
       - {id: prophecy, slot: prophecy}
+  - id: gospel_group
+    if_slot: gospel
+    children:
+      - {id: gospel, slot: gospel}
   - {id: verse_1, ref: ch.sext.verse.let_thy_mercies, performer: reader}
   - {id: trisagion, include: trisagion_to_our_father}
   # Вместо кондака — тропари поста.

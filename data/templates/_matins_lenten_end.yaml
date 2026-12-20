@@ -1,0 +1,30 @@
+nodes:
+  - {id: aposticha, slot: aposticha, performer: choir}
+  - {id: it_is_good, ref: ch.matins.it_is_good, performer: reader, repeat: 2}
+  - {id: end_trisagion, include: trisagion_to_our_father}
+  - {id: end_troparia, slot: end_troparia, performer: choir}
+
+  # --- Окончание: без сугубой ектении ---
+  - {id: lhm_40, ref: common.lord_have_mercy, performer: choir, repeat: 40}
+  - {id: end_glory_now, ref: common.glory_now, performer: choir}
+  - {id: more_honorable, ref: common.more_honorable, performer: choir}
+  - {id: in_the_name_end, ref: common.in_the_name_of_the_lord_bless, performer: choir, when: priest}
+  - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud, when: priest}
+  - {id: he_who_is_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: he_who_is_amen, ref: common.amen, performer: choir}
+  - {id: heavenly_king, ref: ch.heavenly_king_faith, performer: choir}
+  - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
+  - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+  - {id: ephrem_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+  - {id: ephrem_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+  - {id: ephrem_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
+  - id: joined
+    when: "!standalone"
+    children:
+      - {id: first_hour_follows, rubric: first_hour_follows}
+  - id: dismissal_standalone
+    when: standalone
+    children:
+      - {id: dismissal, include: dismissal}

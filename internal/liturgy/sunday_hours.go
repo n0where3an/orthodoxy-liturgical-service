@@ -53,6 +53,8 @@ func specialSaturday(day calendar.DayContext) string {
 		return ""
 	}
 	switch {
+	case m == time.September && d >= 7 && d <= 13:
+		return "sat_before_exaltation"
 	case m == time.December && d >= 18 && d <= 24:
 		return "sat_before_nativity"
 	case m == time.January && d <= 5:

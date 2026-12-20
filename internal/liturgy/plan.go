@@ -143,7 +143,14 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			f.Tones[id] = t
 		}
 	}
-	if f.TriodionDay = triodionDay(day); f.TriodionDay != "" {
+	f.TriodionDay = triodionDay(day)
+	if service == "liturgy" && day.Departed == calendar.DepartedTrinity {
+		f.TriodionDay = "sat_trinity"
+	}
+	if h, ok := earlyHolyWeek[day.PaschaOffset]; ok && (HourPosition(service) > 0 || service == "matins" || service == "typika" || service == "vespers" || service == "liturgy") {
+		f.TriodionDay = h.id
+	}
+	if f.TriodionDay != "" {
 		ids, err := p.Menaion.ListIDs(ctx, "tp."+f.TriodionDay+".")
 		if err != nil {
 			return nil, err
@@ -455,7 +462,8 @@ func (p *Planner) greatFeast(ctx context.Context, d calendar.JDate) (bool, error
 	if err != nil || signRank[sign] >= signRank["polyeleos"] {
 		return err == nil, err
 	}
-	ids, err := p.Menaion.ListIDs(ctx, fmt.Sprintf("me.%02d.%02d.", int(day.Menaion.Month), day.Menaion.Day))
+	// Include supplementary services (e.g. me.10.24p for the icon).
+	ids, err := p.Menaion.ListIDs(ctx, fmt.Sprintf("me.%02d.%02d", int(day.Menaion.Month), day.Menaion.Day))
 	if err != nil {
 		return false, err
 	}
@@ -507,6 +515,17 @@ var reLentPresanctified = regexp.MustCompile(`^(w[1-6]_(wed|fri)|w5_thu)$`)
 // the liturgy of the Presanctified the day's own, with the next day's
 // Menaion and Octoechos.
 func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, service string) error {
+	// These vespers are part of the same day's Presanctified.
+	if h, ok := earlyHolyWeek[f.Day.PaschaOffset]; ok && (service == "vespers" || service == "liturgy") {
+		f.LentVespersDay = h.id
+		f.LentVespers = map[string]string{}
+		for key, id := range f.Triodion {
+			if part, ok := strings.CutPrefix(key, "vespers."); ok {
+				f.LentVespers[part] = id
+			}
+		}
+		return nil
+	}
 	switch service {
 	case "vespers":
 		if eve := triodionDay(calendar.NewDayContext(d.AddDays(-1))); reLentWeekday.MatchString(eve) {

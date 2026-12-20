@@ -54,8 +54,17 @@ nodes:
       - {id: end_trisagion, include: trisagion_to_our_father}
       - {id: end_lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
       - {id: all_holy_trinity, ref: ch.typika.all_holy_trinity, performer: reader}
+      # Великая среда: вместо отпуста молитва и чин прощения.
+      - id: forgiveness
+        when: pascha_offset == -4
+        children:
+          - {id: truly_meet_full, ref: ch.lit.it_is_truly_meet, performer: choir}
+          - {id: forgiveness_glory_now, ref: common.glory_now, performer: reader}
+          - {id: merciful_master, ref: ch.gcompline.merciful_master, performer: priest, voice: aloud, when: priest}
+          - {id: forgive_me, ref: tp.great_wed.typika.forgive, performer: priest, voice: aloud, when: priest}
+          - {id: god_forgive, ref: tp.great_wed.typika.response, performer: choir, when: priest}
       - id: end_priest
-        when: priest
+        when: priest && pascha_offset != -4
         children:
           - {id: end_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
           - {id: truly_meet, ref: ch.lit.it_is_truly_meet.first, performer: choir}
@@ -65,6 +74,7 @@ nodes:
           - {id: end_glory_now, ref: common.glory_now, performer: choir}
           - {id: end_lhm_3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
           - {id: end_bless, ref: common.bless, performer: choir}
+          - {id: holy_week_prefix, ref: sl.dismissal.prefix.holy_week, performer: priest, voice: aloud, when: "pascha_offset in [-6, -5]"}
           - {id: dismissal, ref: sl.dismissal.daily, performer: priest, voice: aloud}
           - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
       - {id: dismissal_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}

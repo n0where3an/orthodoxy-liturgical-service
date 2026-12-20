@@ -92,7 +92,7 @@
   priority: 305
   when: weekday == 0 && period == "ordinary" && feast != "" && !feast_day
   template: great_matins
-  slots:
+  slots: &sunday_afterfeast_slots
     troparia: {from: sm_troparia, part: afterfeast}
     sedalny_1: {from: sm_sedalny, section: "1"}
     sedalny_2: {from: sm_sedalny, section: "2"}
@@ -117,6 +117,23 @@
     praises: {from: sm_praises, part: afterfeast}
     end_troparia: {from: sm_end_troparion}
     plain_beginning: {from: none}
+
+- id: matins.sunday.renewal
+  service: matins
+  priority: 310
+  when: special_sunday == "before_exaltation" && day == 13 && weekday == 0
+  template: great_matins
+  slots:
+    <<: *sunday_afterfeast_slots
+    troparia: {from: sm_troparia, part: renewal}
+    sedalny_1: {from: sm_sedalny, section: "1", part: renewal}
+    sedalny_2: {from: sm_sedalny, section: "2", part: renewal}
+    canon_1_3: {from: sm_canon, section: "1-3", part: saint}
+    sedalen: {from: unit, refs: [me.09.13.kontakion.1, me.09.13.matins.ikos.1, me.09.13.matins.sedalen.1, common.glory_now, me.09.13.renewal.sedalen]}
+    canon_4_6: {from: sm_canon, section: "4-6", part: saint}
+    canon_7_8: {from: sm_canon, section: "7-8", part: saint}
+    canon_9: {from: sm_canon, section: "9", part: saint}
+    praises: {from: sm_praises, part: renewal}
 
 - id: matins.sunday.saint
   service: matins
@@ -408,6 +425,38 @@
   when: weekday == 6 && !(period == "ordinary" && feast != "" && !feast_day)
   unsupported: "Субботняя утреня с «Аллилуиа», родительская, в предпразднство и попразднство, со святым со знаком без паремий в Минее ещё не реализована"
 
+# Bridegroom Matins, Holy Monday through Wednesday.
+- id: matins.triodion.bridegroom
+  service: matins
+  priority: 323
+  when: triodion_day in ["great_mon", "great_tue", "great_wed"] && !feast_day
+  template: bridegroom_matins
+  slots:
+    alleluia: {from: bridegroom, part: alleluia}
+    troparia: {from: unit, refs: [tp.great_mon.troparion], repeat: 3}
+    sedalny_1: {from: bridegroom, part: sedalen, section: "1"}
+    sedalny_2: {from: bridegroom, part: sedalen, section: "2"}
+    sedalny_3: {from: bridegroom, part: sedalen, section: "3"}
+    gospel: {from: bridegroom, part: gospel}
+    first_ode: {from: bridegroom, part: canon, section: first}
+    kontakion: {from: bridegroom, part: kontakion}
+    canon_8: {from: bridegroom, part: canon, section: "8"}
+    canon_9: {from: bridegroom, part: canon, section: "9"}
+    exapostilaria: {from: bridegroom, part: exapostilarion}
+    praises: {from: bridegroom, part: praises}
+    aposticha: {from: bridegroom, part: aposticha}
+    end_troparia: {from: unit, refs: [ch.matins.in_the_temple]}
+
+- {id: matins.kathisma_1.great_mon, slot: kathisma_1, service: matins, priority: 100, when: "triodion_day == 'great_mon'", fill: {from: unit, refs: [ps.kathisma.4.1, ps.kathisma.4.2, ps.kathisma.4.3]}}
+- {id: matins.kathisma_2.great_mon, slot: kathisma_2, service: matins, priority: 100, when: "triodion_day == 'great_mon'", fill: {from: unit, refs: [ps.kathisma.5.1, ps.kathisma.5.2, ps.kathisma.5.3]}}
+- {id: matins.kathisma_3.great_mon, slot: kathisma_3, service: matins, priority: 100, when: "triodion_day == 'great_mon'", fill: {from: unit, refs: [ps.kathisma.6.1, ps.kathisma.6.2, ps.kathisma.6.3]}}
+- {id: matins.kathisma_1.great_tue, slot: kathisma_1, service: matins, priority: 100, when: "triodion_day == 'great_tue'", fill: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}}
+- {id: matins.kathisma_2.great_tue, slot: kathisma_2, service: matins, priority: 100, when: "triodion_day == 'great_tue'", fill: {from: unit, refs: [ps.kathisma.10.1, ps.kathisma.10.2, ps.kathisma.10.3]}}
+- {id: matins.kathisma_3.great_tue, slot: kathisma_3, service: matins, priority: 100, when: "triodion_day == 'great_tue'", fill: {from: unit, refs: [ps.kathisma.11.1, ps.kathisma.11.2, ps.kathisma.11.3]}}
+- {id: matins.kathisma_1.great_wed, slot: kathisma_1, service: matins, priority: 100, when: "triodion_day == 'great_wed'", fill: {from: unit, refs: [ps.kathisma.14.1, ps.kathisma.14.2, ps.kathisma.14.3]}}
+- {id: matins.kathisma_2.great_wed, slot: kathisma_2, service: matins, priority: 100, when: "triodion_day == 'great_wed'", fill: {from: unit, refs: [ps.kathisma.15.1, ps.kathisma.15.2, ps.kathisma.15.3]}}
+- {id: matins.kathisma_3.great_wed, slot: kathisma_3, service: matins, priority: 100, when: "triodion_day == 'great_wed'", fill: {from: unit, refs: [ps.kathisma.16.1, ps.kathisma.16.2, ps.kathisma.16.3]}}
+
 # Great Thursday: the matins with «Аллилуиа», the Gospel, St Cosmas's canon,
 # the praises on 4, the aposticha; the 1st hour joined
 # (internal/liturgy/great_thursday.go: gt_*).
@@ -504,6 +553,32 @@
     aposticha: {from: gf_aposticha}
     end_troparion: {from: gf_end_troparion}
 
+- id: matins.triodion.great_canon
+  service: matins
+  priority: 265
+  when: triodion_day == "w5_thu" && feast == ""
+  template: lenten_matins
+  slots:
+    alleluia: {from: lm_alleluia}
+    troparia: {from: lm_troparia}
+    kathisma_1: {from: unit, refs: [ps.kathisma.8.1, ps.kathisma.8.2, ps.kathisma.8.3]}
+    kathisma_2: {from: none}
+    kathisma_3: {from: none}
+    sedalny_1: {from: lm_sedalny, section: "1"}
+    life_1: {from: unit, refs: [tp.w5_thu.great.life.1]}
+    canon_1_3: {from: great_canon, section: "1-3"}
+    sedalen: {from: great_canon, section: sedalen}
+    life_2: {from: unit, refs: [tp.w5_thu.great.life.2]}
+    canon_4_6: {from: great_canon, section: "4-6"}
+    kontakion: {from: unit, refs: [tp.w5_thu.great.kontakion, tp.w5_thu.great.ikos]}
+    synaxarion: {from: unit, refs: [tp.w5_thu.great.synaxarion]}
+    beatitudes: {from: great_canon, section: beatitudes}
+    canon_7_8: {from: great_canon, section: "7-8"}
+    canon_9: {from: great_canon, section: "9"}
+    exapostilaria: {from: lm_exapostilaria}
+    aposticha: {from: lm_aposticha}
+    end_troparia: {from: lm_end_troparia}
+
 - id: matins.triodion.lenten_weekday
   service: matins
   priority: 260
@@ -536,7 +611,7 @@
   service: matins
   priority: 250
   when: period != "ordinary"
-  unsupported: "Утреня в дни Триоди ещё не реализована: в Великий пост — со святым со знаком (полиелей, славословие), в среду и пяток Крестопоклонной седмицы, стояние Марии Египетской, Страстная седмица, Цветная Триодь"
+  unsupported: "Утреня в дни Триоди ещё не реализована: в Великий пост — со святым со знаком (полиелей, славословие), в среду и пяток Крестопоклонной седмицы, Страстная седмица, Цветная Триодь"
 
 - id: matins.apodosis.weekday
   service: matins
@@ -916,6 +991,7 @@
 # упраждняется полиелей» — the 17th kathisma instead (parish practice keeps
 # the polyeleos all year). Not with a feast or a saint with a sign.
 - {id: matins.kathisma_17.sunday_summer, slot: kathisma_17, service: matins, priority: 50, when: "weekday == 0 && typikon && period == \"ordinary\" && feast == \"\" && !menaion_great_vespers && ((month >= 5 && month <= 8) || (month == 9 && day <= 21))", fill: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}}
+- {id: matins.kathisma_17.renewal, slot: kathisma_17, service: matins, priority: 50, when: 'typikon && special_sunday == "before_exaltation" && day == 13 && weekday == 0', fill: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}}
 # The sign of the saint in the Typikon: red — the great doxology sung (and
 # the katavasia after every ode), black (six-fold) — the doxology read. The
 # Menaion says «славословие великое» on the red days.

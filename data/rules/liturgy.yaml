@@ -90,6 +90,23 @@
     kinonik: {from: gt_kinonik}
     let_our_mouths: {from: gt_let_our_mouths}
 
+# The evening Gospel is read after «Да исправится». As on Great
+# Friday, vespers is addressed by the civil date on which it is served.
+- id: liturgy.holy_week_presanctified
+  services: [vespers, liturgy]
+  priority: 403
+  when: pascha_offset in [-6, -5, -4] && !feast_day
+  template: presanctified
+  slots:
+    kathisma: {from: lent_vespers, part: kathisma}
+    lord_i_call: {from: lent_vespers, part: holy_week_lic}
+    prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+    reading_1: {from: lent_vespers, part: reading_1}
+    prokeimenon_2: {from: lent_vespers, part: prokeimenon_2}
+    reading_2: {from: lent_vespers, part: reading_2}
+    gospel: {from: lent_vespers, part: holy_week_gospel}
+    illumined: {from: unit, refs: [lit.illumined.bow]}
+
 # The liturgy of the Presanctified Gifts: Wednesday and Friday of the 1st to
 # 6th weeks of Great Lent and Thursday of the 5th (templates/presanctified,
 # internal/liturgy/lenten_vespers.go). Its vespers belong to the next day:
@@ -355,19 +372,35 @@
     troparia: {from: lit_troparia, part: sunday_feast}
     truly_meet: {from: lit_truly_meet, part: feast}
 
+# January 1. When the Nativity falls on Monday or Tuesday the readings
+# before Theophany are transferred to the Circumcision (Menaion, Dec 26).
+- id: liturgy.circumcision.special
+  service: liturgy
+  priority: 316
+  when: month == 1 && day == 1 && weekday in [0, 1, 2, 6]
+  slots:
+    <<: *sunday_slots
+    antiphon_3: {from: lit_antiphon, section: "3", part: circumcision}
+    entrance: {from: lit_entrance, part: circumcision}
+    troparia: {from: lit_troparia, part: circumcision}
+    prokeimena: {from: lit_prokeimena, part: circumcision}
+    apostles: {from: lit_apostles, part: circumcision}
+    alleluia: {from: lit_alleluia, part: circumcision}
+    gospels: {from: lit_gospels, part: circumcision}
+    kinonik: {from: lit_kinonik, part: circumcision}
+
 - id: liturgy.sunday.special
   service: liturgy
   priority: 306
   # A Sunday with readings of its own: before and after the Exaltation, of
   # the Fathers before the Nativity, after the Nativity, before and after the
-  # Theophany (internal/liturgy/special_sunday.go). Not on the feast itself,
-  # its eve (liturgy.nativity_theophany) or the Circumcision (the liturgy of
-  # St Basil).
+  # Theophany, including both Sunday eves. January 1 has its own rule.
   when: >-
     weekday == 0 && period == "ordinary" && special_sunday != "" && !feast_day &&
     !(month == 1 && day == 1)
   slots:
     <<: *sunday_slots
+    antiphon_3: {from: lit_antiphon, section: "3", part: sunday_special}
     troparia: {from: lit_troparia, part: sunday_special}
     trisagion: {from: lit_trisagion, part: sunday_afterfeast}
     prokeimena: {from: lit_prokeimena, part: sunday_special}
@@ -481,7 +514,7 @@
   # venerable fathers; the Saturdays of Great Lent: St Theodore, the three
   # parental ones, the Akathist (the Triodion).
   when: >-
-    triodion_day in ["sat_meatfare", "sat_cheesefare", "sat_lent1", "sat_lent2", "sat_lent3", "sat_lent4", "sat_akathist"] &&
+    triodion_day in ["sat_trinity", "sat_meatfare", "sat_cheesefare", "sat_lent1", "sat_lent2", "sat_lent3", "sat_lent4", "sat_akathist"] &&
     !feast_day
   slots: *triodion_slots
 
@@ -537,7 +570,7 @@
   service: liturgy
   priority: 150
   # A saint with great vespers in the Menaion (polyeleos, vigil).
-  when: menaion_paremias && !lections_omitted
+  when: (menaion_paremias && !lections_omitted) || (special_sunday == "sat_before_exaltation" && day == 13)
   slots:
     antiphon_1: {from: lit_antiphon, section: "1", part: saint}
     antiphon_2: {from: lit_antiphon, section: "2", part: saint}

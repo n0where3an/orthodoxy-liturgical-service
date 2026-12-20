@@ -116,3 +116,11 @@ func TestImportReadings(t *testing.T) {
 		t.Errorf("%d units", len(units))
 	}
 }
+
+func TestReadingAcrossMergedVerse(t *testing.T) {
+	b := Book{Chapters: map[int]map[int]*Verse{1: {1: {Text: "one and two"}, 3: {Text: "three"}}, 2: {1: {Text: "four"}}}}
+	got, err := b.Reading([]VerseRange{{FromChapter: 1, FromVerse: 1, ToChapter: 2, ToVerse: 1}})
+	if err != nil || got != "one and two three four" {
+		t.Fatalf("%q: %v", got, err)
+	}
+}

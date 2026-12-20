@@ -19,3 +19,7 @@ find . -name '*.rar' | sort | while read -r f; do
 		echo "warning: $f could not be fully extracted" >&2
 	fi
 done
+
+# The Life of St Mary of Egypt is filed separately from the service books.
+mkdir -p "$out/zhitia"
+unrar e -o+ -inul ../hiptexts/zhitia/01mar.rar 01mar.hip "$out/zhitia/"

@@ -43,6 +43,16 @@ var lentHourKathisma5 = map[time.Weekday][4]int{
 	time.Tuesday: {14, 15, 16, 17}, time.Wednesday: {3, 4, 5, 6}, time.Thursday: {0, 9, 10, 11},
 }
 
+// Holy Week (Typikon, ch. 17): only Terce and Sext have a kathisma.
+var earlyHolyWeek = map[int]struct {
+	id       string
+	kathisma [4]int
+}{
+	-6: {"great_mon", [4]int{0, 7, 8, 0}},
+	-5: {"great_tue", [4]int{0, 12, 13, 0}},
+	-4: {"great_wed", [4]int{0, 19, 20, 0}},
+}
+
 // hourPrefix: the Horologion's prefix of the hour's units.
 var hourPrefix = map[int]string{1: "ch.prime", 2: "ch.terce", 3: "ch.sext", 4: "ch.none"}
 
@@ -52,6 +62,7 @@ func lentenHoursSlot(sel SlotSelector, f Facts, service string) ([]SlotItem, err
 	if ch == "" {
 		return nil, fmt.Errorf("%s: not an hour", service)
 	}
+	holy, isHoly := earlyHolyWeek[f.Day.PaschaOffset]
 	wd := f.Day.Weekday
 	crossDay := wd == time.Wednesday || wd == time.Friday
 	switch sel.From {
@@ -60,7 +71,9 @@ func lentenHoursSlot(sel SlotSelector, f Facts, service string) ([]SlotItem, err
 			return nil, nil // «поем часы… с поклоны»: no kathisma
 		}
 		k := lentHourKathisma[wd][pos-1]
-		if f.TriodionDay != "" && f.TriodionDay[:2] == "w5" {
+		if isHoly {
+			k = holy.kathisma[pos-1]
+		} else if f.TriodionDay != "" && f.TriodionDay[:2] == "w5" {
 			if k5, ok := lentHourKathisma5[wd]; ok {
 				k = k5[pos-1]
 			}
@@ -83,7 +96,16 @@ func lentenHoursSlot(sel SlotSelector, f Facts, service string) ([]SlotItem, err
 			return nil, nil
 		}
 		return sixthHourProphecy(f)
+	case "lh_gospel":
+		if !isHoly || pos == 1 {
+			return nil, nil
+		}
+		g := fmt.Sprintf("lect.%s.hour%d.gospel", holy.id, 3*(pos-1))
+		return holyWeekGospel(g), nil
 	case "lh_kontakion":
+		if isHoly {
+			return []SlotItem{choir("tp." + holy.id + ".kontakion")}, nil
+		}
 		switch pos {
 		case 1:
 			if crossDay {
@@ -130,4 +152,8 @@ func hourProphecy(f Facts, hour string) ([]SlotItem, error) {
 	items = append(items, litanist("lit.wisdom"), reader(tp("reading.title")), litanist("lit.let_us_attend"), reader(tp("reading")))
 	prok("2")
 	return items, nil
+}
+
+func holyWeekGospel(g string) []SlotItem {
+	return []SlotItem{priest("sl.lit.wisdom_aright_gospel"), priest("lit.peace_be_unto_all"), choir("lit.response.and_with_thy_spirit"), priest(g + ".announce"), choir("sl.lit.glory_to_thee_o_lord"), litanist("lit.let_us_attend"), priest(g), choir("sl.lit.glory_to_thee_o_lord")}
 }

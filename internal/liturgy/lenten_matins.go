@@ -56,11 +56,7 @@ func lentenMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	tp := func(k string) string { return f.Triodion[k] }
 	switch sel.From {
 	case "lm_alleluia":
-		items := []SlotItem{litanist(fmt.Sprintf("lit.alleluia.tone.%d", tone))}
-		for v := 1; v <= 4; v++ {
-			items = append(items, litanist(fmt.Sprintf("ch.matins.alleluia.verse.%d", v)), choir("common.alleluia.thrice"))
-		}
-		return items, nil
+		return matinsAlleluia(tone), nil
 	case "lm_troparia":
 		return []SlotItem{choir(fmt.Sprintf("oc.%d.trinity.1.%s", tone, dow)),
 			reader("common.glory"), choir(fmt.Sprintf("oc.%d.trinity.glory", tone)),
@@ -304,4 +300,12 @@ func tpIrmos(f Facts, c, o int) string {
 		return k
 	}
 	return f.Triodion[fmt.Sprintf("canon.%d.ode.%d.irmos", c, o)]
+}
+
+func matinsAlleluia(tone int) []SlotItem {
+	items := []SlotItem{litanist(fmt.Sprintf("lit.alleluia.tone.%d", tone))}
+	for v := 1; v <= 4; v++ {
+		items = append(items, litanist(fmt.Sprintf("ch.matins.alleluia.verse.%d", v)), choir("common.alleluia.thrice"))
+	}
+	return items
 }

@@ -30,6 +30,11 @@ func specialSundayLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, bool, erro
 	su := func(k string) string { return f.SpecialUnits[k] }
 	noSaint := f.Special == "fathers" || f.Special == "after_nativity"
 	switch sel.From {
+	case "lit_antiphon":
+		if sel.Section == "3" && noSaint {
+			items, err := nativityBeatitudes(f)
+			return items, true, err
+		}
 	case "lit_troparia":
 		items, err := specialSundayTroparia(f)
 		return items, true, err
@@ -115,10 +120,21 @@ func specialSundayReadings(f Facts, which string, noSaint bool) ([]SlotItem, err
 	// The Saturday after the Nativity on 30 or 31 December (the Nativity on
 	// Monday, on Sunday): «прежде чтем субботе по рождестве, таже апостол и
 	// евангелие субботе пред богоявлением» (the Menaion, 26 December).
-	if f.Special == "sat_after_nativity" && f.Day.Weekday == time.Saturday && f.Day.Menaion.Day >= 30 {
-		list = append(list, "ms.sat_before_theophany.lit."+which)
+	if f.Special == "sat_after_nativity" && f.Day.Menaion.Day >= 30 {
+		if f.Day.Weekday == time.Saturday {
+			list = append(list, "ms.sat_before_theophany.lit."+which)
+		}
+		return announcedReadings(which, list)
 	}
-	if !f.Day.Lections.Omitted {
+	if f.Special == "sat_before_exaltation" && f.Feast != nil {
+		if f.Feast.IsFeastDay(f.Day) {
+			return announcedReadings(which, append(list, firstMain(f, "lit."+which)))
+		}
+		if f.Feast.IsApodosis(f.Day) {
+			return announcedReadings(which, append(list, feastMain(f, "lit."+which)))
+		}
+	}
+	if !f.Day.Lections.Omitted && !(f.Special == "sat_after_nativity" && f.Day.Menaion.Day == 29) {
 		l, err := lection(f, which)
 		if err != nil {
 			return nil, err
@@ -129,8 +145,17 @@ func specialSundayReadings(f Facts, which string, noSaint bool) ([]SlotItem, err
 	if men := firstMain(f, "lit."+which); men != "" && !noSaint {
 		list = append(list, men)
 	}
+	return announcedReadings(which, list)
+}
+
+func announcedReadings(which string, list []string) ([]SlotItem, error) {
 	if len(list) == 0 {
-		return nil, fmt.Errorf("Sunday %s: no %s", f.Special, which)
+		return nil, fmt.Errorf("no %s readings", which)
+	}
+	for _, id := range list {
+		if id == "" {
+			return nil, fmt.Errorf("missing %s reading", which)
+		}
 	}
 	var items []SlotItem
 	if which == "apostle" {
@@ -159,6 +184,9 @@ func specialSundayTroparia(f Facts) ([]SlotItem, error) {
 			return id, nil
 		}
 		return "", fmt.Errorf("Sunday %s: no %s in the corpus", f.Special, k)
+	}
+	if eveOf(f.Day) == "theophany" && fT != "" && fK != "" {
+		return []SlotItem{choir(res), choir(fT), choir("common.glory"), choir(kon), choir("common.and_now"), choir(fK)}, nil
 	}
 	switch f.Special {
 	case "fathers":

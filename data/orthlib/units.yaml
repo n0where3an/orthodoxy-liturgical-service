@@ -48,6 +48,12 @@ sources:
     url: http://orthlib.ru/worship/triodion/
     license: unknown
     note: "Electronic text by orthlib.ru (HIP); terms of use to be verified."
+  - id: orthlib.mary_egypt
+    title: Житие преподобной Марии Египетской
+    edition: "Свт. Софроний Иерусалимский. Житие преподобной Марии Египетской"
+    url: http://orthlib.ru/hiptexts/zhitia/01mar.rar
+    license: unknown
+    note: "Orthlib HIP, 01mar.hip"
   - id: orthlib.tipikon
     title: Типикон
     edition: "Типикон, сиесть Устав (orthlib.ru, tipikon)"
@@ -538,6 +544,83 @@ units:
     to: "во веки веков, аминь."
 
   # --- Pentecostarion (Триодь цветная) ---
+  - key: tp.sat_trinity.troparion
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "глубиною мудрости человеколюбно"
+  - key: tp.sat_trinity.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "тебе и стену, и пристанище имамы"
+  - key: tp.sat_trinity.kontakion
+    book: triodion
+    kind: kontakion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "со стыми упокой хрсте душы раб твоих"
+  - key: tp.sat_trinity.canon.ode.3.troparion.1
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "прешедшыя жития течение"
+  - key: tp.sat_trinity.canon.ode.3.troparion.2
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "напрасно восхищенныя, попаляемыя"
+  - key: tp.sat_trinity.canon.ode.3.troparion.3
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "присномутное жития море"
+  - key: tp.sat_trinity.canon.ode.3.troparion.4
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "ихже всякое естество морских"
+  - key: tp.sat_trinity.canon.ode.6.troparion.1
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "смерти разрешив болезни"
+  - key: tp.sat_trinity.canon.ode.6.troparion.2
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "неизглаголанными твоими судьбами"
+  - key: tp.sat_trinity.canon.ode.6.glory
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "бгоначалие тристое, единопрестольное"
+  - key: tp.sat_trinity.canon.ode.6.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/troicsubb.hip
+    from: "от корене твоего возсия цвет жизни"
   - key: tc.pascha.troparion
     book: triodion
     kind: troparion
@@ -3151,6 +3234,13 @@ units:
     from: "твое бо есть еже миловати и спасати ны"
     to: "во веки веков,"
     suffix: "."
+  - key: ch.matins.aposticha.verse.4
+    book: psalter
+    kind: verse
+    source: orthlib.psalter
+    file: sledpsalt/sp/01ps.hip
+    from: "исповемся тебе, гдси, всем сердцем моим, повем вся чудеса твоя."
+    to: "повем вся чудеса твоя."
   - key: ch.matins.aposticha.verse.2
     book: chasoslov
     kind: verse
@@ -3331,6 +3421,27 @@ units:
     file: sluzhebnik/sl/07otp_vladychn.hip
     from: "иже во иордане креститися"
     to: "спасения,"
+  - key: sl.dismissal.prefix.holy_week
+    book: sluzhebnik
+    kind: exclamation
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/07otp_vladychn.hip
+    from: "грядый гдсь на вольную стрсть"
+    to: "нашего ради спасения,"
+  - key: tp.great_wed.typika.forgive
+    book: triodion
+    kind: exclamation
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sr_vel.hip
+    from: "блгословите отцы стии, и простите ми грешному"
+    to: "и всеми моими чувствы."
+  - key: tp.great_wed.typika.response
+    book: triodion
+    kind: response
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sr_vel.hip
+    from: "бг да простит ти честный отче."
+    to: "честный отче."
   - key: sl.dismissal.prefix.great_thursday
     book: sluzhebnik
     kind: exclamation
@@ -3856,6 +3967,85 @@ units:
     to: ""
   # --- Недели со своими песнопениями (Минея, 18 и 26 декабря) и задостойники
   # Рождества и Богоявления (в попразднство) ---
+  - key: ms.fathers.lit.beatitudes.1
+    book: menaion
+    kind: troparion
+    source: orthlib.mineya
+    file: mineya/dec/dec/Декабрь/18.hip
+    from: "юже по образу славу, и"
+    to: ""
+  - key: ms.fathers.lit.beatitudes.2
+    book: menaion
+    kind: troparion
+    source: orthlib.mineya
+    file: mineya/dec/dec/Декабрь/18.hip
+    from: "мудростию обложени и дха силою"
+    to: ""
+  - key: ms.fathers.lit.beatitudes.3
+    book: menaion
+    kind: troparion
+    source: orthlib.mineya
+    file: mineya/dec/dec/Декабрь/18.hip
+    from: "радуется и сликовствует с детьми"
+    to: ""
+  - key: ms.fathers.lit.beatitudes.4
+    book: menaion
+    kind: troparion
+    source: orthlib.mineya
+    file: mineya/dec/dec/Декабрь/18.hip
+    from: "зачатие без страсти, приятие паче"
+    to: ""
+  - key: ms.after_nativity.lit.beatitudes.1
+    book: menaion
+    kind: troparion
+    source: orthlib.mineya
+    file: mineya/dec/dec/Декабрь/26.hip
+    from: "предстояху ужасающеся чини небеснии вертепу,"
+    to: ""
+  - key: ms.after_nativity.lit.beatitudes.2
+    book: menaion
+    kind: troparion
+    source: orthlib.mineya
+    file: mineya/dec/dec/Декабрь/26.hip
+    from: "сел еси на прстоле, якоже"
+    to: ""
+  - key: ms.after_nativity.lit.beatitudes.3
+    book: menaion
+    kind: troparion
+    source: orthlib.mineya
+    file: mineya/dec/dec/Декабрь/26.hip
+    from: "царь убо двд, и пророк"
+    to: ""
+  - key: ms.after_nativity.lit.beatitudes.4
+    book: menaion
+    kind: troparion
+    source: orthlib.mineya
+    file: mineya/dec/dec/Декабрь/26.hip
+    from: "молимся о рабех твоих, дво"
+    to: ""
+  - key: me.01.01.circumcision.troparion
+    book: menaion
+    kind: troparion
+    tone: 1
+    source: orthlib.mineya
+    file: mineya/jan/jan/Январь/01.hip
+    from: "на прстоле огнезрачнем в вышних седяй"
+    to: ""
+  - key: sl.hierarch.prokeimenon
+    book: sluzhebnik
+    kind: prokeimenon
+    tone: 1
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/18prok_obsch.hip
+    from: "уста моя возглаголют премудрость"
+    to: "сердца моего разум."
+  - key: sl.hierarch.kinonik
+    book: sluzhebnik
+    kind: kinonik
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/18prok_obsch.hip
+    from: "в память вечную будет праведник"
+    to: "от слуха зла не убоится."
   - key: ms.fathers.troparion
     book: menaion
     kind: troparion
