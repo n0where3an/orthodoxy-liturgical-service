@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"runtime"
 	"strconv"
 	"time"
 
@@ -246,6 +247,27 @@ type renderer interface {
 	Generate(context.Context, liturgy.Request, io.Writer) (*liturgy.Plan, error)
 }
 
+// limited lets at most cap(slots) generations run at once; the others wait
+// until a slot is free or their client goes away.
+type limited struct {
+	renderer
+	slots chan struct{}
+}
+
+func limit(g renderer, n int) limited {
+	return limited{renderer: g, slots: make(chan struct{}, n)}
+}
+
+func (l limited) Generate(ctx context.Context, r liturgy.Request, w io.Writer) (*liturgy.Plan, error) {
+	select {
+	case l.slots <- struct{}{}:
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
+	defer func() { <-l.slots }()
+	return l.renderer.Generate(ctx, r, w)
+}
+
 func serviceHandler(defaults renderFlags, temples *liturgy.Temples, g renderer) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /temples", func(w http.ResponseWriter, r *http.Request) {
@@ -292,6 +314,7 @@ func Serve(ctx context.Context, args []string) error {
 	fs := flag.NewFlagSet("serve", flag.ExitOnError)
 	address := fs.String("addr", "127.0.0.1:8080", "listen address (host:port)")
 	port := fs.String("port", "", "listen port (1–65535), overrides the port in -addr")
+	jobs := fs.Int("jobs", runtime.NumCPU(), "services generated at once; further requests wait")
 	var defaults renderFlags
 	defaults.register(fs)
 	// Resolve today's date on each request, even after midnight.
@@ -301,6 +324,9 @@ func Serve(ctx context.Context, args []string) error {
 	addr, err := listenAddress(*address, *port)
 	if err != nil {
 		return err
+	}
+	if *jobs < 1 {
+		return fmt.Errorf("-jobs must be at least 1")
 	}
 	g, closeFn, err := newGenerator(ctx, defaults.data)
 	if err != nil {
@@ -312,7 +338,7 @@ func Serve(ctx context.Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	srv := &http.Server{Handler: serviceHandler(defaults, g.Planner.Temples, g), ReadHeaderTimeout: 10 * time.Second}
+	srv := &http.Server{Handler: serviceHandler(defaults, g.Planner.Temples, limit(g, *jobs)), ReadHeaderTimeout: 10 * time.Second}
 	log.Printf("listening on http://%s/", ln.Addr())
 	return serveUntilDone(ctx, srv, ln, shutdownTimeout)
 }

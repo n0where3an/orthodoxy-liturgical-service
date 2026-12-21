@@ -178,7 +178,7 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 				tri = append(tri, p)
 			}
 		}
-		if feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(f.Day) && len(tri) == 0 && o != 2 {
+		if annunciationDay(f) && len(tri) == 0 && o != 2 {
 			ode, err := festalCanon(f, fmt.Sprint(o), true)
 			if err != nil {
 				return nil, err

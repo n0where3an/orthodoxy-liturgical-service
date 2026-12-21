@@ -430,7 +430,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err != nil {
 		return nil, fmt.Errorf("rule %s: %w", r.ID, err)
 	}
-	if feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(day) && day.PaschaOffset >= -6 && day.PaschaOffset <= 3 {
+	if annunciationDay(f) && day.PaschaOffset >= -6 && day.PaschaOffset <= 3 {
 		if service == "liturgy" {
 			if err := annMarkLiturgy(f, slots); err != nil {
 				return nil, fmt.Errorf("rule %s: %w", r.ID, err)
@@ -482,7 +482,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		Day: DaySummary{
 			Weekday: weekdayName(day.Weekday), Period: day.Period.String(),
 			PaschaOffset: day.PaschaOffset, Tone: day.Tone, Feast: feastID(f.Feast),
-			LentPolyeleos: (f.LentSaint || service == "matins" && feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(day)) && reLentWeekday.MatchString(f.TriodionDay),
+			LentPolyeleos: (f.LentSaint || service == "matins" && annunciationDay(f)) && reLentWeekday.MatchString(f.TriodionDay),
 			FeastDay:      f.Feast != nil && f.Feast.IsFeastDay(f.Day),
 		},
 		Slots: slots,

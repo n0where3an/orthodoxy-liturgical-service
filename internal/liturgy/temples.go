@@ -22,14 +22,14 @@ const (
 // troparion and kontakion (after the entrance at the liturgy) and the day
 // of its feast.
 type Temple struct {
+	ID        string     `yaml:"id" json:"id"`
+	Title     string     `yaml:"title" json:"title"`
+	Kind      TempleKind `yaml:"kind" json:"kind"`
+	Date      string     `yaml:"date" json:"date"` // Julian MM-DD of the patronal feast
+	Troparion string     `yaml:"troparion" json:"troparion"`
+	Kontakion string     `yaml:"kontakion" json:"kontakion"`
 	// LitiyaPrefix identifies a vigil outside the usual me.MM.DD.gvespers section.
-	LitiyaPrefix string     `yaml:"litiya_prefix" json:"-"`
-	ID           string     `yaml:"id" json:"id"`
-	Title        string     `yaml:"title" json:"title"`
-	Kind         TempleKind `yaml:"kind" json:"kind"`
-	Date         string     `yaml:"date" json:"date"` // Julian MM-DD of the patronal feast
-	Troparion    string     `yaml:"troparion" json:"troparion"`
-	Kontakion    string     `yaml:"kontakion" json:"kontakion"`
+	LitiyaPrefix string `yaml:"litiya_prefix" json:"-"`
 	month, day   int
 }
 

@@ -164,7 +164,7 @@ func greatSaturdaySlot(sel SlotSelector, f Facts, service string) ([]SlotItem, e
 				return nil, err
 			}
 			items = append(items, reader("ch.canon.ode."+o))
-			ann := service == "midnight_office" && feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(f.Day)
+			ann := service == "midnight_office" && annunciationDay(f)
 			if ann {
 				key := "matins.canon.1.ode." + o
 				ir := firstMain(f, key+".irmos")

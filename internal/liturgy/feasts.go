@@ -191,6 +191,11 @@ func (f *Feast) Part(part string) (string, error) {
 	return "", fmt.Errorf("unknown feast part %q", part)
 }
 
+// annunciationDay: the day of the Annunciation itself, not its afterfeast.
+func annunciationDay(f Facts) bool {
+	return feastID(f.Feast) == "annunciation" && f.Feast.IsFeastDay(f.Day)
+}
+
 func feastID(f *Feast) string {
 	if f == nil {
 		return ""

@@ -9,6 +9,13 @@ import (
 const paschal = "tc.pascha."
 const risenTroparion = paschal + "troparion"
 
+// Days of Bright Week by their offset from Pascha.
+const (
+	paschaDay        = 0
+	lifeGivingSpring = 5 // Bright Friday: the Life-giving Spring adds its own hymns
+	thomasSunday     = 7
+)
+
 func paschalSlot(name, service string, f Facts) ([]SlotItem, error) {
 	day := f.Day.PaschaOffset
 	if day < 0 || day > 6 {
@@ -20,38 +27,41 @@ func paschalSlot(name, service string, f Facts) ([]SlotItem, error) {
 	case "title":
 		t := map[string]string{"first_hour": "prime", "third_hour": "terce", "sixth_hour": "sext", "ninth_hour": "none", "compline": "compline", "midnight_office": "midnight"}[service]
 		return []SlotItem{{Ref: "ch." + t + ".title"}}, nil
-	case "procession", "homily", "gospel", "source_light":
-		if name == "source_light" {
-			if day == 5 {
-				return []SlotItem{choir(paschal + "spring.light")}, nil
-			}
-			return out, nil
+	case "source_light":
+		if day == lifeGivingSpring {
+			return []SlotItem{choir(paschal + "spring.light")}, nil
 		}
-		if day != 0 {
-			return out, nil
+		return nil, nil
+	// The procession, the homily and the Gospel of the eve: Pascha only.
+	case "procession":
+		if day != paschaDay {
+			return nil, nil
 		}
-		switch name {
-		case "procession":
-			return []SlotItem{{Ref: paschal + "procession", Performer: Choir, Repeat: 3}}, nil
-		case "homily":
-			return []SlotItem{priest(paschal + "homily"), choir(paschal + "chrysostom")}, nil
-		default:
-			return []SlotItem{priest(paschal + "eve.gospel.announce"), choir("sl.lit.glory_to_thee_o_lord"), litanist("lit.let_us_attend"), priest(paschal + "eve.gospel")}, nil
+		return []SlotItem{{Ref: paschal + "procession", Performer: Choir, Repeat: 3}}, nil
+	case "homily":
+		if day != paschaDay {
+			return nil, nil
 		}
+		return []SlotItem{priest(paschal + "homily"), choir(paschal + "chrysostom")}, nil
+	case "gospel":
+		if day != paschaDay {
+			return nil, nil
+		}
+		return []SlotItem{priest(paschal + "eve.gospel.announce"), choir("sl.lit.glory_to_thee_o_lord"), litanist("lit.let_us_attend"), priest(paschal + "eve.gospel")}, nil
 	case "after_3":
-		if day == 5 {
+		if day == lifeGivingSpring {
 			return []SlotItem{choir(paschal + "kontakion"), choir(paschal + "spring.sedalen")}, nil
 		}
 		return []SlotItem{choir(paschal + "hypakoe")}, nil
 	case "after_6":
 		b := paschal
-		if day == 5 {
+		if day == lifeGivingSpring {
 			b += "spring."
 		}
 		return []SlotItem{choir(b + "kontakion"), reader(b + "ikos")}, nil
 	case "praises":
 		n := 4
-		if day == 5 {
+		if day == lifeGivingSpring {
 			n = 8
 		}
 		for j, v := range praisesVerses[len(praisesVerses)-n:] {
@@ -68,20 +78,22 @@ func paschalSlot(name, service string, f Facts) ([]SlotItem, error) {
 			return nil, err
 		}
 		list := []string{fmt.Sprintf("lect.%s.%d.%d", key, lectionOfDay.Week, lectionOfDay.Weekday)}
-		if day == 5 {
+		if day == lifeGivingSpring {
 			list = append(list, extra)
 		}
 		return announcedReadings(which, list)
 	case "prokeimena":
+		// The tone of each day's liturgy prokeimenon, Pascha to Saturday.
 		out = prokeimenonBlock([]int{8, 8, 3, 6, 3, 8, 3}[day], lit+"prok", lit+"verse")
-		if day == 5 {
+		if day == lifeGivingSpring {
 			out = append(out, once(prokeimenonBlock(3, paschal+"lit.2.prok", paschal+"lit.2.verse"))...)
 		}
 		return out, nil
 	case "alleluia":
+		// The tone of each day's alleluia, Pascha to Saturday.
 		out = append(out, reader(fmt.Sprintf("lit.alleluia.tone.%d", []int{4, 1, 8, 2, 4, 1, 5}[day])), choir("common.alleluia.thrice"))
 		n := 2
-		if day == 5 {
+		if day == lifeGivingSpring {
 			n++
 		}
 		for i := 1; i <= n; i++ {
@@ -90,7 +102,7 @@ func paschalSlot(name, service string, f Facts) ([]SlotItem, error) {
 		return out, nil
 	case "kinonik":
 		out = append(out, choir(paschal+"kinonik"))
-		if day == 5 {
+		if day == lifeGivingSpring {
 			out = append(out, choir("sl.kinonik.wed"))
 		}
 		return append(out, choir("common.alleluia.thrice")), nil
@@ -143,7 +155,7 @@ func paschalOde(day, o int) []SlotItem {
 			} else if i >= 7 {
 				t = "troparion.2"
 			}
-			if day > 0 && day != 5 && i >= 11 {
+			if day != paschaDay && day != lifeGivingSpring && i >= 11 {
 				t = []string{"glory", "now"}[i-11]
 			}
 			n := 1
@@ -156,9 +168,10 @@ func paschalOde(day, o int) []SlotItem {
 		}
 	} else {
 		times, n := 2, 8
-		if day == 0 {
+		switch day {
+		case paschaDay:
 			times, n = 4, 12
-		} else if day == 5 {
+		case lifeGivingSpring:
 			n = 6
 		}
 		out = append(out, SlotItem{Ref: b + "irmos", Performer: Choir, Repeat: times})
@@ -169,11 +182,11 @@ func paschalOde(day, o int) []SlotItem {
 		for _, id := range fill(tr, n) {
 			out = append(out, choir(paschal+"refrain"), choir(id))
 		}
-		if day > 0 && day != 5 {
+		if day != paschaDay && day != lifeGivingSpring {
 			out = append(out, choir("common.glory"), choir(b+"glory"), choir("common.and_now"), choir(b+"now"))
 		}
 	}
-	if day == 5 {
+	if day == lifeGivingSpring {
 		tr := []string{b + "spring.1", b + "spring.2", b + "spring.3", b + "spring.4"}
 		if o == 9 {
 			tr = append(tr, b+"spring.5")
@@ -189,10 +202,12 @@ func paschalOde(day, o int) []SlotItem {
 	return append(out, choir(b+"irmos"), SlotItem{Ref: risenTroparion, Performer: Choir, Repeat: 3})
 }
 
+// brightVespers: the vespers of Bright Week day d, sung for the day after it.
 func brightVespers(name string, f Facts) []SlotItem {
 	d := f.Day.PaschaOffset
 	b := fmt.Sprintf("%seve.%d.", paschal, d)
-	if d == 6 {
+	springEve := d+1 == lifeGivingSpring
+	if d+1 == thomasSunday {
 		t := paschal + "thomas."
 		switch name {
 		case "lord_i_call":
@@ -211,7 +226,7 @@ func brightVespers(name string, f Facts) []SlotItem {
 		}
 		// The heading specifies eight verses, but prints six resurrectional
 		// hymns and three for the Spring with the first repeated. Take 4+4.
-		if d == 4 {
+		if springEve {
 			st = append(st[:4], b+"lic.7", b+"lic.7", b+"lic.8", b+"lic.9")
 		}
 		return licWithVerses(f, st)
@@ -222,7 +237,7 @@ func brightVespers(name string, f Facts) []SlotItem {
 		return []SlotItem{reader(p + "1"), choir(p + "1"), reader(p + "2"), choir(p + "1"), reader(p + "3"), choir(p + "1"), reader(p + "4"), choir(p + "1")}
 	default:
 		out := []SlotItem{choir(b + "aposticha")}
-		if d == 4 {
+		if springEve {
 			for i := 1; i <= 6; i++ {
 				if i == 2 || i == 4 {
 					out = append(out, reader(b+"spring."+strconv.Itoa(i)))

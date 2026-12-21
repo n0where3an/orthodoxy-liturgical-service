@@ -10,9 +10,16 @@ import (
 
 type studyGuide struct {
 	during  map[string]string // prayer ID to concurrent litany ID in the order with a deacon
+	labels  map[string]string // the captions of the page (seminarian.yaml, _labels)
 	notes   map[string]string
 	actions map[string]ritualAction
 }
+
+// studyLabels are the captions the page templates use.
+var studyLabels = []string{"title", "caveat", "source", "pages", "note", "secret", "during"}
+
+// isStudy: the mode adds the study guide (notes, movements, secret prayers).
+func isStudy(m Mode) bool { return m.Name() == Seminarian.Name() }
 
 type ritualAction struct {
 	Prayer string
@@ -57,7 +64,13 @@ func loadStudyGuide(dir, template string, plan *Plan) (studyGuide, error) {
 			return studyGuide{}, fmt.Errorf("%s: %w", path, err)
 		}
 	}
-	guide := studyGuide{during: map[string]string{}, notes: notes[plan.Service], actions: map[string]ritualAction{}}
+	labels := notes["_labels"]
+	for _, k := range studyLabels {
+		if labels[k] == "" {
+			return studyGuide{}, fmt.Errorf("seminarian.yaml: _labels.%s is missing", k)
+		}
+	}
+	guide := studyGuide{during: map[string]string{}, labels: labels, notes: notes[plan.Service], actions: map[string]ritualAction{}}
 	for id, a := range actions[template] {
 		var steps []ritualStep
 		for _, s := range a.Steps {

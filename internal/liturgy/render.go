@@ -16,6 +16,7 @@ type View struct {
 	Items      []ViewItem
 	UI         map[string]string
 	StudyIntro string
+	Study      map[string]string // captions of the study guide, seminarian mode only
 }
 
 // ViewItem is one rendered block (a text or a rubric).
@@ -24,7 +25,8 @@ type ViewItem struct {
 	During string // incipit of the simultaneous chant in study mode
 	Note   string
 	Secret bool
-	Lang   string // set when the text is in a fallback language
+	Study  map[string]string // captions of the study guide, seminarian mode only
+	Lang   string            // set when the text is in a fallback language
 	Class  string
 	Who    string   // performer label, cinnabar
 	Paras  []string // paragraphs of the text
@@ -39,13 +41,17 @@ func BuildView(nodes []RNode, plan *Plan, mode Mode, lang *Lang) View {
 }
 
 func buildView(nodes []RNode, plan *Plan, mode Mode, lang *Lang, guide studyGuide) View {
+	study := isStudy(mode)
 	v := View{StudyIntro: guide.notes["intro"], Lang: lang.Code, Mode: mode.Name(), Plan: plan, UI: lang.UI}
+	if study {
+		v.Study = guide.labels
+	}
 	prevWho := Performer("")
 	prevBook := ""
 	seen := map[string]bool{}
 	// Secret prayers and the accompanying chant are separate nodes in the template.
 	var incipits map[string]string
-	if mode.Name() == Seminarian.Name() {
+	if study {
 		incipits = make(map[string]string)
 		for _, n := range nodes {
 			if n.ID != "" && n.Incipit != "" && incipits[n.ID] == "" {
@@ -69,7 +75,10 @@ func buildView(nodes []RNode, plan *Plan, mode Mode, lang *Lang, guide studyGuid
 		}
 		// A slot can expand to several consecutive texts with the same ID.
 		var it ViewItem
-		if mode.Name() == Seminarian.Name() && !seen[n.ID] {
+		if study {
+			it.Study = guide.labels
+		}
+		if study && !seen[n.ID] {
 			it.Note = guide.notes[n.ID]
 			it.Action = guide.actions[n.ID]
 			seen[n.ID] = true
@@ -86,7 +95,7 @@ func buildView(nodes []RNode, plan *Plan, mode Mode, lang *Lang, guide studyGuid
 			v.Items = append(v.Items, it)
 			continue
 		}
-		it.Secret = n.Voice == Secret && mode.Name() == Seminarian.Name()
+		it.Secret = n.Voice == Secret && study
 		it.Class = "text " + string(n.Performer)
 		if it.Secret {
 			if litany := guide.during[n.ID]; litany != "" {
@@ -206,16 +215,16 @@ body.parallel .src { width: 5.5rem; }
 `
 
 // itemTmpl renders one block.
-const itemTmpl = `{{define "study"}}{{if eq .Mode "seminarian"}}<aside lang="ru" class="study"><strong>Семинарист</strong><div>Действия описаны по принятому в пособии порядку. Местная практика может отличаться.</div>{{with .StudyIntro}}<div>{{.}}</div>
-<small>По пособию И. В. Гаслова и А. С. Кашкина «Православное богослужение». СПб., 2011.</small>{{end}}</aside>{{end}}{{end}}
+const itemTmpl = `{{define "study"}}{{with .Study}}<aside lang="ru" class="study"><strong>{{.title}}</strong><div>{{.caveat}}</div>{{with $.StudyIntro}}<div>{{.}}</div>
+<small>{{$.Study.source}}</small>{{end}}</aside>{{end}}{{end}}
 {{define "note"}}{{with .Action}}{{if .Steps}}<aside class="actions" lang="ru">
-<h2>{{.Title}} <small>· с. {{.Pages}}</small></h2>
+<h2>{{.Title}} <small>· {{$.Study.pages}} {{.Pages}}</small></h2>
 {{range .Steps}}<p><strong>{{.Who}}</strong>{{.Text}}</p>{{end}}</aside>{{end}}{{end}}
-{{with .Note}}<details lang="ru" class="study"><summary>К разбору службы</summary>{{.}}</details>{{end}}{{end}}
+{{with .Note}}<details lang="ru" class="study"><summary>{{$.Study.note}}</summary>{{.}}</details>{{end}}{{end}}
 {{define "item"}}<div class="item {{.Class}}{{if .Cue}} cue{{end}}{{if notr .Lang}} notranslate{{end}}"{{if .Lang}} lang="{{.Lang}}"{{end}}{{if notr .Lang}} translate="no"{{end}}>
 {{- if .Source}}<span class="src">{{.Source}}</span>{{end}}
 {{- $it := .}}{{range $i, $p := .Paras}}<p>
-{{- if and (eq $i 0) $it.Secret}}<span class="secret" lang="ru">Тайно{{with $it.During}} · одновременно с «{{.}}…»{{end}}</span>{{end}}
+{{- if and (eq $i 0) $it.Secret}}<span class="secret" lang="ru">{{$it.Study.secret}}{{with $it.During}} · {{$it.Study.during}} «{{.}}…»{{end}}</span>{{end}}
 {{- if and (eq $i 0) $it.Who}}<span class="who">{{$it.Who}}</span>{{end}}{{$p}}
 {{- if and $it.Repeat (last $i (len $it.Paras))}}<span class="repeat">{{$it.Repeat}}</span>{{end}}</p>{{end}}
 {{- if .Lang}}<div class="fallback-note">{{.Lang}}</div>{{end}}</div>{{end}}`

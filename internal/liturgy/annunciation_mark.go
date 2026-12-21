@@ -6,6 +6,9 @@ import "fmt"
 // Keep the day's anaphora, special hymns and readings, then combine the
 // two orders at their common points.
 func annMarkLiturgy(f Facts, slots map[string][]SlotItem) error {
+	if !annunciationDay(f) {
+		return fmt.Errorf("annunciation order on %s, outside the feast", f.TriodionDay)
+	}
 	o := f.Day.PaschaOffset
 	if o < 0 {
 		n := 5

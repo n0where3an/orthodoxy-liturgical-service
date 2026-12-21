@@ -71,6 +71,12 @@ func TestSeminarianReferences(t *testing.T) {
 	if err := yaml.Unmarshal(b, &guide); err != nil {
 		t.Fatal(err)
 	}
+	for _, k := range studyLabels {
+		if guide["_labels"][k] == "" {
+			t.Errorf("_labels.%s missing", k)
+		}
+	}
+	delete(guide, "_labels")
 	for service, notes := range guide {
 		tmpl, err := LoadTemplate(dataDir(), service)
 		if err != nil {

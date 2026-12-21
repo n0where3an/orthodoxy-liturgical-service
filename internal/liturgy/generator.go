@@ -49,7 +49,7 @@ func (g *Generator) Generate(ctx context.Context, r Request, w io.Writer) (*Plan
 		return plan, err
 	}
 	var guide studyGuide
-	if mode.Name() == Seminarian.Name() {
+	if isStudy(mode) {
 		guide, err = loadStudyGuide(g.DataDir, name, plan)
 		if err != nil {
 			return plan, err

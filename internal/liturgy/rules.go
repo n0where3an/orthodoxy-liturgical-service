@@ -24,7 +24,6 @@ import (
 // for texts that depend on the season rather than on the day's rank (e.g.
 // the kontakion after the first hour, «Христос воскресе» before the hours).
 type Rule struct {
-	TempleLitiya bool                    `yaml:"temple_litiya"` // Sunday vigil without a proper litiya
 	ID           string                  `yaml:"id"`
 	Slot         string                  `yaml:"slot"`     // slot rule: the slot it fills
 	With         SlotSelector            `yaml:"fill"`     // slot rule: how to fill it
@@ -35,6 +34,7 @@ type Rule struct {
 	Unsupported  string                  `yaml:"unsupported"` // the case is recognised but not implemented yet
 	Template     string                  `yaml:"template"`    // template other than the service's own
 	Slots        map[string]SlotSelector `yaml:"slots"`
+	TempleLitiya bool                    `yaml:"temple_litiya"` // Sunday vigil without a proper litiya
 
 	prg cel.Program
 }
@@ -65,8 +65,9 @@ type Rules struct {
 // dayEnv declares the variables rules may use.
 func dayEnv() (*cel.Env, error) {
 	return cel.NewEnv(
-		cel.Variable("lent_saint", cel.BoolType), cel.Variable("next_lent_saint", cel.BoolType),
-		cel.Variable("weekday", cel.IntType), // 0 = Sunday
+		cel.Variable("lent_saint", cel.BoolType),      // the polyeleos of 24 February or 9 March (lentSaintDay)
+		cel.Variable("next_lent_saint", cel.BoolType), // the same for the next day
+		cel.Variable("weekday", cel.IntType),          // 0 = Sunday
 		cel.Variable("period", cel.StringType),
 		cel.Variable("pascha_offset", cel.IntType),
 		cel.Variable("departed", cel.StringType),       // the parental Saturday: meatfare, trinity, demetrius; ""
@@ -168,10 +169,12 @@ func LoadRules(dataDir string) (*Rules, error) {
 
 // Facts are the day context plus corpus availability, as seen by rules.
 type Facts struct {
+	Day     calendar.DayContext
+	Menaion map[string][]string // kind -> unit ids of the day, in order
+	Feast   *Feast              // twelve feast whose period (feast..apodosis) contains the day
+	// LentSaint: the day keeps the polyeleos of 24 February or 9 March,
+	// possibly transferred (lentSaintDay); NextLentSaint: the next day does.
 	LentSaint, NextLentSaint bool
-	Day                      calendar.DayContext
-	Menaion                  map[string][]string // kind -> unit ids of the day, in order
-	Feast                    *Feast              // twelve feast whose period (feast..apodosis) contains the day
 	// Octoechos daily-vespers units of the day's tone and weekday.
 	Octoechos map[string][]string
 	// SundayOctoechos: the Sunday matins of the tone, for the canon of the
@@ -294,22 +297,23 @@ func (f Facts) vars() map[string]any {
 		"menaion_praises":        len(mainMenaion(f, "matins.praises.sticheron")) > 0,
 		"weekday":                int64(f.Day.Weekday),
 		"period":                 f.Day.Period.String(),
-		"lent_saint":             f.LentSaint, "next_lent_saint": f.NextLentSaint,
-		"pascha_offset":    int64(f.Day.PaschaOffset),
-		"departed":         f.Day.Departed,
-		"feast_period":     f.inFeastPeriod(),
-		"special_sunday":   f.Special,
-		"triodion_day":     f.TriodionDay,
-		"royal_hours":      f.RoyalHours,
-		"eve":              f.EveOf,
-		"bright_week":      f.Day.BrightWeek,
-		"tone":             int64(f.Day.Tone),
-		"month":            int64(f.Day.Menaion.Month),
-		"day":              int64(f.Day.Menaion.Day),
-		"menaion_troparia": int64(len(f.Menaion["troparion"])),
-		"menaion_kontakia": int64(len(f.Menaion["kontakion"])),
-		"lent_vespers":     f.LentVespersDay,
-		"next_festal":      f.NextFestal,
+		"lent_saint":             f.LentSaint,
+		"next_lent_saint":        f.NextLentSaint,
+		"pascha_offset":          int64(f.Day.PaschaOffset),
+		"departed":               f.Day.Departed,
+		"feast_period":           f.inFeastPeriod(),
+		"special_sunday":         f.Special,
+		"triodion_day":           f.TriodionDay,
+		"royal_hours":            f.RoyalHours,
+		"eve":                    f.EveOf,
+		"bright_week":            f.Day.BrightWeek,
+		"tone":                   int64(f.Day.Tone),
+		"month":                  int64(f.Day.Menaion.Month),
+		"day":                    int64(f.Day.Menaion.Day),
+		"menaion_troparia":       int64(len(f.Menaion["troparion"])),
+		"menaion_kontakia":       int64(len(f.Menaion["kontakion"])),
+		"lent_vespers":           f.LentVespersDay,
+		"next_festal":            f.NextFestal,
 	}
 }
 
@@ -524,6 +528,9 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 			}
 			return items, nil
 		case "ann_typika":
+			if f.Feast == nil {
+				return nil, fmt.Errorf("slot %s: no feast for the Annunciation typika", name)
+			}
 			var day string
 			switch f.Day.PaschaOffset {
 			case -6, -5, -4, -1:
@@ -539,7 +546,7 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 			md := f.Day.Menaion
 			all := service == "mark_chapters_all"
 			if !all && (md.Month != 3 || md.Day < 24 || md.Day > 26) {
-				return nil, fmt.Errorf("Марковы главы Благовещения выбираются на 24–26 марта по старому стилю")
+				return nil, &InputError{fmt.Errorf("the Mark chapters of the Annunciation are chosen on 24–26 March (Julian); use mark_chapters_all for the whole set")}
 			}
 			chapters := markchapters.Annunciation
 			if !all {

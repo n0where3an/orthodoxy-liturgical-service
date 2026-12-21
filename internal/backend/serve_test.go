@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"reflect"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -184,5 +185,36 @@ func TestServeWaitsForRequests(t *testing.T) {
 	close(release)
 	if err := <-served; err != nil || !finished {
 		t.Fatalf("err %v, finished %v", err, finished)
+	}
+}
+
+func TestLimitedGenerations(t *testing.T) {
+	var mu sync.Mutex
+	running, most := 0, 0
+	g := limit(fakeRenderer{generate: func(liturgy.Request) {
+		mu.Lock()
+		running++
+		most = max(most, running)
+		mu.Unlock()
+		time.Sleep(20 * time.Millisecond)
+		mu.Lock()
+		running--
+		mu.Unlock()
+	}}, 2)
+	var wg sync.WaitGroup
+	for range 6 {
+		wg.Go(func() { _, _ = g.Generate(t.Context(), liturgy.Request{}, io.Discard) })
+	}
+	wg.Wait()
+	if most != 2 {
+		t.Fatalf("%d generations at once, want 2", most)
+	}
+	// A request whose client has gone does not wait for a slot.
+	busy := limit(fakeRenderer{}, 1)
+	busy.slots <- struct{}{}
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if _, err := busy.Generate(ctx, liturgy.Request{}, io.Discard); !errors.Is(err, context.Canceled) {
+		t.Fatalf("got %v", err)
 	}
 }

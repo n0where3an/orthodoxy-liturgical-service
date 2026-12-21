@@ -7,15 +7,32 @@ import (
 	"github.com/n0where3an/orthodoxy-liturgical-service/calendar"
 )
 
+// Days of the Fast that take the polyeleos of 24 February or 9 March
+// when it is transferred, by their offset from Pascha.
+const (
+	forgivenessSunday  = -49
+	cleanMonday        = -48
+	firstWeekFriday    = -44
+	theodoreSaturday   = -43
+	crossWeekTuesday   = -26
+	crossWednesday     = -25
+	fifthWeekTuesday   = -19
+	greatCanonThursday = -17
+	akathistSaturday   = -15
+	fifthSunday        = -14
+	lazarusEve         = -9 // the Friday before Lazarus Saturday
+)
+
 // Typikon ch. 48, 24 February and 9 March. For the alternative on
 // Tuesday–Friday of week one use St Theodore's Saturday.
 func lentSaintDay(day calendar.DayContext) (calendar.MonthDay, bool) {
 	o := day.PaschaOffset
-	if o < -49 || o > -9 {
+	if o < forgivenessSunday || o > lazarusEve {
 		return day.Menaion, false
 	}
 	for _, delta := range []int{0, 1, 2, -1, -2, -3, -4, -5} {
-		if delta != 0 && o != -49 && o != -43 && o != -26 && o != -19 && o != -14 {
+		// Only the days that receive a transferred feast look at their neighbours.
+		if delta != 0 && o != forgivenessSunday && o != theodoreSaturday && o != crossWeekTuesday && o != fifthWeekTuesday && o != fifthSunday {
 			break
 		}
 		md := day.Menaion
@@ -30,18 +47,18 @@ func lentSaintDay(day calendar.DayContext) (calendar.MonthDay, bool) {
 		from := o + delta
 		target := from
 		switch {
-		case from == -48 && john:
-			target = -49
-		case from >= -48 && from <= -44:
-			target = -43
-		case martyrs && from == -25:
-			target = -26
-		case martyrs && from == -17:
-			target = -19
-		case martyrs && from == -15:
-			target = -14
+		case from == cleanMonday && john:
+			target = forgivenessSunday
+		case from >= cleanMonday && from <= firstWeekFriday:
+			target = theodoreSaturday
+		case martyrs && from == crossWednesday:
+			target = crossWeekTuesday
+		case martyrs && from == greatCanonThursday:
+			target = fifthWeekTuesday
+		case martyrs && from == akathistSaturday:
+			target = fifthSunday
 		}
-		if target == o && from >= -48 {
+		if target == o && from >= cleanMonday {
 			return md, true
 		}
 	}
@@ -73,6 +90,9 @@ func lentSaintSlot(name string, f Facts) ([]SlotItem, error) {
 		out, err := lentenMatinsSlot(SlotSelector{From: "lm_aposticha"}, f)
 		if err != nil {
 			return nil, err
+		}
+		if len(out) < 6 {
+			return nil, fmt.Errorf("lent saint: incomplete aposticha")
 		}
 		g, th := firstMain(f, "matins.aposticha.glory"), firstMain(f, "matins.aposticha.theotokion")
 		if g == "" {
@@ -160,10 +180,10 @@ func lentSaintLIC(f Facts) ([]SlotItem, error) {
 }
 
 func lentMondayVespers(name string, f Facts) ([]SlotItem, error) {
-	e := func(s string) string { return f.Triodion["eve."+s] }
-	b := "tp.w4_mon.eve."
+	eve := func(s string) string { return f.Triodion["eve."+s] }
+	prok := "tp.w4_mon.eve."
 	if f.TriodionDay == "w3_mon" || f.TriodionDay == "w5_mon" {
-		b = "tp.w3_mon.eve."
+		prok = "tp.w3_mon.eve."
 	}
 	switch name {
 	case "lord_i_call":
@@ -177,12 +197,12 @@ func lentMondayVespers(name string, f Facts) ([]SlotItem, error) {
 		g := firstMain(f, "vespers.lic.glory")
 		return []SlotItem{reader("common.glory"), choir(g), reader("common.and_now"), choir(bogorTheotokion(f.Tones[g], "lic"))}, nil
 	case "prokeimenon":
-		return []SlotItem{choir(b + "prok")}, nil
+		return []SlotItem{choir(prok + "prok")}, nil
 	case "prokeimenon_verse":
-		return []SlotItem{reader(b + "verse.1"), choir(b + "prok"), reader(b + "verse.2"), choir(b + "prok"), reader(b + "verse.3")}, nil
+		return []SlotItem{reader(prok + "verse.1"), choir(prok + "prok"), reader(prok + "verse.2"), choir(prok + "prok"), reader(prok + "verse.3")}, nil
 	case "aposticha":
 		g := firstMain(f, "vespers.aposticha.glory")
-		return []SlotItem{choir(e("idiomelon")), reader("ch.vespers.aposticha.verse.2"), choir(e("second")), reader("ch.vespers.aposticha.verse.3"), choir(e("martyr")), reader("common.glory"), choir(g), reader("common.and_now"), choir(bogorTheotokion(f.Tones[g], "aposticha"))}, nil
+		return []SlotItem{choir(eve("idiomelon")), reader("ch.vespers.aposticha.verse.2"), choir(eve("second")), reader("ch.vespers.aposticha.verse.3"), choir(eve("martyr")), reader("common.glory"), choir(g), reader("common.and_now"), choir(bogorTheotokion(f.Tones[g], "aposticha"))}, nil
 	}
 	return nil, fmt.Errorf("unknown Sunday evening slot %q", name)
 }
