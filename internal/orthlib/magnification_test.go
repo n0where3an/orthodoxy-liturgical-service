@@ -8,7 +8,7 @@ import (
 )
 
 func TestMagnifications(t *testing.T) {
-	units, err := ImportMagnifications(extractedRoot(t))
+	units, _, err := ImportMagnifications(extractedRoot(t))
 	if err != nil {
 		t.Fatal(err)
 	}

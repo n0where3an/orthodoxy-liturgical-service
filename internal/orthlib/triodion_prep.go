@@ -76,15 +76,14 @@ var (
 )
 
 // ImportTriodionPrep parses the six days of the preparatory weeks.
-func ImportTriodionPrep(root string) ([]corpus.Unit, []string) {
+func ImportTriodionPrep(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for _, day := range triodionPrepDays {
 		path := filepath.Join(root, "triodion", "pt", day.file+".hip")
 		d, err := LoadDoc(path)
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		got := parseTriodionPrep(d, "tp."+day.id, path)
 		want := []string{"kontakion", "lit.rubric"}
@@ -107,7 +106,7 @@ func ImportTriodionPrep(root string) ([]corpus.Unit, []string) {
 		}
 		units = append(units, got...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // akathistPrepFix: the Akathist Saturday's matins is ImportAkathistMatins's

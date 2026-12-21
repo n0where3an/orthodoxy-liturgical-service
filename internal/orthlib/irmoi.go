@@ -24,7 +24,7 @@ var (
 )
 
 // ImportIrmoi parses the eight tones of the Irmologion.
-func ImportIrmoi(root string) ([]corpus.Unit, []string) {
+func ImportIrmoi(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
@@ -32,8 +32,7 @@ func ImportIrmoi(root string) ([]corpus.Unit, []string) {
 		path := filepath.Join(root, "irmologij", "irmologij", file)
 		d, err := LoadDoc(path)
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		ode, n := 0, 0
 		for _, p := range d.Paras {
@@ -63,7 +62,7 @@ func ImportIrmoi(root string) ([]corpus.Unit, []string) {
 				Meta: map[string]any{"file": file}})
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // irmosCue: an irmos given by its first words (a short text ending with a

@@ -56,10 +56,10 @@ var greatFridayGospels = []string{"Jn_13:31-18:1", "Jn_18:1-28", "Mt_26:57-75", 
 // greatFridayHourGospels: the Gospels of the Royal Hours.
 var greatFridayHourGospels = map[int]string{1: "Mt_27:1-56", 3: "Mk_15:1-41", 6: "Lk_23:32-49", 9: "Jn_18:28-19:37"}
 
-func ImportGreatFriday(root string) ([]corpus.Unit, []string) {
+func ImportGreatFriday(root string) ([]corpus.Unit, []string, error) {
 	d, err := LoadDoc(filepath.Join(root, "triodion", "pt", "pt_vel.hip"))
 	if err != nil {
-		return nil, []string{err.Error()}
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	var warnings []string
@@ -383,7 +383,11 @@ func ImportGreatFriday(root string) ([]corpus.Unit, []string) {
 					expect, expectKind = hk(fmt.Sprintf("reading.%d", nRead)), "reading"
 				case strings.HasPrefix(plain, "таже еиглие") || strings.HasPrefix(plain, "еиглие"):
 					nRead++
-					body, code, err := compositeReading(root, books, []string{greatFridayHourGospels[hour]})
+					refs := []string{greatFridayHourGospels[hour]}
+					if err := loadBooks(root, books, refs); err != nil {
+						return nil, warnings, err
+					}
+					body, code, err := compositeReading(books, refs)
 					if err != nil {
 						warnings = append(warnings, fmt.Sprintf("rh.great_fri.%d: %v", hour, err))
 					} else {
@@ -442,11 +446,17 @@ func ImportGreatFriday(root string) ([]corpus.Unit, []string) {
 	}
 	// The readings joined from the Gospel book and the Apostol.
 	for i, ref := range greatFridayGospels {
-		warnings = append(warnings, addReading(root, books, &units, fmt.Sprintf("lect.great_fri.matins.gospel.%d", i+1), ref)...)
+		if err := addReading(root, books, &units, &warnings, fmt.Sprintf("lect.great_fri.matins.gospel.%d", i+1), ref); err != nil {
+			return nil, warnings, err
+		}
 	}
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_fri.vespers.apostle", "I Cor_1:18-2:2")...)
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_fri.vespers.gospel",
-		"Mt_27:1-38", "Lk_23:39-43", "Mt_27:39-54", "Jn_19:31-37", "Mt_27:55-61")...)
+	if err := addReading(root, books, &units, &warnings, "lect.great_fri.vespers.apostle", "I Cor_1:18-2:2"); err != nil {
+		return nil, warnings, err
+	}
+	if err := addReading(root, books, &units, &warnings, "lect.great_fri.vespers.gospel",
+		"Mt_27:1-38", "Lk_23:39-43", "Mt_27:39-54", "Jn_19:31-37", "Mt_27:55-61"); err != nil {
+		return nil, warnings, err
+	}
 	need := []string{"tp.great_fri.antiphon.15.theotokion", "tp.great_fri.matins.sedalen.5", "tp.great_fri.beatitudes.now",
 		"tp.great_fri.matins.prokeimenon.verse", "tp.great_fri.canon.ode.9.troparion.4", "tp.great_fri.kontakion",
 		"tp.great_fri.ikos", "tp.great_fri.matins.exapostilarion", "tp.great_fri.matins.praises.now",
@@ -463,7 +473,7 @@ func ImportGreatFriday(root string) ([]corpus.Unit, []string) {
 			warnings = append(warnings, "pt_vel.hip: no "+k)
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // gfAddTwice adds a sticheron; «…дважды.» at its end: the next one copies it.
@@ -502,11 +512,16 @@ func gfProkeimenon(text, plain string, put func(body, verse string, tone int)) {
 		capitalizeFirst(strings.TrimSpace(uni(text, pos, plain, j+len(" стих:"), len(plain)))), toneOf(text))
 }
 
-// addReading joins pericopes into one reading with its announcement.
-func addReading(root string, books map[string]*Book, units *[]corpus.Unit, id string, parts ...string) []string {
-	body, code, err := compositeReading(root, books, parts)
+// addReading joins pericopes into one reading with its announcement. A book
+// that cannot be loaded is an error, a pericope it lacks a warning.
+func addReading(root string, books map[string]*Book, units *[]corpus.Unit, warnings *[]string, id string, parts ...string) error {
+	if err := loadBooks(root, books, parts); err != nil {
+		return err
+	}
+	body, code, err := compositeReading(books, parts)
 	if err != nil {
-		return []string{fmt.Sprintf("%s: %v", id, err)}
+		*warnings = append(*warnings, fmt.Sprintf("%s: %v", id, err))
+		return nil
 	}
 	*units = append(*units,
 		corpus.Unit{ID: id, Book: "lectionary", Kind: "reading", Lang: "cu", Body: body,
@@ -516,9 +531,26 @@ func addReading(root string, books map[string]*Book, units *[]corpus.Unit, id st
 	return nil
 }
 
+// loadBooks parses the books that parts cite and books lacks.
+func loadBooks(root string, books map[string]*Book, parts []string) error {
+	for _, ref := range parts {
+		code, _, err := ParseRef(ref)
+		if err != nil || books[code] != nil {
+			continue // compositeReading reports the reference
+		}
+		b, err := ParseBook(filepath.Join(root, bookFiles[code]))
+		if err != nil {
+			return err
+		}
+		books[code] = b
+	}
+	return nil
+}
+
 // compositeReading: the pericopes one after another — the first with its
-// incipit, the rest continuing it; the book code of the first.
-func compositeReading(root string, books map[string]*Book, parts []string) (string, string, error) {
+// incipit, the rest continuing it; the book code of the first. The books
+// are loaded (loadBooks).
+func compositeReading(books map[string]*Book, parts []string) (string, string, error) {
 	var texts []string
 	var first string
 	for i, ref := range parts {
@@ -528,10 +560,7 @@ func compositeReading(root string, books map[string]*Book, parts []string) (stri
 		}
 		b := books[code]
 		if b == nil {
-			if b, err = ParseBook(filepath.Join(root, bookFiles[code])); err != nil {
-				return "", "", err
-			}
-			books[code] = b
+			return "", "", fmt.Errorf("%s: book not loaded", ref)
 		}
 		var t string
 		if i == 0 {

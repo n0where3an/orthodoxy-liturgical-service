@@ -9,7 +9,10 @@ import (
 )
 
 func TestImportIrmologionOdes(t *testing.T) {
-	us, warnings := ImportIrmologionOdes(extractedRoot(t))
+	us, warnings, err := ImportIrmologionOdes(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}
@@ -78,7 +81,7 @@ func TestImportIrmologionOdes(t *testing.T) {
 }
 
 func TestImportOdeNineRefrains(t *testing.T) {
-	us, err := ImportOdeNineRefrains(extractedRoot(t))
+	us, _, err := ImportOdeNineRefrains(extractedRoot(t))
 	if err != nil {
 		t.Fatal(err)
 	}

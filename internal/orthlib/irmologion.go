@@ -41,7 +41,7 @@ var (
 )
 
 // ImportIrmologionOdes parses the three sets of the biblical odes.
-func ImportIrmologionOdes(root string) ([]corpus.Unit, []string) {
+func ImportIrmologionOdes(root string) ([]corpus.Unit, []string, error) {
 	dir := filepath.Join(root, "irmologij", "irmologij")
 	var units []corpus.Unit
 	var warnings []string
@@ -49,24 +49,29 @@ func ImportIrmologionOdes(root string) ([]corpus.Unit, []string) {
 		{"16pesnvsedn.hip", "weekday", "и абие начинает песни"},
 		{"17pesnprazd.hip", "sunday", "таже начинает первый лик стих песни"},
 	} {
-		us, err := parseIrmologionOdes(filepath.Join(dir, s.file), s.set, s.start)
+		path := filepath.Join(dir, s.file)
+		d, err := LoadDoc(path)
+		if err != nil {
+			return nil, warnings, err
+		}
+		us, err := parseIrmologionOdes(d, path, s.set, s.start)
 		if err != nil {
 			warnings = append(warnings, err.Error())
 		}
 		units = append(units, us...)
 	}
-	us, err := parseLentenOdes(filepath.Join(dir, "18pesnpost.hip"))
+	d, err := LoadDoc(filepath.Join(dir, "18pesnpost.hip"))
+	if err != nil {
+		return nil, warnings, err
+	}
+	us, err := parseLentenOdes(d, d.Path)
 	if err != nil {
 		warnings = append(warnings, err.Error())
 	}
-	return append(units, us...), warnings
+	return append(units, us...), warnings, nil
 }
 
-func parseIrmologionOdes(path, set, start string) ([]corpus.Unit, error) {
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseIrmologionOdes(d *Doc, path, set, start string) ([]corpus.Unit, error) {
 	var units []corpus.Unit
 	add := func(ode int, key, body string, meta map[string]any) {
 		m := map[string]any{"file": filepath.Base(path), "set": set}
@@ -180,11 +185,7 @@ func capitalizeFirst(s string) string {
 // parseLentenOdes: «Во стую и великую четыредесятницу стихословятся песни
 // сице»: each paragraph holds several verses, each begun by its number
 // («в҃ Помо́щникъ…»); «на ді:» marks the places.
-func parseLentenOdes(path string) ([]corpus.Unit, error) {
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseLentenOdes(d *Doc, path string) ([]corpus.Unit, error) {
 	var units []corpus.Unit
 	ode := 0
 	count := map[int]int{}

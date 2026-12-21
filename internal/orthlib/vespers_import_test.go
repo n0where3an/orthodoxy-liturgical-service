@@ -9,7 +9,10 @@ import (
 )
 
 func TestPsalter(t *testing.T) {
-	units, warnings := ImportPsalter(extractedRoot(t))
+	units, warnings, err := ImportPsalter(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}
@@ -29,7 +32,10 @@ func TestPsalter(t *testing.T) {
 }
 
 func TestDismissalTheotokia(t *testing.T) {
-	units, warnings := ImportDismissalTheotokia(extractedRoot(t))
+	units, warnings, err := ImportDismissalTheotokia(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}

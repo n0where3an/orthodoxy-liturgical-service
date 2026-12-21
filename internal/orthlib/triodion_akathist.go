@@ -56,11 +56,11 @@ func akathistLetter(text string) string {
 }
 
 // ImportAkathistMatins parses the Akathist Saturday's matins.
-func ImportAkathistMatins(root string) ([]corpus.Unit, []string) {
+func ImportAkathistMatins(root string) ([]corpus.Unit, []string, error) {
 	path := filepath.Join(root, "triodion", "pt", "sub_akaf.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, []string{err.Error()}
+		return nil, nil, err
 	}
 	units := parseAkathistMatins(d, "tp.sat_akathist", path)
 	have := map[string]bool{}
@@ -75,7 +75,7 @@ func ImportAkathistMatins(root string) ([]corpus.Unit, []string) {
 			warnings = append(warnings, "sub_akaf: no "+k)
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 func parseAkathistMatins(d *Doc, prefix, path string) []corpus.Unit {

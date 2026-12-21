@@ -33,15 +33,14 @@ var parentalDays = []struct{ id, file string }{
 }
 
 // ImportParentalMatins parses the parental Saturdays' matins hymns.
-func ImportParentalMatins(root string) ([]corpus.Unit, []string) {
+func ImportParentalMatins(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for _, day := range parentalDays {
 		path := filepath.Join(root, "triodion", "pt", day.file+".hip")
 		d, err := LoadDoc(path)
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		got := parseParentalMatins(d, "tp."+day.id, path)
 		want := []string{"matins.departed.sedalen", "matins.departed.sedalen.theotokion"}
@@ -64,7 +63,7 @@ func ImportParentalMatins(root string) ([]corpus.Unit, []string) {
 		}
 		units = append(units, got...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 func parseParentalMatins(d *Doc, prefix, path string) []corpus.Unit {

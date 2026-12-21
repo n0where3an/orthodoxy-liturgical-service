@@ -14,11 +14,11 @@ import (
 // the theotokion at «Господи, воззвах» (the dogmatikon) and the one at the
 // aposticha, sung at great vespers when the Menaion only cites them.
 // Keys: me.bogor.<tone>.lic, me.bogor.<tone>.aposticha.
-func ImportResurrectionalTheotokia(root string) ([]corpus.Unit, error) {
+func ImportResurrectionalTheotokia(root string) ([]corpus.Unit, []string, error) {
 	path := filepath.Join(root, "mineya", "bogor", "bogor.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	tone, part := 0, ""
@@ -28,7 +28,7 @@ func ImportResurrectionalTheotokia(root string) ([]corpus.Unit, error) {
 		switch {
 		case strings.HasPrefix(plain, "глас ") && strings.Contains(plain, "бгородичен"):
 			if tone == 8 {
-				return units, nil
+				return units, nil, nil
 			}
 			tone, part = tone+1, "lic"
 			continue
@@ -45,7 +45,7 @@ func ImportResurrectionalTheotokia(root string) ([]corpus.Unit, error) {
 		part = ""
 	}
 	if len(units) != 16 {
-		return units, fmt.Errorf("%s: %d theotokia, want 16", filepath.Base(path), len(units))
+		return units, nil, fmt.Errorf("%s: %d theotokia, want 16", filepath.Base(path), len(units))
 	}
-	return units, nil
+	return units, nil, nil
 }

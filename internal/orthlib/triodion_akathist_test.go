@@ -20,7 +20,10 @@ func TestAkathistLetter(t *testing.T) {
 }
 
 func TestImportAkathistMatins(t *testing.T) {
-	units, warnings := ImportAkathistMatins(extractedRoot(t))
+	units, warnings, err := ImportAkathistMatins(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}

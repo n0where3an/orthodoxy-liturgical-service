@@ -8,7 +8,10 @@ import (
 )
 
 func TestBridegroomTexts(t *testing.T) {
-	us, w := ImportBridegroomMatins(extractedRoot(t))
+	us, w, err := ImportBridegroomMatins(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(w) > 0 || len(us) != 77 {
 		t.Fatalf("%d units: %v", len(us), w)
 	}

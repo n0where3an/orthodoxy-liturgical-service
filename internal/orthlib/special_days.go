@@ -81,15 +81,14 @@ var (
 // ImportSpecialDays parses the liturgy rubrics of the special Saturdays and
 // Sundays. Of several rubrics under one heading the fullest is taken (the
 // one of the service printed in full gives the verses).
-func ImportSpecialDays(root string) ([]corpus.Unit, []string) {
+func ImportSpecialDays(root string) ([]corpus.Unit, []string, error) {
 	var warnings []string
 	best := map[string]corpus.Unit{}
 	var order []string
 	for _, file := range specialDayFiles {
 		d, err := LoadDoc(filepath.Join(root, file))
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		id := ""
 		for _, p := range d.Paras {
@@ -149,7 +148,7 @@ func ImportSpecialDays(root string) ([]corpus.Unit, []string) {
 	for _, id := range order {
 		units = append(units, best[id])
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 var reGospelFirst = regexp.MustCompile(`(?:еиглие|евангелие) (?:от )?(матфеа|марка|луки|иоанна)[^.]*?зачало первое`)

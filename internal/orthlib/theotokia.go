@@ -26,11 +26,11 @@ var eveToDay = map[string]string{
 // at matins) by tone and day: ch.theotokion.dismissal.<tone>.<day>.
 // Cues ("Заченшая неопально:") are resolved to the full text given earlier
 // in the same tone.
-func ImportDismissalTheotokia(root string) ([]corpus.Unit, []string) {
+func ImportDismissalTheotokia(root string) ([]corpus.Unit, []string, error) {
 	path := filepath.Join(root, "chasoslov", "ch", "15otpbogor.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, []string{err.Error()}
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	var warnings []string
@@ -38,11 +38,17 @@ func ImportDismissalTheotokia(root string) ([]corpus.Unit, []string) {
 	// Chasoslov (Saturday ones among the Sunday dismissal troparia, a
 	// cross-theotokion at the sixth hour).
 	elsewhere := map[string]string{}
-	files, _ := filepath.Glob(filepath.Join(root, "chasoslov", "ch", "*.hip"))
+	files, err := filepath.Glob(filepath.Join(root, "chasoslov", "ch", "*.hip"))
+	if err != nil {
+		return nil, nil, err
+	}
+	if len(files) == 0 {
+		return nil, nil, fmt.Errorf("%s: no chasoslov files", filepath.Join(root, "chasoslov", "ch"))
+	}
 	for _, f := range files {
 		sd, err := LoadDoc(f)
 		if err != nil {
-			continue
+			return nil, nil, err
 		}
 		for _, p := range sd.Paras {
 			t := CleanText(p.Text())
@@ -128,7 +134,7 @@ func ImportDismissalTheotokia(root string) ([]corpus.Unit, []string) {
 		}
 		warnings = append(warnings, fmt.Sprintf("theotokia: %d found, want 48; missing %v", len(units), missing))
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // squeeze collapses doubled letters (spelling variants like «препрославлен(н)а»).
@@ -147,10 +153,10 @@ func squeeze(s string) string {
 // dismissal troparia (Часослов, «Отпустительнии воскресны осми гласов»):
 // ch.theotokion.dismissal.<tone>.sun — sung after a saint's troparion at
 // the matins of a vigil («богородичен воскресен»).
-func ImportResurrectionalDismissalTheotokia(root string) ([]corpus.Unit, error) {
+func ImportResurrectionalDismissalTheotokia(root string) ([]corpus.Unit, []string, error) {
 	d, err := LoadDoc(filepath.Join(root, "chasoslov", "ch", "14otpvoskr.hip"))
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	tone, want := 0, false
@@ -178,7 +184,7 @@ func ImportResurrectionalDismissalTheotokia(root string) ([]corpus.Unit, error) 
 		}
 	}
 	if len(units) != 8 {
-		return units, fmt.Errorf("14otpvoskr.hip: %d resurrectional theotokia", len(units))
+		return units, nil, fmt.Errorf("14otpvoskr.hip: %d resurrectional theotokia", len(units))
 	}
-	return units, nil
+	return units, nil, nil
 }

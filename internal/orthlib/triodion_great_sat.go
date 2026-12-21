@@ -64,10 +64,10 @@ func gsOde(letter string, prev int) int {
 	return map[string]int{"а": 1, "г": 3, "д": 4, "е": 5, "и": 8, "ф": 9}[letter]
 }
 
-func ImportGreatSaturday(root string) ([]corpus.Unit, []string) {
+func ImportGreatSaturday(root string) ([]corpus.Unit, []string, error) {
 	d, err := LoadDoc(filepath.Join(root, "triodion", "pt", "sub_vel.hip"))
 	if err != nil {
-		return nil, []string{err.Error()}
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	var warnings []string
@@ -380,10 +380,18 @@ func ImportGreatSaturday(root string) ([]corpus.Unit, []string) {
 		}
 	}
 	books := map[string]*Book{}
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_sat.matins.apostle", "I Cor_5:6-8", "Gal_3:13-14")...)
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_sat.matins.gospel", "Mt_27:62-66")...)
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_sat.lit.apostle", "Rom_6:3-11")...)
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_sat.lit.gospel", "Mt_28:1-20")...)
+	if err := addReading(root, books, &units, &warnings, "lect.great_sat.matins.apostle", "I Cor_5:6-8", "Gal_3:13-14"); err != nil {
+		return nil, warnings, err
+	}
+	if err := addReading(root, books, &units, &warnings, "lect.great_sat.matins.gospel", "Mt_27:62-66"); err != nil {
+		return nil, warnings, err
+	}
+	if err := addReading(root, books, &units, &warnings, "lect.great_sat.lit.apostle", "Rom_6:3-11"); err != nil {
+		return nil, warnings, err
+	}
+	if err := addReading(root, books, &units, &warnings, "lect.great_sat.lit.gospel", "Mt_28:1-20"); err != nil {
+		return nil, warnings, err
+	}
 
 	need := []string{"compline.canon.ode.9.now", "compline.kontakion", "compline.ikos", "troparion", "troparion.glory", "troparion.now",
 		"matins.stasis.1.opener", "matins.stasis.2.opener", "matins.stasis.3.opener", "matins.stasis.3.now",
@@ -410,7 +418,7 @@ func ImportGreatSaturday(root string) ([]corpus.Unit, []string) {
 			}
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // greatSaturdayLiturgy: «Таже, ектениа малая. Вместо же Трисвятаго: Елицы

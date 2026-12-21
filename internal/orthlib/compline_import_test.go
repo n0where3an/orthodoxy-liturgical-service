@@ -12,7 +12,10 @@ import (
 // odes (eight: no second ode).
 func TestOctoechosComplineImport(t *testing.T) {
 	root := extractedRoot(t)
-	units, warnings := ImportOctoechosCompline(root)
+	units, warnings, err := ImportOctoechosCompline(root)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}
@@ -49,7 +52,10 @@ func TestOctoechosComplineImport(t *testing.T) {
 // The Trinity canons of the Sunday midnight office.
 func TestOctoechosMidnightImport(t *testing.T) {
 	root := extractedRoot(t)
-	units, warnings := ImportOctoechosMidnight(root)
+	units, warnings, err := ImportOctoechosMidnight(root)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}

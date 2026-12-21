@@ -2,7 +2,6 @@ package orthlib
 
 import (
 	"fmt"
-	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -36,13 +35,17 @@ var (
 
 // ImportOctoechosVespers parses the daily vespers of all tones (weekdays only;
 // the Saturday-evening great vespers are not parsed here).
-func ImportOctoechosVespers(root string) ([]corpus.Unit, []string) {
+func ImportOctoechosVespers(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		for dow := 2; dow <= 7; dow++ {
 			path := filepath.Join(root, "octoih", "oc", fmt.Sprintf("%d_%s.hip", tone, octoechosDay[dow]))
-			us, err := parseOctoechosVespers(path, tone, dow-1)
+			d, err := LoadDoc(path)
+			if err != nil {
+				return nil, warnings, err
+			}
+			us, err := parseOctoechosVespers(d, path, tone, dow-1)
 			if err != nil {
 				warnings = append(warnings, err.Error())
 				continue
@@ -50,17 +53,10 @@ func ImportOctoechosVespers(root string) ([]corpus.Unit, []string) {
 			units = append(units, us...)
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
-func parseOctoechosVespers(path string, tone, weekday int) ([]corpus.Unit, error) {
-	if _, err := os.Stat(path); err != nil {
-		return nil, err
-	}
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseOctoechosVespers(d *Doc, path string, tone, weekday int) ([]corpus.Unit, error) {
 	prefix := fmt.Sprintf("oc.%d.%s.vespers", tone, weekdayKey[weekday])
 	var units []corpus.Unit
 	add := func(key, kind, body string, meta map[string]any) {

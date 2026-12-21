@@ -11,7 +11,7 @@ import (
 
 // ImportHolyWeekVespers extracts the evening sections of the first three
 // days of Holy Week. Each has two readings (Exodus, Job) and a Gospel.
-func ImportHolyWeekVespers(root string) ([]corpus.Unit, []string) {
+func ImportHolyWeekVespers(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	books := map[string]*Book{}
@@ -25,8 +25,7 @@ func ImportHolyWeekVespers(root string) ([]corpus.Unit, []string) {
 	} {
 		d, err := LoadDoc(filepath.Join(root, "triodion", "pt", day.file))
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		start := len(units)
 		add := func(key, kind, body string, tone int) {
@@ -99,7 +98,9 @@ func ImportHolyWeekVespers(root string) ([]corpus.Unit, []string) {
 		if n != day.count || len(units)-start != day.count+9 {
 			warnings = append(warnings, fmt.Sprintf("%s: %d stichera, %d vespers units", day.file, n, len(units)-start))
 		}
-		warnings = append(warnings, addReading(root, books, &units, "lect."+day.id+".vespers.gospel", day.gospel)...)
+		if err := addReading(root, books, &units, &warnings, "lect."+day.id+".vespers.gospel", day.gospel); err != nil {
+			return nil, warnings, err
+		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }

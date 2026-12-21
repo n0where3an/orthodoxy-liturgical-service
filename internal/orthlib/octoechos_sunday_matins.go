@@ -50,25 +50,25 @@ var (
 )
 
 // ImportOctoechosSundayMatins parses the Sunday matins of all tones.
-func ImportOctoechosSundayMatins(root string) ([]corpus.Unit, []string) {
+func ImportOctoechosSundayMatins(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		path := filepath.Join(root, "octoih", "oc", fmt.Sprintf("%d_%s.hip", tone, octoechosDay[1]))
-		us, err := parseOctoechosSundayMatins(path, tone)
+		d, err := LoadDoc(path)
+		if err != nil {
+			return nil, warnings, err
+		}
+		us, err := parseOctoechosSundayMatins(d, path, tone)
 		if err != nil {
 			warnings = append(warnings, err.Error())
 		}
 		units = append(units, us...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
-func parseOctoechosSundayMatins(path string, tone int) ([]corpus.Unit, error) {
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseOctoechosSundayMatins(d *Doc, path string, tone int) ([]corpus.Unit, error) {
 	prefix := fmt.Sprintf("oc.%d.sun.matins.", tone)
 	var units []corpus.Unit
 	seen := map[string]bool{}
@@ -329,7 +329,7 @@ func splitInlineVerse(text string) (string, string) {
 //	                                               («тропари по непорочнах»)
 //	oc.sun.praises.now                             «Преблагословенна еси»
 //	oc.eothinon.<N>.exapostilarion, .theotokion, .sticheron   N = 1..11
-func ImportOctoechosSundayAppendix(root string) ([]corpus.Unit, error) {
+func ImportOctoechosSundayAppendix(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	add := func(id, kind, body string, tone int, file string) {
 		units = append(units, corpus.Unit{ID: id, Book: "octoechos", Kind: kind, Tone: tone, Lang: "cu",
@@ -338,7 +338,7 @@ func ImportOctoechosSundayAppendix(root string) ([]corpus.Unit, error) {
 	// Evlogitaria.
 	d, err := LoadDoc(filepath.Join(root, "octoih", "oc", "tropneporoch.hip"))
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	n, verse := 0, false
 	for _, p := range d.Paras {
@@ -362,12 +362,12 @@ func ImportOctoechosSundayAppendix(root string) ([]corpus.Unit, error) {
 		}
 	}
 	if n != 4 {
-		return units, fmt.Errorf("tropneporoch.hip: %d evlogitaria, want 4", n)
+		return units, nil, fmt.Errorf("tropneporoch.hip: %d evlogitaria, want 4", n)
 	}
 	// Eothina.
 	d, err = LoadDoc(filepath.Join(root, "octoih", "oc", "exapost.hip"))
 	if err != nil {
-		return units, err
+		return units, nil, err
 	}
 	e, want, tone := 0, false, 0
 	for _, p := range d.Paras {
@@ -387,7 +387,7 @@ func ImportOctoechosSundayAppendix(root string) ([]corpus.Unit, error) {
 		}
 	}
 	if e != 11 {
-		return units, fmt.Errorf("exapost.hip: %d eothina, want 11", e)
+		return units, nil, fmt.Errorf("exapost.hip: %d eothina, want 11", e)
 	}
-	return units, nil
+	return units, nil, nil
 }

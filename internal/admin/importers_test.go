@@ -13,8 +13,10 @@ func TestRunImportersFailsOnEmptyPart(t *testing.T) {
 	unit := []corpus.Unit{{ID: "x"}}
 	ok := func(string) ([]corpus.Unit, []string, error) { return unit, []string{"minor"}, nil }
 	for name, run := range map[string]func(string) ([]corpus.Unit, []string, error){
-		"error":    func(string) ([]corpus.Unit, []string, error) { return nil, nil, errors.New("missing file") },
-		"no units": warns(func(string) ([]corpus.Unit, []string) { return nil, []string{"paskha.hip: no such file"} }),
+		"error": func(string) ([]corpus.Unit, []string, error) { return nil, nil, errors.New("missing file") },
+		"no units": func(string) ([]corpus.Unit, []string, error) {
+			return nil, []string{"paskha.hip: unexpected heading"}, nil
+		},
 	} {
 		var got []corpus.Unit
 		w, err := runImporters("root", []orthlibImporter{{"first", &got, ok}, {"second", &got, run}})

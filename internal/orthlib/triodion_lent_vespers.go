@@ -54,22 +54,24 @@ var lentVespersFiles = []struct {
 var dayIDs = map[string]string{"понедельник": "mon", "вторник": "tue", "среду": "wed", "четверток": "thu", "пяток": "fri"}
 
 // ImportTriodionLentVespers parses the weekday vespers of weeks 1–6.
-func ImportTriodionLentVespers(root string) ([]corpus.Unit, []string) {
+func ImportTriodionLentVespers(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for _, lf := range lentVespersFiles {
 		path := filepath.Join(root, "triodion", "pt", lf.file+".hip")
 		d, err := LoadDoc(path)
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		got, w := parseLentVespers(d, lf.week, lf.file+".hip")
 		units = append(units, got...)
 		warnings = append(warnings, w...)
 	}
-	eve, w := lentPolyeleosEvenings(root)
-	return append(units, eve...), append(warnings, w...)
+	eve, w, err := lentPolyeleosEvenings(root)
+	if err != nil {
+		return nil, append(warnings, w...), err
+	}
+	return append(units, eve...), append(warnings, w...), nil
 }
 
 func parseLentVespers(d *Doc, week int, file string) ([]corpus.Unit, []string) {

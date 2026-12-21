@@ -27,11 +27,11 @@ func TestMenaionFeastMatins(t *testing.T) {
 }
 
 func TestPsalmsAndTheotokia(t *testing.T) {
-	ps, err := ImportPsalms(extractedRoot(t), 134, 135)
+	ps, _, err := ImportPsalms(extractedRoot(t), 134, 135)
 	if err != nil || len(ps) != 2 || !strings.HasPrefix(ps[0].Body, "Хвали́те и҆́мѧ гдⷭ҇не") {
 		t.Errorf("psalms: %v", err)
 	}
-	th, err := ImportResurrectionalDismissalTheotokia(extractedRoot(t))
+	th, _, err := ImportResurrectionalDismissalTheotokia(extractedRoot(t))
 	if err != nil || len(th) != 8 || !strings.HasPrefix(th[3].Body, "Є҆́же ѿ вѣ́ка") {
 		t.Errorf("theotokia: %v", err)
 	}

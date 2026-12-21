@@ -25,11 +25,11 @@ import (
 //	lent.lic.archangel.<N> the archangel's three
 //	lent.paremia.<N>       (.title) «вниде моисей» (Exodus), «гдсь созда
 //	                       мя» (Proverbs): the feast's readings at those vespers
-func ImportAnnunciation(root string) ([]corpus.Unit, []string) {
+func ImportAnnunciation(root string) ([]corpus.Unit, []string, error) {
 	path := filepath.Join(root, "mineya", "mar", "mar", "Март", "25.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, []string{err.Error()}
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	seen := map[string]bool{}
@@ -113,7 +113,7 @@ func ImportAnnunciation(root string) ([]corpus.Unit, []string) {
 	// The vigil shared by Saturday and Sunday combinations. The ordinary
 	// Menaion importer also encounters later rubrics in the praises section.
 	if len(d.Paras) < 149 || !strings.HasPrefix(hip.PlainString(d.Paras[15].Text()), "бытия чтение") || !strings.HasPrefix(hip.PlainString(d.Paras[148].Text()), "еже от века") {
-		return units, []string{"03.25: unexpected vigil boundaries"}
+		return units, []string{"03.25: unexpected vigil boundaries"}, nil
 	}
 	for j, i := range []int{15, 17, 19, 25, 27} {
 		k := fmt.Sprintf("vigil.paremia.%d", j+1)
@@ -143,14 +143,14 @@ func ImportAnnunciation(root string) ([]corpus.Unit, []string) {
 	// Keep the full Mark chapters, including alternatives and cross-references.
 	doc, err := LoadDoc(filepath.Join(root, "tipikon", "tipik", "Типикон", "48_03.hip"))
 	if err != nil {
-		return units, append(warnings, err.Error())
+		return nil, warnings, err
 	}
 	if len(doc.Paras) <= 266 {
-		return units, append(warnings, "Typikon 48: incomplete March")
+		return nil, warnings, fmt.Errorf("Typikon 48: incomplete March")
 	}
 	for i, needle := range map[int]string{142: "предпразднство", 172: "блговещение", 235: "кириопасха", 266: "отдания"} {
 		if !strings.Contains(hip.PlainString(doc.Paras[i].Text()), needle) {
-			return units, append(warnings, fmt.Sprintf("Typikon 48: unexpected March paragraph %d", i))
+			return units, append(warnings, fmt.Sprintf("Typikon 48: unexpected March paragraph %d", i)), nil
 		}
 	}
 	for _, ch := range markchapters.Annunciation {
@@ -165,8 +165,11 @@ func ImportAnnunciation(root string) ([]corpus.Unit, []string) {
 			units = append(units, corpus.Unit{ID: ch.ID(i), Body: body, Kind: "rubric", Lang: "cu", SourceID: "orthlib.tipikon", Book: "typikon", Meta: map[string]any{"file": "48_03.hip", "paragraph": i}})
 		}
 	}
-	triodes, w := annunciationTriodes(root)
-	return append(units, triodes...), append(warnings, w...)
+	triodes, w, err := annunciationTriodes(root)
+	if err != nil {
+		return nil, append(warnings, w...), err
+	}
+	return append(units, triodes...), append(warnings, w...), nil
 }
 
 // stripChapter drops a leading «[глава г]» of a reading.
@@ -182,7 +185,7 @@ func stripChapter(text string) string {
 
 // On these days the ordinary Triodion importer skips the special service
 // of the Cross or the Great Canon. March 25 retains the weekday triodes.
-func annunciationTriodes(root string) ([]corpus.Unit, []string) {
+func annunciationTriodes(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	for _, s := range []struct {
 		day, file string
@@ -195,10 +198,10 @@ func annunciationTriodes(root string) ([]corpus.Unit, []string) {
 	} {
 		d, err := LoadDoc(filepath.Join(root, "triodion", "pt", s.file+".hip"))
 		if err != nil {
-			return units, []string{err.Error()}
+			return nil, nil, err
 		}
 		if len(d.Paras) <= s.odes[2][4] {
-			return units, []string{s.file + ": incomplete Annunciation triodes"}
+			return nil, nil, fmt.Errorf("%s: incomplete Annunciation triodes", s.file)
 		}
 		text := func(i int) string { return CleanText(pageRef.ReplaceAllString(d.Paras[i].Text(), "")) }
 		add := func(key string, i int, body string) {
@@ -213,7 +216,7 @@ func annunciationTriodes(root string) ([]corpus.Unit, []string) {
 		for _, row := range s.odes {
 			o, a, b, end, k := row[0], row[1], row[2], row[3], row[4]
 			if !strings.HasPrefix(hip.PlainString(text(k)), "ирмос:") {
-				return units, []string{fmt.Sprintf("%s: unexpected katavasia %d", s.day, k)}
+				return units, []string{fmt.Sprintf("%s: unexpected katavasia %d", s.day, k)}, nil
 			}
 			add(fmt.Sprintf("canon.2.ode.%d.katavasia", o), k, afterColon(text(k), 1))
 			for c, start := range []int{a, b} {
@@ -244,5 +247,5 @@ func annunciationTriodes(root string) ([]corpus.Unit, []string) {
 			}
 		}
 	}
-	return units, nil
+	return units, nil, nil
 }

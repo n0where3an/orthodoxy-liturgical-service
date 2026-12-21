@@ -26,21 +26,21 @@ var andrewFiles = []struct {
 
 // ImportGreatCanon preserves the printed order, including the second irmoi
 // of odes 2 and 3 and the different positions of the hymn to St Andrew.
-func ImportGreatCanon(root string) ([]corpus.Unit, error) {
+func ImportGreatCanon(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var full *Doc
 	for _, src := range andrewFiles {
 		file := src.file + ".hip"
 		d, err := LoadDoc(filepath.Join(root, "triodion", "pt", file))
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		standing := src.day == "w5_thu"
 		if standing {
 			full = d
 		}
 		if len(d.Paras) <= src.headings[9] || standing && len(d.Paras) < 700 {
-			return nil, fmt.Errorf("%s: incomplete Great Canon", file)
+			return nil, nil, fmt.Errorf("%s: incomplete Great Canon", file)
 		}
 		text := func(i int) string { return CleanText(d.Paras[i].Text()) }
 		add := func(key, kind, body string, tone int) {
@@ -49,7 +49,7 @@ func ImportGreatCanon(root string) ([]corpus.Unit, error) {
 		for n, start := range src.headings[:9] {
 			ode := n + 1
 			if !strings.Contains(hip.PlainString(text(start)), "песнь ") {
-				return nil, fmt.Errorf("%s:%d: expected ode %d", file, start, ode)
+				return nil, nil, fmt.Errorf("%s:%d: expected ode %d", file, start, ode)
 			}
 			end := src.headings[ode]
 			if standing {
@@ -133,7 +133,7 @@ func ImportGreatCanon(root string) ([]corpus.Unit, error) {
 					role, kind = "bare", "refrain"
 				}
 				if body == "" {
-					return nil, fmt.Errorf("%s:%d: empty %s", file, i, role)
+					return nil, nil, fmt.Errorf("%s:%d: empty %s", file, i, role)
 				}
 				add(fmt.Sprintf("great.ode.%d.%03d.%s", ode, i, role), kind, body, tone)
 			}
@@ -167,18 +167,18 @@ func ImportGreatCanon(root string) ([]corpus.Unit, error) {
 	}
 	typ, err := LoadDoc(filepath.Join(root, "tipikon", "tipik", "Типикон", "49.hip"))
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	refrain, err := typ.Slice("ирмосов же у трипеснца не поем", "стии апсли молите бга о нас.", "стии апсли молите бга о нас.")
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	units = append(units, corpus.Unit{ID: "tp.w5_thu.great.refrain.apostles", Book: "triodion", Kind: "refrain", Body: refrain, Lang: "cu", SourceID: "orthlib.tipikon"})
 	life, err := maryLife(root)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	return append(units, life...), nil
+	return append(units, life...), nil, nil
 }
 
 // The OCR credits switch to Russian without switching back to Slavonic.

@@ -75,11 +75,11 @@ var (
 )
 
 // ImportMagnifications parses the magnifications and the selected psalms.
-func ImportMagnifications(root string) ([]corpus.Unit, error) {
+func ImportMagnifications(root string) ([]corpus.Unit, []string, error) {
 	path := filepath.Join(root, "irmologij", "irmologij", "23izbrpsalm.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	seen := map[string]bool{}
@@ -155,7 +155,7 @@ func ImportMagnifications(root string) ([]corpus.Unit, error) {
 			add(id, "magnification", text)
 		}
 	}
-	return units, nil
+	return units, nil, nil
 }
 
 // SupplementMagnifications gives the Menaion feasts the magnification and

@@ -37,14 +37,13 @@ var (
 )
 
 // ImportEveVespers parses the vespers of both eves.
-func ImportEveVespers(root string) ([]corpus.Unit, []string) {
+func ImportEveVespers(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for feast, file := range eveVespersFiles {
 		d, err := LoadDoc(filepath.Join(root, file))
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		us, err := parseEveVespers(d, feast)
 		if err != nil {
@@ -52,7 +51,7 @@ func ImportEveVespers(root string) ([]corpus.Unit, []string) {
 		}
 		units = append(units, us...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 func parseEveVespers(d *Doc, feast string) ([]corpus.Unit, error) {
@@ -225,14 +224,13 @@ func weekendVespersRubric(d *Doc, prefix string) []corpus.Unit {
 // исходим в притвор»): gc.<feast>.litiya.<N>, .litiya.glory, .litiya.now
 // (or .litiya.glory_now), .aposticha.<N>, .aposticha.verse.<N> (before
 // sticheron N), .aposticha.glory, .aposticha.now (or .glory_now).
-func ImportFeastCompline(root string) ([]corpus.Unit, []string) {
+func ImportFeastCompline(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for feast, file := range eveVespersFiles {
 		d, err := LoadDoc(filepath.Join(root, file))
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		us := parseFeastCompline(d, feast)
 		n := map[string]int{}
@@ -249,7 +247,7 @@ func ImportFeastCompline(root string) ([]corpus.Unit, []string) {
 		}
 		units = append(units, us...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 func parseFeastCompline(d *Doc, feast string) []corpus.Unit {

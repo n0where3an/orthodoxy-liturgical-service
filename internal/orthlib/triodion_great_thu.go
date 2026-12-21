@@ -36,10 +36,10 @@ import (
 // are left out.
 var reTGTReading = regexp.MustCompile(`^(?:\S+ )?(?:\S+ )?чтение\. \[`)
 
-func ImportGreatThursday(root string) ([]corpus.Unit, []string) {
+func ImportGreatThursday(root string) ([]corpus.Unit, []string, error) {
 	d, err := LoadDoc(filepath.Join(root, "triodion", "pt", "cht_vel.hip"))
 	if err != nil {
-		return nil, []string{err.Error()}
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	seen := map[string]bool{}
@@ -201,7 +201,10 @@ func ImportGreatThursday(root string) ([]corpus.Unit, []string) {
 			}
 		}
 	}
-	readings, warnings := greatThursdayReadings(root)
+	readings, warnings, err := greatThursdayReadings(root)
+	if err != nil {
+		return nil, warnings, err
+	}
 	units = append(units, readings...)
 	for _, k := range []string{"troparion", "kontakion", "ikos", "canon.ode.1.irmos", "canon.ode.9.troparion.3",
 		"matins.sedalen.now", "matins.exapostilarion", "matins.praises.sticheron.4", "matins.praises.glory_now",
@@ -212,7 +215,7 @@ func ImportGreatThursday(root string) ([]corpus.Unit, []string) {
 			warnings = append(warnings, "cht_vel.hip: no "+k)
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // readingTitle: «Пророчества иеремиина чтение.» without the bracketed
@@ -269,17 +272,23 @@ func greatLitRubric(text, plain, prok, all, apostle string, add func(key, kind, 
 }
 
 // greatThursdayReadings: the readings that are not one pericope.
-func greatThursdayReadings(root string) ([]corpus.Unit, []string) {
+func greatThursdayReadings(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	books := map[string]*Book{}
 	// «Еvглiе луки, зачало ри: …без преступки. Конец, въ зачалjь рf-мъ: По
 	// немже идоша ученицы его».
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_thu.matins.gospel", "Lk_22:1-39")...)
+	if err := addReading(root, books, &units, &warnings, "lect.great_thu.matins.gospel", "Lk_22:1-39"); err != nil {
+		return nil, warnings, err
+	}
 	// «Апостол к коринфяном, зачало рмф» (1 Cor 11:23–32).
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_thu.lit.apostle", "I Cor_11:23-32")...)
+	if err := addReading(root, books, &units, &warnings, "lect.great_thu.lit.apostle", "I Cor_11:23-32"); err != nil {
+		return nil, warnings, err
+	}
 	// «Еvглiе матфеа, зачало рз» — the composite Gospel of the day.
-	warnings = append(warnings, addReading(root, books, &units, "lect.great_thu.lit.gospel",
-		"Mt_26:1-20", "Jn_13:3-17", "Mt_26:21-39", "Lk_22:43-45", "Mt_26:40-27:2")...)
-	return units, warnings
+	if err := addReading(root, books, &units, &warnings, "lect.great_thu.lit.gospel",
+		"Mt_26:1-20", "Jn_13:3-17", "Mt_26:21-39", "Lk_22:43-45", "Mt_26:40-27:2"); err != nil {
+		return nil, warnings, err
+	}
+	return units, warnings, nil
 }

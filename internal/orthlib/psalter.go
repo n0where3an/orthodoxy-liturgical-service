@@ -26,11 +26,11 @@ var (
 // ImportPsalter cuts the 20 kathismata into stases (ps.kathisma.N.K, K=1..3)
 // from the Следованная Псалтирь. Kathismata are numbered by order of
 // appearance, since 6/7 and 16/17 fold to the same letters.
-func ImportPsalter(root string) ([]corpus.Unit, []string) {
+func ImportPsalter(root string) ([]corpus.Unit, []string, error) {
 	path := filepath.Join(root, "sledpsalt", "sp", "01ps.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, []string{err.Error()}
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	var warnings []string
@@ -82,7 +82,7 @@ func ImportPsalter(root string) ([]corpus.Unit, []string) {
 	if kathisma != 20 {
 		warnings = append(warnings, fmt.Sprintf("psalter: found %d kathismata", kathisma))
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // isSuperscription: a short line ending with the psalm number under titlo,
@@ -112,10 +112,10 @@ func stripVerseNumber(s string) string {
 // ImportPsalms reads whole psalms from the Psalter (ps.psalm.<N>, one verse
 // per line), for the services that sing them apart from the kathismata:
 // the polyeleos (134, 135), the end of the Lenten vespers (144).
-func ImportPsalms(root string, numbers ...int) ([]corpus.Unit, error) {
+func ImportPsalms(root string, numbers ...int) ([]corpus.Unit, []string, error) {
 	d, err := LoadDoc(filepath.Join(root, "sledpsalt", "sp", "01ps.hip"))
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	want := map[int]bool{}
 	for _, n := range numbers {
@@ -152,9 +152,9 @@ func ImportPsalms(root string, numbers ...int) ([]corpus.Unit, error) {
 	}
 	flush()
 	if len(units) != len(numbers) {
-		return units, fmt.Errorf("psalms %v: %d found", numbers, len(units))
+		return units, nil, fmt.Errorf("psalms %v: %d found", numbers, len(units))
 	}
-	return units, nil
+	return units, nil, nil
 }
 
 // PsalmVerses reads the numbered verses of every psalm of the Psalter:

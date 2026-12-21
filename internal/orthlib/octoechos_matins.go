@@ -2,7 +2,6 @@ package orthlib
 
 import (
 	"fmt"
-	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -59,35 +58,43 @@ var (
 //	    one among them, «мертвен», left out)
 //	canon.<C>.ode.<O>.glory (the troparion at «Слава»)
 //	aposticha.* (the stichera of the departed)
-func ImportOctoechosSaturdayMatins(root string) ([]corpus.Unit, []string) {
+func ImportOctoechosSaturdayMatins(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		path := filepath.Join(root, "octoih", "oc", fmt.Sprintf("%d_%s.hip", tone, octoechosDay[7]))
-		us, err := parseOctoechosMatins(path, tone, 6)
+		d, err := LoadDoc(path)
+		if err != nil {
+			return nil, warnings, err
+		}
+		us, err := parseOctoechosMatins(d, path, tone, 6)
 		if err != nil {
 			warnings = append(warnings, err.Error())
 		}
 		units = append(units, us...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // ImportOctoechosMatins parses the weekday matins of all tones.
-func ImportOctoechosMatins(root string) ([]corpus.Unit, []string) {
+func ImportOctoechosMatins(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		for dow := 2; dow <= 6; dow++ { // Monday..Friday
 			path := filepath.Join(root, "octoih", "oc", fmt.Sprintf("%d_%s.hip", tone, octoechosDay[dow]))
-			us, err := parseOctoechosMatins(path, tone, dow-1)
+			d, err := LoadDoc(path)
+			if err != nil {
+				return nil, warnings, err
+			}
+			us, err := parseOctoechosMatins(d, path, tone, dow-1)
 			if err != nil {
 				warnings = append(warnings, err.Error())
 			}
 			units = append(units, us...)
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // numeralAfter reads the Slavonic numeral of the token at index k of the
@@ -99,14 +106,7 @@ func numeralOfWord(w string) int {
 	return numeralValue(strings.TrimRight(w, ".,:"))
 }
 
-func parseOctoechosMatins(path string, tone, weekday int) ([]corpus.Unit, error) {
-	if _, err := os.Stat(path); err != nil {
-		return nil, err
-	}
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseOctoechosMatins(d *Doc, path string, tone, weekday int) ([]corpus.Unit, error) {
 	prefix := fmt.Sprintf("oc.%d.%s.matins", tone, weekdayKey[weekday])
 	var units []corpus.Unit
 	add := func(key, kind, body string, meta map[string]any) {

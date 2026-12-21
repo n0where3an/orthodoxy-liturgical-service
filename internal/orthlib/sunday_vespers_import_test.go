@@ -9,7 +9,10 @@ import (
 )
 
 func TestImportOctoechosSundayVespers(t *testing.T) {
-	us, warnings := ImportOctoechosSundayVespers(extractedRoot(t))
+	us, warnings, err := ImportOctoechosSundayVespers(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}
@@ -49,7 +52,10 @@ func TestImportOctoechosSundayVespers(t *testing.T) {
 }
 
 func TestImportOctoechosSundayLiturgy(t *testing.T) {
-	us, warnings := ImportOctoechosSundayLiturgy(extractedRoot(t))
+	us, warnings, err := ImportOctoechosSundayLiturgy(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}

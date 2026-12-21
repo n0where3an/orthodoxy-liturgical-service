@@ -47,11 +47,11 @@ var (
 )
 
 // ImportOdeNineRefrains parses the refrains of the 9th ode.
-func ImportOdeNineRefrains(root string) ([]corpus.Unit, error) {
+func ImportOdeNineRefrains(root string) ([]corpus.Unit, []string, error) {
 	path := filepath.Join(root, "irmologij", "irmologij", "24pripev.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	feast, canon, n := "", 0, 0
@@ -151,9 +151,9 @@ func ImportOdeNineRefrains(root string) ([]corpus.Unit, error) {
 		}
 	}
 	if len(missing) > 0 {
-		return units, fmt.Errorf("%s: no refrains for %v", filepath.Base(path), missing)
+		return units, nil, fmt.Errorf("%s: no refrains for %v", filepath.Base(path), missing)
 	}
-	return units, nil
+	return units, nil, nil
 }
 
 // renumberIrmos2 turns refrain 1 of a canon into irmos2 and shifts the rest.

@@ -50,15 +50,20 @@ func ImportMenaion(root string) ([]corpus.Unit, []string, error) {
 		dir := monthDirIn(root, m)
 		entries, err := os.ReadDir(dir)
 		if err != nil {
-			warnings = append(warnings, fmt.Sprintf("month %02d: %v", m, err))
-			continue
+			return nil, warnings, fmt.Errorf("month %02d: %w", m, err)
 		}
 		for _, e := range entries {
 			mm := dayFile.FindStringSubmatch(e.Name())
 			if mm == nil {
 				continue
 			}
-			us, err := ParseMenaionDay(filepath.Join(dir, e.Name()), m, mm[1]+mm[2])
+			path := filepath.Join(dir, e.Name())
+			d, err := LoadDoc(path)
+			if err != nil {
+				return nil, warnings, err
+			}
+			service := mm[1] + mm[2]
+			us, err := parseServiceDoc(d, path, fmt.Sprintf("me.%02d.%s", m, service), service)
 			if err != nil {
 				warnings = append(warnings, err.Error())
 				continue
@@ -141,6 +146,11 @@ func parseServiceFile(path, prefix, service string) ([]corpus.Unit, error) {
 	if err != nil {
 		return nil, err
 	}
+	return parseServiceDoc(d, path, prefix, service)
+}
+
+// parseServiceDoc parses the loaded file path (see parseServiceFile).
+func parseServiceDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error) {
 	whole := d
 	if strings.HasPrefix(prefix, "me.") {
 		// The services of a Saturday or Sunday printed after the day's

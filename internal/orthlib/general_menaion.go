@@ -24,11 +24,16 @@ var generalMenaionChapters = []struct{ File, Category string }{
 }
 
 // ImportGeneralMenaion parses the common services of the General Menaion.
-func ImportGeneralMenaion(root string) ([]corpus.Unit, []string) {
+func ImportGeneralMenaion(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for _, ch := range generalMenaionChapters {
-		us, err := parseServiceFile(filepath.Join(root, "obschminea", "om", ch.File+".hip"), "om."+ch.Category, ch.Category)
+		path := filepath.Join(root, "obschminea", "om", ch.File+".hip")
+		d, err := LoadDoc(path)
+		if err != nil {
+			return nil, warnings, err
+		}
+		us, err := parseServiceDoc(d, path, "om."+ch.Category, ch.Category)
 		if err != nil {
 			warnings = append(warnings, err.Error())
 			continue
@@ -38,11 +43,20 @@ func ImportGeneralMenaion(root string) ([]corpus.Unit, []string) {
 		}
 		units = append(units, us...)
 	}
-	par, err := parseCommonParemias(filepath.Join(root, "obschminea", "om", "39.hip"))
+	path := filepath.Join(root, "obschminea", "om", "39.hip")
+	d, err := LoadDoc(path)
+	if err != nil {
+		return nil, warnings, err
+	}
+	par, err := parseCommonParemias(d, path)
 	if err != nil {
 		warnings = append(warnings, err.Error())
 	}
-	lit, err := parseCommonLiturgy(filepath.Join(root, "obschminea", "om", "40.hip"))
+	path = filepath.Join(root, "obschminea", "om", "40.hip")
+	if d, err = LoadDoc(path); err != nil {
+		return nil, warnings, err
+	}
+	lit, err := parseCommonLiturgy(d, path)
 	if err != nil {
 		warnings = append(warnings, err.Error())
 	}
@@ -61,7 +75,7 @@ func ImportGeneralMenaion(root string) ([]corpus.Unit, []string) {
 	for i := range units {
 		units[i].Book, units[i].SourceID = "general_menaion", "orthlib.obschminea"
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // Ch. 39 «Паремии общыя коемуждо святому»: three readings for each rank;
@@ -93,11 +107,7 @@ var commonParemiasOfDay = map[string]string{"me.07.20": "elijah"}
 
 type commonReading struct{ Title, Body string }
 
-func parseCommonParemias(path string) ([]corpus.Unit, error) {
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseCommonParemias(d *Doc, path string) ([]corpus.Unit, error) {
 	sets := map[string][]commonReading{}
 	set := ""
 	for _, p := range d.Paras {
@@ -192,11 +202,7 @@ var (
 	}
 )
 
-func parseCommonLiturgy(path string) ([]corpus.Unit, error) {
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseCommonLiturgy(d *Doc, path string) ([]corpus.Unit, error) {
 	type block struct{ cats, paras []string }
 	var blocks []*block
 	for _, p := range d.Paras {

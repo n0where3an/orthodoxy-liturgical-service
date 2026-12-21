@@ -8,7 +8,10 @@ import (
 )
 
 func TestPaschaTexts(t *testing.T) {
-	units, w := ImportPascha(extractedRoot(t))
+	units, w, err := ImportPascha(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(w) > 0 {
 		t.Fatal(w)
 	}

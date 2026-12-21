@@ -12,7 +12,7 @@ import (
 // ImportHolyWeekHours reads the kontakion and Ezekiel prophecy from the
 // Triodion. Gospel divisions follow Настольная книга священнослужителя,
 // том 1, «Чтение Четвероевангелия» (nine readings over three days).
-func ImportHolyWeekHours(root string) ([]corpus.Unit, []string) {
+func ImportHolyWeekHours(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	books := map[string]*Book{}
@@ -27,8 +27,7 @@ func ImportHolyWeekHours(root string) ([]corpus.Unit, []string) {
 		path := filepath.Join(root, "triodion", "pt", day.file)
 		d, err := LoadDoc(path)
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		prefix := "tp." + day.id
 		prophecy := parseSixthHour(d, 0, len(d.Paras), prefix, path)
@@ -58,8 +57,10 @@ func ImportHolyWeekHours(root string) ([]corpus.Unit, []string) {
 		}
 		for i, ref := range day.gospels {
 			id := fmt.Sprintf("lect.%s.hour%d.gospel", day.id, 3*(i+1))
-			warnings = append(warnings, addReading(root, books, &units, id, ref)...)
+			if err := addReading(root, books, &units, &warnings, id, ref); err != nil {
+				return nil, warnings, err
+			}
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }

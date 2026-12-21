@@ -12,7 +12,7 @@ import (
 
 // ImportBridegroomMatins reads the sections between Compline and the Hours.
 // The kontakion of each day is already imported with the Hours.
-func ImportBridegroomMatins(root string) ([]corpus.Unit, []string) {
+func ImportBridegroomMatins(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	books := map[string]*Book{}
@@ -23,17 +23,18 @@ func ImportBridegroomMatins(root string) ([]corpus.Unit, []string) {
 	} {
 		d, err := LoadDoc(filepath.Join(root, "triodion", "pt", day.file))
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		got := bridegroomTexts(d, day.id, day.file)
 		if len(got) == 0 || got[len(got)-1].ID != "tp."+day.id+".matins.aposticha.glory_now" {
 			warnings = append(warnings, fmt.Sprintf("%s: incomplete Bridegroom Matins", day.file))
 		}
 		units = append(units, got...)
-		warnings = append(warnings, addReading(root, books, &units, "lect."+day.id+".matins.gospel", day.gospel)...)
+		if err := addReading(root, books, &units, &warnings, "lect."+day.id+".matins.gospel", day.gospel); err != nil {
+			return nil, warnings, err
+		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 func bridegroomTexts(d *Doc, day, file string) []corpus.Unit {

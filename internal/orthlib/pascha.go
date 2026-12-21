@@ -12,17 +12,17 @@ import (
 // ImportPascha follows the Moscow Pentecostarion. The embedded rubrics
 // delimit individual verses in the HIP paragraphs. Slice the original
 // text to retain accents and Church Slavonic letters.
-func ImportPascha(root string) ([]corpus.Unit, []string) {
+func ImportPascha(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	docs := map[string]*Doc{}
 	for file, n := range map[string]int{"paskha": 134, "svetlaya": 260, "chas_new": 17, "paskh_liturgy": 19, "mironos": 273, "antipaskha": 167, "tripesn_iwsif": 28} {
 		d, e := LoadDoc(filepath.Join(root, "triodion", "tst", file+".hip"))
 		if e != nil {
-			return nil, []string{e.Error()}
+			return nil, nil, e
 		}
 		if len(d.Paras) < n {
-			return nil, []string{file + ": incomplete Pentecostarion"}
+			return nil, nil, fmt.Errorf("%s: incomplete Pentecostarion", file)
 		}
 		docs[file] = d
 	}
@@ -256,6 +256,8 @@ func ImportPascha(root string) ([]corpus.Unit, []string) {
 		add(k+"alleluia.2", "verse", v, a+"| стих:", end)
 	}
 	// Светлая седмица, Sunday evening: «конец: не иму веры».
-	warnings = append(warnings, addReading(root, map[string]*Book{}, &units, "tc.pascha.eve.gospel", "Jn_20:19-20:25")...)
-	return units, warnings
+	if err := addReading(root, map[string]*Book{}, &units, &warnings, "tc.pascha.eve.gospel", "Jn_20:19-20:25"); err != nil {
+		return nil, warnings, err
+	}
+	return units, warnings, nil
 }

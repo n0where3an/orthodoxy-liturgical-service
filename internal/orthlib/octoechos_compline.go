@@ -38,48 +38,52 @@ var (
 
 // ImportOctoechosMidnight parses the Trinity canons of the Sunday midnight
 // office of all tones.
-func ImportOctoechosMidnight(root string) ([]corpus.Unit, []string) {
+func ImportOctoechosMidnight(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		path := filepath.Join(root, "octoih", "oc", fmt.Sprintf("%d_%s.hip", tone, octoechosDay[1]))
-		us, err := parseOctoechosCanonSection(path, tone, 0, "midnight", reMidnightStart, reMidnightEnd)
+		d, err := LoadDoc(path)
+		if err != nil {
+			return nil, warnings, err
+		}
+		us, err := parseOctoechosCanonSection(d, path, tone, 0, "midnight", reMidnightStart, reMidnightEnd)
 		if err != nil {
 			warnings = append(warnings, err.Error())
 		}
 		units = append(units, us...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // ImportOctoechosCompline parses the compline canons of all tones and days.
-func ImportOctoechosCompline(root string) ([]corpus.Unit, []string) {
+func ImportOctoechosCompline(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		for dow := 1; dow <= 7; dow++ {
 			path := filepath.Join(root, "octoih", "oc", fmt.Sprintf("%d_%s.hip", tone, octoechosDay[dow]))
-			us, err := parseOctoechosCompline(path, tone, dow-1)
+			d, err := LoadDoc(path)
+			if err != nil {
+				return nil, warnings, err
+			}
+			us, err := parseOctoechosCompline(d, path, tone, dow-1)
 			if err != nil {
 				warnings = append(warnings, err.Error())
 			}
 			units = append(units, us...)
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
-func parseOctoechosCompline(path string, tone, weekday int) ([]corpus.Unit, error) {
-	return parseOctoechosCanonSection(path, tone, weekday, "compline", reComplineStart, reComplineEnd)
+func parseOctoechosCompline(d *Doc, path string, tone, weekday int) ([]corpus.Unit, error) {
+	return parseOctoechosCanonSection(d, path, tone, weekday, "compline", reComplineStart, reComplineEnd)
 }
 
 // parseOctoechosCanonSection parses the canon of a section of a day file
 // (from start to end) under oc.<tone>.<day>.<sub>.
-func parseOctoechosCanonSection(path string, tone, weekday int, sub string, start, end *regexp.Regexp) ([]corpus.Unit, error) {
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseOctoechosCanonSection(d *Doc, path string, tone, weekday int, sub string, start, end *regexp.Regexp) ([]corpus.Unit, error) {
 	prefix := fmt.Sprintf("oc.%d.%s.%s", tone, weekdayKey[weekday], sub)
 	var units []corpus.Unit
 	add := func(key, kind, body string, meta map[string]any) {

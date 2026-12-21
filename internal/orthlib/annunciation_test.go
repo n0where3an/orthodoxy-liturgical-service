@@ -13,7 +13,10 @@ func TestAnnunciation(t *testing.T) {
 	if root == "" {
 		t.Skip("ORTHLIB_EXTRACTED not set")
 	}
-	units, warnings := ImportAnnunciation(root)
+	units, warnings, err := ImportAnnunciation(root)
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}

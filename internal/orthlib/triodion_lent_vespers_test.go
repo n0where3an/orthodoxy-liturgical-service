@@ -14,7 +14,10 @@ func TestTriodionLentVespers(t *testing.T) {
 	if root == "" {
 		t.Skip("ORTHLIB_EXTRACTED not set")
 	}
-	units, warnings := ImportTriodionLentVespers(root)
+	units, warnings, err := ImportTriodionLentVespers(root)
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}

@@ -34,25 +34,25 @@ var (
 )
 
 // ImportOctoechosSundayVespers parses the Sunday great vespers of all tones.
-func ImportOctoechosSundayVespers(root string) ([]corpus.Unit, []string) {
+func ImportOctoechosSundayVespers(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		path := filepath.Join(root, "octoih", "oc", fmt.Sprintf("%d_%s.hip", tone, octoechosDay[1]))
-		us, err := parseOctoechosSundayVespers(path, tone)
+		d, err := LoadDoc(path)
+		if err != nil {
+			return nil, warnings, err
+		}
+		us, err := parseOctoechosSundayVespers(d, path, tone)
 		if err != nil {
 			warnings = append(warnings, err.Error())
 		}
 		units = append(units, us...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
-func parseOctoechosSundayVespers(path string, tone int) ([]corpus.Unit, error) {
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseOctoechosSundayVespers(d *Doc, path string, tone int) ([]corpus.Unit, error) {
 	prefix := fmt.Sprintf("oc.%d.sun.", tone)
 	var units []corpus.Unit
 	add := func(key, kind, body string) {
@@ -177,18 +177,22 @@ var (
 )
 
 // ImportOctoechosSundayLiturgy parses the Sunday liturgy and kontakion of all tones.
-func ImportOctoechosSundayLiturgy(root string) ([]corpus.Unit, []string) {
+func ImportOctoechosSundayLiturgy(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		path := filepath.Join(root, "octoih", "oc", fmt.Sprintf("%d_%s.hip", tone, octoechosDay[1]))
-		us, err := parseOctoechosSundayLiturgy(path, tone)
+		d, err := LoadDoc(path)
+		if err != nil {
+			return nil, warnings, err
+		}
+		us, err := parseOctoechosSundayLiturgy(d, path, tone)
 		if err != nil {
 			warnings = append(warnings, err.Error())
 		}
 		units = append(units, us...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // textAfter returns the text after the colon that follows the plain marker
@@ -211,11 +215,7 @@ func textAfter(text, marker string, minWords int) string {
 	return body
 }
 
-func parseOctoechosSundayLiturgy(path string, tone int) ([]corpus.Unit, error) {
-	d, err := LoadDoc(path)
-	if err != nil {
-		return nil, err
-	}
+func parseOctoechosSundayLiturgy(d *Doc, path string, tone int) ([]corpus.Unit, error) {
 	prefix := fmt.Sprintf("oc.%d.sun.", tone)
 	var units []corpus.Unit
 	add := func(key, kind, body string, t int) {

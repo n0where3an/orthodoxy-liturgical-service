@@ -54,15 +54,14 @@ var (
 )
 
 // ImportTriodionLent parses the weekday matins of the Lenten Triodion.
-func ImportTriodionLent(root string) ([]corpus.Unit, []string) {
+func ImportTriodionLent(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for _, lf := range triodionLentFiles {
 		path := filepath.Join(root, "triodion", "pt", lf.file+".hip")
 		d, err := LoadDoc(path)
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		// The day segments: a heading «в понедельник …» (not the evening's).
 		type seg struct {
@@ -99,7 +98,7 @@ func ImportTriodionLent(root string) ([]corpus.Unit, []string) {
 			warnings = append(warnings, w...)
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // tlInline: the Unicode text after the heading's colons («и ныне,

@@ -54,7 +54,7 @@ func TestGreatVespersReferences(t *testing.T) {
 			t.Errorf("missing %s", id)
 		}
 	}
-	th, err := ImportResurrectionalTheotokia(extractedRoot(t))
+	th, _, err := ImportResurrectionalTheotokia(extractedRoot(t))
 	if err != nil || len(th) != 16 || !strings.HasPrefix(th[10].Body, "Кто̀ тебє̀ не ѹ҆блажи́тъ") {
 		t.Errorf("resurrectional theotokia: %d, %v", len(th), err)
 	}

@@ -60,7 +60,7 @@ func dayEndings(text string) map[string]string {
 }
 
 // ImportOctoechosLent parses the Trinity hymns and the photagogika.
-func ImportOctoechosLent(root string) ([]corpus.Unit, error) {
+func ImportOctoechosLent(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	add := func(id, kind, file, body string, tone int) {
 		units = append(units, corpus.Unit{ID: id, Book: "octoechos", Kind: kind, Tone: tone, Lang: "cu",
@@ -70,7 +70,7 @@ func ImportOctoechosLent(root string) ([]corpus.Unit, error) {
 	path := filepath.Join(root, "octoih", "oc", "trsedm.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	tone, n := 0, 0
 	var endings map[string]string
@@ -94,7 +94,7 @@ func ImportOctoechosLent(root string) ([]corpus.Unit, error) {
 		}
 	}
 	if len(first) != 8 || len(endings) != 5 {
-		return units, fmt.Errorf("trsedm.hip: %d tones, %d day endings", len(first), len(endings))
+		return units, nil, fmt.Errorf("trsedm.hip: %d tones, %d day endings", len(first), len(endings))
 	}
 	for t, text := range first {
 		base := strings.TrimRight(strings.TrimSpace(text), ".")
@@ -105,7 +105,7 @@ func ImportOctoechosLent(root string) ([]corpus.Unit, error) {
 	// The photagogika.
 	path = filepath.Join(root, "octoih", "oc", "svetsedm.hip")
 	if d, err = LoadDoc(path); err != nil {
-		return units, err
+		return units, nil, err
 	}
 	endings = map[string]string{}
 	got := 0
@@ -160,9 +160,9 @@ func ImportOctoechosLent(root string) ([]corpus.Unit, error) {
 		got++
 	}
 	if got != 8 {
-		return units, fmt.Errorf("svetsedm.hip: %d photagogika", got)
+		return units, nil, fmt.Errorf("svetsedm.hip: %d photagogika", got)
 	}
-	return units, nil
+	return units, nil, nil
 }
 
 // lowerFirst lower-cases the first letter (a day's ending put inside a hymn).

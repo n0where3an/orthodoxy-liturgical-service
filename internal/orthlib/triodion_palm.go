@@ -40,11 +40,11 @@ var (
 var palmRefrains = map[int]string{1: "млтвами бцды", 2: "спси ны сне бжий", 3: "общее воскрсние"}
 
 // ImportTriodionPalm parses the liturgy of Palm Sunday.
-func ImportTriodionPalm(root string) ([]corpus.Unit, []string) {
+func ImportTriodionPalm(root string) ([]corpus.Unit, []string, error) {
 	path := filepath.Join(root, "triodion", "pt", "ned_vayi.hip")
 	d, err := LoadDoc(path)
 	if err != nil {
-		return nil, []string{err.Error()}
+		return nil, nil, err
 	}
 	var units []corpus.Unit
 	seen := map[string]bool{}
@@ -109,7 +109,11 @@ func ImportTriodionPalm(root string) ([]corpus.Unit, []string) {
 			palmAntiphon(antiphon, text, plain, taken, add)
 		}
 	}
-	units = append(units, importLazarus(root)...)
+	lazarus, err := importLazarus(root)
+	if err != nil {
+		return nil, nil, err
+	}
+	units = append(units, lazarus...)
 	var warnings []string
 	for _, id := range []string{"tp.lazarus.troparion"} {
 		found := false
@@ -129,7 +133,7 @@ func ImportTriodionPalm(root string) ([]corpus.Unit, []string) {
 			warnings = append(warnings, "ned_vayi.hip: no "+k)
 		}
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 // palmAntiphon adds the lines of an antiphon paragraph (or of its «слава, и
@@ -226,10 +230,10 @@ func palmAfterEntrance(text, plain string, add func(key, kind, body string, tone
 // importLazarus: the troparion (after «на утрени, на бг гдсь, тропарь, глас
 // а:», without «трижды») and the kontakion (after «кондак, глас в.
 // подобен:») of Lazarus Saturday.
-func importLazarus(root string) []corpus.Unit {
+func importLazarus(root string) ([]corpus.Unit, error) {
 	d, err := LoadDoc(filepath.Join(root, "triodion", "pt", "sub_lasar.hip"))
 	if err != nil {
-		return nil
+		return nil, err
 	}
 	var units []corpus.Unit
 	expect, tone := "", 0
@@ -250,7 +254,7 @@ func importLazarus(root string) []corpus.Unit {
 			expect, tone = "troparion", toneOf(text)
 		}
 	}
-	return units
+	return units, nil
 }
 
 // The vigil of Palm Sunday (ned_vayi.hip, «в субботу ваий вечера, на

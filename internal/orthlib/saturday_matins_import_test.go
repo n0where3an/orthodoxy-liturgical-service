@@ -12,7 +12,10 @@ import (
 // after both kathismata, the martyrs' canon with its eight odes and the
 // martyrs' stichera of the praises.
 func TestOctoechosSaturdayMatinsImport(t *testing.T) {
-	units, warnings := ImportOctoechosSaturdayMatins(extractedRoot(t))
+	units, warnings, err := ImportOctoechosSaturdayMatins(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}
@@ -59,7 +62,10 @@ func TestOctoechosSaturdayMatinsImport(t *testing.T) {
 }
 
 func TestSaturdayBeatitudes(t *testing.T) {
-	units, w := ImportSaturdayBeatitudes(extractedRoot(t))
+	units, w, err := ImportSaturdayBeatitudes(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(w) > 0 || len(units) != 48 {
 		t.Fatalf("%d: %v", len(units), w)
 	}

@@ -44,11 +44,14 @@ func lentenCorpusGenerator(t *testing.T) Generator {
 		t.Fatal(e)
 	}
 
-	for _, fn := range []func(string) ([]corpus.Unit, []string){orthlib.ImportOctoechosMatins, orthlib.ImportAkathistMatins, orthlib.ImportTriodionPalm, orthlib.ImportAnnunciation, orthlib.ImportGreatThursday, orthlib.ImportGreatFriday, orthlib.ImportGreatSaturday, orthlib.ImportRoyalHours, orthlib.ImportHolyWeekHours, orthlib.ImportHolyWeekVespers, orthlib.ImportPascha, orthlib.ImportLentenSixthHour, orthlib.ImportOctoechosCompline, orthlib.ImportOctoechosMidnight, orthlib.ImportSaturdayBeatitudes, orthlib.ImportTriodionLent, orthlib.ImportTriodionLentVespers, orthlib.ImportTriodionPrep, orthlib.ImportOctoechosVespers, orthlib.ImportOctoechosSundayMatins, orthlib.ImportOctoechosSundayLiturgy, orthlib.ImportOctoechosSundayVespers, orthlib.ImportIrmologionOdes} {
-		u, _ := fn(root)
+	for _, fn := range []func(string) ([]corpus.Unit, []string, error){orthlib.ImportOctoechosMatins, orthlib.ImportAkathistMatins, orthlib.ImportTriodionPalm, orthlib.ImportAnnunciation, orthlib.ImportGreatThursday, orthlib.ImportGreatFriday, orthlib.ImportGreatSaturday, orthlib.ImportRoyalHours, orthlib.ImportHolyWeekHours, orthlib.ImportHolyWeekVespers, orthlib.ImportPascha, orthlib.ImportLentenSixthHour, orthlib.ImportOctoechosCompline, orthlib.ImportOctoechosMidnight, orthlib.ImportSaturdayBeatitudes, orthlib.ImportTriodionLent, orthlib.ImportTriodionLentVespers, orthlib.ImportTriodionPrep, orthlib.ImportOctoechosVespers, orthlib.ImportOctoechosSundayMatins, orthlib.ImportOctoechosSundayLiturgy, orthlib.ImportOctoechosSundayVespers, orthlib.ImportIrmologionOdes} {
+		u, _, err := fn(root)
+		if err != nil {
+			t.Fatal(err)
+		}
 		us = append(us, u...)
 	}
-	great, err := orthlib.ImportGreatCanon(root)
+	great, _, err := orthlib.ImportGreatCanon(root)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -9,7 +9,10 @@ import (
 
 func TestOctoechosVespers(t *testing.T) {
 	root := extractedRoot(t)
-	units, warnings := ImportOctoechosVespers(root)
+	units, warnings, err := ImportOctoechosVespers(root)
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}

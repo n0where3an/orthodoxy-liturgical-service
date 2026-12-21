@@ -9,7 +9,10 @@ import (
 )
 
 func TestImportSpecialDays(t *testing.T) {
-	units, warnings := ImportSpecialDays(extractedRoot(t))
+	units, warnings, err := ImportSpecialDays(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}

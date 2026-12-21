@@ -76,7 +76,7 @@ func lentPolyeleosMenaion(d *Doc, prefix string, units []corpus.Unit) ([]corpus.
 
 // The Sunday evening preceding a Monday polyeleos. Even weeks repeat
 // the great prokeimenon of Forgiveness Sunday, odd ones that of the Cross.
-func lentPolyeleosEvenings(root string) ([]corpus.Unit, []string) {
+func lentPolyeleosEvenings(root string) ([]corpus.Unit, []string, error) {
 	var us []corpus.Unit
 	var warnings []string
 	for _, s := range []struct {
@@ -93,8 +93,7 @@ func lentPolyeleosEvenings(root string) ([]corpus.Unit, []string) {
 	} {
 		d, e := LoadDoc(filepath.Join(root, "triodion", "pt", s.file+".hip"))
 		if e != nil {
-			warnings = append(warnings, e.Error())
-			continue
+			return nil, warnings, e
 		}
 		add := func(key string, i int, start, end string) {
 			if i >= len(d.Paras) {
@@ -152,5 +151,5 @@ func lentPolyeleosEvenings(root string) ([]corpus.Unit, []string) {
 			add("eve.verse.3", i, []string{"крил твоих. стих:", "возвеселятся. стих:"}[i%2], end)
 		}
 	}
-	return us, warnings
+	return us, warnings, nil
 }

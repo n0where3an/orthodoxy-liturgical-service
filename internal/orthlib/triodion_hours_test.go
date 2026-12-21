@@ -8,7 +8,10 @@ import (
 )
 
 func TestImportLentenSixthHour(t *testing.T) {
-	units, warnings := ImportLentenSixthHour(extractedRoot(t))
+	units, warnings, err := ImportLentenSixthHour(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}
@@ -54,7 +57,10 @@ func TestImportLentenSixthHour(t *testing.T) {
 }
 
 func TestHolyWeekHours(t *testing.T) {
-	units, w := ImportHolyWeekHours(extractedRoot(t))
+	units, w, err := ImportHolyWeekHours(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(w) > 0 || len(units) != 42 {
 		t.Fatalf("%d units: %v", len(units), w)
 	}

@@ -26,19 +26,18 @@ var (
 )
 
 // ImportLentenSixthHour parses the 6th hour's hymns and readings.
-func ImportLentenSixthHour(root string) ([]corpus.Unit, []string) {
+func ImportLentenSixthHour(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	type seg struct {
 		id       string
 		from, to int
 	}
-	parse := func(file string, segs func(d *Doc) []seg) {
+	parse := func(file string, segs func(d *Doc) []seg) error {
 		path := filepath.Join(root, "triodion", "pt", file+".hip")
 		d, err := LoadDoc(path)
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			return
+			return err
 		}
 		for _, s := range segs(d) {
 			got := parseSixthHour(d, s.from, s.to, "tp."+s.id, path)
@@ -47,10 +46,11 @@ func ImportLentenSixthHour(root string) ([]corpus.Unit, []string) {
 			}
 			units = append(units, got...)
 		}
+		return nil
 	}
 	plainOf := func(d *Doc, i int) string { return strings.ToLower(hip.PlainString(CleanText(d.Paras[i].Text()))) }
 	for _, lf := range triodionLentFiles {
-		parse(lf.file, func(d *Doc) []seg {
+		err := parse(lf.file, func(d *Doc) []seg {
 			var out []seg
 			for i := range d.Paras {
 				plain := plainOf(d, i)
@@ -75,10 +75,13 @@ func ImportLentenSixthHour(root string) ([]corpus.Unit, []string) {
 			}
 			return out
 		})
+		if err != nil {
+			return nil, warnings, err
+		}
 	}
 	// Wednesday and Friday of the cheesefare week: «в туюжде среду сырную
 	// поем часы… с поклоны», «в тойже пяток сырный…».
-	parse("sedm_syrn", func(d *Doc) []seg {
+	err := parse("sedm_syrn", func(d *Doc) []seg {
 		var out []seg
 		for i := range d.Paras {
 			plain := plainOf(d, i)
@@ -90,7 +93,10 @@ func ImportLentenSixthHour(root string) ([]corpus.Unit, []string) {
 		}
 		return out
 	})
-	return units, warnings
+	if err != nil {
+		return nil, warnings, err
+	}
+	return units, warnings, nil
 }
 
 func parseSixthHour(d *Doc, from, to int, prefix, path string) []corpus.Unit {

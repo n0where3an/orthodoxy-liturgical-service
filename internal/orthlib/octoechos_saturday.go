@@ -14,15 +14,14 @@ var saturdayHeading = regexp.MustCompile(`^в субботу,? (на литур�
 
 // ImportSaturdayBeatitudes reads the six hymns, skipping the interleaved
 // verses (unlabelled in tone 1, omitted in tone 8).
-func ImportSaturdayBeatitudes(root string) ([]corpus.Unit, []string) {
+func ImportSaturdayBeatitudes(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for tone := 1; tone <= 8; tone++ {
 		file := fmt.Sprintf("%d_7sb.hip", tone)
 		d, err := LoadDoc(filepath.Join(root, "octoih", "oc", file))
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		var hymns []corpus.Unit
 		started := false
@@ -58,5 +57,5 @@ func ImportSaturdayBeatitudes(root string) ([]corpus.Unit, []string) {
 		}
 		units = append(units, hymns...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }

@@ -11,7 +11,10 @@ import (
 )
 
 func TestImportGeneralMenaion(t *testing.T) {
-	us, warnings := ImportGeneralMenaion(extractedRoot(t))
+	us, warnings, err := ImportGeneralMenaion(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}

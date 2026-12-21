@@ -47,14 +47,13 @@ var (
 )
 
 // ImportRoyalHours parses the Royal Hours of both eves.
-func ImportRoyalHours(root string) ([]corpus.Unit, []string) {
+func ImportRoyalHours(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for feast, file := range royalHoursFiles {
 		d, err := LoadDoc(filepath.Join(root, file))
 		if err != nil {
-			warnings = append(warnings, err.Error())
-			continue
+			return nil, warnings, err
 		}
 		us, err := parseRoyalHours(d, feast)
 		if err != nil {
@@ -62,7 +61,7 @@ func ImportRoyalHours(root string) ([]corpus.Unit, []string) {
 		}
 		units = append(units, us...)
 	}
-	return units, warnings
+	return units, warnings, nil
 }
 
 func parseRoyalHours(d *Doc, feast string) ([]corpus.Unit, error) {

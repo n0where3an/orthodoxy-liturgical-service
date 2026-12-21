@@ -8,7 +8,7 @@ import (
 )
 
 func TestImportTypikonSigns(t *testing.T) {
-	us, err := ImportTypikonSigns(extractedRoot(t))
+	us, _, err := ImportTypikonSigns(extractedRoot(t))
 	if err != nil {
 		t.Fatal(err)
 	}

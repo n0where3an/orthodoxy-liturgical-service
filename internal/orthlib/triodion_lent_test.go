@@ -8,7 +8,10 @@ import (
 )
 
 func TestTriodionLent(t *testing.T) {
-	units, warnings := ImportTriodionLent(extractedRoot(t))
+	units, warnings, err := ImportTriodionLent(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Fatal(warnings)
 	}
@@ -67,7 +70,7 @@ func TestTriodionLent(t *testing.T) {
 }
 
 func TestOctoechosLent(t *testing.T) {
-	units, err := ImportOctoechosLent(extractedRoot(t))
+	units, _, err := ImportOctoechosLent(extractedRoot(t))
 	if err != nil {
 		t.Fatal(err)
 	}

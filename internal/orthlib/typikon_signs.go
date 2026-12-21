@@ -45,7 +45,7 @@ var tySigns = map[string]string{`(:.`: "six_fold", `+`: "polyeleos", `\+/`: "sai
 var SignRank = map[string]int{"none": 0, "six_fold": 1, "doxology": 2, "polyeleos": 3, "saint_vigil": 4, "vigil": 5}
 
 // ImportTypikonSigns reads the signs of the twelve months.
-func ImportTypikonSigns(root string) ([]corpus.Unit, error) {
+func ImportTypikonSigns(root string) ([]corpus.Unit, []string, error) {
 	dir := filepath.Join(root, "tipikon", "tipik", "Типикон")
 	var units []corpus.Unit
 	var errs []string
@@ -58,9 +58,9 @@ func ImportTypikonSigns(root string) ([]corpus.Unit, error) {
 		units = append(units, us...)
 	}
 	if len(errs) > 0 {
-		return units, fmt.Errorf("%s", strings.Join(errs, "; "))
+		return units, nil, fmt.Errorf("%s", strings.Join(errs, "; "))
 	}
-	return units, nil
+	return units, nil, nil
 }
 
 func parseTypikonSigns(path string, month int) ([]corpus.Unit, error) {

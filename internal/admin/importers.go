@@ -15,73 +15,60 @@ type orthlibImporter struct {
 	run  func(root string) ([]corpus.Unit, []string, error)
 }
 
-func warns(f func(string) ([]corpus.Unit, []string)) func(string) ([]corpus.Unit, []string, error) {
-	return func(root string) ([]corpus.Unit, []string, error) {
-		u, w := f(root)
-		return u, w, nil
-	}
-}
-
-func fails(f func(string) ([]corpus.Unit, error)) func(string) ([]corpus.Unit, []string, error) {
-	return func(root string) ([]corpus.Unit, []string, error) {
-		u, err := f(root)
-		return u, nil, err
-	}
-}
-
 // orthlibImporters lists the importers in the order of the corpus (the
 // Menaion's supplements, the Octoechos and Triodion, the Psalter, the
 // dismissal theotokia).
 func orthlibImporters(men, oct, psalter, theot *[]corpus.Unit) []orthlibImporter {
 	return []orthlibImporter{
-		{"octoechos vespers", oct, warns(orthlib.ImportOctoechosVespers)},
-		{"resurrectional theotokia", men, fails(orthlib.ImportResurrectionalTheotokia)},
-		{"feast compline", men, warns(orthlib.ImportFeastCompline)},
-		{"eve vespers", men, warns(orthlib.ImportEveVespers)},
-		{"royal hours", men, warns(orthlib.ImportRoyalHours)},
-		{"special days", men, warns(orthlib.ImportSpecialDays)},
-		{"general menaion", men, warns(orthlib.ImportGeneralMenaion)},
-		{"octoechos matins", oct, warns(orthlib.ImportOctoechosMatins)},
-		{"octoechos saturday matins", oct, warns(orthlib.ImportOctoechosSaturdayMatins)},
-		{"saturday beatitudes", oct, warns(orthlib.ImportSaturdayBeatitudes)},
-		{"octoechos compline", oct, warns(orthlib.ImportOctoechosCompline)},
-		{"octoechos midnight office", oct, warns(orthlib.ImportOctoechosMidnight)},
-		{"octoechos sunday vespers", oct, warns(orthlib.ImportOctoechosSundayVespers)},
-		{"octoechos sunday liturgy", oct, warns(orthlib.ImportOctoechosSundayLiturgy)},
-		{"octoechos sunday matins", oct, warns(orthlib.ImportOctoechosSundayMatins)},
-		{"typikon signs", oct, fails(orthlib.ImportTypikonSigns)},
-		{"irmologion odes", oct, warns(orthlib.ImportIrmologionOdes)},
-		{"ode nine refrains", oct, fails(orthlib.ImportOdeNineRefrains)},
-		{"irmoi", oct, warns(orthlib.ImportIrmoi)},
-		{"great canon", oct, fails(orthlib.ImportGreatCanon)},
-		{"triodion preparation", oct, warns(orthlib.ImportTriodionPrep)},
-		{"parental matins", oct, warns(orthlib.ImportParentalMatins)},
-		{"akathist matins", oct, warns(orthlib.ImportAkathistMatins)},
-		{"lenten sixth hour", oct, warns(orthlib.ImportLentenSixthHour)},
-		{"holy week hours", oct, warns(orthlib.ImportHolyWeekHours)},
-		{"holy week vespers", oct, warns(orthlib.ImportHolyWeekVespers)},
-		{"bridegroom matins", oct, warns(orthlib.ImportBridegroomMatins)},
-		{"triodion lent", oct, warns(orthlib.ImportTriodionLent)},
-		{"triodion palm", oct, warns(orthlib.ImportTriodionPalm)},
-		{"great thursday", oct, warns(orthlib.ImportGreatThursday)},
-		{"great friday", oct, warns(orthlib.ImportGreatFriday)},
-		{"great saturday", oct, warns(orthlib.ImportGreatSaturday)},
-		{"pascha", oct, warns(orthlib.ImportPascha)},
-		{"triodion lent vespers", oct, warns(orthlib.ImportTriodionLentVespers)},
-		{"annunciation", oct, warns(orthlib.ImportAnnunciation)},
-		{"octoechos lent", oct, fails(orthlib.ImportOctoechosLent)},
-		{"magnifications", oct, fails(orthlib.ImportMagnifications)},
-		{"octoechos sunday appendix", oct, fails(orthlib.ImportOctoechosSundayAppendix)},
-		{"psalter", psalter, warns(orthlib.ImportPsalter)},
-		{"dismissal theotokia", theot, warns(orthlib.ImportDismissalTheotokia)},
-		{"psalms 134, 135, 144", psalter, fails(func(root string) ([]corpus.Unit, error) { return orthlib.ImportPsalms(root, 134, 135, 144) })},
-		{"resurrectional dismissal theotokia", theot, fails(orthlib.ImportResurrectionalDismissalTheotokia)},
+		{"octoechos vespers", oct, orthlib.ImportOctoechosVespers},
+		{"resurrectional theotokia", men, orthlib.ImportResurrectionalTheotokia},
+		{"feast compline", men, orthlib.ImportFeastCompline},
+		{"eve vespers", men, orthlib.ImportEveVespers},
+		{"royal hours", men, orthlib.ImportRoyalHours},
+		{"special days", men, orthlib.ImportSpecialDays},
+		{"general menaion", men, orthlib.ImportGeneralMenaion},
+		{"octoechos matins", oct, orthlib.ImportOctoechosMatins},
+		{"octoechos saturday matins", oct, orthlib.ImportOctoechosSaturdayMatins},
+		{"saturday beatitudes", oct, orthlib.ImportSaturdayBeatitudes},
+		{"octoechos compline", oct, orthlib.ImportOctoechosCompline},
+		{"octoechos midnight office", oct, orthlib.ImportOctoechosMidnight},
+		{"octoechos sunday vespers", oct, orthlib.ImportOctoechosSundayVespers},
+		{"octoechos sunday liturgy", oct, orthlib.ImportOctoechosSundayLiturgy},
+		{"octoechos sunday matins", oct, orthlib.ImportOctoechosSundayMatins},
+		{"typikon signs", oct, orthlib.ImportTypikonSigns},
+		{"irmologion odes", oct, orthlib.ImportIrmologionOdes},
+		{"ode nine refrains", oct, orthlib.ImportOdeNineRefrains},
+		{"irmoi", oct, orthlib.ImportIrmoi},
+		{"great canon", oct, orthlib.ImportGreatCanon},
+		{"triodion preparation", oct, orthlib.ImportTriodionPrep},
+		{"parental matins", oct, orthlib.ImportParentalMatins},
+		{"akathist matins", oct, orthlib.ImportAkathistMatins},
+		{"lenten sixth hour", oct, orthlib.ImportLentenSixthHour},
+		{"holy week hours", oct, orthlib.ImportHolyWeekHours},
+		{"holy week vespers", oct, orthlib.ImportHolyWeekVespers},
+		{"bridegroom matins", oct, orthlib.ImportBridegroomMatins},
+		{"triodion lent", oct, orthlib.ImportTriodionLent},
+		{"triodion palm", oct, orthlib.ImportTriodionPalm},
+		{"great thursday", oct, orthlib.ImportGreatThursday},
+		{"great friday", oct, orthlib.ImportGreatFriday},
+		{"great saturday", oct, orthlib.ImportGreatSaturday},
+		{"pascha", oct, orthlib.ImportPascha},
+		{"triodion lent vespers", oct, orthlib.ImportTriodionLentVespers},
+		{"annunciation", oct, orthlib.ImportAnnunciation},
+		{"octoechos lent", oct, orthlib.ImportOctoechosLent},
+		{"magnifications", oct, orthlib.ImportMagnifications},
+		{"octoechos sunday appendix", oct, orthlib.ImportOctoechosSundayAppendix},
+		{"psalter", psalter, orthlib.ImportPsalter},
+		{"dismissal theotokia", theot, orthlib.ImportDismissalTheotokia},
+		{"psalms 134, 135, 144", psalter, func(root string) ([]corpus.Unit, []string, error) { return orthlib.ImportPsalms(root, 134, 135, 144) }},
+		{"resurrectional dismissal theotokia", theot, orthlib.ImportResurrectionalDismissalTheotokia},
 	}
 }
 
-// runImporters runs every importer and fails when one returns an error or
-// no units at all: re-import replaces whole books, so a part lost to a
-// missing source file would silently vanish from the database.
+// runImporters runs every importer and fails when one returns an error (a
+// source file missing or truncated) or no units at all (a changed layout
+// reported only in warnings): re-import replaces whole books, so a lost
+// part would silently vanish from the database.
 func runImporters(root string, list []orthlibImporter) ([]string, error) {
 	var warnings []string
 	for _, im := range list {

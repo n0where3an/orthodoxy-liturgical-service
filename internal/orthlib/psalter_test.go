@@ -8,7 +8,10 @@ import (
 )
 
 func TestLastKathismaEndsAtPsalm150(t *testing.T) {
-	units, w := ImportPsalter(extractedRoot(t))
+	units, w, err := ImportPsalter(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(w) > 0 || len(units) != 60 {
 		t.Fatalf("%d stases: %v", len(units), w)
 	}

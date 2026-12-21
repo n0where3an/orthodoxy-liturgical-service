@@ -14,7 +14,10 @@ func TestGreatSaturday(t *testing.T) {
 	if root == "" {
 		t.Skip("ORTHLIB_EXTRACTED not set")
 	}
-	units, warnings := ImportGreatSaturday(root)
+	units, warnings, err := ImportGreatSaturday(root)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Fatalf("warnings: %v", warnings)
 	}

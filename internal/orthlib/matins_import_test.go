@@ -10,7 +10,10 @@ import (
 )
 
 func TestImportOctoechosMatins(t *testing.T) {
-	units, warnings := ImportOctoechosMatins(extractedRoot(t))
+	units, warnings, err := ImportOctoechosMatins(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}

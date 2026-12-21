@@ -9,7 +9,10 @@ import (
 
 func TestImportParentalMatins(t *testing.T) {
 	root := extractedRoot(t)
-	units, warnings := ImportParentalMatins(root)
+	units, warnings, err := ImportParentalMatins(root)
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, w := range warnings {
 		t.Error(w)
 	}

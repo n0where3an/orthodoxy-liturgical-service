@@ -8,7 +8,10 @@ import (
 )
 
 func TestHolyWeekVespers(t *testing.T) {
-	us, w := ImportHolyWeekVespers(extractedRoot(t))
+	us, w, err := ImportHolyWeekVespers(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(w) != 0 {
 		t.Error(w)
 	}

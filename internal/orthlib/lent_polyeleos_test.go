@@ -47,7 +47,10 @@ func TestLentPolyeleosMenaion(t *testing.T) {
 }
 
 func TestLentPolyeleosEvenings(t *testing.T) {
-	us, w := lentPolyeleosEvenings(extractedRoot(t))
+	us, w, err := lentPolyeleosEvenings(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(w) > 0 {
 		t.Fatal(w)
 	}

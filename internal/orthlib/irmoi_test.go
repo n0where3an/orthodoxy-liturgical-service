@@ -8,7 +8,10 @@ import (
 )
 
 func TestIrmoi(t *testing.T) {
-	irm, warnings := ImportIrmoi(extractedRoot(t))
+	irm, warnings, err := ImportIrmoi(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Fatal(warnings)
 	}

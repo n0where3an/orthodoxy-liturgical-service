@@ -7,7 +7,7 @@ import (
 )
 
 func TestImportGreatCanon(t *testing.T) {
-	us, e := ImportGreatCanon(extractedRoot(t))
+	us, _, e := ImportGreatCanon(extractedRoot(t))
 	if e != nil {
 		t.Fatal(e)
 	}

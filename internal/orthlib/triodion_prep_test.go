@@ -7,7 +7,10 @@ import (
 )
 
 func TestTriodionPrep(t *testing.T) {
-	units, warnings := ImportTriodionPrep(extractedRoot(t))
+	units, warnings, err := ImportTriodionPrep(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}
