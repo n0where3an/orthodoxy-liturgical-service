@@ -74,7 +74,10 @@ type Template struct {
 
 // LoadTemplate reads data/templates/<service>.yaml.
 func LoadTemplate(dataDir, service string) (*Template, error) {
-	path := filepath.Join(dataDir, "templates", service+".yaml")
+	path, err := dataFile(dataDir, "templates", service)
+	if err != nil {
+		return nil, err
+	}
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err

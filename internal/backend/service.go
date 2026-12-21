@@ -155,6 +155,9 @@ func Render(ctx context.Context, args []string) error {
 		return err
 	}
 	defer closeFn()
+	if err := g.Validate(req); err != nil {
+		return err
+	}
 	var buf bytes.Buffer
 	_, err = g.Generate(ctx, req, &buf)
 	if err != nil {
@@ -237,7 +240,13 @@ func accessLog(next http.Handler) http.Handler {
 	})
 }
 
-func serviceHandler(defaults renderFlags, temples *liturgy.Temples, generate func(context.Context, liturgy.Request, io.Writer) (*liturgy.Plan, error)) http.Handler {
+// renderer is the part of liturgy.Generator the handler uses.
+type renderer interface {
+	Validate(liturgy.Request) error
+	Generate(context.Context, liturgy.Request, io.Writer) (*liturgy.Plan, error)
+}
+
+func serviceHandler(defaults renderFlags, temples *liturgy.Temples, g renderer) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /temples", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -245,12 +254,15 @@ func serviceHandler(defaults renderFlags, temples *liturgy.Temples, generate fun
 	})
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		req, err := defaults.webRequest(r.URL.Query())
+		if err == nil {
+			err = g.Validate(req)
+		}
 		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
+			writeGenerationError(w, &liturgy.InputError{Err: err})
 			return
 		}
 		var buf bytes.Buffer
-		_, err = generate(r.Context(), req, &buf)
+		_, err = g.Generate(r.Context(), req, &buf)
 		if err != nil {
 			writeGenerationError(w, err)
 			return
@@ -296,14 +308,34 @@ func Serve(ctx context.Context, args []string) error {
 	}
 	defer closeFn()
 
-	srv := &http.Server{Addr: addr, Handler: serviceHandler(defaults, g.Planner.Temples, g.Generate), ReadHeaderTimeout: 10 * time.Second}
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		return err
+	}
+	srv := &http.Server{Handler: serviceHandler(defaults, g.Planner.Temples, g), ReadHeaderTimeout: 10 * time.Second}
+	log.Printf("listening on http://%s/", ln.Addr())
+	return serveUntilDone(ctx, srv, ln, shutdownTimeout)
+}
+
+// shutdownTimeout bounds how long requests in progress may finish after a signal.
+const shutdownTimeout = 30 * time.Second
+
+// serveUntilDone serves until ctx is cancelled, then returns only after the
+// requests in progress have finished (or timeout passed), so that the
+// caller may close what they use (the database pool).
+func serveUntilDone(ctx context.Context, srv *http.Server, ln net.Listener, timeout time.Duration) error {
+	shutdown := make(chan error, 1)
 	go func() {
 		<-ctx.Done()
-		srv.Shutdown(context.Background())
+		sctx, cancel := context.WithTimeout(context.Background(), timeout)
+		defer cancel()
+		shutdown <- srv.Shutdown(sctx)
 	}()
-	log.Printf("listening on http://%s/", addr)
-	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+	if err := srv.Serve(ln); !errors.Is(err, http.ErrServerClosed) {
 		return err
+	}
+	if err := <-shutdown; err != nil {
+		return fmt.Errorf("shutdown: %w", err)
 	}
 	return nil
 }
@@ -313,7 +345,11 @@ func writeGenerationError(w http.ResponseWriter, err error) {
 	message := "Не удалось сформировать страницу. Попробуйте позже."
 	var unsupported *liturgy.UnsupportedError
 	var connection *pgconn.ConnectError
-	if errors.As(err, &unsupported) {
+	var input *liturgy.InputError
+	if errors.As(err, &input) {
+		status = http.StatusBadRequest
+		message = input.Error()
+	} else if errors.As(err, &unsupported) {
 		status = http.StatusNotImplemented
 		message = unsupported.Error()
 	} else {

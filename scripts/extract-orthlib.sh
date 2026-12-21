@@ -22,4 +22,5 @@ done
 
 # The Life of St Mary of Egypt is filed separately from the service books.
 mkdir -p "$out/zhitia"
-unrar e -o+ -inul ../hiptexts/zhitia/01mar.rar 01mar.hip "$out/zhitia/"
+unrar e -o+ -inul ../hiptexts/zhitia/01mar.rar 01mar.hip "$out/zhitia/" ||
+	{ echo "error: $src/hiptexts/zhitia/01mar.rar: the Great Canon needs 01mar.hip" >&2; exit 1; }

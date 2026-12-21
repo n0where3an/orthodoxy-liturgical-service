@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"syscall"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/db"
 )
@@ -26,7 +27,7 @@ func Run(cmds map[string]Command, usage string) {
 		fmt.Fprintln(os.Stderr, "usage:", filepath.Base(os.Args[0]), usage, "[flags]")
 		os.Exit(2)
 	}
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	f, ok := cmds[os.Args[1]]
 	if !ok {

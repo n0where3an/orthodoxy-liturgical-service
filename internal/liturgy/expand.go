@@ -3,7 +3,6 @@ package liturgy
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
@@ -92,7 +91,10 @@ func (l *Lang) Placeholder(title, during string) string {
 
 // LoadLang reads data/i18n/<code>.yaml.
 func LoadLang(dataDir, code string) (*Lang, error) {
-	path := filepath.Join(dataDir, "i18n", code+".yaml")
+	path, err := dataFile(dataDir, "i18n", code)
+	if err != nil {
+		return nil, err
+	}
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
