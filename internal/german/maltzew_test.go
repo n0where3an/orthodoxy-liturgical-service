@@ -1,11 +1,14 @@
 package german
 
 import (
+	"fmt"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/orthlib"
 )
 
 func TestMaltzewUnits(t *testing.T) {
@@ -40,5 +43,74 @@ func TestLoadMaltzew(t *testing.T) {
 	}
 	if len(texts) < 100 {
 		t.Errorf("%d texts", len(texts))
+	}
+}
+
+// ImportManual runs before the OBKD and 1911 imports. A later write to
+// the same key would silently replace the translation and its attribution.
+func TestMaltzewSupplement(t *testing.T) {
+	_, file, _, _ := runtime.Caller(0)
+	data := filepath.Join(filepath.Dir(file), "..", "..", "data")
+	anchors, err := LoadAnchors(filepath.Join(data, "german", "units.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	liturgy, err := LoadMaltzew(filepath.Join(data, "german", "maltzew.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, _, translations, err := orthlib.ImportManual(filepath.Join(data, "texts"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]string{}
+	for _, a := range anchors.Units {
+		seen[a.Key] = Source.ID
+	}
+	for _, a := range liturgy {
+		seen[a.Key] = MaltzewSource.ID
+	}
+	for _, u := range translations {
+		if u.Lang != "de" {
+			continue
+		}
+		if prev := seen[u.ID]; prev != "" {
+			t.Errorf("%s in both %s and %s", u.ID, prev, u.SourceID)
+		}
+		seen[u.ID] = u.SourceID
+	}
+	for tone := 1; tone <= 8; tone++ {
+		base := fmt.Sprintf("oc.%d.sun.gvespers.", tone)
+		for _, part := range []string{"lic.dogmatikon", "aposticha.theotokion", "aposticha.sticheron.1"} {
+			if !strings.HasPrefix(seen[base+part], "de.maltzew.") {
+				t.Errorf("missing %s%s", base, part)
+			}
+		}
+		n := 5
+		if tone <= 3 {
+			n = 7
+		}
+		for j := 1; j <= n; j++ {
+			id := fmt.Sprintf("%slic.sticheron.%d", base, j)
+			if !strings.HasPrefix(seen[id], "de.maltzew.") {
+				t.Errorf("missing %s", id)
+			}
+		}
+	}
+	for j := 1; j <= 12; j++ {
+		id := fmt.Sprintf("sl.matins.morning_prayer.%d", j)
+		if seen[id] != "de.maltzew.nachtwache" {
+			t.Errorf("missing %s", id)
+		}
+	}
+	for _, part := range strings.Fields("troparion resurrection hypakoe kontakion in_tomb life_bearing theotokion dismissal") {
+		if seen["tc.pascha."+part] != "de.maltzew.triodion" {
+			t.Errorf("missing Paschal Hours text %s", part)
+		}
+	}
+	for _, part := range strings.Fields("troparion.1 kontakion.1 matins.magnification matins.prokeimenon vespers.aposticha.sticheron.1") {
+		if seen["me.03.25."+part] != "de.maltzew.nachtwache" {
+			t.Errorf("missing Annunciation text %s", part)
+		}
 	}
 }

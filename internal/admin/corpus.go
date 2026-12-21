@@ -272,6 +272,14 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	}
 	fmt.Fprintf(o.out, "imported %d civil-script texts (%d from the st-sergius.org editions)\n", len(civilUnits), fromEditions)
 
+	// Collect only translations from this run, in write order.
+	var germanTexts []corpus.Unit
+	for _, t := range manualTr {
+		if t.Lang == "de" {
+			germanTexts = append(germanTexts, t)
+		}
+	}
+
 	// German translations, cut out of the local service books.
 	if _, err := os.Stat(o.germanDir); err == nil {
 		de, w, err := germanpkg.Import(o.germanDir, o.germanUnits)
@@ -286,6 +294,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		if err != nil {
 			return err
 		}
+		germanTexts = append(germanTexts, de...)
 		fmt.Fprintf(o.out, "imported %d German translations (%d skipped: no such unit; %d not found in the books)\n", len(de)-len(skipped), len(skipped), len(w))
 	}
 
@@ -304,6 +313,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		if _, err := st.UpsertTranslations(ctx, de); err != nil {
 			return err
 		}
+		germanTexts = append(germanTexts, de...)
 		fmt.Fprintf(o.out, "imported %d German texts from Maltzew 1911 (%d in the file, %d not in the corpus)\n", len(de), len(mt), len(w))
 	} else if !os.IsNotExist(err) {
 		return err
@@ -340,6 +350,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		if err := importBatches(progress, "German readings", de, writeTranslations); err != nil {
 			return err
 		}
+		germanTexts = append(germanTexts, de...)
 		fmt.Fprintf(o.out, "imported %d German readings and announcements (Luther 1912; %d warnings)\n", len(de), len(w))
 
 		// The verses of the psalms (antiphons, prokeimena, alleluias,
@@ -380,6 +391,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		if err := importBatches(progress, "German psalm verses", verses, writeTranslations); err != nil {
 			return err
 		}
+		germanTexts = append(germanTexts, verses...)
 		fmt.Fprintf(o.out, "imported %d German verses of the psalms (%d as their liturgical translation, %d from Luther)\n", len(verses), len(same), len(verses)-len(same))
 
 		// What Luther gave in an earlier import and gives no more (a verse
@@ -395,6 +407,14 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return err
 		}
 		fmt.Fprintf(o.out, "removed %d stale German texts of Luther\n", stale)
+	}
+
+	if len(germanTexts) > 0 {
+		repeated := germanpkg.RepeatedUnits(all, germanTexts)
+		if err := importBatches(progress, "Repeated German texts", repeated, writeTranslations); err != nil {
+			return err
+		}
+		fmt.Fprintf(o.out, "imported %d repeated German texts\n", len(repeated))
 	}
 
 	kinds := map[string]int{}

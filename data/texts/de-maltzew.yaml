@@ -1,0 +1,587 @@
+# Printed page numbers. Keep the printed readings, omit rubrics, glosses
+# and handwritten changes. Repetitions belong to the service templates.
+lang: de
+source:
+  id: de.maltzew.triodion
+  title: "A. Maltzew, Fasten- und Blumen-Triodion"
+  license: "public domain (A. P. Maltzew, † 1915)"
+  note: "orthodoxe-bibliothek.de, Triodion_ocr_Teil4_Bumentriodion.pdf"
+sources:
+  - id: de.maltzew.fasten
+    title: "A. Maltzew, Fasten- und Blumen-Triodion, Fasten-Triodion"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Triodion_ocr_Teil2_FastentriodionBeginn.pdf"
+  - id: de.maltzew.nachtwache
+    title: "A. Maltzew, Die Nachtwache"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Nachtwache_ocr_Teil2.pdf and Nachtwache_ocr_Teil3.pdf"
+  - id: de.maltzew.oktoichos
+    title: "A. Maltzew, Oktoichos, Ton 1–3"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Maltzew - Oktoichos - Ton 1–3, separate volumes"
+  - id: de.maltzew.anhang
+    title: "A. Maltzew, Fasten- und Blumen-Triodion, Sonntagslieder des Oktoichos"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Triodion_ocr_Teil5_Anhang.pdf"
+units:
+  # Nachtwache, pp. 459–460. The kontakion on p. 461 refers to p. 280.
+  - key: me.03.25.vespers.aposticha.sticheron.1
+    source: de.maltzew.nachtwache
+    text: "Im sechsten Monat ward gesandt der Erzengel zu der reinen Jungfrau, und indem er ihr zurief, sie möge sich freuen, brachte er die frohe Botschaft, dass aus ihr der Erlöser hervorkommen werde. Und gläubig den Gruss annehmend, empfing sie dich, den ewigen Gott, der auf unaussprechliche Weise Mensch zu werden geruhte zur Erlösung unserer Seelen."
+  - key: me.03.25.troparion.1
+    source: de.maltzew.nachtwache
+    text: "Heut ist der Anfang unserer Erlösung und die Offenbarung des Geheimnisses von Ewigkeit her. Der Sohn Gottes wird als Sohn der Jungfrau geboren, und Gabriel bringt die frohe Botschaft der Gnade. Desshalb rufen auch wir mit ihm der Gottesgebärerin zu: Freue dich, du Gnadenerfüllte, der Herr ist mit dir!"
+  - key: me.03.25.matins.magnification
+    source: de.maltzew.nachtwache
+    text: "Die Stimme des Erzengels ruft dir zu, o Allerreinste: Freue dich, Gnadenerfüllte, der Herr ist mit dir!"
+  - key: me.03.25.matins.prokeimenon
+    source: de.maltzew.nachtwache
+    text: "Verkündet von Tag zu Tag das Heil unsers Gottes!"
+  - key: me.03.25.kontakion.1
+    source: de.maltzew.nachtwache
+    text: "Dir, der für uns kämpfenden Heerführerin, bringen wir, als deine von den Uebeln erlöste Gemeinde, dankerfüllte Siegeslieder, o Gottesgebärerin! Du nun aber, da du unüberwindliche Macht hast, errette uns aus allen Gefahren, auf dass wir dir zurufen: Freue dich, du unvermählte Braut!"
+
+  # Blumen-Triodion, pp. 665, 698, 706–707
+  - key: tc.pascha.procession
+    text: "Deine Auferstehung, o Christos, Erlöser, besingen die Engel in den Himmeln; würdige auch uns auf Erden, mit reinem Herzen dich zu loben!"
+  - key: tc.pascha.troparion
+    text: "Christos ist auferstanden von den Todten und hat den Tod durch den Tod überwunden und den im Grabe Befindlichen das Leben gebracht!"
+  - key: tc.pascha.first_half
+    text: "Christos ist von den Todten auferstanden und hat den Tod durch den Tod überwunden!"
+  - key: tc.pascha.second_half
+    text: "Und den im Grabe Befindlichen das Leben gebracht!"
+  - key: tc.pascha.dismissal
+    text: "Christos, der von den Todten auferstanden ist und den Tod durch den Tod überwunden, und den im Grabe Befindlichen das Leben gebracht hat, unser wahrer Gott, wird uns durch die Gebete seiner allreinen Mutter und aller Heiligen gnädig sein und uns erretten; denn er ist gut und menschenliebend!"
+  - key: tc.pascha.greeting
+    text: "Christos ist auferstanden!"
+  - key: tc.pascha.response
+    text: "Wahrhaftig ist er auferstanden!"
+  - key: tc.pascha.final
+    text: "Und er hat uns das ewige Leben gegeben; wir beten an seine am dritten Tage geschehene Auferstehung!"
+
+  # pp. 671–672, 675
+  - key: tc.pascha.ode.1.irmos
+    text: "Auferstehungstag! Lasset uns licht werden, ihr Völker! Das Pascha, des Herrn Pascha! Denn vom Tode zum Leben und von der Erde zum Himmel hat uns Christos, unser Gott, hindurchgeführt, die wir das Siegeslied singen!"
+  - key: tc.pascha.refrain
+    text: "Christos ist auferstanden von den Todten!"
+  - key: tc.pascha.ode.1.troparion.1
+    text: "Lasset uns reinigen die Gefühle und wir werden Christos in dem unnahbaren Lichte der Auferstehung strahlen sehen, und deutlich ihn rufen hören: „Freuet euch!“ wir, die wir das Siegeslied singen!"
+  - key: tc.pascha.ode.1.troparion.2
+    text: "Die Himmel mögen sich freuen, die Erde jubeln, die ganze Welt, die sichtbare und die unsichtbare, feiern! Denn Christos ist erwacht! Ewige Freude!"
+  - key: tc.pascha.hypakoe
+    text: "Als die dem Morgen zuvorgekommenen Begleiterinnen der Maria den Stein abgewälzt fanden vom Grabe, hörten sie von dem Engel: „Den, der in immerwährendem Lichte ist, was sucht ihr ihn bei den Todten, wie einen Menschen? Blicket auf die Grablinnen; eilet und verkündiget der Welt, dass der Herr auferstanden ist, nachdem er den Tod getödtet. Denn er ist der Sohn Gottes, des Erlösers des menschlichen Geschlechtes!“"
+
+  # pp. 680–683
+  - key: tc.pascha.kontakion
+    text: "Obgleich du in’s Grab hinabgestiegen bist, Unsterblicher, hast du doch der Unterwelt Kraft gebrochen und bist auferstanden als Sieger, Christos, unser Gott, der du zu den Balsamträgerinnen gesagt hast: „Freuet euch!“ und deinen Aposteln Frieden gegeben hast, schenke den Gefallenen Auferstehung!"
+  - key: tc.pascha.ikos
+    text: "Der vor der Sonne einst in das Grab gesunkenen Sonne kamen in der Frühe die Balsam tragenden Jungfrauen zuvor, welche sie als den Tag aufsuchten und einander zuriefen: O Freundinnen, kommet, lasset uns mit duftenden Würzen salben den Leben bringenden und begrabenen Leib, das Fleisch, welches auferweckt hat den gefallenen Adam, das da liegt im Grabe. Lasset uns schnell sein, eilen, wie die Magier, und anbeten und darbringen den Balsam zum Geschenke dem nicht in Windeln, sondern in Grablinnen Gewickelten, und lasset uns weinen und rufen: O Herr, wache auf, der du den Gefallenen darbietest die Auferstehung!"
+  - key: tc.pascha.resurrection
+    text: "Nachdem wir die Auferstehung Christi gesehen haben, lasset uns anbeten den heiligen Herrn Jesum, den allein Sündlosen. Vor deinem Kreuze fallen wir nieder, o Christos, und preisen und rühmen deine heilige Auferstehung: Denn du bist unser Gott! Ausser dir kennen wir keinen Andern, deinen Namen nennen wir. Kommet, alle Gläubigen, lasset uns anbeten die heilige Auferstehung Christi; denn siehe, durch das Kreuz ist Freude gekommen für die ganze Welt: allezeit lobend den Herrn, besingen wir seine Auferstehung; denn er hat am Kreuze gelitten und den Tod durch den Tod vernichtet!"
+  - key: tc.pascha.risen
+    text: "Jesus, aus dem Grabe auferstanden, wie er vorausgesagt, gab uns das ewige Leben und grosse Gnade!"
+
+  # pp. 688, 692, 704–705
+  - key: tc.pascha.angel
+    text: &angel "Der Engel rief der Gnadenerfüllten zu: Reine Jungfrau, freue dich, und nochmals sage ich: Freue dich! Dein Sohn ist auferstanden nach drei Tagen aus dem Grabe, die Todten auferweckend: ihr Völker jubelt!"
+  - key: tc.pascha.light
+    text: "Dem Fleische nach entschlafen wie ein Todter, erstandest du, o König und Herr, nach drei Tagen auf, nachdem du erweckt hattest den Adam aus der Verwesung und vertilgt den Tod, o Pascha der Unverweslichkeit, der Welt Erlösung!"
+  - key: tc.pascha.chrysostom
+    text: "Die einem Flammenzeichen gleich strahlende Anmuth deines Mundes hat den Erdkreis erleuchtet, der Welt Schätze der Uneigennützigkeit erworben und uns die Erhabenheit der Demuth gezeigt; aber durch deine Worte erziehend, Vater Joannes Chrisostomos, bitte das Wort, Christum, den Gott, auf dass errettet werden unsere Seelen!"
+
+  # pp. 708–709
+  - key: tc.pascha.in_tomb
+    text: "In dem Grabe warst du nach dem Fleische, in der Unterwelt mit der Seele als Gott, im Paradiese mit dem Räuber und auf dem Throne, o Christos, mit dem Vater und dem Geiste Alles erfüllend, o Unbeschreiblicher!"
+  - key: tc.pascha.life_bearing
+    text: "Als lebenbringend, als schöner denn das Paradies und glänzender als jeder königliche Prunksaal erschien, o Christos, dein Grab, der Quell unserer Auferstehung!"
+  - key: tc.pascha.theotokion
+    text: "O du geheiligte, göttliche Wohnung des Höchsten, freue dich! Denn durch dich, o Mutter Gottes, ist die Freude uns gegeben, die wir rufen: du bist gesegnet unter den Weibern, du über Alles fleckenlose Herrin!"
+
+  # Paschal canon, pp. 673–692
+  - key: tc.pascha.ode.1.exclamation
+    text: "Denn dein ist die Macht und dein ist das Reich und die Kraft und die Herrlichkeit, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten!"
+  - key: tc.pascha.ode.3.irmos
+    text: "Kommt, lasset uns trinken einen neuen Trank, nicht einen aus unfruchtbarem Felsen durch Wunder hervorgebrachten, sondern die Quelle der Unverweslichkeit, da aus der Gruft Regen sendet Christos, in dem wir gegründet sind!"
+  - key: tc.pascha.ode.3.troparion.1
+    text: "Nun ist Alles erfüllt mit Licht, Himmel und Erde und die Unterwelt. Es feiere also die ganze Schöpfung die Auferstehung Christi, in dem sie gegründet ist!"
+  - key: tc.pascha.ode.3.troparion.2
+    text: "Gestern bin ich mit dir begraben worden, o Christos! Heute werde ich mit dir, dem Auferstandenen, wieder auferweckt; gestern war ich mit dir gekreuzigt; du selbst verherrliche mich mit, o Heiland, in deinem Reiche!"
+  - key: tc.pascha.ode.3.exclamation
+    text: "Denn du bist unser Gott, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten!"
+  - key: tc.pascha.ode.4.irmos
+    text: "Auf der göttlichen Wacht möge der Gott verkündende Habakuk mit uns stehen und uns den lichtglänzenden Engel zeigen, der da weithin tönend sagt: „Heut ist die Erlösung für die Welt, denn auferstanden ist Christos, als der Allmächtige!“"
+  - key: tc.pascha.ode.4.troparion.1
+    text: "Als ein Knäblein, da er den jungfräulichen Mutterschooss geöffnet, erschien Christos, als ein Sterblicher aber wird er ein Lamm genannt, untadlig, da er frei ist von Befleckung, unser Pascha, und als wahrer Gott heisst er der Vollkommene."
+  - key: tc.pascha.ode.4.troparion.2
+    text: "Wie ein einjähriges Lamm ist die uns gesegnete Krone, Christos, willig für Alle geopfert worden, als das reinigende Pascha, und leuchtete uns wieder hervor aus dem Grabe als die schöne Sonne der Gerechtigkeit!"
+  - key: tc.pascha.ode.4.troparion.3
+    text: "Der Gottesahn David hüpfte tanzend einher vor der vorbildlichen Bundeslade. Du aber, heiliges Volk Gottes, die wir die Erfüllung der Vorbilder sehen, lasset uns fröhlich sein in Gott, denn auferstanden ist Christos, als der Allmächtige!"
+  - key: tc.pascha.ode.4.exclamation
+    text: "Denn ein guter und menschenliebender Gott bist du, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten!"
+  - key: tc.pascha.ode.5.irmos
+    text: "Lasset uns wachen in der frühen Morgendämmerung und statt der Myrrhen das Loblied singen dem Herrn, und wir werden Christos schauen, der Gerechtigkeit Sonne, welche Allen Leben aufleuchten lässt!"
+  - key: tc.pascha.ode.5.troparion.1
+    text: "Als deine unermessliche Barmherzigkeit die in den Banden des Hades Gehaltenen erblickten, da eilten sie zum Lichte, o Christos, mit fröhlichem Fusse, dem ewigen Pascha zujubelnd!"
+  - key: tc.pascha.ode.5.troparion.2
+    text: "Lasset uns, Fackeln tragend, dem aus dem Grabe hervorgehenden Christos wie einem Bräutigam nahen und mit festlichen Schaaren feiern das heilbringende Pascha Gottes!"
+  - key: tc.pascha.ode.5.exclamation
+    text: "Denn geheiligt und verherrlicht ist dein allgeehrter und hocherhabener Name, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten!"
+  - key: tc.pascha.ode.6.irmos
+    text: "Du fuhrst hinunter in die Tiefen der Erde und zerbrachst die ewigen Riegel, welche die Gefesselten verschlossen, o Christos, und nach drei Tagen, wie aus dem Meerungethüm Jona, erstandest du auf aus dem Grabe!"
+  - key: tc.pascha.ode.6.troparion.1
+    text: "Indem du die Siegel unbeschädigt bewahrtest, o Christos, erwachtest du aus dem Grabe, der du das Schloss der Jungfrau nicht versehrtest bei deiner Geburt, und geöffnet hast du uns des Paradieses Thore!"
+  - key: tc.pascha.ode.6.troparion.2
+    text: "Mein Heiland, du lebendiges und nicht hingeschlachtetes Opfer, der du als Gott dich selbst freiwillig dem Vater dargebracht hast, du hast mitauferweckt den Urahnen Aller, den Adam, als du aus dem Grabe auferstandest!"
+  - key: tc.pascha.ode.6.exclamation
+    text: "Denn du bist der König des Friedens und der Erlöser unserer Seelen, und wir senden die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten!"
+  - key: tc.pascha.ode.7.irmos
+    text: "Der die Jünglinge aus dem Flammenofen errettete, wird Mensch, leidet als Sterblicher und kleidet durch das Leiden das Sterbliche in die Herrlichkeit der Unverweslichkeit, der da allein ist gelobt, der Gott der Väter, und hochverherrlicht!"
+  - key: tc.pascha.ode.7.troparion.1
+    text: "Die gottseligen Weiber eilten mit Myrrhen zu dir zurück. Den sie aber als Todten unter Thränen suchten, den beteten sie voll Freude an als den lebendigen Gott, und das geheimnissvolle Pascha, o Christos, verkündeten sie deinen Jüngern!"
+  - key: tc.pascha.ode.7.troparion.2
+    text: "Des Todes Tödtung feiern wir, des Hades Vernichtung, des andern, ewigen Lebens Anfang, und besingen jubelnd den Urheber, der da allein ist gelobt als der Gott der Väter und hochverherrlicht!"
+  - key: tc.pascha.ode.7.troparion.3
+    text: "In Wahrheit heilig und hochfestlich ist diese heilbringende und lichtglänzende Nacht, die da ist des hellstrahlenden Tages der Auferstehung Verkündigerin, in der das urewige Licht aus dem Grabe leiblich Allen hervorleuchtet!"
+  - key: tc.pascha.ode.7.exclamation
+    text: "Es sei die Herrschaft deines Reiches gesegnet und verherrlicht, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten!"
+  - key: tc.pascha.ode.8.irmos
+    text: "Dieser hochberühmte und heilige Tag, der einzige, der König und Herr der Sabbathe, ist das Fest der Feste und der Feiertag der Feiertage, an dem wir loben Christos in die Ewigkeiten!"
+  - key: tc.pascha.ode.8.troparion.1
+    text: "Kommt, lasset uns an dem neuen Gewächse des Weinstockes, der göttlichen Freude, an diesem glückbringenden Tage der Auferstehung, an dem Königreiche Christi Theil nehmen, besingend ihn als Gott in die Ewigkeiten!"
+  - key: tc.pascha.ode.8.troparion.2
+    text: "Erhebe ringsumher deine Augen, o Sion, und schaue. Denn, siehe, es kommen zu dir wie gotterleuchtete Sterne vom Niedergange und von Mitternacht und vom Meere und vom Morgen deine Kinder, in dir preisend Christos in die Ewigkeiten!"
+  - key: tc.pascha.ode.8.troparion.3
+    text: "Allmächtiger Vater und Wort und Geist! Du in drei Personen vereinigtes, über alles Sein erhabenes, göttliches Wesen, auf dich sind wir getauft, und dich preisen wir in alle Ewigkeiten!"
+  - key: tc.pascha.ode.8.exclamation
+    text: "Denn gelobt ist dein Name und verherrlicht dein Reich, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten!"
+  - key: tc.pascha.ode.9.irmos
+    text: "Werde licht, werde licht, neues Jerusalem, denn die Herrlichkeit des Herrn ist aufgegangen über dir! Jauchze jetzt und sei fröhlich, o Sion! Du aber, reine Gottesgebärerin, freue dich über die Auferstehung deines Kindes!"
+  - key: tc.pascha.ode.9.troparion.1
+    text: "O über deine göttliche, o über deine liebe, o über deine süsseste Stimme! Denn untrüglich versprachst du, mit uns zu bleiben bis an das Ende der Weltzeit, o Christos. Da wir Gläubigen diese als Anker der Hoffnung haben, so lasset uns fröhlich sein!"
+  - key: tc.pascha.ode.9.troparion.2
+    text: "O du grosses und heiligstes Paschaopfer, Christos! O Weisheit und Wort Gottes und Kraft! Gieb uns, vollkommener Theil zu haben an dir an dem abendlosen Tage deines Reiches!"
+  - key: tc.pascha.ode.9.exclamation
+    text: "Denn dich loben alle Kräfte der Himmel, den Vater und den Sohn und den heiligen Geist, und senden dir die Lobpreisung empor, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten."
+  - key: tc.pascha.magnify.1
+    text: "Es lobt meine Seele den, der auferstanden ist nach drei Tagen aus dem Grabe, Christum, den Lebenspender!"
+  - key: tc.pascha.magnify.2
+    text: "Es lobt meine Seele den, der freiwillig gelitten und begraben wurde und nach drei Tagen aus dem Grabe auferstanden ist, Christos, den Lebenspender!"
+  - key: tc.pascha.magnify.3
+    text: "Christos ist das neue Pascha, das lebendige Opfer, das Lamm Gottes, welches der Welt Sünde getragen hat!"
+  - key: tc.pascha.magnify.4
+    text: *angel
+  - key: tc.pascha.magnify.5
+    text: "Auferweckt hast du aus dem Schlafe die von der Urzeit her Todten, königlich rufend als der Löwe vom Stamme Juda!"
+  - key: tc.pascha.magnify.6
+    text: "Magdalena Maria kam zum Grabe, und Christum sehend, fragte sie ihn als den Weingärtner!"
+  - key: tc.pascha.magnify.7
+    text: "Der glänzende Engel rief den Frauen zu: Lasset ab vom Weinen, denn Christos ist auferstanden!"
+  - key: tc.pascha.magnify.8
+    text: "Christos ist auferstanden, den Tod zertretend, und die Todten auferweckend, Völker, freut euch!"
+  - key: tc.pascha.magnify.9
+    text: "Heut frohlockt und freut sich jedes Geschöpf; denn Christos ist auferstanden und hat den Hades gefangen genommen!"
+  - key: tc.pascha.magnify.10
+    text: "Heut nahm der Gebieter den Hades gefangen, und richtete auf die Gefesselten, die er von der Urzeit her streng gefangen hielt!"
+  - key: tc.pascha.magnify.11
+    text: "Es preiset meine Seele der drei persönlichen und unzertrennlichen Gottheit Macht!"
+  - key: tc.pascha.magnify.12
+    text: "Freue dich, Jungfrau, freue dich, freue dich, Gesegnete, freue dich, Hochverherrlichte: denn dein Sohn ist auferstanden nach drei Tagen aus dem Grabe!"
+
+  # Nachtwache II, pp. 129–146. Prayer 2 retains the Emperor as in the
+  # Slavonic. Prayer 9 follows Maltzew’s note on the Slavonic omission.
+  - key: sl.matins.morning_prayer.1
+    source: de.maltzew.nachtwache
+    text: "Wir danken dir, Herr, unser Gott, der du uns hast von unseren Lagerstätten aufstehen lassen und gelegt hast in unseren Mund das Wort des Lobes, auf dass wir anbeten und anrufen deinen heiligen Namen, und flehen deine Erbarmungen an, die du zu unserem Leben alle Wege angewendet hast: entsende auch jetzt deine Hilfe über die, welche da stehen vor dem Angesichte deiner heiligen Herrlichkeit, und reichliche Gnade von dir erwarten; und gieb ihnen, mit Furcht und Liebe immerdar dir dienend, zu loben deine unaussprechliche Güte. Denn dir gebühret alle Herrlichkeit, Ehre und Anbetung, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.2
+    source: de.maltzew.nachtwache
+    text: "Aus der Nacht erwachet unser Geist zu dir, o unser Gott, denn Licht sind deine Gebote auf Erden; lehre uns vollführen Gerechtigkeit und Heiligung in deiner Furcht; denn dich verherrlichen wir, unsern Gott, der du in Wahrheit bist. Neige dein Ohr und erhöre uns und gedenke, o Herr, aller Anwesenden und mit uns Betenden nach dem Namen, und errette sie durch deine Kraft; segne dein Volk und heilige dein Erbe; verleihe Frieden deiner Welt, deinen Kirchen, den Priestern, unserem Kaiser und deinem ganzen Volke. Denn hochgelobt und verherrlicht ist dein allgeehrter und hocherhabener Name, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.3
+    source: de.maltzew.nachtwache
+    text: "Aus der Nacht erwachet unser Geist zu dir, o Gott: denn Licht sind deine Gebote. Lehre uns, o Gott, deine Gerechtigkeit, deine Gebote und deine Rechtssprüche; erleuchte die Augen unserer Gedanken, damit wir nicht in Sünden einschlafen in den Tod; vertreibe alles Dunkel aus unseren Herzen; schenke uns die Sonne der Gerechtigkeit und bewahre unser Leben untadelhaft in dem Siegel deines heiligen Geistes; leite unsere Schritte auf den Weg des Friedens; gieb uns, den Morgen und den Tag in Freude zu sehen, auf dass wir die Morgengebete zu dir emporsenden. Denn dein ist die Macht und dein ist das Reich und die Kraft und die Herrlichkeit, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.4
+    source: de.maltzew.nachtwache
+    text: "Gebieter, heiliger und unfassbarer Gott, der du geheissen hast das Licht aus der Finsterniss zu leuchten, der du im nächtlichen Schlaf uns zur Ruhe gebracht und erweckt hast zur Lobpreisung und zum Anflehen deiner Güte: nimm, bewogen durch deine Barmherzigkeit, uns auch jetzt an, die wir dich anbeten und nach Kräften dir danksagen, und gewähre uns alles zu unserem Heile Erbetene. Erweise uns als Söhne des Lichts und des Tages, und als Erben deiner ewigen Güter. Gedenke, o Herr, in der Fülle deiner Erbarmungen auch all deines Volkes, derer, welche gegenwärtig sind und mit uns beten, und aller unserer Brüder, derer, die auf dem Lande, auf dem Meere, derer, die an allen Orten deiner Herrschaft nach deiner Menschenliebe und Hilfe verlangen, und verleihe Allen deine grosse Gnade: auf dass wir, an Seele und Leib immerdar errettet bleibend, mit Zuversicht verherrlichen mögen deinen wunderbaren und hochgelobten Namen, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.5
+    source: de.maltzew.nachtwache
+    text: "Schatz der Güter, ewig fliessender Quell, heiliger Vater, Wunderthäter, Allmächtiger und Allherrscher, alle beten wir dich an, und bitten dich, deine Gnade und deine Erbarmungen anrufend, um Hilfe und Schutz für unsere Niedrigkeit: gedenke, o Herr, deiner Schutzflehenden; nimm an von uns Allen die Morgengebete wie Weihrauch vor dir, und lass Niemand von uns unwürdig sein, sondern versieh uns Alle mit deinen Erbarmungen. Gedenke, o Herr, derjenigen, die da wachen und singen zu deiner Verherrlichung und deines einziggebornen Sohnes, unseres Gottes, und deines heiligen Geistes; werde ihnen ein Helfer und Beschützer; nimm an ihre Gebete auf deinem überhimmlischen und geistigen Altare. Denn du bist unser Gott, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.6
+    source: de.maltzew.nachtwache
+    text: "Wir danken dir, Herr, Gott unseres Heils, dass du alles zum Wohle unseres Lebens veranstaltest, auf dass wir allezeit zu dir, dem Heilande und Wohlthäter unserer Seelen, emporschauen; denn du hast uns in der vergangenen Nachtzeit mit Ruhe begabt, und hast uns erwachen lassen von unseren Lagerstätten, und hast uns aufgestellt zur Anbetung deines herrlichen Namens. Darum bitten wir dich, o Herr: gieb uns Gnade und Kraft, dass wir würdig gemacht werden, vernünftig dir zu singen, und unablässig zu beten, indem wir in Furcht und mit Zittern, unsere Seligkeit erwirken durch den Schutz deines Christos. Gedenke, o Herr, auch derjenigen, die in der Nacht zu dir rufen: erhöre sie und erbarme dich, und schmettere nieder unter ihre Füsse die unsichtbaren und feindseligen Gegner. Denn du bist der König des Friedens und der Heiland unserer Seelen, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.7
+    source: de.maltzew.nachtwache
+    text: "O Gott und Vater unseres Herrn Jesus Christos, der du uns von unseren Lagerstätten hast aufstehen lassen und uns versammelt hast zur Stunde des Gebetes, gieb uns Gnade beim Aufthuen unseres Mundes und nimm an unsere nach Kräften dir dargebrachten Danksagungen, und lehre uns deine Rechtssprüche: denn wir wissen nicht, wie wir beten sollen, wenn du, o Herr, durch deinen heiligen Geist uns nicht anleitest. Darum bitten wir dich, wenn wir in etwas gesündigt haben bis zur gegenwärtigen Stunde im Worte, oder Werke, oder im Gedanken, absichtlich oder unabsichtlich, verzeihe, vergieb, siehe nach; denn, wenn du auf die Missethaten Acht haben wolltest, Herr, o Herr, wer wird bestehen? Bei dir aber ist Erlösung; du bist der allein Heilige, der Helfer, der mächtige Beschirmer unseres Lebens und in dir ist unser Lobgesang beständig. Es sei die Herrschaft deines Reiches gelobt und gepriesen, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.8
+    source: de.maltzew.nachtwache
+    text: "Herr, unser Gott, der du die Schlafesermattung von uns vertrieben und durch heiligen Ruf uns zusammengerufen hast, auch in der Nacht unsere Hände aufzuheben, und zu bekennen dir nach den Urtheilen deiner Gerechtigkeit, nimm an unsere Bitten, Gebete, Bekenntnisse, nächtlichen Dienste, und schenke uns, o Gott, Glauben der nicht zu Schanden wird, unerschütterliche Hoffnung, ungeheuchelte Liebe; segne unsere Eingänge und Ausgänge, Thaten, Werke, Worte, Gedanken, und gieb uns, zu erreichen den Tagesanbruch lobend, preisend und rühmend die Güte deiner unaussprechlichen Freundlichkeit. Auf dass gelobt sei dein allheiliger Name, und verherrlicht dein Reich, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar, und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.9
+    source: de.maltzew.nachtwache
+    text: "Lass leuchten, o menschenliebender Gebieter, in unsere Herzen das unvergängliche Licht deiner Gotteserkenntniss, und öffne die Augen unseres Verstandes zum Verständnisse deiner evangelischen Verkündigungen. Pflanze in uns auch die Furcht deiner beseligenden Gebote, auf dass wir alle fleischlichen Begierden unterdrückend, einen geistlichen Lebenswandel führen, Alles denkend und thuend nach deinem Wohlgefallen. Denn du bist die Erleuchtung unserer Seelen und Leiber, o Christos, unser Gott, und dir senden wir die Lobpreisung empor, sammt deinem anfanglosen Vater und deinem allheiligen, und guten, und lebendigmachenden Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.10
+    source: de.maltzew.nachtwache
+    text: "Herr, unser Gott, der du den Menschen die Vergebung durch Busse geschenkt und uns zum Vorbild der Erkenntniss der Sünden und des Bekenntnisses, des Propheten David Busse zur Vergebung gezeigt hast: du selbst, o Gebieter, unser, die wir in viele und grosse Versündigungen gefallen sind, erbarme dich nach deiner grossen Barmherzigkeit, und nach der Fülle deiner Erbarmungen tilge unsere Vergehungen; denn dir haben wir gesündigt, o Herr, der du auch das Geheime und Verborgene des menschlichen Herzens kennest, und der du allein die Macht hast, die Sünden zu vergeben. Schaffend in uns ein reines Herz, und stärkend uns mit deinem Führergeist und die Freuden deines Heils uns verkündigend, verwirf uns nicht von deinem Angesicht, sondern geruhe, als der Gute und Menschenliebende, dass wir bis zu unserem letzten Athemzuge dir darbringen das Opfer der Gerechtigkeit und die Opfergabe auf deinen heiligen Altären. Durch die Gnade und die Erbarmungen und die Menschenliebe deines einziggezeugten Sohnes, mit dem du hochgelobt bist, sammt deinem allheiligen und guten und lebendigmachenden Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.11
+    source: de.maltzew.nachtwache
+    text: "O Gott, unser Gott, der du die geistigen und vernünftigen Kräfte durch deinen Willen hergestellt hast, wir bitten dich und flehen zu dir: nimm unsere Lobpreisung an, die wir nach Kräften neben allen deinen Geschöpfen dir darbringen, und erwidere sie mit reichen Geschenken deiner Güte; denn dir beuget sich jedes Knie der Himmlischen, und derer die auf Erden und unter der Erde sind; und jeder Odem und jedes Geschöpf lobpreiset deine unbegreifliche Herrlichkeit. Denn du allein bist der wahre und erbarmungsvolle Gott. Denn dich rühmen alle himmlischen Kräfte, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar, und in die Ewigkeiten der Ewigkeiten. Amen."
+  - key: sl.matins.morning_prayer.12
+    source: de.maltzew.nachtwache
+    text: "Wir rühmen, wir preisen, wir loben dich und danken dir, o Gott unserer Väter, dass du den Schatten der Nacht hinweggezogen und uns wiederum das Licht des Tages gezeigt hast; wir flehen aber zu deiner Güte: sei gnädig unsern Sünden, und nimm an unser Flehen nach deiner grossen Barmherzigkeit, denn zu dir flüchten wir uns, dem gnädigen und allmächtigen Gott. Lass leuchten in unsere Herzen die wahre Sonne deiner Gerechtigkeit, erleuchte unseren Verstand und bewahre alle Sinne, auf dass wir, wie am Tage ehrbar wandelnd den Weg deiner Gebote, hingelangen in das ewige Leben; — denn bei dir ist die Quelle des Lebens, — und gewürdigt werden des Genusses deines unnahbaren Lichtes. Denn du bist unser Gott, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten. Amen."
+
+  # Nachtwache II, p. 147
+  - key: ch.matins.god_is_the_lord
+    source: de.maltzew.nachtwache
+    text: "Gott ist der Herr und ist uns erschienen; gesegnet sei, der da kommt im Namen des Herrn."
+
+  # Blumen-Triodion, pp. 692–697
+  - key: ch.matins.praises.1
+    text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen!"
+  - key: ch.matins.praises.2
+    text: "Lobet ihn, all seine Engel, lobet ihn, alle seine Heerschaaren!"
+  - key: ch.matins.praises.refrain
+    text: "Dir gebührt Lobgesang, o Gott!"
+  - key: tc.pascha.praise.0.1
+    text: "Wir besingen, o Christos, dein heilbringendes Leiden und verherrlichen deine Auferstehung!"
+  - key: tc.pascha.praise.0.2
+    text: "Der du das Kreuz erduldet und den Tod vertilgt hast und auferstanden bist von den Todten, mache friedlich unser Leben, o Herr, als der einzig Allmächtige!"
+  - key: tc.pascha.praise.0.3
+    text: "Der du den Hades gefangen und den Menschen auferweckt hast durch deine Auferstehung, o Christos, würdige uns, mit reinem Herzen dich zu lobpreisen und zu verherrlichen."
+  - key: tc.pascha.praise.0.4
+    text: "Deine gotteswürdige Herabkunft verherrlichend, lobsingen wir dir, o Christos! Geboren wurdest du aus der Jungfrau und bliebest unzertrennlich vom Vater; du hast als Mensch gelitten und freiwillig das Kreuz erduldet; du bist auferstanden aus dem Grabe, wie aus einem Brautgemach hervorkommend, auf dass du erlösest die Welt; Herr, Ehre sei dir!"
+  - key: tc.pascha.sticheron.1
+    text: "Das weihevolle Pascha ist uns heut gezeigt worden: das neue heilige Pascha, das geheimnissvolle Pascha, das hochhehre Pascha, das Pascha, Christos, der Erlöser, das unbefleckte Pascha, das grosse Pascha, das Pascha der Gläubigen, das Pascha, welches uns die Thore des Paradieses öffnet, das Pascha, das da heiligt alle Gläubigen!"
+  - key: tc.pascha.sticheron.2
+    text: "Kommet vom Schauen, ihr Weiber, die ihr die frohe Botschaft bringet, und saget zu Sion: Empfange von uns die Verkündigungen der Freude der Auferstehung Christi; sei fröhlich, tanze im Reigen und juble, Jerusalem, da du den König Christos sahest aus dem Grabe wie einen Bräutigam hervorgehen."
+  - key: tc.pascha.sticheron.3
+    text: "Als die Balsam tragenden Weiber früh am Morgen an das Grab des Lebenspenders traten, fanden sie den Engel auf dem Steine sitzend, und dieser, ihnen zurufend, sprach also: „Was suchet ihr den Lebendigen unter den Todten? Was beweinet ihr den Unverweslichen in der Verwesung? Gehet, bringet Kunde seinen Jüngern!“"
+  - key: tc.pascha.sticheron.4
+    text: "Das wonnige Pascha, das Pascha des Herrn, das Pascha, das hochhehre Pascha ist uns aufgegangen, das Pascha! Umarmen wir einander in Freude! O Pascha, du Erlösung von Trauer! Denn aus dem Grabe heut wie aus einem Brautgemache hervorstrahlend, erfüllte Christos die Weiber mit Freude, indem er sprach: „Bringet Kunde den Aposteln!“"
+  - key: tc.pascha.sticheron.glory_now
+    text: "Auferstehungstag! Lasset uns licht werden für die Feier und einander umarmen; lasset uns „Brüder“ sagen auch zu denen, die uns hassen: lasset uns vergeben Alles wegen der Auferstehung und also rufen:"
+
+  # Tone 1. Triodion V, PDF 21–24, 26–27. Nachtwache II, pp. 48–50, 54.
+  - key: oc.1.sun.gvespers.lic.sticheron.1
+    source: de.maltzew.anhang
+    text: "Unsere Abendgebete nimm an, o heiliger Herr, und verleihe uns Vergebung der Sünden: denn du allein bist es, der da zeigt in der Welt die Auferstehung!"
+  - key: oc.1.sun.gvespers.lic.sticheron.2
+    source: de.maltzew.anhang
+    text: "Bildet einen Kreis, ihr Völker, um Sion, und umringet es, und gebet Ehre darin dem Auferstandenen von den Todten: denn er ist unser Gott, der uns frei gemacht hat von den Missethaten!"
+  - key: oc.1.sun.gvespers.lic.sticheron.3
+    source: de.maltzew.anhang
+    text: "Kommet, ihr Völker, lasset uns besingen und anbeten Christos, verherrlichend seine Auferstehung von den Todten: denn er selbst ist unser Gott, der von dem Truge des Feindes die Welt frei gemacht hat!"
+  - key: oc.1.sun.gvespers.lic.sticheron.4
+    source: de.maltzew.nachtwache
+    text: "Freuet euch, ihr Himmel, trompetet, ihr Grundfesten der Erde, erhebt, ihr Berge, ein Freudengeschrei! Denn siehe, der Emmanuel hat unsere Sünden an das Kreuz genagelt, und der Lebensspender den Tod getödtet, den Adam auferweckt als der Menschenliebende."
+  - key: oc.1.sun.gvespers.lic.sticheron.5
+    source: de.maltzew.nachtwache
+    text: "Dem, der im Fleische freiwillig gekreuzigt worden ist unsertwegen, der gelitten hat und begraben worden ist und auferstanden von den Todten, lasset uns lobsingen, sprechend: Stärke in der Rechtgläubigkeit deine Kirche, o Christos, und mache friedlich unser Leben, als der Gute und Menschenliebende."
+  - key: oc.1.sun.gvespers.lic.sticheron.6
+    source: de.maltzew.nachtwache
+    text: "An deinem lebenspendenden Grabe stehend, bringen wir Unwürdigen Verherrlichung dar deiner unaussprechlichen Barmherzigkeit, o Christos, unser Gott. Denn du hast das Kreuz erduldet und den Tod, du Sündloser, auf dass du der Welt schenken möchtest die Auferstehung als der Menschenliebende."
+  - key: oc.1.sun.gvespers.lic.sticheron.7
+    source: de.maltzew.nachtwache
+    text: "Dem mit dem Vater unanfänglichen und mitewigen Wort, welches aus dem jungfräulichen Schoosse auf unaussprechliche Weise hervorgekommen ist, und das Kreuz und den Tod unsertwegen freiwillig erduldet hat und auferstanden ist in Herrlichkeit, lasset uns lobsingen, sprechend: Lebensspender, Herr, Ehre sei dir, Heiland unserer Seelen!"
+  - key: oc.1.sun.gvespers.lic.dogmatikon
+    source: de.maltzew.nachtwache
+    text: "Dem aus den Menschen entsprossenen allweltlichen Ruhm, ihr, die den Herrn geboren hat, der himmlischen Pforte, lobsingen wir, der Jungfrau Maria, dem Gesange der Unkörperlichen und der Zierde der Gläubigen. Denn sie hat sich erwiesen als Himmel und Tempel der Gottheit. Sie hat die Zwischenmauer der Feindschaft niedergerissen, den Frieden dafür eingeführt und das Reich geöffnet. Indem wir diese besitzen als Anker des Glaubens, haben wir den von ihr geborenen Herrn als den, der für uns kämpft. Sei daher getrost, sei getrost, Volk Gottes! Denn er selbst wird die Feinde bekämpfen als der Allmächtige."
+  - key: oc.1.sun.gvespers.aposticha.sticheron.2
+    source: de.maltzew.anhang
+    text: "Freuen möge sich die Schöpfung, frohlocken mögen die Himmel, in die Hände klatschen die Völker vor Freude! Denn Christos, unser Erlöser, heftete an das Kreuz unsere Sünden, und, nachdem er den Tod getödtet, schenkte er uns Leben, den gefallenen Stammvater Adam aufrichtend als Menschenliebender!"
+  - key: oc.1.sun.gvespers.aposticha.sticheron.3
+    source: de.maltzew.anhang
+    text: "Der du bist der König des Himmels und der Erde, Unfassbarer, du liessest dich freiwillig kreuzigen aus Menschenliebe! Der Hades, unten dir begegnend, ward betrübt, und die Seelen der Gerechten, dich aufnehmend, frohlockten. Adam aber, dich, den Schöpfer, in der Unterwelt sehend, erstand auf. O des Wunders! Wie kostete den Tod das Leben des Alls? Nur, weil er die Welt erleuchten wollte, die da rief und sprach: Der du auferstanden bist von den Todten, Herr, Ehre sei dir!"
+  - key: oc.1.sun.gvespers.aposticha.sticheron.4
+    source: de.maltzew.anhang
+    text: "Die Myron tragenden Weiber, welche Myron trugen, kamen voll Eifer und Schmerz zu deinem Grabe. Und als sie nicht fanden deinen allreinen Leib, von den Engeln aber erfuhren das neue und unbegreifliche Wunder, da sagten sie zu den Aposteln: Auferstanden ist der Herr, darbietend der Welt grosse Gnade!"
+  - key: oc.1.sun.gvespers.aposticha.theotokion
+    source: de.maltzew.anhang
+    text: "Siehe, erfüllt ist die Weissagung des Jesaja: denn als Jungfrau gebarst du, und bliebst es nach der Geburt wie vor der Geburt. Denn Gott war der Geborene, desshalb erneuerte er auch die Natur. Doch, o Gottesmutter, das Flehen deiner Knechte, in deinem Tempel dir dargebracht, mögest du nicht verachten, sondern als die, welche den Barmherzigen auf ihren Armen trägt, habe Erbarmen mit deinen Dienern und bitte, auf dass errettet werden unsere Seelen!"
+
+  # Tone 2. Triodion V, PDF 75–78.
+  - key: oc.2.sun.gvespers.lic.sticheron.1
+    source: de.maltzew.anhang
+    text: "Den vor Ewigkeiten von dem Vater gezeugten Gott, das aus der Jungfrau Maria Fleisch gewordene Wort, kommt, lasset uns anbeten; denn nachdem er das Kreuz erduldet hatte, ward er dem Begräbniss übergeben, wie er selbst gewollt hatte, und auferstehend von den Todten, erlöste er mich, den verlornen Menschen!"
+  - key: oc.2.sun.gvespers.lic.sticheron.2
+    source: de.maltzew.anhang
+    text: "Christos, unser Erlöser, strich aus den Schuldschein über uns, an das Kreuz geheftet, und zerstörte die Macht des Todes. Lasset uns anbeten sein nach drei Tagen erfolgtes Erwachen!"
+  - key: oc.2.sun.gvespers.lic.sticheron.3
+    source: de.maltzew.anhang
+    text: "Mit den Erzengeln wollen wir besingen die Auferstehung Christi. Denn er selbst ist der Befreier und Erlöser unserer Seelen. Und in furchtbarer Herrlichkeit und gewaltiger Kraft kommt er wieder, zu richten die Welt, welche er erschaffen!"
+  - key: oc.2.sun.gvespers.lic.sticheron.4
+    source: de.maltzew.anhang
+    text: "Dich, den Gekreuzigten und Begrabenen verkündete der Engel als den Gebieter und sprach zu den Weibern: „Kommet, sehet, wo der Herr lag; denn er ist auferstanden, wie er gesagt, als Allmächtiger!“ Desshalb beten wir dich an, den allein Unsterblichen! Lebensspender, o Christos, erbarme dich unser!"
+  - key: oc.2.sun.gvespers.lic.sticheron.5
+    source: de.maltzew.anhang
+    text: "An deinem Kreuze hast du getilgt des Holzes Fluch; in deinem Grabe hast du getödtet die Macht des Todes; in deiner Auferstehung hast du erleuchtet das Geschlecht der Menschen. Desshalb rufen wir dir: Wohlthäter, o Christos, unser Gott, Ehre sei dir!"
+  - key: oc.2.sun.gvespers.lic.dogmatikon
+    source: de.maltzew.anhang
+    text: "Dahinschwand der Schatten des Gesetzes, als die Gnade kam. Denn wie der flammende Dornbusch nicht verbrannte, so hast du als Jungfrau geboren und bist Jungfrau geblieben. An Stelle der Feuersäule strahlte auf die Sonne der Gerechtigkeit, an Stelle des Moses: Christos, die Erlösung unserer Seelen!"
+  - key: oc.2.sun.gvespers.aposticha.sticheron.1
+    source: de.maltzew.anhang
+    text: "Deine Auferstehung, Christos, Erlöser, erleuchtete die ganze Welt und du hast zurückgerufen dein eigenes Geschöpf: allmächtiger Herr, Ehre sei dir!"
+
+  # Tone 3. Triodion V, PDF 96–98.
+  - key: oc.3.sun.gvespers.lic.sticheron.1
+    source: de.maltzew.anhang
+    text: "Durch dein Kreuz, o Christos, Erlöser, ward des Todes Herrschaft vernichtet und des Teufels Bosheit zerstört. Das Geschlecht der Menschen aber, durch den Glauben erlöst, bringt dir ein Loblied zu jeglicher Zeit dar!"
+  - key: oc.3.sun.gvespers.lic.sticheron.2
+    source: de.maltzew.anhang
+    text: "Erleuchtet ward das All durch deine Auferstehung, o Herr, und das Paradies wieder geöffnet, die ganze Schöpfung aber, dich preisend, bringt dir ein Loblied zu jeglicher Zeit dar!"
+  - key: oc.3.sun.gvespers.lic.sticheron.3
+    source: de.maltzew.anhang
+    text: "Ich rühme des Vaters und des Sohnes Kraft, und singe des heiligen Geistes Macht, die untrennbare, unerschaffene Gottheit, die einwesentliche Dreiheit, die da herrscht in die Ewigkeit der Ewigkeit!"
+  - key: oc.3.sun.gvespers.lic.sticheron.4
+    source: de.maltzew.anhang
+    text: "Dein theures Kreuz beten wir an, o Christos, und deine Auferstehung preisen und verherrlichen wir; denn durch deine Wunde sind wir Alle geheilt worden!"
+  - key: oc.3.sun.gvespers.lic.sticheron.5
+    source: de.maltzew.anhang
+    text: "Wir preisen den aus der Jungfrau Fleisch gewordenen Erlöser; denn um uns wurde er gekreuzigt und erstand am dritten Tage auf, schenkend uns grosse Gnade!"
+  - key: oc.3.sun.gvespers.lic.dogmatikon
+    source: de.maltzew.anhang
+    text: "Wie sollten wir nicht bewundern dein gottmännliches Kind, Hocherwürdige? Denn ohne mit einem Manne Umgang gepflogen zu haben, o Allunbefleckte, hast du geboren den Sohn ohne Vater im Fleische, der vor Ewigkeiten aus dem Vater gezeugt ward ohne Mutter; der durchaus keine Wandelung erlitt, oder Vermischung, oder Trennung, sondern jeder Wesenheit Eigenthümlichkeit unversehrt bewahrte. Desshalb, o jungfräuliche Mutter, Gebieterin, flehe ihn an, zu erretten die Seelen derer, die dich rechtgläubig als Gottesgebärerin bekennen!"
+  - key: oc.3.sun.gvespers.aposticha.sticheron.1
+    source: de.maltzew.anhang
+    text: "Der du, o Christos, durch dein Leiden die Sonne verdunkelt und durch das Licht deiner Auferstehung das All erleuchtet hast, nimm an unsern abendlichen Lobgesang, o Menschenliebender!"
+
+  # Tone 4. Triodion V, PDF 119–123.
+  - key: oc.4.sun.gvespers.lic.sticheron.1
+    source: de.maltzew.anhang
+    text: "Dein lebendigmachendes Kreuz unablässig anbetend, Christos, o Gott, rühmen wir deine nach drei Tagen erfolgte Auferstehung. Denn durch dieselbe hast du erneuert die verdorbene Natur der Menschen, Allmächtiger, und uns den Aufgang in die Himmel gewiesen als der einzig Gute und Menschenliebende!"
+  - key: oc.4.sun.gvespers.lic.sticheron.2
+    source: de.maltzew.anhang
+    text: "Für des Holzes Ungehorsam gleichest du die Strafe aus, Erlöser, freiwillig an des Kreuzes Holz geheftet und zur Unterwelt hinabgekommen, Mächtiger, zerbrachst du als Gott des Todes Bande. Desshalb beten wir deine Auferstehung von den Todten an, indem wir in Freude rufen: Allmächtiger, Herr, Ehre sei dir!"
+  - key: oc.4.sun.gvespers.lic.sticheron.3
+    source: de.maltzew.anhang
+    text: "Die Thore des Hades hast du zertrümmert, o Herr, und durch deinen Tod des Todes Herrschaft vernichtet, das menschliche Geschlecht aber vom Verderben befreit, Leben und Unverweslichkeit der Welt schenkend und grosse Gnade!"
+  - key: oc.4.sun.gvespers.lic.sticheron.4
+    source: de.maltzew.anhang
+    text: "Kommet, lasset uns besingen, o Völker, die nach drei Tagen erfolgte Auferstehung des Erlösers, durch welche wir befreit wurden von den unlösbaren Ketten des Hades und Unsterblichkeit und Leben empfingen. Alle, die wir rufen: Der du gekreuzigt, begraben worden und auferstanden bist, erlöse uns durch deine Auferstehung, o du einzig Menschenliebender!"
+  - key: oc.4.sun.gvespers.lic.sticheron.5
+    source: de.maltzew.anhang
+    text: "Die Engel und Menschen besingen, o Erlöser, deine nach drei Tagen erfolgte Auferstehung, durch welche erleuchtet worden sind die Enden der Welt und wir Alle von der Knechtschaft des Feindes befreit worden sind, die wir rufen: Lebenspendender, allmächtiger Erlöser, erlöse uns durch deine Auferstehung, du einzig Menschenliebender!"
+  - key: oc.4.sun.gvespers.lic.dogmatikon
+    source: de.maltzew.anhang
+    text: "Der durch dich zum Gottes-Ahnen gewordene Prophet David sprach im Voraus über dich zu dem, der Grosses an dir that: Es stand die Königin zu deiner Rechten. Denn dich erwies als gastfreundliche Mutter des Lebens Gott, der da geruhte, ohne Vater aus dir Mensch zu werden, auf dass er wiederherstelle sein durch die Leidenschaften verdorbenes Ebenbild und das von Bergen umschlossene verlorene Schaf findend, es auf die Schultern nehme und hinbringe zum Vater und es nach dem eigenen Beschluss vereinige mit den himmlischen Kräften und erlöse, o Gottesgebärerin, die Welt, er, Christos, der da hat grosse und reiche Gnade!"
+  - key: oc.4.sun.gvespers.aposticha.sticheron.1
+    source: de.maltzew.anhang
+    text: "O Herr, aufsteigend zum Kreuze, hast du unsern von den Vorfahren ererbten Fluch getilgt, und hinabsteigend zum Hades, die von der Urzeit her Gefesselten befreit, Unverweslichkeit schenkend dem Geschlechte der Menschen. Desshalb verherrlichen wir lobsingend dein lebendigmachendes und heilbringendes Erwachen!"
+
+  # Tone 5. Triodion V, PDF 145–148.
+  - key: oc.5.sun.gvespers.lic.sticheron.1
+    source: de.maltzew.anhang
+    text: "Durch dein theures Kreuz, o Christos, hast du den Teufel zu Schanden und durch deine Auferstehung den Stachel der Sünde stumpf gemacht und uns errettet aus den Pforten des Todes: Wir verherrlichen dich, Einziggezeugter!"
+  - key: oc.5.sun.gvespers.lic.sticheron.2
+    source: de.maltzew.anhang
+    text: "Der du die Auferstehung dem Geschlechte der Menschen gegeben hast, wie ein Schaf wurdest du zum Schlachten geführt. Es schauderten davor die Fürsten der Hölle und es erhoben sich die thränenvollen Pforten. Denn eintrat der König der Herrlichkeit, Christos, sprechend zu denen, die in Banden waren: Kommt heraus, und zu denen, die in der Finsterniss waren: Werft ab die Verhüllung!"
+  - key: oc.5.sun.gvespers.lic.sticheron.3
+    source: de.maltzew.anhang
+    text: "Ein grosses Wunder! Der Schöpfer der Unsichtbaren leidet im Fleische aus Menschenliebe und ersteht auf als der Unsterbliche. Kommt, ihr Stämme der Völker, ihn wollen wir anbeten. Denn durch seine Barmherzigkeit vom Truge befreit, haben wir gelernt, in drei Personen den Einen Gott zu lobpreisen!"
+  - key: oc.5.sun.gvespers.lic.sticheron.4
+    source: de.maltzew.anhang
+    text: "Die abendliche Anbetung bringen wir dir, dem abendlosen Lichte, der du am Ende der Zeiten wie in einem Spiegel durch das Fleisch der Welt erstrahlt und bis zum Hades herabgekommen bist, dort das Dunkel vertrieben und das Licht der Auferstehung offenbart hat. Lichtspender, o Herr, Ehre sei dir!"
+  - key: oc.5.sun.gvespers.lic.sticheron.5
+    source: de.maltzew.anhang
+    text: "Den Urheber unserer Erlösung, Christum, wollen wir verherrlichen! Denn, als er von den Todten auferstand, wurde die Welt vom Truge errettet, freut sich der Chor der Engel, flieht der Dämonen Trug. Der gefallene Adam erstand wieder auf, der Teufel ward vernichtet!"
+  - key: oc.5.sun.gvespers.lic.dogmatikon
+    source: de.maltzew.anhang
+    text: "In dem rothen Meere wurde einst dargestellt ein Bild der vom Gatten unberührten Braut. Dort Moses — der Trenner des Wassers; hier Gabriel — der Diener des Wunders. Damals durchschritt den Meeresgrund unbenetzt Israel; nun gebiert Christum ohne Samen die Jungfrau. Das Meer blieb nach dem Durchzuge Israels ungangbar; die Unbefleckte blieb nach der Geburt des Emmanuel unversehrt. Der du bist und der du vorher warst und erschienen bist als Mensch, Gott, erbarme dich unser!"
+  - key: oc.5.sun.gvespers.aposticha.sticheron.1
+    source: de.maltzew.anhang
+    text: "Dich, den Fleischgewordenen und von den Himmeln nicht geschiedenen Erlöser, Christum, preisen wir hoch in Sangesstimmen. Denn Kreuz und Tod hast du auf dich genommen um unsers Geschlechtes willen als der menschenliebende Herr: zertrümmernd die Thore des Hades, bist du nach drei Tagen auferstanden, erlösend unsere Seelen!"
+
+  # Tone 6. Triodion V, PDF 168–172.
+  - key: oc.6.sun.gvespers.lic.sticheron.1
+    source: de.maltzew.anhang
+    text: "Den Sieg habend, o Christos, über den Hades, hast du dich auf das Kreuz erhoben, auf dass du die im Schatten des Todes Sitzenden mit auferwecken möchtest mit dir. Der du frei warst unter den Todten, der du quellen lässest Leben aus der Heimath des Lichts, allmächtiger Erlöser, erbarme dich unser!"
+  - key: oc.6.sun.gvespers.lic.sticheron.2
+    source: de.maltzew.anhang
+    text: "Heut ist Christos, nachdem er den Tod zertreten, so wie er sagte, auferstanden und hat der Welt Freude geschenkt, auf dass wir Alle, schreiend das Loblied, dieses sagen möchten: Du Quelle des Lebens, unnahbares Licht, allmächtiger Erlöser, erbarme dich unser!"
+  - key: oc.6.sun.gvespers.lic.sticheron.3
+    source: de.maltzew.anhang
+    text: "O Herr, der du bist in der ganzen Schöpfung, wohin sollen wir Sünder vor dir fliehen? In den Himmel? Du selbst wohnst dort! In den Hades? Du zertratest den Tod! In die Tiefen des Meeres? Dort ist deine Hand, o Gebieter! Zu dir fliehen wir, vor dir niederfallend, flehen wir: Der du auferstanden bist von den Todten, erbarme dich unser!"
+  - key: oc.6.sun.gvespers.lic.sticheron.4
+    source: de.maltzew.anhang
+    text: "In deinem Kreuze, o Christos, rühmen wir uns und deine Auferstehung besingen und verherrlichen wir; denn du bist unser Gott, ausser dir kennen wir keinen andern!"
+  - key: oc.6.sun.gvespers.lic.sticheron.5
+    source: de.maltzew.anhang
+    text: "Allezeit lobend den Herrn, besingen wir seine Auferstehung; denn das Kreuz erduldend, hat er den Tod durch den Tod vernichtet!"
+  - key: oc.6.sun.gvespers.lic.dogmatikon
+    source: de.maltzew.anhang
+    text: "Wer sollte dich nicht selig preisen, allheilige Jungfrau? Wer nicht besingen dein allreines Gebären? Denn der ausserhalb aller Zeit aus dem Vater hervorstrahlende einziggezeugte Sohn, er selbst kam aus dir, der Unschuldvollen, hervor, auf unaussprechliche Weise Fleisch geworden, welcher der Natur nach Gott ist und der Natur nach Mensch geworden ist um unsertwillen: nicht in zwei Personen getheilt, sondern in zwei Naturen unvermischt erkannt. Ihn flehe an, Hehre, Allseligste, dass er sich erbarmen möge unserer Seelen!"
+  - key: oc.6.sun.gvespers.aposticha.sticheron.1
+    source: de.maltzew.anhang
+    text: "Deine Auferstehung, o Christos, Erlöser, besingen die Engel in den Himmeln; auch uns auf Erden würdige, mit reinem Herzen dich zu rühmen!"
+  - key: oc.6.sun.gvespers.aposticha.sticheron.2
+    source: de.maltzew.anhang
+    text: "Die ehernen Pforten hast du zertrümmert, die Riegel des Hades zerschmettert und als allmächtiger Gott das gefallene Menschengeschlecht auferweckt; desshalb rufen auch wir lobsingend: Der du auferstanden bist von den Todten, Herr, Ehre sei dir!"
+  - key: oc.6.sun.gvespers.aposticha.theotokion
+    source: de.maltzew.anhang
+    text: "Mein Schöpfer und Erlöser, o Allunschuldvolle, Christos, der Herr, hat, aus deinem Schoosse hervorkommend, mit mir bekleidet, von dem frühern Fluche den Adam befreit. Desshalb rufen wir dir, o Allunschuldvolle, als der Mutter Gottes und wahrhaftigen Jungfrau, unablässig das „Freue dich“ des Engels zu: freue dich, Gebieterin, Schutz und Schirm und Erlösung unserer Seelen!"
+
+  # Tone 7. Triodion V, PDF 191–195.
+  - key: oc.7.sun.gvespers.lic.sticheron.1
+    source: de.maltzew.anhang
+    text: "Kommet, lasset uns jauchzen dem Herrn, der da zertrümmert hat des Todes Gewalt und das Menschengeschlecht erleuchtet, indem wir mit den Unkörperlichen rufen: Unser Schöpfer und Erlöser, Ehre sei dir!"
+  - key: oc.7.sun.gvespers.lic.sticheron.2
+    source: de.maltzew.anhang
+    text: "Das Kreuz hast du erduldet, o Erlöser, und das Begräbniss um unsertwillen. Durch den Tod hast du als Gott den Tod getödtet. Desshalb beten wir deine nach drei Tagen erfolgte Auferstehung an. Herr, Ehre sei dir!"
+  - key: oc.7.sun.gvespers.lic.sticheron.3
+    source: de.maltzew.anhang
+    text: "Als die Apostel das Erwachen des Weltschöpfers sahen, staunten sie, indem sie das Loblied der Engel riefen: Dies ist die Ehre der Kirche, dies der Reichthum des Königreiches. Der du gelitten hast um unsertwillen, Herr, Ehre sei dir!"
+  - key: oc.7.sun.gvespers.lic.sticheron.4
+    source: de.maltzew.anhang
+    text: "Wenn du auch gefangen genommen wurdest, o Christos, von frevelhaften Männern, so bist du doch mein Gott, und ich werde nicht zu Schanden! Dein Rücken wurde gegeisselt, ich leugne es nicht! An das Kreuz wurdest du geheftet, und ich verberge es nicht! Ob deiner Auferstehung rühme ich mich! Denn dein Tod ist mein Leben! Allmächtiger und Menschliebender, Herr, Ehre sei dir!"
+  - key: oc.7.sun.gvespers.lic.sticheron.5
+    source: de.maltzew.anhang
+    text: "Die Davidische Weissagung erfüllend, verhüllte Christos seine Herrlichkeit in Sion den Jüngern, sich erweisend als den Gelobten und immerdar Verherrlichten mit dem Vater und dem heiligen Geiste, zuerst unfleischlich als das Wort, später aber als den um uns Fleisch Gewordenen und wie ein Mensch Gestorbenen und Auferstandenen aus eigener Macht, als den Menschenliebenden!"
+  - key: oc.7.sun.gvespers.lic.dogmatikon
+    source: de.maltzew.anhang
+    text: "Als Mutter bist du erkannt worden über die Natur, o Gottesgebärerin! Du bliebst aber Jungfrau über Wort und Verstand. Und das Wunder deines Gebärens kann die Zunge nicht erzählen. Denn, wie dein Empfangen wunderbar ist, o Unschuldige, so ist unfassbar die Art deines Gebärens: denn, wo Gott will, wird besiegt die Ordnung der Natur. Desshalb flehen wir Alle, die wir dich als Mutter Gottes erkennen, inständig zu dir: Bitte, auf dass errettet werden unsere Seelen!"
+  - key: oc.7.sun.gvespers.aposticha.sticheron.1
+    source: de.maltzew.anhang
+    text: "Du bist auferstanden aus dem Grabe als der Erlöser der Welt und hast mit auferweckt die Menschen in deinem Fleische; Herr, Ehre sei dir!"
+  - key: oc.7.sun.gvespers.aposticha.sticheron.2
+    source: de.maltzew.anhang
+    text: "Den von den Todten Auferstandenen, welcher das All erleuchtet hat, kommt, lasset uns anbeten! Denn von der Knechtschaft des Hades befreite er uns durch seine Auferstehung nach drei Tagen, Leben uns schenkend und grosse Gnade!"
+  - key: oc.7.sun.gvespers.aposticha.theotokion
+    source: de.maltzew.anhang
+    text: "Unter deinen Schutz, o Gebieterin, fliehend, rufen wir Erdgeborenen alle zu dir: Gottesgebärerin, du, unsere Hoffnung, rette uns aus den unermesslichen Vergehungen und erlöse unsere Seelen!"
+
+  # Tone 8. Triodion V, PDF 215–219.
+  - key: oc.8.sun.gvespers.lic.sticheron.1
+    source: de.maltzew.anhang
+    text: "Den Abendgesang und den Dienst des Wortes bringen wir, o Christos, dir dar, weil du geruht hast, uns zu erlösen durch die Auferstehung!"
+  - key: oc.8.sun.gvespers.lic.sticheron.2
+    source: de.maltzew.anhang
+    text: "Herr, Herr, verwirf uns nicht vor deinem Angesichte, sondern geruhe, uns zu erlösen durch die Auferstehung!"
+  - key: oc.8.sun.gvespers.lic.sticheron.3
+    source: de.maltzew.anhang
+    text: "Freue dich, heiliges Sion, Mutter der Kirchen, Wohnung Gottes! Denn du zuerst hast empfangen die Vergebung der Sünden durch die Auferstehung!"
+  - key: oc.8.sun.gvespers.lic.sticheron.4
+    source: de.maltzew.anhang
+    text: "Das Wort, aus Gott dem Vater vor den Ewigkeiten gezeugt, in den letzten Zeiten aber selbst aus der Nievermählten Fleisch geworden, erduldete freiwillig den Kreuzestod und erlöste den einst getödteten Menschen durch seine Auferstehung!"
+  - key: oc.8.sun.gvespers.lic.sticheron.5
+    source: de.maltzew.anhang
+    text: "Wir verherrlichen, o Christos, deine Auferstehung von den Todten, durch welche du das Geschlecht Adams aus der Knechtschaft des Hades befreit hast, und du gabest der Welt als Gott das ewige Leben und grosse Gnade!"
+  - key: oc.8.sun.gvespers.lic.dogmatikon
+    source: de.maltzew.anhang
+    text: "Der König der Himmel erschien aus Menschenliebe auf Erden und verkehrte mit den Menschen. Denn, indem er aus der reinen Jungfrau das Fleisch genommen hat und aus dieser hervorgekommen ist mit dem Angenommenen, ist er, der Sohn, zweifach nach der Natur, aber nicht nach der Person. Desshalb ihn als vollständigen Gott und vollständigen Menschen in Wahrheit verkündend, bekennen wir Christum als unsern Gott. Ihn flehe an, o unvermählte Mutter, zu erretten unsere Seelen!"
+  - key: oc.8.sun.gvespers.aposticha.sticheron.1
+    source: de.maltzew.anhang
+    text: "Du kamest auf das Kreuz, Jesu, der du herabgestiegen bist aus dem Himmel. Du kamst zum Tode, — das unsterbliche Leben; zu denen in der Finsterniss, — das wahre Licht; zu den Gefallenen, — die Auferstehung Aller! Du unser Licht und unser Erlöser, Ehre sei Dir!"
+  - key: oc.8.sun.gvespers.aposticha.sticheron.2
+    source: de.maltzew.anhang
+    text: "Christum wollen wir verherrlichen, den von den Todten Auferstandenen; denn, nachdem er Seele und Leib angenommen hatte, trennte er sie durch das Leiden von einander, indem die allreine Seele zum Hades hinabkam, welchen sie leer machte; im Grabe aber sah nicht die Verwesung der heilige Leib des Erlösers unserer Seelen!"
+  - key: oc.8.sun.gvespers.aposticha.theotokion
+    source: de.maltzew.anhang
+    text: "Unvermählte Jungfrau, die du Gott auf unaussprechliche Weise im Fleische empfangen hast, Mutter Gottes des Allerhöchsten, nimm an den Hilferuf deiner Schutzflehenden, Allunbefleckte, die du für Alle die Reinigung von den Vergehungen gespendet hast. Nun unsere Bitten annehmend, flehe, auf dass wir Alle erlöst werden!"
+
+  # Additional aposticha in Triodion V, PDF 78–79, 98–99, 123–124, 149–150.
+  - key: oc.2.sun.gvespers.aposticha.theotokion
+    source: de.maltzew.anhang
+    text: "O des neuen Wunders aller früheren Wunder! Denn wer kennt eine Mutter, welche ohne Mann geboren hat und in den Armen trägt den, welcher die ganze Schöpfung umfasst? Gottes Rathschluss ist das Kind. Die du ihn als Säugling, o Allreine, auf deinen Armen gehalten und mütterlichen Einfluss auf ihn erworben hast, höre nicht auf, zu ihm zu flehen für die dich Verehrenden, auf dass er sich erbarmen und erretten möge unsere Seelen!"
+  - key: oc.3.sun.gvespers.aposticha.sticheron.2
+    source: de.maltzew.anhang
+    text: "Dein lebenspendendes Erwachen, o Herr, erleuchtete die ganze Welt, und rief dein verwestes Gebilde zurück. Desshalb vom Fluche Adams befreit, rufen wir: Allmächtiger Herr, Ehre sei dir!"
+  - key: oc.3.sun.gvespers.aposticha.theotokion
+    source: de.maltzew.anhang
+    text: "Ohne Samen aus dem göttlichen Geiste hast du nach dem Willen des Vaters empfangen den Sohn Gottes, der da aus dem Vater ohne Mutter vor den Ewigkeiten erwuchs, unsertwegen aber aus dir ohne Vater geboren ward, ihn im Fleische geboren und als Kind mit Milch gesäugt. Desshalb höre nicht auf zu flehen, damit befreit werden aus den Gefahren unsere Seelen!"
+  - key: oc.4.sun.gvespers.aposticha.sticheron.2
+    source: de.maltzew.anhang
+    text: "Hangend am Holze, o einzig Mächtiger, hast du die ganze Schöpfung bewegt; in das Grab gelegt aber, hast du die in den Gräbern Wohnenden auferweckt, Unsterblichkeit und Leben schenkend dem Menschengeschlechte; desshalb verherrlichen wir lobsingend dein nach drei Tagen erfolgtes Erwachen!"
+  - key: oc.4.sun.gvespers.aposticha.theotokion
+    source: de.maltzew.anhang
+    text: "Neige dich den Anrufungen deiner Schutzflehenden, o Allunbefleckte, unterdrückend die Erhebung unserer Widerwärtigkeiten, alle Trübsal von uns entfernend! Denn dich allein haben wir als sichern und zuverlässigen Anker und deinen Schutz besitzen wir. Nicht mögen wir zu Schanden werden, o Gebieterin, die wir dich anrufen: eile herbei auf das Flehen derer, die gläubig zu dir rufen: Sei gegrüsst, Gebieterin, die du bist Aller Hilfe, Freude und Beschirmung und die Erlösung unserer Seelen!"
+  - key: oc.5.sun.gvespers.aposticha.sticheron.2
+    source: de.maltzew.anhang
+    text: "Aus deiner durchbohrten Seite, o Lebensspender, liessest du Ströme der Vergebung Allen hervorquellen, des Lebens und Heiles. Denn im Fleische nahmst du den Tod auf dich, indem du uns die Unsterblichkeit schenktest. Im Grabe weilend, hast du uns befreit, indem du uns mit dir auferstehen liessest herrlich als Gott! Desshalb rufen wir dir zu: Menschenliebender Herr, Ehre sei dir!"
+  - key: oc.5.sun.gvespers.aposticha.theotokion
+    source: de.maltzew.anhang
+    text: "Tempel und Pforte bist du, Palast und Thron des Königs, hocherhabene Jungfrau, durch welche mein Erlöser, Christos der Herr, den in der Finsterniss Schlafenden erschien, der da ist die Sonne der Gerechtigkeit, um zu erleuchten Diejenigen, die er erschaffen hatte nach seinem eigenen Bilde mit seiner Hand. Desshalb, o Allbesungene, die du mütterlichen Zutritt zu ihm besitzest, flehe ohne Unterlass, auf dass erlöst werden unsere Seelen!"
+
+  # Oktoichos I p. 14, II pp. 383–384 and 387–389, III pp. 678–679 and 683–684.
+  - key: oc.1.sun.gvespers.aposticha.sticheron.1
+    source: de.maltzew.oktoichos
+    text: "Durch dein Leiden, Christos, wurden wir von den Leiden befreit, und durch deine Auferstehung aus der Verwesung errettet; Herr, Ehre sei dir!"
+  - key: oc.2.sun.gvespers.lic.sticheron.6
+    source: de.maltzew.oktoichos
+    text: "Es öffneten sich dir, o Herr, in Furcht die Thore des Todes! Die Thürhüter des Hades aber, dich sehend, erschraken! Denn die ehernen Thore hast du zertrümmert und die eisernen Riegel zerbrochen, und uns herausgeführt aus der Finsterniss und dem Schatten des Todes und unsere Fesseln zerrissen!"
+  - key: oc.2.sun.gvespers.lic.sticheron.7
+    source: de.maltzew.oktoichos
+    text: "Das heilbringende Lied singend, wollen wir aus unserem Munde lobpreisen! Kommet Alle, die ihr seid im Hause des Herrn, lasset uns niederfallen, sprechend: du auf dem Holze Gekreuzigter und von den Todten Auferstandener, der du bist im Schoosse des Vaters, sei gnädig unsern Sünden!"
+  - key: oc.2.sun.gvespers.aposticha.sticheron.2
+    source: de.maltzew.oktoichos
+    text: "Durch das Holz hast du getilgt den Fluch des Holzes! Die Macht des Todes hast du durch dein Begräbniss getödtet. Erleuchtet hast du unser Geschlecht durch dein Erwachen. Desshalb rufen wir zu dir: Lebensspender, Christos, unser Gott, Ehre sei dir!"
+  - key: oc.2.sun.gvespers.aposticha.sticheron.3
+    source: de.maltzew.oktoichos
+    text: "Erscheinend an das Kreuz genagelt, o Christos, hast du gewandelt die Schönheit der Geschöpfe. Und die Unmenschlichkeit zeigenden Krieger durchbohrten mit der Lanze deine Seite. Die Hebräer aber baten, dass dein Grab versiegelt werde, indem sie deine Macht nicht kannten. Doch dir, der du aus dem Mitleid deines Erbarmens erduldet hast das Grab, und nach drei Tagen auferstanden bist, Herr, Ehre sei dir!"
+  - key: oc.2.sun.gvespers.aposticha.sticheron.4
+    source: de.maltzew.oktoichos
+    text: "Zerstörer des Todes, Lebensspender, o Christos, freiwillig hast du das Leiden erduldet für die Sterblichen, in den Hades hinabgekommen als Allmächtiger, hast du die dort deine Ankunft Erwartenden entrissen dem gewaltigen Thier, im Paradiese anstatt im Hades zu wohnen hast du ihnen geschenkt. Desshalb auch uns, die wir verherrlichen deine Auferstehung nach drei Tagen, gieb Sühnung der Sünden und grosse Gnade!"
+  - key: oc.3.sun.gvespers.lic.sticheron.6
+    source: de.maltzew.oktoichos
+    text: "Den im Hades Befindlichen verkündete, hinabgestiegen, Christos: „Seid getrost!“ indem er sagte: „Jetzt habe ich gesiegt! Ich bin die Auferstehung; ich werde euch hinaufführen, vernichtend des Todes Thore!“"
+  - key: oc.3.sun.gvespers.lic.sticheron.7
+    source: de.maltzew.oktoichos
+    text: "Die wir unwürdig stehen in deinem allerreinsten Hause, wir singen das Abendlied, aus den Tiefen rufend: Christos, o Gott, der du erleuchtet hast die Welt durch deine nach drei Tagen erfolgte Auferstehung, entreisse dein Volk der Hand deiner Feinde, o Menschenliebender!"
+  - key: oc.3.sun.gvespers.aposticha.sticheron.3
+    source: de.maltzew.oktoichos
+    text: "Thatsächlich als Gott unveränderlich, hast du, im Fleische leidend, dich verändert, den die Schöpfung nicht ertrug, hangen zu sehen, sondern vor Furcht erbebte, und seufzend besingt deine Langmuth. Hinabgestiegen aber zum Hades, erstandest du nach drei Tagen auf, Leben der Welt schenkend und grosse Gnade!"
+  - key: oc.3.sun.gvespers.aposticha.sticheron.4
+    source: de.maltzew.oktoichos
+    text: "Indem du, o Christos, unser Geschlecht vom Tode befreien wolltest, erduldetest du den Tod. Und nach drei Tagen von den Todten auferstehend, erwecktest du mit dir auf die, welche dich als Gott erkennen, und erleuchtetest die Welt! Ehre sei dir!"
+
+  # Nachtwache II, pp. 268–279
+  - key: ch.prime.troparion.lenten
+    source: de.maltzew.nachtwache
+    text: "In der Frühe höre auf meine Stimme, mein König und mein Gott!"
+  - key: ch.prime.theotokion
+    source: de.maltzew.nachtwache
+    text: "Wie sollen wir dich nennen, o Gnadenerfüllte? Himmel, weil du hast aufgehen lassen die Sonne der Gerechtigkeit? Paradies, weil du hast aufspriessen lassen die Blume der Unvergänglichkeit? Jungfrau, weil du unversehrt geblieben bist? Hehre Mutter, weil du in deinen heiligen Armen hieltest als Sohn den Gott des Alls? Ihn flehe an, zu erlösen unsere Seelen!"
+  - key: ch.prime.verse.order_my_steps
+    source: de.maltzew.nachtwache
+    text: "Meine Schritte leite nach deinem Worte, und kein Unrecht möge über mich herrschen! Befreie mich von der Menschen Druck, dass ich halte deine Gebote! Dein Angesicht lass leuchten über deinen Knecht, und lehre mich deine Satzungen!"
+  - key: ch.prime.kontakion.lenten.1
+    source: de.maltzew.nachtwache
+    text: "Die ruhmreiche Mutter Gottes, die da heiliger ist denn die heiligen Engel, wollen wir unaufhörlich besingen mit Herz und Mund, als Gottesgebärerin sie bekennend, als die, welche in Wahrheit geboren hat den fleischgewordenen Gott, und fleht ohne Unterlass für unsere Seelen."
+  - key: ch.prime.kontakion.lenten.2
+    source: de.maltzew.nachtwache
+    text: "Komm eilends zuvor, ehe denn dass wir geknechtet werden durch die Feinde, welche dich lästern und uns bedrohen, o Christos, unser Gott! Vertilge mit deinem Kreuze, die gegen uns kämpfen! Sie mögen erfahren, von welcher Kraft der Glaube der Rechtgläubigen ist: durch die Fürbitten der Gottesgebärerin, einzig Menschenliebender!"
+  - key: ch.prime.prayer
+    source: de.maltzew.nachtwache
+    text: "Christos, du wahres Licht, welches erleuchtet und heiligt jeden Menschen, der in die Welt kommt, lass sich über uns zeichnen das Licht deines Angesichtes, auf dass wir in demselben schauen mögen das unnahbare Licht, und lenke unsere Schritte zur Erfüllung deiner Gebote, durch die Fürbitten deiner allerreinsten Mutter und aller deiner Heiligen. Amen."
+
+  # Fasten-Triodion, pp. 49–50
+  - key: ch.terce.troparion.lenten
+    source: de.maltzew.fasten
+    text: "Herr, der du deinen allheiligen Geist in der dritten Stunde deinen Aposteln herabgesandt hast, nimm ihn nicht weg von uns, du Gütiger, sondern erneuere ihn uns, die wir dich bitten!"
+  - key: ch.sext.troparion.lenten
+    source: de.maltzew.fasten
+    text: "Der du am sechsten Tage und zur sechsten Stunde an das Kreuz geheftet hast die freche Sünde des Adam im Paradiese, zerreisse auch den Schuldschein unserer Vergehungen, Christos, o Gott, und erlöse uns!"
+  - key: ch.none.troparion.lenten
+    source: de.maltzew.fasten
+    text: "Der du in der neunten Stunde für uns dem Fleische nach den Tod gekostet hast, ertödte das Sinnen unseres Fleisches, Christos, o Gott, und erlöse uns!"
+
+  # Nativity of the Theotokos. Nachtwache II, pp. 51–53, 83–86, 101–103.
+  - key: me.09.08.gvespers.lic.sticheron.1
+    source: de.maltzew.nachtwache
+    text: "Heut errichtete sich der Gott, der da ruhet auf den vernunftbegabten Thronen, einen heiligen Thron auf Erden; er, der befestigt hat in Weisheit die Himmel, bereitete sich aus Menschenliebe einen beseelten Himmel: denn aus unfruchtbarer Wurzel liess uns er hervorblühen den lebenbringenden Spross, seine Mutter. Du Gott der Wunder, und der Hoffnungslosen Hoffnung, Herr, Ehre sei dir."
+  - key: me.09.08.gvespers.lic.sticheron.2
+    source: de.maltzew.nachtwache
+    text: "Dieses ist der Tag des Herrn, freuet euch, ihr Völker! Denn, siehe, die Brautkammer des Lichtes und das Buch des Wortes des Lebens ist aus dem Mutterschoosse hervorgekommen. Und die gegen Morgen befindliche Thür, welche geboren ist, erwartet den Eingang des Hohenpriesters, als die Einzige, welche als Einzigen einführte Christos in die Welt zum Heile unserer Seelen."
+  - key: me.09.08.gvespers.lic.sticheron.3
+    source: de.maltzew.nachtwache
+    text: "Wenn auch nach dem göttlichen Willen glanzvolle Weiber aufblühten, welche nicht fruchtbar waren, so strahlte doch vor allen Geborenen Maria gotteswürdig hervor. Denn selbst von einer nicht gebärenden Mutter in wunderbarer Weise entsprossen, gebar sie im Fleische den Gott des Alls über die Natur aus unbesamtem Schoosse, als die einzige Thür des einzig gezeugten Sohnes Gottes, die er, nachdem er sie durchschritten, verschlossen bewahrte. Und nachdem er Alles in Weisheit vorgesehen hatte, wie er selbst weiss, erwirkte er allen Menschen das Heil."
+  - key: me.09.08.gvespers.litiya.sticheron.1
+    source: de.maltzew.nachtwache
+    text: "Der Anfang unserer Erlösung, ihr Völker, ward heut geboren. Denn siehe, die von den uranfänglichen Geschlechtern an vorher auserkorene Mutter und Jungfrau, das Gefäss Gottes, schickt sich an, von der Unfruchtbaren geboren zu werden. Die Blume von Jessai und der Zweig aus seiner Wurzel ist erblüht. Freuen möge sich Adam der Urahn, und Eva möge frohlocken jubelnd. Denn siehe, die aus der Rippe des Adam Gebildete preist in deutlicher Weise selig die Tochter und späte Enkelin. Denn geboren ist mir, sagt sie, der Lösungspreis, durch den ich aus den Fesseln des Hades befreit werden soll. Frohlocken möge David, die Harfe schlagend, und möge lobpreisen Gott. Denn siehe, die Jungfrau geht hervor aus unfruchtbarem Felsen."
+  - key: me.09.08.gvespers.litiya.sticheron.4
+    source: de.maltzew.nachtwache
+    text: "Die vorher auserkorene Allkönigin, Gottes Wohnung, kommt heut aus dem unfruchtbaren Schooss der ruhmglänzenden Anna, des ewigen Seins göttliche Weihestätte. Durch sie ist der freche Hades niedergeworfen und die Allmutter Eva in das sichere Leben eingewandert. Zu ihr lasset uns nach Gebühr rufen: Selig bist du unter den Weibern, und die Frucht deines Leibes ist gelobt."
+  - key: me.09.08.gvespers.litiya.now
+    source: de.maltzew.nachtwache
+    text: "An dem glückverheissenden Tage unsers Festes lasset uns spielen auf der geistlichen Laute. Denn sie wird aus dem Geschlechte David’s heut geboren, die Mutter des Lebens, welche das Dunkel vertreibt, die Wiederherstellung des Adam und die Zurückberufung der Eva und der Unverweslichkeit Quelle, des Verderbens Abwendung, durch welche wir vergöttlicht und vom Tode befreit werden. Und rufen wollen zu ihr wir Gläubigen mit dem Gabriel: Freue dich, du Gnadenerfüllte, der Herr ist mit dir, der uns durch dich verleiht grosse Gnade."
+  - key: me.09.08.gvespers.aposticha.sticheron.1
+    source: de.maltzew.nachtwache
+    text: "Die Wonne der ganzen Welt erblühte uns aus den Gerechten, aus Joakim und Anna, die allgepriesene Jungfrau, welche durch das Uebermass der Güte, der beseelte Tempel Gottes und allein in Wahrheit als Gottesgebärerin erkannt wird. Auf ihre Fürbitten sende, Christos, o Gott, der Welt den Frieden herab und unsern Seelen grosse Gnade."
+  - key: me.09.08.gvespers.aposticha.now
+    source: de.maltzew.nachtwache
+    text: "Kommet, alle Gläubigen, zur Jungfrau hin lasset uns eilen. Denn siehe, geboren wird sie, die vor dem Mutterschoosse auserkoren ward zur Mutter unsers Gottes, das Kleinod der Jungfräulichkeit, der blühende Stab des Aaron aus der Wurzel des Jessai, die Verkündigung der Propheten und der Gerechten Joakim und Anna Spross. Geboren wird sie — und die Welt mit ihr erneuert; geboren — und die Kirche ziert sich mit ihrer Pracht, der heilige Tempel, der Gottheit Hütte, das jungfräuliche Gefäss, der königliche Palast, in welchem das unfassbare Geheimniss der unaussprechlichen Vereinigung der in Christos zusammenkommenden Naturen vollendet ward. Ihn anbetend, lasset uns besingen die allfleckenlose Geburt der Jungfrau."
