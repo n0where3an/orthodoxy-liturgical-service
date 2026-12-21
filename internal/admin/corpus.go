@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	biblepkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/bible"
 	civilpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/civil"
@@ -58,6 +59,9 @@ func Import(ctx context.Context, args []string) error {
 		maltzew: *maltzew, germanUnits: *germanUnits, ponomar: *ponomar, verbose: *verbose, out: os.Stdout}
 	if *verbose {
 		o.progress = os.Stderr
+		if info, err := os.Stderr.Stat(); err == nil && info.Mode()&os.ModeCharDevice != 0 && os.Getenv("TERM") != "dumb" {
+			o.progress = terminalProgress{os.Stderr}
+		}
 	}
 	return importCorpus(ctx, o, func() (corpusStore, func(), error) {
 		pool, err := db.Open(ctx)
@@ -81,6 +85,25 @@ type importOptions struct {
 	progress, out                                                        io.Writer
 }
 
+// Shells do not expand ~ in paths read from .env or quoted flags.
+func (o *importOptions) expandHome() error {
+	for _, path := range []*string{
+		&o.root, &o.manifest, &o.textsDir, &o.englishMD, &o.coverdale, &o.stSergius,
+		&o.germanDir, &o.luther, &o.lutherFixes, &o.lutherIncipits, &o.maltzew,
+		&o.germanUnits, &o.ponomar, &o.incipitTodo,
+	} {
+		if *path != "~" && !strings.HasPrefix(*path, "~/") {
+			continue
+		}
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return fmt.Errorf("expand %q: %w", *path, err)
+		}
+		*path = filepath.Join(home, (*path)[1:])
+	}
+	return nil
+}
+
 // corpusStore is what the import writes to (corpus.Store).
 type corpusStore interface {
 	UpsertSource(ctx context.Context, src corpus.Source) error
@@ -95,6 +118,9 @@ type corpusStore interface {
 // importCorpus prepares the corpus from the sources, then opens the store and
 // writes it: the store is opened only once the sources have been read.
 func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore, func(), error)) error {
+	if err := o.expandHome(); err != nil {
+		return err
+	}
 
 	progress := o.progress
 	if progress != nil {
@@ -397,16 +423,27 @@ func duplicateIDs(us []corpus.Unit) []string {
 	return dup
 }
 
+type terminalProgress struct{ io.Writer }
+
 func importBatches(out io.Writer, label string, units []corpus.Unit, write func([]corpus.Unit) error) error {
 	const batch = 500
 	total := len(units)
+	_, interactive := out.(terminalProgress)
+	if interactive && total > 0 {
+		defer fmt.Fprintln(out)
+	}
 	last := -1
 	report := func(done int) {
 		if out == nil || total == 0 {
 			return
 		}
 		percent := done * 100 / total
-		if percent != last {
+		if interactive {
+			const width = 28
+			filled := done * width / total
+			fmt.Fprintf(out, "\r%s: [%s%s] %3d%% (%d/%d)", label,
+				strings.Repeat("=", filled), strings.Repeat("-", width-filled), percent, done, total)
+		} else if percent != last {
 			fmt.Fprintf(out, "%s: %d%% (%d/%d)\n", label, percent, done, total)
 			last = percent
 		}

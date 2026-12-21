@@ -9,14 +9,15 @@ import (
 
 // View is the data passed to the HTML template.
 type View struct {
-	Lang       string
-	Title      string
-	Mode       string
-	Plan       *Plan
-	Items      []ViewItem
-	UI         map[string]string
-	StudyIntro string
-	Study      map[string]string // captions of the study guide, seminarian mode only
+	Commemoration string
+	Lang          string
+	Title         string
+	Mode          string
+	Plan          *Plan
+	Items         []ViewItem
+	UI            map[string]string
+	StudyIntro    string
+	Study         map[string]string // captions of the study guide, seminarian mode only
 }
 
 // ViewItem is one rendered block (a text or a rubric).
@@ -241,6 +242,7 @@ var parallelTmpl = template.Must(template.New("parallel").Funcs(funcs).Parse(ite
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{with .Left.Commemoration}}<meta name="commemoration" content="{{.}}">{{end}}
 <title>{{.Left.Title}} / {{.Right.Title}} — {{.Left.Plan.Civil}}</title>
 <style>` + pageStyle + `</style>
 </head>
@@ -260,6 +262,7 @@ var pageTmpl = template.Must(template.New("page").Funcs(funcs).Parse(itemTmpl + 
 {{- if notr .Lang}}
 <meta name="google" content="notranslate">{{end}}
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{with .Commemoration}}<meta name="commemoration" content="{{.}}">{{end}}
 <title>{{.Title}} — {{.Plan.Civil}}</title>
 <style>` + pageStyle + `</style>
 </head>

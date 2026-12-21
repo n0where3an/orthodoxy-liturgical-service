@@ -57,10 +57,12 @@ type SlotItem struct {
 // on the date, service and parameters, not on language or display mode, and
 // can be cached by (date, service, params).
 type Plan struct {
-	Date    string `json:"date"`  // Julian, YYYY-MM-DD
-	Civil   string `json:"civil"` // Gregorian
-	Service string `json:"service"`
-	Rule    string `json:"rule"`
+	commemorationRef string
+	feastTitle       string
+	Date             string `json:"date"`  // Julian, YYYY-MM-DD
+	Civil            string `json:"civil"` // Gregorian
+	Service          string `json:"service"`
+	Rule             string `json:"rule"`
 	// Template: data/templates/<template>.yaml (default: the service).
 	Template string                `json:"template,omitempty"`
 	Params   Params                `json:"params"`
@@ -472,8 +474,20 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			}
 		}
 	}
+	var feastTitle, titleRef string
+	switch {
+	case day.PaschaOffset == 0:
+		feastTitle = "Светлое Христово Воскресение. Пасха"
+	case day.PaschaOffset == -7:
+		feastTitle = "Вход Господень в Иерусалим"
+	case f.Feast != nil && f.Feast.IsFeastDay(day):
+		feastTitle = f.Feast.Title
+	case len(men["title"]) > 0:
+		titleRef = men["title"][0]
+	}
 	y, m, dd := d.Date()
 	return &Plan{
+		commemorationRef: titleRef, feastTitle: feastTitle,
 		Date:     fmt.Sprintf("%04d-%02d-%02d", y, int(m), dd),
 		Civil:    d.CivilString(),
 		Service:  service,

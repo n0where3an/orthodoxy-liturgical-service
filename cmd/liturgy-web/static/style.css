@@ -1,13 +1,15 @@
 :root {color:#30271f;background:#f5f1e9;font:15px/1.5 system-ui;--red:#812f24;--line:#d8cebf}
 * {box-sizing:border-box}
-body {margin:auto;max-width:1480px;padding:0 3vw 3rem}
+body {margin:0;padding:0 clamp(.6rem,2vw,2rem) 3rem}
 a {color:var(--red);text-underline-offset:.2em}
 header {display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
 h1,h2,legend {font:normal 1.4rem Georgia,serif;color:var(--red)}
 h1 {font-size:clamp(1.5rem,3vw,2.1rem)}
-main {display:grid;grid-template-columns: minmax(340px,26rem) minmax(0,1fr);gap:2rem}
-fieldset,.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
-fieldset {border:0;border-bottom:1px solid var(--line);padding:.7rem 0 1.2rem;margin:0 0 1rem;min-width:0}
+#settings {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2rem;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.5rem}
+.actions {grid-column:1/-1;display:flex;align-items:center;gap:1rem}
+.actions button {width:auto;min-width:14rem;margin:0;padding:.65rem 1.4rem}
+label {min-width:0;overflow-wrap:anywhere}
+fieldset {display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;border:0;padding:.7rem 0 0;margin:0;min-width:0}
 small,.wide {grid-column:1/-1}
 small {display:block;color:#695c4e}
 small:empty {display:none}
@@ -17,5 +19,15 @@ button {background:var(--red);color:white;cursor:pointer;padding:.85rem;margin-b
 nav {display:flex;gap:.45rem 1rem;flex-wrap:wrap}
 article {scroll-margin-top:1rem}
 article h2 {margin:.3rem 0 1rem}
-iframe {display:block;width:100%;height:80vh;border:1px solid var(--line);background:white;border-radius:.5rem;margin-bottom:2rem}
-@media(max-width:800px){main{display:block}section{margin-top:2rem}header a{font-size:.85rem}}
+iframe {display:block;width:100%;height:calc(100vh - 5rem);border:1px solid var(--line);background:white;border-radius:.5rem;margin-bottom:2rem}
+@media(max-width:1050px){
+  #settings {grid-template-columns:repeat(2,minmax(0,1fr))}
+  fieldset:last-of-type {grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  #settings {grid-template-columns:1fr}
+  fieldset:last-of-type {grid-template-columns:repeat(2,minmax(0,1fr))}
+  header a {font-size:.85rem}
+  .actions {flex-direction:column;gap:.5rem}
+  .actions button {width:100%}
+}

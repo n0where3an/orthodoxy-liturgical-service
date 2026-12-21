@@ -9,6 +9,7 @@ cmake_minimum_required(VERSION 3.20)
 #   ctest --test-dir build             # go test ./...
 #   cmake --build build --target vet   # go vet ./...
 #   cmake --install build              # /opt/orthodoxy-liturgical-service
+#   cmake --build build --target deploy-web  # publish static files only
 #
 # Installed layout:
 #   bin/   liturgy-admin, liturgy-web, liturgy, hipcat
@@ -94,6 +95,16 @@ install(CODE [[
     message(STATUS "Keeping: ${_env}")
   endif()
 ]])
+
+set(WEB_ROOT "/var/www/orthodoxy-liturgical-service" CACHE PATH
+  "Document root for the liturgy website")
+install(DIRECTORY "${CMAKE_SOURCE_DIR}/cmd/liturgy-web/static/"
+  DESTINATION "${WEB_ROOT}"
+  COMPONENT web EXCLUDE_FROM_ALL)
+add_custom_target(deploy-web
+  COMMAND "${CMAKE_COMMAND}" --install "${CMAKE_BINARY_DIR}" --component web
+  COMMENT "Publishing static files to ${WEB_ROOT}"
+  VERBATIM)
 
 add_custom_target(vet
   COMMAND "${GO_EXECUTABLE}" vet ./...

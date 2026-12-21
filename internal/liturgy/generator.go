@@ -3,9 +3,11 @@ package liturgy
 import (
 	"context"
 	"io"
+	"strings"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/calendar"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
 )
 
 // TextLoader loads translations (implemented by corpus.Store).
@@ -68,7 +70,12 @@ func (g *Generator) Generate(ctx context.Context, r Request, w io.Writer) (*Plan
 		if err != nil {
 			return View{}, err
 		}
-		return buildView(nodes, plan, mode, lang, guide), nil
+		v := buildView(nodes, plan, mode, lang, guide)
+		v.Commemoration = plan.feastTitle
+		if tx, ok := texts[plan.commemorationRef]; ok {
+			v.Commemoration = commemorationTitle(tx.Body)
+		}
+		return v, nil
 	}
 	left, err := view(r.Lang)
 	if err != nil {
@@ -92,6 +99,9 @@ func (g *Generator) Generate(ctx context.Context, r Request, w io.Writer) (*Plan
 // from the language's fallbacks (the text keeps its own Lang).
 func (g *Generator) loadTexts(ctx context.Context, t *Template, plan *Plan, lang *Lang) (map[string]corpus.Text, error) {
 	ids := t.Refs()
+	if plan.commemorationRef != "" {
+		ids = append(ids, plan.commemorationRef)
+	}
 	for _, items := range plan.Slots {
 		for _, it := range items {
 			ids = append(ids, it.Ref)
@@ -120,4 +130,16 @@ func (g *Generator) loadTexts(ctx context.Context, t *Template, plan *Plan, lang
 		}
 	}
 	return texts, nil
+}
+
+// Some Menaion headings also include instructions for the start of vespers.
+func commemorationTitle(body string) string {
+	plain, positions := hip.Plain(body)
+	for _, marker := range []string{" аще хощет", " на малей вечерни", " на велицей вечерни", " на вечерни", " стихиры глас"} {
+		if i := strings.Index(plain, marker); i >= 0 {
+			body = string([]rune(body)[:positions[len([]rune(plain[:i]))]])
+			plain = plain[:i]
+		}
+	}
+	return strings.Join(strings.Fields(body), " ")
 }
