@@ -11,7 +11,7 @@ cmake_minimum_required(VERSION 3.20)
 #   cmake --install build              # /opt/orthodoxy-liturgical-service
 #
 # Installed layout:
-#   bin/   liturgy, hipcat
+#   bin/   liturgy-admin, liturgy-web, liturgy, hipcat
 #   conf/  liturgy.env (DATABASE_URL etc.; created from .env.example once,
 #          never overwritten), data/ (templates, rules, i18n, calendar)
 #   postgres/  PostgreSQL data directory (the container's volume, doc/pgsql.md)
@@ -57,13 +57,14 @@ set(_go_mode_flags
 # file is picked up on the next build (CONFIGURE_DEPENDS re-globs).
 file(GLOB_RECURSE GO_SOURCES CONFIGURE_DEPENDS
   "${CMAKE_SOURCE_DIR}/cmd/*.go"
+  "${CMAKE_SOURCE_DIR}/cmd/liturgy-web/static/*"
   "${CMAKE_SOURCE_DIR}/calendar/*.go"
   "${CMAKE_SOURCE_DIR}/internal/*.go"
   "${CMAKE_SOURCE_DIR}/internal/*.sql")
 list(FILTER GO_SOURCES EXCLUDE REGEX "_test\\.go$")
 list(APPEND GO_SOURCES "${CMAKE_SOURCE_DIR}/go.mod" "${CMAKE_SOURCE_DIR}/go.sum")
 
-set(GO_COMMANDS liturgy hipcat)
+set(GO_COMMANDS liturgy-admin liturgy-web liturgy hipcat)
 foreach(cmd IN LISTS GO_COMMANDS)
   set(_out "${CMAKE_BINARY_DIR}/bin/${cmd}${CMAKE_EXECUTABLE_SUFFIX}")
   add_custom_command(

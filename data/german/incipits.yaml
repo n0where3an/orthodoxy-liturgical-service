@@ -6,5 +6,5 @@
 #   text: the formula and the first verse, joined; it replaces the verse.
 #   none: true — the reading starts with Luther's verse as it is.
 # The entries still to write are in var/bible/incipits-todo.yaml, written by
-# `liturgy import`; move them here once written.
+# `liturgy-admin import`; move them here once written.
 verses:

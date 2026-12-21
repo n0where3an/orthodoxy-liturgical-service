@@ -146,6 +146,16 @@ func TestSundayVespersCombined(t *testing.T) {
 			"gvespers.litiya.now", "gvespers.aposticha.glory"}}, nil)
 		c.tones[me+"gvespers.aposticha.glory"] = 8
 		p := plan(t, c, d)
+		ts, err := LoadTemples(dataDir())
+		if err != nil {
+			t.Fatal(err)
+		}
+		pl := &Planner{Rules: mustRules(t), Feasts: mustFeasts(t), Menaion: c, Temples: ts}
+		withTemple, err := pl.Plan(t.Context(), d, "vespers", Params{Priest: true, Typikon: true, Temple: "nicholas"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		check(t, withTemple, map[string]string{"litiya": refs(p.Slots["litiya"])})
 		if p.Rule != "vespers.sunday.saint" {
 			t.Fatalf("rule %s", p.Rule)
 		}
@@ -206,4 +216,42 @@ func TestSundayVespersCombined(t *testing.T) {
 			t.Errorf("aposticha %s", a)
 		}
 	})
+}
+
+func TestSundayTempleLitiya(t *testing.T) {
+	d := calendar.MustJDate(2026, time.November, 9)
+	ts, err := LoadTemples(dataDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	const first = "me.12.06.gvespers.litiya.sticheron.1"
+	const feast = "gc.theophany.litiya."
+	c := sundayCorpus(d, nil)
+	c.ids = append(c.ids, first, feast+"1", feast+"now")
+	c.tones[first] = 2
+	pl := &Planner{Rules: mustRules(t), Feasts: mustFeasts(t), Menaion: c, Temples: ts}
+	for _, tc := range []struct {
+		temple  string
+		typikon bool
+		want    string
+	}{
+		{"nicholas", false, ""},
+		{"", true, ""},
+		{"nicholas", true, first + ",common.glory_now,me.bogor.2.aposticha"},
+		{"theophany", true, feast + "1,common.glory_now," + feast + "now"},
+	} {
+		plan, err := pl.Plan(t.Context(), d, "vespers", Params{Priest: true, Typikon: tc.typikon, Temple: tc.temple})
+		if err != nil {
+			t.Fatal(err)
+		}
+		loaves := ""
+		if tc.want != "" {
+			loaves = "sl.vespers.loaves_prayer"
+		}
+		check(t, plan, map[string]string{"litiya": tc.want, "loaves": loaves})
+	}
+	delete(c.tones, first)
+	if _, err := pl.Plan(t.Context(), d, "vespers", Params{Priest: true, Typikon: true, Temple: "nicholas"}); err == nil || !strings.Contains(err.Error(), "глас") {
+		t.Fatalf("missing tone: %v", err)
+	}
 }

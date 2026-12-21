@@ -379,7 +379,7 @@ func WriteIncipitTodo(path string, todos []IncipitTodo) error {
 	b.WriteString("# The readings whose German beginning the rules could not join to Luther's\n")
 	b.WriteString("# first verse (internal/german/incipit.go). Write text (the formula and the\n")
 	b.WriteString("# verse, joined) or set none: true, and move the entry to\n")
-	b.WriteString("# data/german/incipits.yaml. Written by `liturgy import`.\n")
+	b.WriteString("# data/german/incipits.yaml. Written by `liturgy-admin import`.\n")
 	fmt.Fprintf(&b, "# %d entries.\nverses:\n", len(todos))
 	q := func(s string) string { out, _ := yaml.Marshal(s); return strings.TrimSpace(string(out)) }
 	for _, t := range todos {

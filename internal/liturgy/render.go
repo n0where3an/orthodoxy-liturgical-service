@@ -9,16 +9,21 @@ import (
 
 // View is the data passed to the HTML template.
 type View struct {
-	Lang  string
-	Title string
-	Mode  string
-	Plan  *Plan
-	Items []ViewItem
-	UI    map[string]string
+	Lang       string
+	Title      string
+	Mode       string
+	Plan       *Plan
+	Items      []ViewItem
+	UI         map[string]string
+	StudyIntro string
 }
 
 // ViewItem is one rendered block (a text or a rubric).
 type ViewItem struct {
+	Action ritualAction
+	During string // incipit of the simultaneous chant in study mode
+	Note   string
+	Secret bool
 	Lang   string // set when the text is in a fallback language
 	Class  string
 	Who    string   // performer label, cinnabar
@@ -30,9 +35,24 @@ type ViewItem struct {
 
 // BuildView applies the mode to the expanded nodes.
 func BuildView(nodes []RNode, plan *Plan, mode Mode, lang *Lang) View {
-	v := View{Lang: lang.Code, Mode: mode.Name(), Plan: plan, UI: lang.UI}
+	return buildView(nodes, plan, mode, lang, studyGuide{})
+}
+
+func buildView(nodes []RNode, plan *Plan, mode Mode, lang *Lang, guide studyGuide) View {
+	v := View{StudyIntro: guide.notes["intro"], Lang: lang.Code, Mode: mode.Name(), Plan: plan, UI: lang.UI}
 	prevWho := Performer("")
 	prevBook := ""
+	seen := map[string]bool{}
+	// Secret prayers and the accompanying chant are separate nodes in the template.
+	var incipits map[string]string
+	if mode.Name() == Seminarian.Name() {
+		incipits = make(map[string]string)
+		for _, n := range nodes {
+			if n.ID != "" && n.Incipit != "" && incipits[n.ID] == "" {
+				incipits[n.ID] = n.Incipit
+			}
+		}
+	}
 	for i := 0; i < len(nodes); i++ {
 		n := &nodes[i]
 		d := mode.Detail(n)
@@ -47,6 +67,13 @@ func BuildView(nodes []RNode, plan *Plan, mode Mode, lang *Lang) View {
 			v.Items = append(v.Items, ViewItem{Class: "rubric placeholder", Paras: []string{lang.Placeholder(n.Title, n.DuringTitle)}})
 			continue
 		}
+		// A slot can expand to several consecutive texts with the same ID.
+		var it ViewItem
+		if mode.Name() == Seminarian.Name() && !seen[n.ID] {
+			it.Note = guide.notes[n.ID]
+			it.Action = guide.actions[n.ID]
+			seen[n.ID] = true
+		}
 		switch n.Kind {
 		case KindHeading:
 			if v.Title == "" {
@@ -54,10 +81,20 @@ func BuildView(nodes []RNode, plan *Plan, mode Mode, lang *Lang) View {
 			}
 			continue
 		case KindRubric:
-			v.Items = append(v.Items, ViewItem{Class: "rubric " + string(n.Audience), Paras: []string{n.Body}})
+			it.Class = "rubric " + string(n.Audience)
+			it.Paras = []string{n.Body}
+			v.Items = append(v.Items, it)
 			continue
 		}
-		it := ViewItem{Class: "text " + string(n.Performer)}
+		it.Secret = n.Voice == Secret && mode.Name() == Seminarian.Name()
+		it.Class = "text " + string(n.Performer)
+		if it.Secret {
+			if litany := guide.during[n.ID]; litany != "" {
+				it.During = incipits[litany]
+			} else if i == 0 || nodes[i-1].During != n.During || nodes[i-1].Voice != Secret || guide.during[nodes[i-1].ID] != "" {
+				it.During = incipits[n.During]
+			}
+		}
 		if n.Lang != "" && n.Lang != lang.Code {
 			it.Lang = n.Lang
 			it.Class += " fallback"
@@ -134,6 +171,16 @@ const pageStyle = `
 body { background: var(--bg); color: var(--ink); margin: 0 auto; max-width: 46rem; padding: 1.5rem 1rem 4rem;
   font: 1.25rem/1.55 "Ponomar Unicode", "Monomakh Unicode", "Triodion Unicode", "Menaion Unicode", serif; }
 body.parallel { max-width: 92rem; }
+.study {font: .97rem/1.5 system-ui,sans-serif; margin:1.2rem 0; border-left:3px solid var(--cinnabar); padding:.3rem 1rem}
+.actions {font:.96rem/1.5 system-ui,sans-serif; margin:1.3rem 0 .7rem; border:1px solid var(--line); padding:.85rem 1rem; border-radius:.4rem}
+.actions h2 {font:600 1rem system-ui,sans-serif; margin:0 0 .55rem; color:var(--cinnabar)}
+.actions small {font-weight:400; color:var(--muted)}
+.actions p {margin:.55rem 0; break-inside:avoid}
+.actions strong {display:block; font-size:.86rem; color:var(--cinnabar)}
+.study summary {cursor:pointer}
+@media print { .actions {break-inside: avoid} }
+.study small {display:block; color:var(--muted); margin-top:.4rem}
+.secret {font: .82rem system-ui,sans-serif; color:var(--cinnabar); margin-right:.5rem}
 header { font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
 h1 { color: var(--cinnabar); text-align: center; font-weight: normal; font-size: 2rem; margin: .5rem 0 1rem; }
 .item { margin: .55rem 0; }
@@ -159,9 +206,16 @@ body.parallel .src { width: 5.5rem; }
 `
 
 // itemTmpl renders one block.
-const itemTmpl = `{{define "item"}}<div class="item {{.Class}}{{if .Cue}} cue{{end}}{{if notr .Lang}} notranslate{{end}}"{{if .Lang}} lang="{{.Lang}}"{{end}}{{if notr .Lang}} translate="no"{{end}}>
+const itemTmpl = `{{define "study"}}{{if eq .Mode "seminarian"}}<aside lang="ru" class="study"><strong>Семинарист</strong><div>Действия описаны по принятому в пособии порядку. Местная практика может отличаться.</div>{{with .StudyIntro}}<div>{{.}}</div>
+<small>По пособию И. В. Гаслова и А. С. Кашкина «Православное богослужение». СПб., 2011.</small>{{end}}</aside>{{end}}{{end}}
+{{define "note"}}{{with .Action}}{{if .Steps}}<aside class="actions" lang="ru">
+<h2>{{.Title}} <small>· с. {{.Pages}}</small></h2>
+{{range .Steps}}<p><strong>{{.Who}}</strong>{{.Text}}</p>{{end}}</aside>{{end}}{{end}}
+{{with .Note}}<details lang="ru" class="study"><summary>К разбору службы</summary>{{.}}</details>{{end}}{{end}}
+{{define "item"}}<div class="item {{.Class}}{{if .Cue}} cue{{end}}{{if notr .Lang}} notranslate{{end}}"{{if .Lang}} lang="{{.Lang}}"{{end}}{{if notr .Lang}} translate="no"{{end}}>
 {{- if .Source}}<span class="src">{{.Source}}</span>{{end}}
 {{- $it := .}}{{range $i, $p := .Paras}}<p>
+{{- if and (eq $i 0) $it.Secret}}<span class="secret" lang="ru">Тайно{{with $it.During}} · одновременно с «{{.}}…»{{end}}</span>{{end}}
 {{- if and (eq $i 0) $it.Who}}<span class="who">{{$it.Who}}</span>{{end}}{{$p}}
 {{- if and $it.Repeat (last $i (len $it.Paras))}}<span class="repeat">{{$it.Repeat}}</span>{{end}}</p>{{end}}
 {{- if .Lang}}<div class="fallback-note">{{.Lang}}</div>{{end}}</div>{{end}}`
@@ -184,7 +238,8 @@ var parallelTmpl = template.Must(template.New("parallel").Funcs(funcs).Parse(ite
 <body class="parallel">
 <header>{{.Left.Plan.Civil}} · {{.Left.UI.julian}} {{.Left.Plan.Date}} · {{.Left.UI.tone}} {{.Left.Plan.Day.Tone}} · {{.Left.UI.mode}}: {{.Left.Mode}} · {{.Left.UI.rule}}: {{.Left.Plan.Rule}}</header>
 <div class="row"><h1 lang="{{.Left.Lang}}"{{if notr .Left.Lang}} translate="no" class="notranslate"{{end}}>{{.Left.Title}}</h1><h1 lang="{{.Right.Lang}}"{{if notr .Right.Lang}} translate="no" class="notranslate"{{end}}>{{.Right.Title}}</h1></div>
-{{range .Rows}}<div class="row"><div lang="{{$.Left.Lang}}"{{if notr $.Left.Lang}} translate="no" class="notranslate"{{end}}>{{template "item" .Left}}</div><div lang="{{$.Right.Lang}}"{{if notr $.Right.Lang}} translate="no" class="notranslate"{{end}}>{{template "item" .Right}}</div></div>
+{{template "study" .Left}}
+{{range .Rows}}{{template "note" .Left}}<div class="row"><div lang="{{$.Left.Lang}}"{{if notr $.Left.Lang}} translate="no" class="notranslate"{{end}}>{{template "item" .Left}}</div><div lang="{{$.Right.Lang}}"{{if notr $.Right.Lang}} translate="no" class="notranslate"{{end}}>{{template "item" .Right}}</div></div>
 {{end}}</body>
 </html>
 `))
@@ -202,7 +257,8 @@ var pageTmpl = template.Must(template.New("page").Funcs(funcs).Parse(itemTmpl + 
 <body>
 <header>{{.Plan.Civil}} · {{.UI.julian}} {{.Plan.Date}} · {{.UI.tone}} {{.Plan.Day.Tone}} · {{.UI.mode}}: {{.Mode}} · {{.UI.rule}}: {{.Plan.Rule}}</header>
 <h1>{{.Title}}</h1>
-{{range .Items}}{{template "item" .}}
+{{template "study" .}}
+{{range .Items}}{{template "note" .}}{{template "item" .}}
 {{end}}</body>
 </html>
 `))

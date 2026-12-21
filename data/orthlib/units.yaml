@@ -5900,3 +5900,38 @@ units:
     file: sluzhebnik/sl/10prejdeosv.hip
     from: "гдси бже наш, введый нас во всечстныя дни сия"
     to: ""
+
+  # Temple stichera at the Sunday litiya. These services are outside the
+  # ordinary monthly great-vespers sections parsed by the Menaion importer.
+  - key: me.temple.elijah.litiya.1
+    book: menaion
+    kind: sticheron
+    tone: 4
+    source: orthlib.mineya
+    file: mineya/jul/jul/Июль/20.hip
+    after: "на литии стихира храма"
+    from: "нетленнаго соединения причастник"
+  - key: me.temple.kazan_icon.litiya.1
+    book: menaion
+    kind: sticheron
+    tone: 2
+    source: orthlib.mineya
+    file: mineya/oct/oct/Октябрь/22.hip
+    after: "на литии стихиры"
+    from: "яко воистинну древняго кивота"
+  - key: me.temple.kazan_icon.litiya.now
+    book: menaion
+    kind: sticheron
+    tone: 6
+    source: orthlib.mineya
+    file: mineya/oct/oct/Октябрь/22.hip
+    after: "на литии стихиры"
+    from: "тебе вси роди человечестии"
+  - key: me.temple.seraphim.litiya.1
+    book: menaion
+    kind: sticheron
+    tone: 1
+    source: orthlib.mineya
+    file: mineya/jan/02seraf/02seraf.hip
+    after: "на литии стихира храма"
+    from: "киими похвальными венцы"

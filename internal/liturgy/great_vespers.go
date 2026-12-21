@@ -188,7 +188,7 @@ func gvTroparia(f Facts, part string) ([]SlotItem, error) {
 		}
 		return []SlotItem{{Ref: troparia[0], Repeat: 3}}, nil
 	case "theotokos":
-		// A vigil without the blessing of loaves (Sunday): «Богородице Дево» thrice.
+		// Sunday vigil, with or without the blessing of loaves: «Богородице Дево» thrice.
 		return []SlotItem{{Ref: "ch.theotokos_rejoice", Repeat: 3}}, nil
 	case "vigil":
 		if len(troparia) == 0 {

@@ -1,8 +1,11 @@
 package liturgy
 
 import (
+	"context"
 	"fmt"
+	"slices"
 	"strconv"
+	"strings"
 )
 
 // Selectors of Sunday great vespers (Saturday evening) with a saint without
@@ -320,4 +323,54 @@ func svCombinedTroparia(f Facts, part string) ([]SlotItem, error) {
 		saint = troparia[0]
 	}
 	return []SlotItem{{Ref: "ch.theotokos_rejoice", Repeat: 2}, {Ref: saint}}, nil
+}
+
+// Typikon ch. 2, Gaslov & Kashkin p. 33: one temple sticheron without
+// verses, followed by the aposticha theotokion in its tone for a saint's
+// church, or the temple feast's own hymn for Christ and the Theotokos.
+func templeLitiya(ctx context.Context, corpus MenaionLister, t *Temple) ([]SlotItem, error) {
+	prefix := t.LitiyaPrefix
+	if prefix == "" {
+		day := "me." + strings.ReplaceAll(t.Date, "-", ".")
+		if reMenaionTemple.MatchString(t.ID) {
+			day = t.ID
+		}
+		prefix = day + ".gvespers.litiya"
+	}
+	ids, err := corpus.ListIDs(ctx, prefix+".")
+	if err != nil {
+		return nil, err
+	}
+	first := prefix + ".sticheron.1"
+	if t.LitiyaPrefix != "" {
+		first = prefix + ".1"
+	}
+	missing := func(reason string) error {
+		return &UnsupportedError{Rule: "vespers.temple_litiya", Reason: fmt.Sprintf("Лития храма %s — %s", t.Title, reason)}
+	}
+	if !slices.Contains(ids, first) {
+		return nil, missing("в корпусе нет литийной стихиры")
+	}
+	var ending string
+	if t.Kind == TempleSaint {
+		tones, err := corpus.UnitTones(ctx, []string{first})
+		if err != nil {
+			return nil, err
+		}
+		ending = bogorTheotokion(tones[first], "aposticha")
+		if ending == "" {
+			return nil, missing("не определён глас храмовой стихиры")
+		}
+	} else {
+		for _, suffix := range []string{".glory_now", ".now", ".glory"} {
+			if slices.Contains(ids, prefix+suffix) {
+				ending = prefix + suffix
+				break
+			}
+		}
+		if ending == "" {
+			return nil, missing("нет праздничной стихиры на «Слава, и ныне»")
+		}
+	}
+	return []SlotItem{choir(first), reader("common.glory_now"), choir(ending)}, nil
 }

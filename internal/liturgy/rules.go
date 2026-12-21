@@ -24,16 +24,17 @@ import (
 // for texts that depend on the season rather than on the day's rank (e.g.
 // the kontakion after the first hour, «Христос воскресе» before the hours).
 type Rule struct {
-	ID          string                  `yaml:"id"`
-	Slot        string                  `yaml:"slot"`     // slot rule: the slot it fills
-	With        SlotSelector            `yaml:"fill"`     // slot rule: how to fill it
-	Service     string                  `yaml:"service"`  // one service, or
-	Services    []string                `yaml:"services"` // several (e.g. all the hours)
-	Priority    int                     `yaml:"priority"`
-	When        string                  `yaml:"when"`
-	Unsupported string                  `yaml:"unsupported"` // the case is recognised but not implemented yet
-	Template    string                  `yaml:"template"`    // template other than the service's own
-	Slots       map[string]SlotSelector `yaml:"slots"`
+	TempleLitiya bool                    `yaml:"temple_litiya"` // Sunday vigil without a proper litiya
+	ID           string                  `yaml:"id"`
+	Slot         string                  `yaml:"slot"`     // slot rule: the slot it fills
+	With         SlotSelector            `yaml:"fill"`     // slot rule: how to fill it
+	Service      string                  `yaml:"service"`  // one service, or
+	Services     []string                `yaml:"services"` // several (e.g. all the hours)
+	Priority     int                     `yaml:"priority"`
+	When         string                  `yaml:"when"`
+	Unsupported  string                  `yaml:"unsupported"` // the case is recognised but not implemented yet
+	Template     string                  `yaml:"template"`    // template other than the service's own
+	Slots        map[string]SlotSelector `yaml:"slots"`
 
 	prg cel.Program
 }

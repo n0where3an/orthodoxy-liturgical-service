@@ -454,6 +454,14 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err := p.Rules.FillSlotRules(service, f, slots); err != nil {
 		return nil, err
 	}
+	if r.TempleLitiya && f.Typikon && f.Temple != nil && len(slots["litiya"]) == 0 && len(slots["vigil"]) > 0 {
+		items, err := templeLitiya(ctx, p.Menaion, f.Temple)
+		if err != nil {
+			return nil, err
+		}
+		slots["litiya"] = items
+		slots["loaves"] = []SlotItem{{Ref: "sl.vespers.loaves_prayer"}}
+	}
 	// The liturgy of St Basil the Great: «О Тебе радуется» instead of
 	// «Достойно есть» (a feast's zadostoinik stays).
 	if len(slots["basil"]) > 0 {

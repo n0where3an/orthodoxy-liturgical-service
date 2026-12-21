@@ -1,4 +1,4 @@
-package main
+package admin
 
 import (
 	"context"
@@ -8,21 +8,22 @@ import (
 	"path/filepath"
 	"sort"
 
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/cli"
 	germanpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/german"
 )
 
-// cmdGerman helps to maintain data/german/units.yaml:
+// German helps to maintain data/german/units.yaml:
 //
-//	liturgy german dump  [-books var/german] DIR   reading text of each book, DIR/<book>.txt
-//	liturgy german check [-books var/german] [-units …]   every anchored text, or what is not found
+//	liturgy-admin german dump  [-books var/german] DIR   reading text of each book, DIR/<book>.txt
+//	liturgy-admin german check [-books var/german] [-units …]   every anchored text, or what is not found
 //
 // The anchors' from/to are copied from the dumped reading text.
-func cmdGerman(_ context.Context, args []string) error {
+func German(_ context.Context, args []string) error {
 	fs := flag.NewFlagSet("german", flag.ExitOnError)
 	books := fs.String("books", "var/german", "German service books as XML (scripts/extract-german.sh)")
-	units := fs.String("units", dataPath("data/german/units.yaml"), "where the German texts stand in the books")
+	units := fs.String("units", cli.DataPath("data/german/units.yaml"), "where the German texts stand in the books")
 	if len(args) == 0 {
-		return fmt.Errorf("usage: liturgy german dump DIR | check")
+		return fmt.Errorf("usage: liturgy-admin german dump DIR | check")
 	}
 	sub := args[0]
 	fs.Parse(args[1:])
@@ -33,7 +34,7 @@ func cmdGerman(_ context.Context, args []string) error {
 	switch sub {
 	case "dump":
 		if fs.NArg() != 1 {
-			return fmt.Errorf("usage: liturgy german dump DIR")
+			return fmt.Errorf("usage: liturgy-admin german dump DIR")
 		}
 		dir := fs.Arg(0)
 		if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -76,7 +77,7 @@ func cmdGerman(_ context.Context, args []string) error {
 			return fmt.Errorf("%d anchors not found", bad)
 		}
 	default:
-		return fmt.Errorf("usage: liturgy german dump DIR | check")
+		return fmt.Errorf("usage: liturgy-admin german dump DIR | check")
 	}
 	return nil
 }

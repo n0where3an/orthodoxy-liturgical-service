@@ -48,6 +48,13 @@ func (g *Generator) Generate(ctx context.Context, r Request, w io.Writer) (*Plan
 	if err != nil {
 		return plan, err
 	}
+	var guide studyGuide
+	if mode.Name() == Seminarian.Name() {
+		guide, err = loadStudyGuide(g.DataDir, name, plan)
+		if err != nil {
+			return plan, err
+		}
+	}
 	view := func(code string) (View, error) {
 		lang, err := LoadLang(g.DataDir, code)
 		if err != nil {
@@ -61,7 +68,7 @@ func (g *Generator) Generate(ctx context.Context, r Request, w io.Writer) (*Plan
 		if err != nil {
 			return View{}, err
 		}
-		return BuildView(nodes, plan, mode, lang), nil
+		return buildView(nodes, plan, mode, lang, guide), nil
 	}
 	left, err := view(r.Lang)
 	if err != nil {

@@ -1,6 +1,6 @@
 # Where the German texts stand in the service books of the Orthodox
 # Bishops' Conference in Germany (liturgie.obkd.de). The texts themselves
-# are not part of the project: `liturgy import` cuts them out of the local
+# are not part of the project: `liturgy-admin import` cuts them out of the local
 # books (scripts/extract-german.sh -> var/german/*.xml) from the first words
 # (from) to the last (to), both inclusive, as they stand in the reading text
 # of the book (internal/german: black text only; rubrics, speaker labels,

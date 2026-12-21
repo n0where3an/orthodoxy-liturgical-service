@@ -1,14 +1,16 @@
-package main
+package admin
 
 import (
 	"context"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 
 	biblepkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/bible"
 	civilpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/civil"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/cli"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/db"
 	englishpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/english"
@@ -16,7 +18,7 @@ import (
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/orthlib"
 )
 
-func cmdMigrate(ctx context.Context, args []string) error {
+func Migrate(ctx context.Context, args []string) error {
 	pool, err := db.Open(ctx)
 	if err != nil {
 		return err
@@ -32,23 +34,29 @@ func cmdMigrate(ctx context.Context, args []string) error {
 	return err
 }
 
-func cmdImport(ctx context.Context, args []string) error {
+func Import(ctx context.Context, args []string) error {
 	fs := flag.NewFlagSet("import", flag.ExitOnError)
 	root := fs.String("orthlib", "var/orthlib", "extracted orthlib tree (scripts/extract-orthlib.sh)")
-	manifest := fs.String("manifest", dataPath("data/orthlib/units.yaml"), "manifest of fixed units")
-	textsDir := fs.String("texts", dataPath("data/texts"), "texts typed in for the project (HIP)")
+	manifest := fs.String("manifest", cli.DataPath("data/orthlib/units.yaml"), "manifest of fixed units")
+	textsDir := fs.String("texts", cli.DataPath("data/texts"), "texts typed in for the project (HIP)")
 	englishMD := fs.String("english-md", os.Getenv("ENGLISH_MD_DIR"), "english-md checkout (Lambertsen Menaion); empty to skip")
 	coverdale := fs.String("coverdale", "var/english/coverdale.txt", "Coverdale Psalter as text (scripts/extract-english.sh); missing file is skipped")
 	stSergius := fs.String("st-sergius", "var/st-sergius", "st-sergius.org books as text (scripts/extract-st-sergius.sh): civil-script editions; missing directory is skipped")
 	germanDir := fs.String("german", "var/german", "German service books as XML (scripts/extract-german.sh); missing directory is skipped")
 	luther := fs.String("luther", "var/bible/deu1912_usfm.zip", "Lutherbibel 1912, USFM zip from eBible.org (deu1912_usfm.zip): the German readings; missing file is skipped")
-	lutherFixes := fs.String("luther-corrections", dataPath("data/german/luther.yaml"), "where Luther is brought to the Orthodox reading of the New Testament")
-	lutherIncipits := fs.String("german-incipits", dataPath("data/german/incipits.yaml"), "the German beginnings of the readings written by hand")
-	maltzew := fs.String("maltzew", dataPath("data/german/maltzew.yaml"), "the variable parts of the Liturgy in Maltzew's German (1911), where the OBKD books have none")
-	germanUnits := fs.String("german-units", dataPath("data/german/units.yaml"), "where the German texts stand in the books")
+	lutherFixes := fs.String("luther-corrections", cli.DataPath("data/german/luther.yaml"), "where Luther is brought to the Orthodox reading of the New Testament")
+	lutherIncipits := fs.String("german-incipits", cli.DataPath("data/german/incipits.yaml"), "the German beginnings of the readings written by hand")
+	maltzew := fs.String("maltzew", cli.DataPath("data/german/maltzew.yaml"), "the variable parts of the Liturgy in Maltzew's German (1911), where the OBKD books have none")
+	germanUnits := fs.String("german-units", cli.DataPath("data/german/units.yaml"), "where the German texts stand in the books")
 	ponomar := fs.String("ponomar", os.Getenv("PONOMAR_DIR"), "Ponomar checkout (lectionary table); empty to skip the readings")
-	verbose := fs.Bool("v", false, "print warnings")
+	verbose := fs.Bool("v", false, "print batch progress and warnings")
 	fs.Parse(args)
+
+	var progress io.Writer
+	if *verbose {
+		progress = os.Stderr
+		fmt.Fprintln(progress, "Preparing corpus...")
+	}
 
 	m, err := orthlib.LoadManifest(*manifest)
 	if err != nil {
@@ -261,12 +269,14 @@ func cmdImport(ctx context.Context, args []string) error {
 			return err
 		}
 	}
-	const batch = 500
-	for i := 0; i < len(all); i += batch {
-		j := min(i+batch, len(all))
-		if err := st.UpsertUnits(ctx, all[i:j]); err != nil {
-			return err
-		}
+	if err := importBatches(progress, "Slavonic units", all, func(units []corpus.Unit) error {
+		return st.UpsertUnits(ctx, units)
+	}); err != nil {
+		return err
+	}
+	writeTranslations := func(units []corpus.Unit) error {
+		_, err := st.UpsertTranslations(ctx, units)
+		return err
 	}
 	// Translations of the units above: English, and the typed-in texts of
 	// every language (data/texts/<lang>.yaml).
@@ -324,11 +334,8 @@ func cmdImport(ctx context.Context, args []string) error {
 			return err
 		}
 	}
-	for i := 0; i < len(civilUnits); i += batch {
-		j := min(i+batch, len(civilUnits))
-		if _, err := st.UpsertTranslations(ctx, civilUnits[i:j]); err != nil {
-			return err
-		}
+	if err := importBatches(progress, "Civil-script texts", civilUnits, writeTranslations); err != nil {
+		return err
 	}
 	fmt.Printf("imported %d civil-script texts (%d from the st-sergius.org editions)\n", len(civilUnits), fromEditions)
 
@@ -394,10 +401,8 @@ func cmdImport(ctx context.Context, args []string) error {
 		if err := st.UpsertSource(ctx, germanpkg.LutherSource); err != nil {
 			return err
 		}
-		for i := 0; i < len(de); i += batch {
-			if _, err := st.UpsertTranslations(ctx, de[i:min(i+batch, len(de))]); err != nil {
-				return err
-			}
+		if err := importBatches(progress, "German readings", de, writeTranslations); err != nil {
+			return err
 		}
 		fmt.Printf("imported %d German readings and announcements (Luther 1912; %d warnings)\n", len(de), len(w))
 
@@ -436,10 +441,8 @@ func cmdImport(ctx context.Context, args []string) error {
 			have[u.ID] = true
 		}
 		verses := append(same, germanpkg.PsalmUnits(psalms, b, all, have)...)
-		for i := 0; i < len(verses); i += batch {
-			if _, err := st.UpsertTranslations(ctx, verses[i:min(i+batch, len(verses))]); err != nil {
-				return err
-			}
+		if err := importBatches(progress, "German psalm verses", verses, writeTranslations); err != nil {
+			return err
 		}
 		fmt.Printf("imported %d German verses of the psalms (%d as their liturgical translation, %d from Luther)\n", len(verses), len(same), len(verses)-len(same))
 
@@ -482,4 +485,29 @@ func duplicateIDs(us []corpus.Unit) []string {
 		seen[u.ID] = true
 	}
 	return dup
+}
+
+func importBatches(out io.Writer, label string, units []corpus.Unit, write func([]corpus.Unit) error) error {
+	const batch = 500
+	total := len(units)
+	last := -1
+	report := func(done int) {
+		if out == nil || total == 0 {
+			return
+		}
+		percent := done * 100 / total
+		if percent != last {
+			fmt.Fprintf(out, "%s: %d%% (%d/%d)\n", label, percent, done, total)
+			last = percent
+		}
+	}
+	report(0)
+	for i := 0; i < total; i += batch {
+		end := min(i+batch, total)
+		if err := write(units[i:end]); err != nil {
+			return err
+		}
+		report(end)
+	}
+	return nil
 }

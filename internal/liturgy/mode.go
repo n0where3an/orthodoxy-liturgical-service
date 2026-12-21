@@ -54,19 +54,22 @@ func (m TableMode) Detail(n *RNode) Detail {
 	return m.Chant
 }
 
-// The two modes of the specification.
+// Built-in display modes.
 var (
-	Kliros = TableMode{ModeName: "kliros", Chant: Full, Exclamation: Cue, SecretPrayer: Omit, KlirosRubric: Full, ExplainRubric: Omit}
-	Laity  = TableMode{ModeName: "laity", Chant: Full, Exclamation: Full, SecretPrayer: Placeholder, KlirosRubric: Omit, ExplainRubric: Full}
+	Seminarian = TableMode{ModeName: "seminarian", Chant: Full, Exclamation: Full, SecretPrayer: Full, KlirosRubric: Full, ExplainRubric: Full}
+	Kliros     = TableMode{ModeName: "kliros", Chant: Full, Exclamation: Cue, SecretPrayer: Omit, KlirosRubric: Full, ExplainRubric: Omit}
+	Laity      = TableMode{ModeName: "laity", Chant: Full, Exclamation: Full, SecretPrayer: Placeholder, KlirosRubric: Omit, ExplainRubric: Full}
 )
 
 // ModeByName returns a built-in mode.
 func ModeByName(name string) (Mode, error) {
 	switch name {
+	case "seminarian":
+		return Seminarian, nil
 	case "kliros":
 		return Kliros, nil
 	case "laity", "":
 		return Laity, nil
 	}
-	return nil, fmt.Errorf("unknown mode %q (kliros, laity)", name)
+	return nil, fmt.Errorf("unknown mode %q (kliros, laity, seminarian)", name)
 }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Суточный круг · Богослужения</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<header><h1>☦ Суточный круг</h1><a href="https://github.com/n0where3an/orthodoxy-liturgical-service/issues" target="_blank" rel="noopener">Связаться с проектом ↗</a></header>
+<main>
+<form id="settings">
+<fieldset><legend>Богослужение</legend>
+<label>Дата<input type="date" name="date" required></label>
+<label>Календарь<select name="styleDate"><option value="civil">Новый стиль</option><option value="julian">Старый стиль</option></select></label>
+<label class="wide">Показать<select name="scope"><option value="one">Одну службу</option><option value="all">Весь суточный круг</option></select></label>
+<label class="wide">Служба<select name="service">
+<option value="vespers">Вечерня</option><option value="compline">Повечерие</option>
+<option value="midnight_office">Полунощница</option><option value="matins">Утреня</option>
+<option value="first_hour">Первый час</option><option value="third_hour">Третий час</option>
+<option value="sixth_hour">Шестой час</option><option value="ninth_hour">Девятый час</option>
+<option value="typika">Изобразительны</option><option value="liturgy" selected>Литургия</option>
+</select></label>
+</fieldset>
+<fieldset><legend>Приход</legend>
+<label class="wide">Юрисдикция<select name="jurisdiction"><option value="roc">РПЦ</option><option value="rocor">РПЦЗ</option><option value="oca">Православная церковь в Америке</option><option value="other">Другая</option></select></label>
+<small>Для каждой юрисдикции сохраняются свои настройки. Устав рендерера общий.</small>
+<label class="wide">Посвящение храма<select name="temple"><option value="">Не указано</option><option value="calendar">Выбрать день Минеи…</option></select></label>
+<small id="catalog"></small>
+<div class="wide" id="dedication" hidden>
+<label>Престольный праздник по старому стилю</label>
+<div class="pair"><select name="day" aria-label="День"></select><select name="month" aria-label="Месяц"></select></div>
+<label><input type="checkbox" name="second"> Вторая служба дня</label>
+</div>
+<label><input type="checkbox" name="deacon"> С диаконом</label>
+<label><input type="checkbox" name="reader"> Мирским чином</label>
+<label><input type="checkbox" name="typikon"> По Типикону</label>
+<label><input type="checkbox" name="standalone"> Отдельно</label>
+</fieldset>
+<fieldset><legend>Текст</legend>
+<label>Язык<select name="lang"><option value="cu">Церковнославянский</option><option value="cu-civil">Гражданский шрифт</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+<label>Второй язык<select name="lang2"><option value="">Без перевода</option><option value="cu">Церковнославянский</option><option value="cu-civil">Гражданский шрифт</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+<label>Вид<select name="mode"><option value="laity">Для молящихся</option><option value="kliros">Для клироса</option><option value="seminarian">Семинарист</option></select></label>
+<label>Стихи псалмов<select name="psalmody"><option value="short">Кратко</option><option value="sung">Петь</option><option value="read">Читать</option></select></label>
+
+<label class="wide">Шрифт<select name="font"><option value="">Из службы</option><option>Ponomar Unicode</option><option>Monomakh Unicode</option><option>Triodion Unicode</option><option>Menaion Unicode</option><option>Georgia</option></select></label>
+<small>Шрифт должен быть установлен на устройстве.</small>
+</fieldset>
+<button type="submit">Показать службу</button>
+<small>Настройки хранятся в cookies этого браузера в течение года. Дата не сохраняется.</small>
+</form>
+<section id="reading" aria-label="Тексты служб">
+<nav id="links"></nav>
+<div id="pages" aria-live="polite"></div>
+</section>
+</main>
+</html>

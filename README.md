@@ -12,6 +12,7 @@ Generator orthodoxer Gottesdienstfolgen (Russisches Typikon).
 ## Оглавление
 
 1. [Быстрый старт](README.ru.md#быстрый-старт)
+   - [Запуск сервера](README.ru.md#запуск-сервера)
 2. [Службы и параметры](README.ru.md#службы-и-параметры)
 3. [Источники и правила](README.ru.md#источники-и-правила)
 4. [Покрытие](README.ru.md#покрытие)
@@ -24,6 +25,7 @@ Generator orthodoxer Gottesdienstfolgen (Russisches Typikon).
 ## Contents
 
 1. [Quick start](README.en.md#quick-start)
+   - [Running the server](README.en.md#running-the-server)
 2. [Services and options](README.en.md#services-and-options)
 3. [Sources and rules](README.en.md#sources-and-rules)
 4. [Coverage](README.en.md#coverage)
@@ -36,6 +38,7 @@ Generator orthodoxer Gottesdienstfolgen (Russisches Typikon).
 ## Inhalt
 
 1. [Schnellstart](README.de.md#schnellstart)
+   - [Server starten](README.de.md#server-starten)
 2. [Gottesdienste und Parameter](README.de.md#gottesdienste-und-parameter)
 3. [Quellen und Regeln](README.de.md#quellen-und-regeln)
 4. [Abdeckung](README.de.md#abdeckung)

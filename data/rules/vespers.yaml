@@ -10,6 +10,7 @@
 # (vespers.triodion.palm) are implemented.
 
 - id: vespers.sunday
+  temple_litiya: true
   service: vespers
   priority: 300
   # Saturday evening, all-night vigil (parish practice: without the litiya
@@ -31,6 +32,7 @@
 # Saturday evening of a Sunday of Great Lent, 1st to 5th: the vigil with the
 # Triodion (internal/liturgy/triodion_liturgy.go: tv_*).
 - id: vespers.triodion.lent_sunday
+  temple_litiya: true
   service: vespers
   priority: 310
   when: triodion_day in ["lent1", "lent2", "lent3", "lent4", "lent5"] && !feast_day
@@ -125,6 +127,7 @@
     loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
 
 - id: vespers.sunday.afterfeast
+  temple_litiya: true
   service: vespers
   priority: 305
   when: weekday == 0 && period == "ordinary" && feast != "" && !feast_day
@@ -137,6 +140,7 @@
     troparia: {from: sv_combined_troparia, part: afterfeast}
 
 - id: vespers.sunday.saint
+  temple_litiya: true
   service: vespers
   priority: 302
   # A saint with a sign (polyeleos, vigil) whose readings the Menaion (or the
@@ -488,6 +492,7 @@
   fill: {from: unit, refs: [ps.kathisma.18.1, ps.kathisma.18.2, ps.kathisma.18.3]}
 
 - id: polyeleos.sunday_vespers
+  temple_litiya: true
   service: vespers
   priority: 425
   when: lent_saint && weekday == 0

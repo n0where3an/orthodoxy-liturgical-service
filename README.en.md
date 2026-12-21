@@ -10,19 +10,36 @@ Requirements: Go, PostgreSQL, `unrar`, a local copy of orthlib.ru.
 ```sh
 cp .env.example .env            # set DATABASE_URL, ORTHLIB_DIR, PONOMAR_DIR
 scripts/extract-orthlib.sh      # RAR archives -> var/orthlib/*.hip
-go build -o var/liturgy ./cmd/liturgy
+go build -o var/ ./cmd/liturgy-admin ./cmd/liturgy ./cmd/liturgy-web
 # or with CMake: cmake -S . -B build && cmake --build build && cmake --install build
 #   -> /opt/orthodoxy-liturgical-service/{bin,conf}; config conf/liturgy.env, tests: ctest --test-dir build
-var/liturgy migrate
+var/liturgy-admin migrate
 scripts/extract-english.sh      # Coverdale PDF -> var/english/coverdale.txt (optional)
 scripts/extract-german.sh       # OBKD service books (PDF) -> var/german/*.xml (optional)
 scripts/extract-st-sergius.sh   # st-sergius.org books (PDF) -> var/st-sergius (optional: civil script)
 cp deu1912_usfm.zip var/bible/  # Luther 1912, USFM from ebible.org (optional: the German Apostle and Gospel)
-var/liturgy import -v           # Slavonic corpus (readings if PONOMAR_DIR); English if ENGLISH_MD_DIR / coverdale.txt; German if var/german exists
+var/liturgy-admin import -v           # Slavonic corpus (readings if PONOMAR_DIR); English if ENGLISH_MD_DIR / coverdale.txt; German if var/german exists
 var/liturgy plan   -date 2026-11-12 -service first_hour      # JSON plan
 var/liturgy render -date 2026-11-12 -service third_hour -mode kliros -o var/2026-11-12-cu-hour_third-kliros.html
-var/liturgy serve                                   # http://127.0.0.1:8080/?date=2026-11-12&service=sixth_hour&mode=laity
 ```
+
+### Running the server
+
+After importing the corpus, start the backend and website in separate terminals. The backend listens on `127.0.0.1:8080` by default. Open the [website](http://127.0.0.1:8081/).
+
+```sh
+var/liturgy serve
+var/liturgy-web
+```
+
+To use port `9090` for the backend, set the same port in the renderer URL passed to the website.
+
+```sh
+var/liturgy serve -port 9090
+var/liturgy-web -backend http://127.0.0.1:9090
+```
+
+`-port` accepts values from 1 to 65535 and overrides only the port in `-addr host:port`. Set the website’s own address separately with `liturgy-web -addr 127.0.0.1:8081`.
 
 ## Services and options
 
@@ -40,9 +57,9 @@ by the day they belong to: they are served the evening before. What is covered i
 | `-standalone` | the hour on its own (usual beginning, dismissal); by default hours are joined as in parish practice |
 | `-typikon` | the Typikon instead of parish practice where they differ: the canon of matins sung with the verses of the biblical odes; on summer Sundays the 17th kathisma instead of the polyeleos |
 | `-psalmody short\|sung\|read` | the psalm verses before the stichera where the beginning is sung: at «Господи, воззвах» from «Положи, Господи, хранение», at the praises when the doxology is sung — `short` (default: straight to the verse of the first sticheron), `sung` or `read`. With the doxology read the praises are read |
-| `-temple <id>` | dedication of the church: an id from `liturgy temples` (`data/calendar/temples.yaml`) or a Menaion day `me.MM.DD`; the temple's troparion and kontakion at the liturgy |
+| `-temple <id>` | dedication of the church: an id from `liturgy-admin temples` (`data/calendar/temples.yaml`) or a Menaion day `me.MM.DD`; the temple's troparion and kontakion at the liturgy |
 | `-lang cu\|cu-civil\|en\|de`, `-lang2 cu\|cu-civil\|en\|de` | language, parallel second language (untranslated texts fall back to Slavonic) |
-| `-mode laity\|kliros` | display mode (`render`, `serve`) |
+| `-mode laity\|kliros\|seminarian` | laity, choir or seminarian (study notes in Russian) (`render`, `serve`) |
 
 The web server takes the same options as query parameters
 (`?date=…&service=…&mode=…&temple=…&psalmody=…`).
@@ -145,7 +162,7 @@ come from is told in "Sources and rules".
 | Weekday in an afterfeast or on the apodosis | ✅ daily | ✅ the feast's kontakion | ✅ daily | ✅ ⁵ | ✅ | ❌ | ⚠️ ⁸ |
 | Fixed twelve feast on a weekday | ✅ vigil | — | — | ✅ festal | ✅ | ❌ | ✅ |
 | Saturday (any) | ✅ daily or vigil (Friday evening) | ✅ (Friday evening) | ✅ Saturday | ⚠️ ⁹ | ✅ | ⚠️ ²⁰ | ⚠️ ⁴ |
-| Sunday, saint without a sign | ✅ vigil, without litiya | ✅ (where there is no vigil) | ✅ Sunday | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
+| Sunday, saint without a sign | ✅ vigil with litiya for `-typikon -temple <id>` | ✅ (where there is no vigil) | ✅ Sunday | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sunday, saint with a sign | ✅ vigil (litiya if the Menaion has one) | ✅ / — before a vigil | ✅ Sunday / — after a saint's vigil | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sunday in an afterfeast or on the apodosis | ✅ vigil | ✅ the feast's kontakion | ✅ Sunday | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sunday with its own readings (before/after the Exaltation, the Nativity — of the Fathers —, the Theophany) | ✅ | ✅ | ✅ Sunday | ✅ | ✅ ¹⁰ | ❌ | ✅ ¹¹ |
@@ -1011,7 +1028,7 @@ biblical canticles at midnight. For the Annunciation see ³². The Artos rite an
 and Sunday’s date (2027-05-09) for Matins and the daytime services.
 Sunday evening Vespers uses Monday’s Menaion. At Small Compline Joseph’s
 three odes replace odes 1, 8 and 9 of the Theotokos canon. After rebuilding,
-run `var/liturgy import -v` again to load the new Pentecostarion texts.
+run `var/liturgy-admin import -v` again to load the new Pentecostarion texts.
 
 ³¹ **Polyeleos in Lent.** The Julian dates are 24 February and 9 March.
 Use `-date 2026-03-09 -service matins` for the Finding and
@@ -1022,9 +1039,9 @@ For the Martyrs the Gospel is Matthew §50 per Typikon ch. 48 (the Menaion
 gives §80). When the Finding falls on Tuesday through Friday of week one,
 the selected option is St Theodore’s Saturday. Combined canons on special
 Saturdays and Sundays are partially supported. Check the original day’s
-service after a transfer. After rebuilding, run `var/liturgy import -v`.
+service after a transfer. After rebuilding, run `var/liturgy-admin import -v`.
 
-³² **Annunciation Mark chapters.** After rebuilding, run `var/liturgy import -v`.
+³² **Annunciation Mark chapters.** After rebuilding, run `var/liturgy-admin import -v`.
 Use `-service mark_chapters` for the applicable Church Slavonic rubrics
 of Typikon ch. 48 for March 24–26 Julian, or `-service mark_chapters_all`
 for the entire section. The civil dates 2026-04-07 and 1991-04-07 give Holy
@@ -1044,7 +1061,7 @@ including the Great Canon, are partially implemented.
 | Liturgy of St Basil | ⚠️ by the Hieratikon: its own secret prayers (of the catechumens, the faithful, the offertory, the anaphora, before the Lord's Prayer, of the bowing of heads, of thanksgiving, of the consumption), the words of institution «Даде святым Своим учеником…», the consecration «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (a feast's zadostoinik on the feast), St Basil's dismissal (typed in: the orthlib Hieratikon lacks it). Served on 1 January, on the Nativity and the Theophany on Sunday and Monday, and on their weekday eves (with vespers). Holy Thursday: ²⁴; Holy Saturday: ²⁶. |
 | Presanctified Liturgy | ⚠️ Great Lent ²⁷ and Holy Monday through Wednesday ²⁰ |
 | Patronal feast (`temple_feast`): vigil «аще храм» | ❌ (the flag is available to the rules) |
-| Litiya with the temple's stichera at the Sunday vigil (`-typikon`) | ❌ |
+| Litiya with the temple's stichera at the Sunday vigil (`-typikon`) | ✅ Requires `-temple` and a temple sticheron in the corpus. The feast’s own litiya takes precedence. |
 | Dismissal of an afterfeast of the Lord on Sunday («Воскресый из мертвых» + the feast's) | ⚠️ only «Воскресый из мертвых» |
 | Beatitudes from two canons: the second ode from the saint's canon («блаженна праздника, песнь з-я и и-я… и стыя песнь з-я», 24 November; «канона праздника песнь г: и стаго, песнь з», 1 and 10 January) | ⚠️ taken from the day's first canon (`internal/orthlib/liturgy_resolve.go`): the saint's canon number is not resolved yet |
 | English texts | ⚠️ fixed texts from Hapgood's Service Book (I. F. Hapgood), the psalms from the Coverdale Psalter for Orthodox Worship, what they lack typed in the project; troparia and kontakia of the Menaion and a little of vespers and matins from the Menaion tr. Isaac E. Lambertsen; the rest falls back to Slavonic |

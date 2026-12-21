@@ -15,18 +15,17 @@ Benötigt: Go, PostgreSQL, `unrar`, eine lokale Kopie von orthlib.ru.
 ```sh
 cp .env.example .env            # DATABASE_URL, ORTHLIB_DIR, PONOMAR_DIR
 scripts/extract-orthlib.sh      # RAR-Archive -> var/orthlib/*.hip
-go build -o var/liturgy ./cmd/liturgy
+go build -o var/ ./cmd/liturgy-admin ./cmd/liturgy ./cmd/liturgy-web
 # oder mit CMake: cmake -S . -B build && cmake --build build && cmake --install build
 #   -> /opt/orthodoxy-liturgical-service/{bin,conf}; Konfiguration conf/liturgy.env, Tests: ctest --test-dir build
-var/liturgy migrate
+var/liturgy-admin migrate
 scripts/extract-english.sh      # Coverdale PDF -> var/english/coverdale.txt (optional)
 scripts/extract-german.sh       # Gottesdienstbücher der OBKD (PDF) -> var/german/*.xml (optional)
 scripts/extract-st-sergius.sh   # Bücher von st-sergius.org (PDF) -> var/st-sergius (optional: Zivilschrift)
-var/liturgy import -v           # kirchenslawischer Korpus (Lesungen, wenn PONOMAR_DIR gesetzt ist); Englisch, wenn ENGLISH_MD_DIR / coverdale.txt; Deutsch, wenn var/german existiert
+var/liturgy-admin import -v           # kirchenslawischer Korpus (Lesungen, wenn PONOMAR_DIR gesetzt ist); Englisch, wenn ENGLISH_MD_DIR / coverdale.txt; Deutsch, wenn var/german existiert
 var/liturgy plan   -date 2026-11-12 -service first_hour      # Plan des Gottesdienstes als JSON
 var/liturgy render -date 2026-11-18 -service third_hour -mode kliros -o var/2026-11-18-cu-hour_third-kliros.html
-var/liturgy serve                                   # http://127.0.0.1:8080/?date=2026-11-12&service=sixth_hour&mode=laity
-var/liturgy temples                                 # Liste der Kirchenpatrozinien für -temple
+var/liturgy-admin temples                                 # Liste der Kirchenpatrozinien für -temple
 ```
 
 Die deutschen Texte stammen aus den Gottesdienstbüchern der Orthodoxen
@@ -35,6 +34,24 @@ wird in `DE_PRAYER_DIR` angegeben). Sie werden nicht im Projekt gespeichert:
 Der Importer schneidet sie aus den lokal vorliegenden Büchern anhand der ersten
 und letzten Wörter aus, die in `data/german/units.yaml` angegeben sind. Nicht
 übersetzte Texte erscheinen kirchenslawisch.
+
+### Server starten
+
+Starten Sie nach dem Import das Backend und die Website in getrennten Terminals. Das Backend lauscht standardmäßig auf `127.0.0.1:8080`. Öffnen Sie die [Website](http://127.0.0.1:8081/).
+
+```sh
+var/liturgy serve
+var/liturgy-web
+```
+
+Wenn das Backend Port `9090` verwendet, geben Sie denselben Port in der Renderer-URL der Website an.
+
+```sh
+var/liturgy serve -port 9090
+var/liturgy-web -backend http://127.0.0.1:9090
+```
+
+`-port` akzeptiert Werte von 1 bis 65535 und überschreibt nur den Port in `-addr Host:Port`. Die Adresse der Website legen Sie separat mit `liturgy-web -addr 127.0.0.1:8081` fest.
 
 ## Gottesdienste und Parameter
 
@@ -55,9 +72,9 @@ unterstützt wird, steht im Abschnitt [Abdeckung](#abdeckung).
 | `-standalone` | die Stunde für sich (gewöhnlicher Anfang, Entlassung); standardmäßig werden die Stunden verbunden, wie in den Gemeinden üblich |
 | `-typikon` | nach dem Typikon, wo die Gemeindepraxis abweicht: Der Kanon des Orthros wird mit den Versen der biblischen Oden gesungen; im Sommer am Sonntag statt des Polyeleos das 17. Kathisma |
 | `-psalmody short\|sung\|read` | Psalmverse vor der ersten Stichire dort, wo der Anfang gesungen wird: bei «Господи, воззвах» („Herr, ich rufe zu Dir“) ab «Положи, Господи, хранение» („Setze, Herr, eine Wache meinem Munde“), bei den Lobpsalmen (Ainoi), wenn die Doxologie gesungen wird — `short` (Standard: gleich zum Vers der ersten Stichire), `sung` (gesungen) oder `read` (gelesen). Wird die Doxologie gelesen, werden die Lobpsalmen gelesen |
-| `-temple <id>` | wem die Kirche geweiht ist: id aus `liturgy temples` (`data/calendar/temples.yaml`) oder ein Menaion-Tag `me.MM.TT`; Troparion und Kondakion der Kirche in der Liturgie |
+| `-temple <id>` | wem die Kirche geweiht ist: id aus `liturgy-admin temples` (`data/calendar/temples.yaml`) oder ein Menaion-Tag `me.MM.TT`; Troparion und Kondakion der Kirche in der Liturgie |
 | `-lang cu\|cu-civil\|en\|de`, `-lang2 cu\|cu-civil\|en\|de` | Sprache und parallel eine zweite Sprache (nicht übersetzte Texte erscheinen kirchenslawisch) |
-| `-mode laity\|kliros` | Ansicht: für die Betenden oder Kliros-Modus (`render`, `serve`) |
+| `-mode laity\|kliros\|seminarian` | für Betende, für den Kliros oder für Seminaristen (Erläuterungen auf Russisch) (`render`, `serve`) |
 
 Der Webserver nimmt dieselben Parameter in der Anfrage entgegen
 (`?date=…&service=…&mode=…&temple=…&psalmody=…`).
@@ -173,7 +190,7 @@ ohne Liturgie (nach den Königlichen Stunden, an Werktagen ohne Fest und in der 
 | Werktag in der Nachfeier oder am Abschluss | ✅ alltägliche | ✅ Kondakion des Festes | ✅ alltäglicher | ✅ ⁵ | ✅ | ❌ | ⚠️ ⁸ |
 | Unbewegliches Hochfest (der Zwölf Hochfeste) an einem Werktag | ✅ Vigil | — | — | ✅ festlicher | ✅ | ❌ | ✅ |
 | Samstag (jeder) | ✅ alltägliche oder Vigil (am Freitagabend) | ✅ (am Freitagabend) | ✅ samstäglicher | ⚠️ ⁹ | ✅ | ⚠️ ²⁰ | ⚠️ ⁴ |
-| Sonntag, Heiliger ohne Zeichen | ✅ Vigil, ohne Litija | ✅ (wo keine Vigil ist) | ✅ sonntäglicher | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
+| Sonntag, Heiliger ohne Zeichen | ✅ Vigil mit Litija bei `-typikon -temple <id>` | ✅ (wo keine Vigil ist) | ✅ sonntäglicher | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sonntag, Heiliger mit Zeichen | ✅ Vigil (mit Litija, wenn das Menaion sie hat) | ✅ / — bei Vigil | ✅ sonntäglicher / — bei Vigil für den Heiligen | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sonntag in der Nachfeier oder am Abschluss | ✅ Vigil | ✅ Kondakion des Festes | ✅ sonntäglicher | ✅ ³ | ✅ ¹⁰ | ❌ | ✅ |
 | Sonntag mit eigenen Lesungen (vor und nach der Kreuzerhöhung, der Geburt Christi — der heiligen Väter —, der Theophanie) | ✅ | ✅ | ✅ sonntäglicher | ✅ | ✅ ¹⁰ | ❌ | ✅ ¹¹ |
@@ -934,7 +951,7 @@ Lichten Samstags (2027-05-08), für die Matutin und die Gottesdienste am Sonntag
 das Sonntagsdatum (2027-05-09). Die Vesper am Sonntagabend verwendet das
 Menäon vom Montag. In der kleinen Komplet ersetzt Josephs Triodion die Oden
 1, 8 und 9 des Kanons der Gottesmutter. Nach dem Neubauen die neuen Texte
-mit `var/liturgy import -v` einlesen.
+mit `var/liturgy-admin import -v` einlesen.
 
 ³¹ **Polyeleos in der Fastenzeit.** Im julianischen Kalender gelten der
 24. Februar und der 9. März. Für den Orthros der Auffindung gilt
@@ -947,9 +964,9 @@ Menaion §80). Fällt die Auffindung auf Dienstag bis Freitag der ersten
 Woche, ist der Theodorsamstag als Variante gewählt. Die Kombination der
 Kanones an besonderen Samstagen und Sonntagen ist teilweise umgesetzt.
 Prüfen Sie bei Verlegungen auch den ursprünglichen Tag. Nach dem Neubau
-aktualisiert `var/liturgy import -v` den Textbestand.
+aktualisiert `var/liturgy-admin import -v` den Textbestand.
 
-³² **Markuskapitel zur Verkündigung.** Nach dem Neubau `var/liturgy import -v`
+³² **Markuskapitel zur Verkündigung.** Nach dem Neubau `var/liturgy-admin import -v`
 ausführen. Für den 24.–26. März nach julianischem Kalender wählt
 `-service mark_chapters` die passenden kirchenslawischen Rubriken aus
 Kapitel 48 des Typikons. Mit `-service mark_chapters_all` erscheint der
@@ -971,7 +988,7 @@ umgesetzt.
 | Liturgie des hl. Basilius des Großen | ⚠️ nach dem Hieratikon (Служебник): eigene leise Gebete (für die Katechumenen, für die Gläubigen, der Darbringung, Anaphora, vor dem «Отче наш», der Hauptneigung, der Danksagung, des Verzehrens der Gaben), Einsetzungsworte «Даде святым Своим учеником…», Heiligung der Gaben «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (am Fest — dessen Zadostojnik), Entlassung des hl. Basilius (eigens erfasst: im Hieratikon von orthlib fehlt sie). Gefeiert am 1. Januar, an Geburt Christi und Theophanie, wenn sie auf Sonntag oder Montag fallen, und an deren werktäglichen Vortagen (mit der Vesper). Großer Donnerstag: ²⁴; Großer Samstag: ²⁶. |
 | Liturgie der Vorgeweihten Gaben | ⚠️ Große Fastenzeit ²⁷ und Montag bis Mittwoch der Karwoche ²⁰ |
 | Patronatsfest (`temple_feast`): Vigil «аще храм» („wenn es das Fest der Kirche ist“) | ❌ (das Merkmal steht den Regeln zur Verfügung) |
-| Litija mit den Stichiren der Kirche bei der sonntäglichen Vigil (`-typikon`) | ❌ |
+| Litija mit den Stichiren der Kirche bei der sonntäglichen Vigil (`-typikon`) | ✅ Erfordert `-temple` und ein Stichiron der Kirche im Korpus. Die eigene Litija des Festes hat Vorrang. |
 | Entlassung in der Nachfeier eines Herrenfestes am Sonntag («Воскресый из мертвых» + die des Festes) | ⚠️ nur «Воскресый из мертвых» |
 | Auswahl der kirchenslawischen Schrift | ❌ |
 | Englische Texte | ⚠️ unveränderliche Texte und das Menaion, wo eine Übersetzung vorliegt; das Übrige kirchenslawisch |

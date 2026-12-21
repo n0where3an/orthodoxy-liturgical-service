@@ -146,7 +146,8 @@ nodes:
   - id: litiya
     if_slot: litiya
     children:
-      - {id: litiya_rubric, rubric: litiya, audience: laity}
+      - {id: litiya_rubric, rubric: litiya, audience: laity, when: deacon}
+      - {id: litiya_solo, rubric: litiya_solo, audience: laity, when: "!deacon"}
       - {id: litiya_stichera, slot: litiya, performer: choir}
       - {id: litiya_litany, include: litiya_litany}
 
