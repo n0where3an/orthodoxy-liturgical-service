@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -649,8 +650,10 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 	}
 	f.NextFestal, err = p.greatFeast(ctx, d.AddDays(1))
 	// A fixed saint's service is displaced by the Saturdays with their
-	// own hymns (Theodore, the Akathist and Lazarus).
-	if (next.PaschaOffset == -43 || next.PaschaOffset == -15 || next.PaschaOffset == -8) && !(next.Menaion.Month == time.March && next.Menaion.Day == 25) {
+	// own hymns (Theodore, the Akathist and Lazarus), but not the Annunciation.
+	ownSaturday := slices.Contains([]int{theodoreSaturday, akathistSaturday, lazarusSaturday}, next.PaschaOffset)
+	annunciation := next.Menaion.Month == time.March && next.Menaion.Day == 25
+	if ownSaturday && !annunciation {
 		f.NextFestal = false
 	}
 	return err

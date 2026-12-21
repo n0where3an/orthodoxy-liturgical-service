@@ -2,8 +2,10 @@ package orthlib
 
 import (
 	"fmt"
+	"maps"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
@@ -98,9 +100,9 @@ func ImportDismissalTheotokia(root string) ([]corpus.Unit, []string, error) {
 			// a cue: find the full text with this beginning
 			found := ""
 			for _, m := range []map[string]string{full, elsewhere} {
-				for k, v := range m {
+				for _, k := range slices.Sorted(maps.Keys(m)) {
 					if found == "" && strings.HasPrefix(squeeze(k), squeeze(key)) {
-						found = v
+						found = m[k]
 					}
 				}
 			}

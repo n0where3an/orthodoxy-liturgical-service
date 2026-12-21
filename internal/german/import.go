@@ -2,9 +2,11 @@ package german
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 
@@ -126,7 +128,8 @@ func Extract(book *Book, a Anchor) (string, error) {
 		}
 		body = strings.ReplaceAll(body, d, "")
 	}
-	for from, to := range a.Replace {
+	for _, from := range slices.Sorted(maps.Keys(a.Replace)) {
+		to := a.Replace[from]
 		if !strings.Contains(body, from) {
 			return "", fmt.Errorf("%s: replace %q not in the text", a.Key, from)
 		}

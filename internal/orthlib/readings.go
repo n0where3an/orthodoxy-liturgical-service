@@ -3,8 +3,10 @@ package orthlib
 import (
 	"bufio"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -223,7 +225,8 @@ func ImportZachala(root string) ([]corpus.Unit, []string, error) {
 		}
 		emit(code, "ap", b)
 	}
-	for code, key := range gospelKeys {
+	for _, code := range slices.Sorted(maps.Keys(gospelKeys)) {
+		key := gospelKeys[code]
 		b, err := ParseBook(filepath.Join(root, bookFiles[code]))
 		if err != nil {
 			return nil, nil, err

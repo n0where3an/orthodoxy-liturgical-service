@@ -2,8 +2,10 @@ package orthlib
 
 import (
 	"fmt"
+	"maps"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
@@ -50,7 +52,8 @@ var (
 func ImportRoyalHours(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
-	for feast, file := range royalHoursFiles {
+	for _, feast := range slices.Sorted(maps.Keys(royalHoursFiles)) {
+		file := royalHoursFiles[feast]
 		d, err := LoadDoc(filepath.Join(root, file))
 		if err != nil {
 			return nil, warnings, err

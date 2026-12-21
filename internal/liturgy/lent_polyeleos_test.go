@@ -56,7 +56,10 @@ func lentenCorpusGenerator(t *testing.T) Generator {
 		t.Fatal(err)
 	}
 	us = append(us, great...)
-	us, _ = orthlib.ResolveLiturgy(root, append(us, z...))
+	us, _, err = orthlib.ResolveLiturgy(root, append(us, z...))
+	if err != nil {
+		t.Fatal(err)
+	}
 	c := mapCorpus{tones: map[string]int{}}
 	for _, u := range us {
 		if strings.HasPrefix(u.ID, "lect.") {

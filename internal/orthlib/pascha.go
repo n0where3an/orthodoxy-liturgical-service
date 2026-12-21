@@ -16,7 +16,11 @@ func ImportPascha(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	docs := map[string]*Doc{}
-	for file, n := range map[string]int{"paskha": 134, "svetlaya": 260, "chas_new": 17, "paskh_liturgy": 19, "mironos": 273, "antipaskha": 167, "tripesn_iwsif": 28} {
+	for _, src := range []struct {
+		file string
+		n    int
+	}{{"paskha", 134}, {"svetlaya", 260}, {"chas_new", 17}, {"paskh_liturgy", 19}, {"mironos", 273}, {"antipaskha", 167}, {"tripesn_iwsif", 28}} {
+		file, n := src.file, src.n
 		d, e := LoadDoc(filepath.Join(root, "triodion", "tst", file+".hip"))
 		if e != nil {
 			return nil, nil, e

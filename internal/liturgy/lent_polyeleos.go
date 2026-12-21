@@ -23,6 +23,9 @@ const (
 	lazarusEve         = -9 // the Friday before Lazarus Saturday
 )
 
+// lazarusSaturday: its own service displaces the Menaion's.
+const lazarusSaturday = -8
+
 // Typikon ch. 48, 24 February and 9 March. For the alternative on
 // Tuesday–Friday of week one use St Theodore's Saturday.
 func lentSaintDay(day calendar.DayContext) (calendar.MonthDay, bool) {

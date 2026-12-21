@@ -27,9 +27,10 @@ type versePool struct {
 func loadVersePool(root string) (*versePool, error) {
 	pool := &versePool{}
 	for _, f := range []string{"17prok_dnevn.hip", "18prok_obsch.hip"} {
-		d, err := LoadDoc(filepath.Join(root, "sluzhebnik", "sl", f))
+		path := filepath.Join(root, "sluzhebnik", "sl", f)
+		d, err := LoadDoc(path)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("verse pool: %w", err)
 		}
 		kind, tone := "", 0
 		for _, p := range d.Paras {
@@ -76,6 +77,10 @@ func loadVersePool(root string) (*versePool, error) {
 			}
 			kind = ""
 		}
+	}
+	if len(pool.prok) == 0 || len(pool.alleluia) == 0 || len(pool.kinonik) == 0 {
+		return nil, fmt.Errorf("verse pool (sluzhebnik/sl): %d prokeimena, %d alleluias, %d communion verses",
+			len(pool.prok), len(pool.alleluia), len(pool.kinonik))
 	}
 	return pool, nil
 }
@@ -134,10 +139,10 @@ func complete(cue string, candidates []string) string {
 // Apostle and the Gospel (from the pericopes, lect.zach.*), the beatitudes
 // troparia (from the matins canon), the zadostoinik (an irmos of the canon),
 // and fills the units that copy another one.
-func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string) {
+func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string, error) {
 	pool, err := loadVersePool(root)
 	if err != nil {
-		return units, []string{err.Error()}
+		return nil, nil, err
 	}
 	byID := map[string]int{}
 	for i, u := range units {
@@ -315,7 +320,7 @@ func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string) 
 		}
 	}
 	sort.SliceStable(add, func(i, j int) bool { return add[i].ID < add[j].ID })
-	return append(units, add...), warnings
+	return append(units, add...), warnings, nil
 }
 
 // terminal keeps a final full stop when the cited verse is shortened.

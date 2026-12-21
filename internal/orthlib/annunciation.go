@@ -148,7 +148,11 @@ func ImportAnnunciation(root string) ([]corpus.Unit, []string, error) {
 	if len(doc.Paras) <= 266 {
 		return nil, warnings, fmt.Errorf("Typikon 48: incomplete March")
 	}
-	for i, needle := range map[int]string{142: "предпразднство", 172: "блговещение", 235: "кириопасха", 266: "отдания"} {
+	for _, check := range []struct {
+		i      int
+		needle string
+	}{{142, "предпразднство"}, {172, "блговещение"}, {235, "кириопасха"}, {266, "отдания"}} {
+		i, needle := check.i, check.needle
 		if !strings.Contains(hip.PlainString(doc.Paras[i].Text()), needle) {
 			return units, append(warnings, fmt.Sprintf("Typikon 48: unexpected March paragraph %d", i)), nil
 		}
@@ -208,7 +212,11 @@ func annunciationTriodes(root string) ([]corpus.Unit, []string, error) {
 			units = append(units, corpus.Unit{ID: "tp." + s.day + "." + key, Body: body, Kind: "hymn", Lang: "cu", SourceID: "orthlib.triodion_postnaya", Book: "triodion", Meta: map[string]any{"file": s.file + ".hip", "paragraph": i}})
 		}
 		if s.day == "w4_wed" {
-			for key, i := range map[string]int{"sedalen.k2.1": 189, "sedalen.k2.theotokion": 191, "sedalen.k3.1": 194, "sedalen.k3.theotokion": 197, "aposticha.idiomelon": 303} {
+			for _, row := range []struct {
+				key string
+				i   int
+			}{{"sedalen.k2.1", 189}, {"sedalen.k2.theotokion", 191}, {"sedalen.k3.1", 194}, {"sedalen.k3.theotokion", 197}, {"aposticha.idiomelon", 303}} {
+				key, i := row.key, row.i
 				add("matins."+key, i, text(i))
 			}
 			add("matins.aposticha.martyricon", 304, afterColon(text(304), 1))

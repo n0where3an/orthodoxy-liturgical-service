@@ -210,14 +210,27 @@ func coverdaleUnits(ps *Psalter) ([]corpus.Unit, []string) {
 			add(fmt.Sprintf("ps.kathisma.%d.%d", k, s), ps.Parts[[2]int{k, s}])
 		}
 	}
-	for key, n := range map[string]int{
-		"ch.prime.psalm.5": 5, "ch.prime.psalm.89": 89, "ch.prime.psalm.100": 100,
-		"ch.terce.psalm.16": 16, "ch.terce.psalm.24": 24, "ch.terce.psalm.50": 50,
-		"ch.sext.psalm.53": 53, "ch.sext.psalm.54": 54, "ch.sext.psalm.90": 90,
-		"ch.none.psalm.83": 83, "ch.none.psalm.84": 84, "ch.none.psalm.85": 85,
-		"ch.vespers.psalm.103": 103, "ch.typika.psalm_33": 33, "ps.psalm.144": 144,
+	for _, kn := range []struct {
+		key string
+		n   int
+	}{
+		{"ch.prime.psalm.5", 5},
+		{"ch.prime.psalm.89", 89},
+		{"ch.prime.psalm.100", 100},
+		{"ch.terce.psalm.16", 16},
+		{"ch.terce.psalm.24", 24},
+		{"ch.terce.psalm.50", 50},
+		{"ch.sext.psalm.53", 53},
+		{"ch.sext.psalm.54", 54},
+		{"ch.sext.psalm.90", 90},
+		{"ch.none.psalm.83", 83},
+		{"ch.none.psalm.84", 84},
+		{"ch.none.psalm.85", 85},
+		{"ch.vespers.psalm.103", 103},
+		{"ch.typika.psalm_33", 33},
+		{"ps.psalm.144", 144},
 	} {
-		add(key, ps.Psalms[n])
+		add(kn.key, ps.Psalms[kn.n])
 	}
 	if v := ps.Psalms[85]; len(v) > 0 {
 		add("ch.none.psalm.85.repeat", v[len(v)-1:])

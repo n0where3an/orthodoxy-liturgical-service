@@ -1,11 +1,14 @@
 package english
 
 import (
+	"cmp"
 	"encoding/xml"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -250,7 +253,8 @@ func Align(services []enService, cu []corpus.Unit) ([]corpus.Unit, map[string]in
 		enByDay[[2]int{s.month, s.day}] = append(enByDay[[2]int{s.month, s.day}], s.hymns...)
 	}
 	var out []corpus.Unit
-	for day, items := range byDay {
+	for _, day := range slices.SortedFunc(maps.Keys(byDay), func(a, b [2]int) int { return cmp.Compare(a[0]*100+a[1], b[0]*100+b[1]) }) {
+		items := byDay[day]
 		en := enByDay[day]
 		used := make([]bool, len(en))
 		last := map[string]int{} // part -> index of the last English hymn used (keeps order)

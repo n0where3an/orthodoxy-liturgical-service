@@ -2,8 +2,10 @@ package orthlib
 
 import (
 	"fmt"
+	"maps"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
@@ -40,7 +42,8 @@ var (
 func ImportEveVespers(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
-	for feast, file := range eveVespersFiles {
+	for _, feast := range slices.Sorted(maps.Keys(eveVespersFiles)) {
+		file := eveVespersFiles[feast]
 		d, err := LoadDoc(filepath.Join(root, file))
 		if err != nil {
 			return nil, warnings, err
@@ -227,7 +230,8 @@ func weekendVespersRubric(d *Doc, prefix string) []corpus.Unit {
 func ImportFeastCompline(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
-	for feast, file := range eveVespersFiles {
+	for _, feast := range slices.Sorted(maps.Keys(eveVespersFiles)) {
+		file := eveVespersFiles[feast]
 		d, err := LoadDoc(filepath.Join(root, file))
 		if err != nil {
 			return nil, warnings, err

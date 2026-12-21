@@ -2,8 +2,10 @@ package orthlib
 
 import (
 	"fmt"
+	"maps"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -96,10 +98,10 @@ func ImportOctoechosLent(root string) ([]corpus.Unit, []string, error) {
 	if len(first) != 8 || len(endings) != 5 {
 		return units, nil, fmt.Errorf("trsedm.hip: %d tones, %d day endings", len(first), len(endings))
 	}
-	for t, text := range first {
-		base := strings.TrimRight(strings.TrimSpace(text), ".")
-		for day, end := range endings {
-			add(fmt.Sprintf("oc.%d.trinity.1.%s", t, day), "troparion", "trsedm.hip", base+", "+end+".", t)
+	for _, t := range slices.Sorted(maps.Keys(first)) {
+		base := strings.TrimRight(strings.TrimSpace(first[t]), ".")
+		for _, day := range slices.Sorted(maps.Keys(endings)) {
+			add(fmt.Sprintf("oc.%d.trinity.1.%s", t, day), "troparion", "trsedm.hip", base+", "+endings[day]+".", t)
 		}
 	}
 	// The photagogika.

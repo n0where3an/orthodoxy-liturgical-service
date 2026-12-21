@@ -195,7 +195,9 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 					// «Поются же ирмосы минеи по каноне, токмо по третией и
 					// шестой песнех, занеже у тех песней первее ирмос не поется».
 					menIrmos = firstMain(f, base+".irmos")
-					if menIrmos != "" && (f.LentSaint || !((o == 3 || o == 6) && len(triode(f, 1, o)) == 0)) {
+					// The third or sixth ode where the Triodion has no triode.
+					odeWithoutTriode := (o == 3 || o == 6) && len(triode(f, 1, o)) == 0
+					if menIrmos != "" && (f.LentSaint || !odeWithoutTriode) {
 						men = append(men, SlotItem{Ref: menIrmos})
 					}
 				}

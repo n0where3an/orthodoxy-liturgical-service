@@ -2,8 +2,10 @@ package orthlib
 
 import (
 	"fmt"
+	"maps"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
@@ -327,7 +329,11 @@ func parseCommonRefs(d *Doc, prefix, path string) []corpus.Unit {
 	seen := map[string]bool{}
 	for _, p := range d.Paras {
 		plain := strings.ToLower(hip.PlainString(CleanText(pageRef.ReplaceAllString(p.Text(), ""))))
-		for key, re := range map[string]*regexp.Regexp{"lit": reCommonLit, "paremias": reCommonParemias, "matins_gospel": reCommonGospel} {
+		for _, kr := range []struct {
+			key string
+			re  *regexp.Regexp
+		}{{"lit", reCommonLit}, {"paremias", reCommonParemias}, {"matins_gospel", reCommonGospel}} {
+			key, re := kr.key, kr.re
 			m := re.FindStringSubmatch(plain)
 			if m == nil || seen[key] {
 				continue
@@ -481,7 +487,8 @@ func SupplementFromGeneralMenaion(units []corpus.Unit) ([]corpus.Unit, []string)
 	// gvespers.aposticha.sticheron.N) into the day.
 	copyAll := func(p, cat, part string) {
 		src := "om." + cat + "." + part
-		for parent, ids := range omParts {
+		for _, parent := range slices.Sorted(maps.Keys(omParts)) {
+			ids := omParts[parent]
 			if parent != src && !strings.HasPrefix(parent, src+".") {
 				continue
 			}

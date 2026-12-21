@@ -2,8 +2,10 @@ package german
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -148,9 +150,9 @@ func LutherReadings(b bible.Bible, units []corpus.Unit, inc *Incipits) ([]corpus
 		known[u.ID] = true
 	}
 	var out []corpus.Unit
-	for id, body := range de {
+	for _, id := range slices.Sorted(maps.Keys(de)) {
 		if known[id] {
-			out = append(out, corpus.Unit{ID: id, Lang: "de", Body: body, SourceID: LutherSource.ID})
+			out = append(out, corpus.Unit{ID: id, Lang: "de", Body: de[id], SourceID: LutherSource.ID})
 		}
 	}
 	var todos []IncipitTodo

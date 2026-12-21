@@ -134,7 +134,9 @@ func specialSundayReadings(f Facts, which string, noSaint bool) ([]SlotItem, err
 			return announcedReadings(which, append(list, feastMain(f, "lit."+which)))
 		}
 	}
-	if !f.Day.Lections.Omitted && !(f.Special == "sat_after_nativity" && f.Day.Menaion.Day == 29) {
+	// On 29 December the Saturday after the Nativity has no reading of the day.
+	dayReadingOmitted := f.Day.Lections.Omitted || f.Special == "sat_after_nativity" && f.Day.Menaion.Day == 29
+	if !dayReadingOmitted {
 		l, err := lection(f, which)
 		if err != nil {
 			return nil, err

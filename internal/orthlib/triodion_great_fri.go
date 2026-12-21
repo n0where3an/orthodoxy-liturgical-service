@@ -369,9 +369,9 @@ func ImportGreatFriday(root string) ([]corpus.Unit, []string, error) {
 					expect, expectKind = hk(fmt.Sprintf("reading.%d", nRead)), "reading"
 				case strings.HasPrefix(plain, "таже апостол") || strings.HasPrefix(plain, "апостол") || strings.HasPrefix(plain, "апсл"):
 					code := ""
-					for w, c := range map[string]string{"галат": "Gal", "римлян": "Rom", "евре": "Heb"} {
-						if strings.Contains(plain, w) {
-							code = c
+					for _, wc := range [][2]string{{"галат", "Gal"}, {"римлян", "Rom"}, {"евре", "Heb"}} {
+						if strings.Contains(plain, wc[0]) {
+							code = wc[1]
 						}
 					}
 					if code == "" {
