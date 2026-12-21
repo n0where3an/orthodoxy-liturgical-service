@@ -5,7 +5,12 @@
   when: bright_week
   template: paschal_hours
   slots:
-    title: {from: paschal}
+    # «Пасхальные часы» вместо часа.
+    title:
+      let:
+        t: "{'first_hour': 'prime', 'third_hour': 'terce', 'sixth_hour': 'sext', 'ninth_hour': 'none', 'compline': 'compline', 'midnight_office': 'midnight'}[service]"
+      seq:
+        - ref: ch.${t}.title
 
 - id: pascha.midnight
   service: midnight_office
@@ -27,20 +32,111 @@
   when: bright_week
   template: paschal_matins
   slots:
-    procession: {from: paschal}
-    ode_1: {from: paschal}
-    ode_3: {from: paschal}
-    after_3: {from: paschal}
-    ode_4: {from: paschal}
-    ode_5: {from: paschal}
-    ode_6: {from: paschal}
-    after_6: {from: paschal}
-    ode_7: {from: paschal}
-    ode_8: {from: paschal}
-    ode_9: {from: paschal}
-    source_light: {from: paschal}
-    praises: {from: paschal}
-    homily: {from: paschal}
+    # Крестный ход: только в самый день Пасхи.
+    procession:
+      seq:
+        - when: pascha_offset == 0
+          choir: tc.pascha.procession
+          repeat: 3
+    # Каждая песнь канона, кроме девятой (o: номер песни). Ирмос дважды
+    # (на Пасху четырежды), тропари с припевом «Христос воскресе из
+    # мертвых» до 8 (на Пасху до 12, в пяток Живоносного Источника до 6);
+    # «Слава», «И ныне» песни, кроме Пасхи и пятка; в пяток ещё канон
+    # Источника на 6. Катавасия: ирмос и «Христос воскресе» трижды.
+    ode_1: &ode
+      let: {o: 1}
+      seq:
+        - reader: ch.canon.ode.${o}
+        - choir: tc.pascha.ode.${o}.irmos
+          repeat: "${pascha_offset == 0 ? 4 : 2}"
+        - each:
+            var: t
+            in: "fill(o in [4, 7, 8] ? ints(1, 3) : ints(1, 2), pascha_offset == 0 ? 12 : pascha_offset == 5 ? 6 : 8)"
+          seq:
+            - choir: tc.pascha.refrain
+            - choir: tc.pascha.ode.${o}.troparion.${t}
+        - when: pascha_offset != 0 && pascha_offset != 5
+          seq:
+            - choir: common.glory
+            - choir: tc.pascha.ode.${o}.glory
+            - choir: common.and_now
+            - choir: tc.pascha.ode.${o}.now
+        - when: pascha_offset == 5
+          each: {var: t, in: "fill(ints(1, 4), 6)"}
+          seq:
+            - choir: sl.vespers.most_holy_theotokos_save_us
+            - choir: tc.pascha.ode.${o}.spring.${t}
+        - reader: ch.canon.katavasia
+        - choir: tc.pascha.ode.${o}.irmos
+        - choir: tc.pascha.troparion
+          repeat: 3
+    ode_3: {<<: *ode, let: {o: 3}}
+    # По 3-й песни: ипакои; в пяток кондак Пасхи и седален Источника.
+    after_3:
+      cases:
+        - when: pascha_offset == 5
+          seq:
+            - choir: tc.pascha.kontakion
+            - choir: tc.pascha.spring.sedalen
+        - seq:
+            - choir: tc.pascha.hypakoe
+    ode_4: {<<: *ode, let: {o: 4}}
+    ode_5: {<<: *ode, let: {o: 5}}
+    ode_6: {<<: *ode, let: {o: 6}}
+    # По 6-й песни: кондак и икос Пасхи, в пяток Источника.
+    after_6:
+      cases:
+        - when: pascha_offset == 5
+          seq:
+            - choir: tc.pascha.spring.kontakion
+            - reader: tc.pascha.spring.ikos
+        - seq:
+            - choir: tc.pascha.kontakion
+            - reader: tc.pascha.ikos
+    ode_7: {<<: *ode, let: {o: 7}}
+    ode_8: {<<: *ode, let: {o: 8}}
+    # 9-я песнь: запевы «Величит душа моя…» (magnify.1–12), первые четыре
+    # двумя ликами дважды; к ним ирмос (1–2), тропарь 1 (3–6), тропарь 2
+    # (7–12), кроме Пасхи и пятка, где 11 и 12 «Слава» и «И ныне». В пяток
+    # канон Источника на 6.
+    ode_9:
+      let:
+        own: "pascha_offset == 0 || pascha_offset == 5"
+      seq:
+        - reader: ch.canon.ode.9
+        - each: {var: i, in: "[1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11, 12]"}
+          seq:
+            - choir: tc.pascha.magnify.${i}
+            - choir: "tc.pascha.ode.9.${i <= 2 ? 'irmos' : i <= 6 ? 'troparion.1' : i <= 10 || own ? 'troparion.2' : i == 11 ? 'glory' : 'now'}"
+        - when: pascha_offset == 5
+          each: {var: t, in: "fill(ints(1, 5), 6)"}
+          seq:
+            - choir: sl.vespers.most_holy_theotokos_save_us
+            - choir: tc.pascha.ode.9.spring.${t}
+        - choir: tc.pascha.magnify.1
+        - choir: tc.pascha.ode.9.irmos
+        - reader: ch.canon.katavasia
+        - choir: tc.pascha.ode.9.irmos
+        - choir: tc.pascha.troparion
+          repeat: 3
+    source_light:
+      seq:
+        - when: pascha_offset == 5
+          choir: tc.pascha.spring.light
+    # Хвалитны на 4 (в пяток на 8): последние стихи хвалитных псалмов.
+    praises:
+      seq:
+        - each: {var: verse, index: j, in: "last(praises_verses, pascha_offset == 5 ? 8 : 4)"}
+          seq:
+            - reader: ${verse}
+            - choir: tc.pascha.praise.${pascha_offset}.${j}
+    # Огласительное слово: только в день Пасхи.
+    homily:
+      seq:
+        - when: pascha_offset == 0
+          seq:
+            - priest: tc.pascha.homily
+            - choir: tc.pascha.chrysostom
 
 - id: pascha.vespers
   service: vespers
@@ -48,11 +144,81 @@
   when: pascha_offset >= 0 && pascha_offset < 6
   template: paschal_vespers
   slots:
-    lord_i_call: {from: paschal}
-    lord_i_call_glory_now: {from: paschal}
-    prokeimenon: {from: paschal}
-    gospel: {from: paschal}
-    aposticha: {from: paschal}
+    # Вечерня дня d поётся на следующий день; стихиры дня d.
+    lord_i_call: &bright_lic
+      cases:
+        - when: pascha_offset == 6   # Фомина: шесть стихир на 8
+          seq:
+            - lord_i_call: "fill(ids('tc.pascha.thomas.', ints(1, 6)), 8)"
+        # Канун Источника: в уставе «на 8», напечатаны шесть воскресных и
+        # три Источника, первая дважды. Берём 4 + 4.
+        - when: pascha_offset == 4
+          seq:
+            - lord_i_call: "ids('tc.pascha.eve.4.lic.', [1, 2, 3, 4, 7, 7, 8, 9])"
+        - seq:
+            - lord_i_call: "ids('tc.pascha.eve.' + string(pascha_offset) + '.lic.', ints(1, 6))"
+    lord_i_call_glory_now: &bright_lic_glory
+      cases:
+        - when: pascha_offset == 6
+          seq:
+            - reader: common.glory_now
+            - choir: tc.pascha.thomas.7
+        - seq:
+            - reader: common.glory
+            - choir: tc.pascha.eve.${pascha_offset}.glory
+            - reader: common.and_now
+            - choir: tc.pascha.eve.${pascha_offset}.now
+    # Великий прокимен дня, со стихами.
+    prokeimenon:
+      seq:
+        - each: {var: j, in: "ints(1, 4)"}
+          seq:
+            - reader: tc.pascha.eve.${pascha_offset}.prok.${j}
+            - choir: tc.pascha.eve.${pascha_offset}.prok.1
+    # Евангелие: только в день Пасхи.
+    gospel:
+      seq:
+        - when: pascha_offset == 0
+          seq:
+            - priest: tc.pascha.eve.gospel.announce
+            - choir: sl.lit.glory_to_thee_o_lord
+            - litanist: lit.let_us_attend
+            - priest: tc.pascha.eve.gospel
+    # Стихира дня и пасхальные стихиры со стихами (в канун Источника его
+    # стихиры); «Христос воскресе» трижды.
+    aposticha: &bright_aposticha
+      cases:
+        - when: pascha_offset == 6
+          seq:
+            - choir: tc.pascha.thomas.11
+            - reader: tc.pascha.thomas.12
+            - choir: tc.pascha.thomas.13
+            - reader: tc.pascha.thomas.14
+            - choir: tc.pascha.thomas.15
+            - reader: common.glory_now
+            - choir: tc.pascha.thomas.16
+        - seq:
+            - choir: tc.pascha.eve.${pascha_offset}.aposticha
+            - when: pascha_offset == 4
+              seq:
+                - choir: tc.pascha.eve.4.spring.1
+                - reader: tc.pascha.eve.4.spring.2
+                - choir: tc.pascha.eve.4.spring.3
+                - reader: tc.pascha.eve.4.spring.4
+                - choir: tc.pascha.eve.4.spring.5
+                - reader: common.glory
+                - choir: tc.pascha.eve.4.spring.6
+                - reader: common.and_now
+            - when: pascha_offset != 4
+              seq:
+                - each: {var: j, in: "ints(1, 4)"}
+                  seq:
+                    - reader: tc.pascha.verse.${j}
+                    - choir: tc.pascha.sticheron.${j}
+                - reader: common.glory_now
+            - choir: tc.pascha.sticheron.glory_now
+            - choir: tc.pascha.troparion
+              repeat: 3
 
 - id: pascha.thomas_eve
   service: vespers
@@ -64,13 +230,13 @@
     plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
     paschal: {from: unit, refs: [tc.pascha.troparion]}
     kathisma: {from: unit, refs: [ps.kathisma.1.1, ps.kathisma.1.2, ps.kathisma.1.3]}
-    lord_i_call: {from: paschal}
-    lord_i_call_glory_now: {from: paschal}
+    lord_i_call: *bright_lic
+    lord_i_call_glory_now: *bright_lic_glory
     prokeimenon: {from: unit, refs: [ch.vespers.prokeimenon.sun]}
     prokeimenon_verse: {from: sv_prokeimenon_verses}
     paremias: {from: none}
     litiya: {from: unit, refs: [tc.pascha.thomas.8, tc.pascha.thomas.9, common.glory_now, tc.pascha.thomas.10]}
-    aposticha: {from: paschal}
+    aposticha: *bright_aposticha
     troparia: {from: unit, refs: [tc.pascha.thomas.17], repeat: 3}
     loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
 
@@ -80,9 +246,25 @@
   when: bright_week
   template: paschal_typika
   slots:
-    beatitudes: {from: paschal}
-    apostles: {from: paschal}
-    gospels: {from: paschal}
+    # Блаженны на 6: тропари 3-й и 6-й песни канона.
+    beatitudes:
+      seq:
+        - each: {var: i, in: "ints(0, 10)"}
+          seq:
+            - choir: ch.typika.beatitudes.${i}
+            - when: i >= 5
+              choir: "tc.pascha.ode.${['3.troparion.1', '3.troparion.2', '3.glory', '3.now', '6.troparion.1', '6.troparion.2'][i - 5]}"
+        - choir: common.glory
+        - choir: tc.pascha.ode.6.glory
+        - choir: common.and_now
+        - choir: tc.pascha.ode.6.now
+    # Чтения дня; в пяток ещё Источника.
+    apostles: &bright_apostles
+      seq:
+        - readings: {part: apostle, extra: "pascha_offset == 5 ? ['lect.zach.ap.240'] : []"}
+    gospels: &bright_gospels
+      seq:
+        - readings: {part: gospel, extra: "pascha_offset == 5 ? ['lect.zach.lk.54'] : []"}
 
 - id: pascha.liturgy
   service: liturgy
@@ -92,16 +274,59 @@
   slots:
     paschal: {from: unit, refs: [tc.pascha.troparion]}
     risen_response: {from: unit, refs: [tc.pascha.troparion]}
-    antiphon_1: {from: paschal}
-    antiphon_2: {from: paschal}
-    antiphon_3: {from: paschal}
+    # Пасхальные антифоны: четыре стиха с припевом; 3-го припев «Христос
+    # воскресе».
+    antiphon_1:
+      seq:
+        - each: {var: i, in: "ints(1, 4)"}
+          seq:
+            - choir: tc.pascha.antiphon.1.${i}
+            - choir: tc.pascha.antiphon.1.refrain
+        - choir: common.glory_now
+        - choir: tc.pascha.antiphon.1.refrain
+    antiphon_2:
+      seq:
+        - each: {var: i, in: "ints(1, 4)"}
+          seq:
+            - choir: tc.pascha.antiphon.2.${i}
+            - choir: tc.pascha.antiphon.2.refrain
+        - choir: common.glory_now
+        - choir: ch.typika.only_begotten
+    antiphon_3:
+      seq:
+        - each: {var: i, in: "ints(1, 4)"}
+          seq:
+            - choir: tc.pascha.antiphon.3.${i}
+            - choir: tc.pascha.troparion
     entrance: {from: unit, refs: [tc.pascha.entrance]}
     troparia: {from: unit, refs: [tc.pascha.troparion, tc.pascha.hypakoe, common.glory_now, tc.pascha.kontakion]}
     trisagion: {from: unit, refs: [lit.trisagion.baptized, lit.trisagion.baptized, lit.trisagion.baptized, common.glory_now, lit.trisagion.baptized]}
-    prokeimena: {from: paschal}
-    apostles: {from: paschal}
-    alleluia: {from: paschal}
-    gospels: {from: paschal}
+    # Прокимен дня (гласы с Пасхи по субботу); в пяток ещё вторника,
+    # однажды.
+    prokeimena:
+      seq:
+        - prokeimenon:
+            tone: "${[8, 8, 3, 6, 3, 8, 3][pascha_offset]}"
+            ref: tc.pascha.lit.${pascha_offset}.prok
+            verse: tc.pascha.lit.${pascha_offset}.verse
+        - when: pascha_offset == 5
+          prokeimenon: {tone: 3, ref: tc.pascha.lit.2.prok, once: true}
+    apostles: *bright_apostles
+    # Аллилуиа дня (гласы с Пасхи по субботу), два стиха, в пяток три.
+    alleluia:
+      seq:
+        - reader: lit.alleluia.tone.${[4, 1, 8, 2, 4, 1, 5][pascha_offset]}
+        - choir: common.alleluia.thrice
+        - each: {var: i, in: "ints(1, pascha_offset == 5 ? 3 : 2)"}
+          seq:
+            - reader: tc.pascha.lit.${pascha_offset}.alleluia.${i}
+            - choir: common.alleluia.thrice
+    gospels: *bright_gospels
     truly_meet: {from: unit, refs: [tc.pascha.angel, tc.pascha.ode.9.irmos]}
-    kinonik: {from: paschal}
+    kinonik:
+      seq:
+        - choir: tc.pascha.kinonik
+        - when: pascha_offset == 5
+          choir: sl.kinonik.wed
+        - choir: common.alleluia.thrice
     let_our_mouths: {from: unit, refs: [tc.pascha.troparion]}

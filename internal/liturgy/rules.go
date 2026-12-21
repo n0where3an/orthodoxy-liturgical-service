@@ -54,6 +54,13 @@ type SlotSelector struct {
 	Refs            []string `yaml:"refs"` // for from: unit
 	Part            string   `yaml:"part"` // for from: feast(_and_menaion) — troparion | kontakion
 	Repeat          int      `yaml:"repeat"`
+	// Declarative slots (seq.go): the items in order, or alternatives;
+	// Let names CEL values the items use.
+	Seq   []SeqItem         `yaml:"seq"`
+	Cases []SeqCase         `yaml:"cases"`
+	Let   map[string]string `yaml:"let"`
+
+	let map[string]cel.Program
 }
 
 // Rules is a loaded, compiled rule set.
@@ -118,6 +125,10 @@ func LoadRules(dataDir string) (*Rules, error) {
 	if err != nil {
 		return nil, err
 	}
+	senv, err := seqEnv(env)
+	if err != nil {
+		return nil, err
+	}
 	files, err := filepath.Glob(filepath.Join(dataDir, "rules", "*.yaml"))
 	if err != nil {
 		return nil, err
@@ -151,6 +162,19 @@ func LoadRules(dataDir string) (*Rules, error) {
 			}
 			if r.prg, err = env.Program(ast); err != nil {
 				return nil, err
+			}
+			for name, sel := range r.Slots {
+				if sel.declarative() {
+					if err := sel.compileSeq(senv); err != nil {
+						return nil, fmt.Errorf("%s: rule %s, slot %s: %w", f, r.ID, name, err)
+					}
+					r.Slots[name] = sel
+				}
+			}
+			if r.With.declarative() {
+				if err := r.With.compileSeq(senv); err != nil {
+					return nil, fmt.Errorf("%s: rule %s: %w", f, r.ID, err)
+				}
 			}
 			if r.Slot != "" {
 				rs.slotRules = append(rs.slotRules, r)
@@ -488,6 +512,13 @@ func (r *Rule) Fill(f Facts, service string) (map[string][]SlotItem, error) {
 }
 
 func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotItem, error) {
+	if sel.declarative() {
+		items, err := sel.resolveSeq(f, service)
+		if err != nil {
+			return nil, fmt.Errorf("slot %s: %w", name, err)
+		}
+		return items, nil
+	}
 	items := []SlotItem{}
 	{
 		switch sel.From {
@@ -563,8 +594,6 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 			return lentSaintSlot(name, f)
 		case "thomas":
 			return thomasSlot(name, f)
-		case "paschal":
-			return paschalSlot(name, service, f)
 		case "ann_vigil":
 			as, err := annunciationVigil(name, sel, f)
 			if err != nil {

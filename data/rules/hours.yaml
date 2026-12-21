@@ -14,7 +14,11 @@
   when: bright_week
   template: paschal_hours
   slots:
-    title: {from: paschal}
+    title:
+      let:
+        t: "{'first_hour': 'prime', 'third_hour': 'terce', 'sixth_hour': 'sext', 'ninth_hour': 'none'}[service]"
+      seq:
+        - ref: ch.${t}.title
 
 - id: hours.royal
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
