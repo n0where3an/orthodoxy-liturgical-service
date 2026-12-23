@@ -25,23 +25,79 @@
   priority: 310
   # The Royal Hours of the Nativity and the Theophany (the Menaion, 24
   # December, 5 January): on the eve, or on the Friday before when the feast
-  # falls on Sunday or Monday (internal/liturgy/royal_hours.go). The hour's
-  # own psalms, «Слава» the forefeast's troparion, «И ныне» the hour's
-  # theotokion; the stichera with their verses, the prokeimenon, the
-  # prophecy, the Apostle and the Gospel; the forefeast's kontakion.
+  # falls on Sunday or Monday (royalHours, internal/liturgy/royal_hours.go);
+  # and Great Friday's (the Triodion). The texts: rh.<feast>.<hour>.*
+  # (book: royal; orthlib.ImportRoyalHours).
   when: royal_hours != ""
+  book: royal
   slots:
-    royal_psalms: {from: royal, part: psalms}
-    troparion: {from: royal, part: troparion}
-    royal_hymns: {from: royal, part: hymns}
-    royal_prokeimenon: {from: royal, part: prokeimenon}
-    royal_readings: {from: royal, part: readings}
-    kontakion: {from: royal, part: kontakion}
+    # The hour's own three psalms.
+    royal_psalms:
+      let: {h: &royal_hour "{'first_hour': '1', 'third_hour': '3', 'sixth_hour': '6', 'ninth_hour': '9'}[service]"}
+      seq:
+        - each: {var: n, in: "ints(1, 3)"}
+          seq:
+            - reader: "@${h}.psalm.${n}"
+    # «Слава» the forefeast's troparion («И ныне» the hour's theotokion is in
+    # the template).
+    troparion:
+      let: {h: *royal_hour}
+      seq:
+        - reader: "@${h}.troparion"
+    # The stichera (choir), their verses (the deacon) and the canonarch's
+    # lines, in their order.
+    royal_hymns:
+      let: {h: *royal_hour}
+      seq:
+        - each: {var: x, in: "sequence(h + '.', ['hymn', 'verse', 'canonarch'])", min: 1}
+          seq:
+            - when: x.kind == 'hymn'
+              choir: ${x.id}
+            - when: x.kind == 'verse'
+              litanist: ${x.id}
+            - when: x.kind == 'canonarch'
+              reader: ${x.id}
+    # «Вонмем. Мир всем. Премудрость» and the prokeimenon with its verse.
+    royal_prokeimenon:
+      let: {h: *royal_hour}
+      seq:
+        - assert: tone(tp(h + '.prokeimenon')) > 0
+          error: no tone of the prokeimenon
+        - litanist: lit.let_us_attend
+        - priest: lit.peace_be_unto_all
+        - reader: lit.response.and_with_thy_spirit
+        - litanist: lit.wisdom
+        - prokeimenon: {tone: "${tone(tp(h + '.prokeimenon'))}", ref: "@${h}.prokeimenon", verse: "@?${h}.prokeimenon.verse"}
+    # The prophecy, the Apostle, the Gospel.
+    royal_readings:
+      let: {h: *royal_hour}
+      seq:
+        - each: {var: n, in: "[1, 2]"}
+          seq:
+            - litanist: lit.wisdom
+            - reader: "@?${h}.reading.${n}.title"
+            - litanist: lit.let_us_attend
+            - reader: "@${h}.reading.${n}"
+        - priest: sl.lit.wisdom_aright_gospel
+        - priest: lit.peace_be_unto_all
+        - choir: lit.response.and_with_thy_spirit
+        - litanist: "@?${h}.reading.3.title"
+        - choir: sl.lit.glory_to_thee_o_lord
+        - litanist: lit.let_us_attend
+        - litanist: "@${h}.reading.3"
+        - choir: sl.lit.glory_to_thee_o_lord
+    # The forefeast's kontakion (Great Friday: «Тебе одеющагося»).
+    kontakion:
+      seq:
+        - reader: "@kontakion"
 
-# The Lenten hours (internal/liturgy/lenten_hours.go): the weekdays of the six
-# weeks and Wednesday and Friday of the cheesefare week («поем часы… с
-# поклоны, и тропари постными»), with «Аллилуиа». One rule per hour for its
-# template.
+# The Lenten hours: the weekdays of the six weeks and Wednesday and Friday of
+# the cheesefare week («поем часы… с поклоны, и тропари постными»), with
+# «Аллилуиа» (the Horologion; Триодь, Monday of the 1st week: «сей образ и
+# чин должен быти во всю святую четыредесятницу»); Monday to Wednesday of
+# Holy Week. One rule per hour for its template; the slots are the same for
+# all the hours (anchors below), the Annunciation's and the polyeleos
+# saint's (lent_polyeleos.yaml) take them too.
 - id: hours.lenten.first
   services: [first_hour]
   priority: 200
@@ -50,9 +106,59 @@
     (pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5 ||
     pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
-    kathisma: {from: lh_kathisma}
-    troparion: {from: lh_troparion}
-    kontakion: {from: lh_kontakion}
+    # The kathisma of the day (Типикон, гл. 17, «устав о псалтири… во
+    # святый великий пост»): by weekday the kathismata of the 1st, 3rd, 6th
+    # and 9th hours (0: none); the 5th week's where they differ; Holy Week:
+    # only the 3rd and the 6th; none in the cheesefare week.
+    kathisma: &lent_kathisma
+      let:
+        col: "{'first_hour': 0, 'third_hour': 1, 'sixth_hour': 2, 'ninth_hour': 3}[service]"
+        table: >-
+          pascha_offset in [-53, -51] ? [0, 0, 0, 0] :
+          pascha_offset in [-6, -5, -4] ? {-6: [0, 7, 8, 0], -5: [0, 12, 13, 0], -4: [0, 19, 20, 0]}[pascha_offset] :
+          triodion_day.startsWith('w5') && weekday in [2, 3, 4] ? {2: [14, 15, 16, 17], 3: [3, 4, 5, 6], 4: [0, 9, 10, 11]}[weekday] :
+          weekday in [1, 2, 3, 4, 5] ? {1: [0, 7, 8, 9], 2: [13, 14, 15, 16], 3: [2, 3, 4, 5], 4: [9, 10, 11, 12], 5: [0, 19, 20, 0]}[weekday] :
+          [0, 0, 0, 0]
+      seq:
+        - each: {var: n, in: "table[col] > 0 ? ints(1, 3) : []"}
+          seq:
+            - reader: ps.kathisma.${table[col]}.${n}
+    # The hour's troparion with its two verses («Заутра услыши», «Господи,
+    # иже Пресвятаго Твоего Духа», «Иже в шестый день», «Иже в девятый
+    # час»), «весь до конца» after each: thrice in all.
+    troparion: &lent_troparion
+      let:
+        ch: "{'first_hour': 'ch.prime', 'third_hour': 'ch.terce', 'sixth_hour': 'ch.sext', 'ninth_hour': 'ch.none'}[service]"
+      seq:
+        - choir: ${ch}.troparion.lenten
+        - reader: "${service == 'ninth_hour' ? 'ch.none.verse.1' : ch + '.troparion.lenten.verse.1'}"
+        - choir: ${ch}.troparion.lenten
+        - reader: "${service == 'ninth_hour' ? 'ch.none.verse.2' : ch + '.troparion.lenten.verse.2'}"
+        - choir: ${ch}.troparion.lenten
+    # Instead of the kontakion the Lenten troparia: the 1st hour «Преславную
+    # Божию Матерь» (Mon, Tue, Thu) or «Скоро предвари» (Wed, Fri); the 3rd
+    # «Благословен еси, Христе», «Скорое и известное», «Надежда и
+    # предстательство»; the 6th «Спасение соделал еси», «Пречистому образу»,
+    # «Милосердия сущи» (Wed, Fri: the cross-theotokion «Препрославлена
+    # еси»); the 9th «Видя разбойник», «Посреде двою разбойнику», «Агнца и
+    # Пастыря». Holy Week: the Triodion's kontakion.
+    kontakion: &lent_kontakion
+      let:
+        ch: "{'first_hour': 'ch.prime', 'third_hour': 'ch.terce', 'sixth_hour': 'ch.sext', 'ninth_hour': 'ch.none'}[service]"
+        cross: weekday in [3, 5]
+      cases:
+        - when: pascha_offset in [-6, -5, -4]
+          seq:
+            - choir: tp.${triodion_day}.kontakion
+        - when: service == 'first_hour'
+          seq:
+            - choir: "ch.prime.kontakion.lenten.${cross ? 2 : 1}"
+        - seq:
+            - choir: ${ch}.kontakion.lenten.1
+            - reader: common.glory
+            - choir: ${ch}.kontakion.lenten.2
+            - reader: common.and_now
+            - choir: "${ch}.kontakion.lenten.${service == 'sixth_hour' && cross ? 'cross' : '3'}"
 
 - id: hours.lenten.third
   services: [third_hour]
@@ -62,10 +168,23 @@
     (pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5 ||
     pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
-    kathisma: {from: lh_kathisma}
-    troparion: {from: lh_troparion}
-    gospel: {from: lh_gospel}
-    kontakion: {from: lh_kontakion}
+    kathisma: *lent_kathisma
+    troparion: *lent_troparion
+    # Holy Week: the Gospel of the hour (the 3rd, 6th, 9th).
+    gospel: &lent_gospel
+      let: {n: "{'first_hour': 1, 'third_hour': 3, 'sixth_hour': 6, 'ninth_hour': 9}[service]"}
+      seq:
+        - when: pascha_offset in [-6, -5, -4] && n > 1
+          seq:
+            - priest: sl.lit.wisdom_aright_gospel
+            - priest: lit.peace_be_unto_all
+            - choir: lit.response.and_with_thy_spirit
+            - priest: lect.${triodion_day}.hour${n}.gospel.announce
+            - choir: sl.lit.glory_to_thee_o_lord
+            - litanist: lit.let_us_attend
+            - priest: lect.${triodion_day}.hour${n}.gospel
+            - choir: sl.lit.glory_to_thee_o_lord
+    kontakion: *lent_kontakion
 
 - id: hours.lenten.sixth
   services: [sixth_hour]
@@ -75,11 +194,38 @@
     (pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5 ||
     pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
-    kathisma: {from: lh_kathisma}
-    troparion: {from: lh_troparion}
-    prophecy: {from: lh_prophecy}
-    gospel: {from: lh_gospel}
-    kontakion: {from: lh_kontakion}
+    kathisma: *lent_kathisma
+    troparion: *lent_troparion
+    # The Triodion's prophecy (hour6.*; Joel in the cheesefare week): its
+    # troparion («слава, и ныне, тойже»), the prokeimenon, the reading, the
+    # second prokeimenon (each read, with its verse). Great Thursday's 1st
+    # hour has its own (hour1.*).
+    prophecy: &hour_prophecy
+      let: {hour: "'hour6'", at: "'sixth_hour'"}
+      seq:
+        - when: service == at
+          seq:
+            - choir: "@${hour}.troparion"
+            - reader: common.glory_now
+            - choir: "@${hour}.troparion"
+            - each: {var: n, in: "[1]", let: {p: "tp(hour + '.prokeimenon.' + string(n))"}}
+              seq: &hour_prokeimenon
+                - litanist: lit.let_us_attend
+                - when: tone(p) > 0
+                  reader: lit.prokeimenon.tone.${tone(p)}
+                - reader: ${p}
+                - when: tp_has(hour + '.prokeimenon.' + string(n) + '.verse')
+                  seq:
+                    - reader: "@${hour}.prokeimenon.${n}.verse"
+                    - reader: ${p}
+            - litanist: lit.wisdom
+            - reader: "@${hour}.reading.title"
+            - litanist: lit.let_us_attend
+            - reader: "@${hour}.reading"
+            - each: {var: n, in: "[2]", let: {p: "tp(hour + '.prokeimenon.' + string(n))"}}
+              seq: *hour_prokeimenon
+    gospel: *lent_gospel
+    kontakion: *lent_kontakion
 
 - id: hours.lenten.ninth
   services: [ninth_hour]
@@ -89,10 +235,10 @@
     (pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5 ||
     pascha_offset in [-53, -51, -6, -5, -4]) && !feast_day
   slots:
-    kathisma: {from: lh_kathisma}
-    troparion: {from: lh_troparion}
-    gospel: {from: lh_gospel}
-    kontakion: {from: lh_kontakion}
+    kathisma: *lent_kathisma
+    troparion: *lent_troparion
+    gospel: *lent_gospel
+    kontakion: *lent_kontakion
 
 # The Annunciation on a weekday of Great Lent (the Menaion, 25 March: «час
 # а-й с кафисмою… тропарь и кондак праздника, и в конец три поклоны
@@ -108,7 +254,7 @@
   template: lenten_first_hour
   when: feast == "annunciation" && feast_day && pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5
   slots:
-    kathisma: {from: lh_kathisma}
+    kathisma: *lent_kathisma
     troparion: {from: annunciation_hours, part: lenten_troparion}
     kontakion: {from: annunciation_hours, part: lenten_kontakion}
 
@@ -118,9 +264,9 @@
   template: lenten_third_hour
   when: feast == "annunciation" && feast_day && pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5
   slots:
-    kathisma: {from: lh_kathisma}
+    kathisma: *lent_kathisma
     troparion: {from: annunciation_hours, part: lenten_troparion}
-    gospel: {from: lh_gospel}
+    gospel: *lent_gospel
     kontakion: {from: annunciation_hours, part: lenten_kontakion}
 
 - id: hours.annunciation.lenten.sixth
@@ -129,10 +275,10 @@
   template: lenten_sixth_hour
   when: feast == "annunciation" && feast_day && pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5
   slots:
-    kathisma: {from: lh_kathisma}
+    kathisma: *lent_kathisma
     troparion: {from: annunciation_hours, part: lenten_troparion}
-    prophecy: {from: lh_prophecy}
-    gospel: {from: lh_gospel}
+    prophecy: *hour_prophecy
+    gospel: *lent_gospel
     kontakion: {from: annunciation_hours, part: lenten_kontakion}
 
 - id: hours.annunciation.lenten.ninth
@@ -141,9 +287,9 @@
   template: lenten_ninth_hour
   when: feast == "annunciation" && feast_day && pascha_offset >= -48 && (pascha_offset <= -9 || pascha_offset in [-6,-5,-4]) && weekday >= 1 && weekday <= 5
   slots:
-    kathisma: {from: lh_kathisma}
+    kathisma: *lent_kathisma
     troparion: {from: annunciation_hours, part: lenten_troparion}
-    gospel: {from: lh_gospel}
+    gospel: *lent_gospel
     kontakion: {from: annunciation_hours, part: lenten_kontakion}
 
 - id: hours.annunciation
@@ -161,14 +307,18 @@
 - id: hours.great_saturday
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 211
-  # Great Saturday (Типикон, гл. 49; internal/liturgy/great_saturday.go): the
+  # Great Saturday (Типикон, гл. 49): the
   # 1st hour after matins, the 3rd, 6th and 9th together, «просто», «на
   # нихже глаголем тропарь и кондак дне триоди»: «Благообразный Иосиф»,
   # «Бездну заключивый». No prostrations.
   when: triodion_day == "great_sat"
   slots:
-    troparion: {from: gs_hour_troparion}
-    kontakion: {from: gs_hour_kontakion}
+    troparion:
+      seq:
+        - reader: "@troparion"
+    kontakion:
+      seq:
+        - reader: "@kontakion"
     royal_hymns: {from: none}
     royal_prokeimenon: {from: none}
     royal_readings: {from: none}
@@ -176,15 +326,21 @@
 - id: hours.great_thursday
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 210
-  # Great Thursday (internal/liturgy/great_thursday.go): the troparion «Егда
+  # Great Thursday (Триодь постная, cht_vel.hip): the troparion «Егда
   # славнии ученицы», the kontakion «Хлеб прием»; at the 1st hour the
   # prophecy (the troparion «Заушенный», the prokeimena, Jeremiah); the
   # 3rd, 6th and 9th hours «просто». No prostrations.
   when: triodion_day == "great_thu"
   slots:
-    troparion: {from: gt_hour_troparion}
-    kontakion: {from: gt_hour_kontakion}
-    royal_hymns: {from: gt_prophecy}
+    troparion:
+      seq:
+        - reader: "@troparion"
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+    # The 1st hour: the prophecy's troparion «Заушенный», «Слава, и ныне» the
+    # same; the prokeimenon, Jeremiah 11:18–12:15, the prokeimenon.
+    royal_hymns: {<<: *hour_prophecy, let: {hour: "'hour1'", at: "'first_hour'"}}
     royal_prokeimenon: {from: none}
     royal_readings: {from: none}
 

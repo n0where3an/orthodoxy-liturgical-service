@@ -7,6 +7,9 @@
 # preparatory weeks of the Triodion: the apodosis is moved by the Typikon's
 # table (Feast.shortenedEnd in internal/liturgy/feasts.go); the ordinary
 # apodosis (Feb 9) is given here.
+#
+# title: for the reader of this file. The page names the feast in its own
+# language from data/i18n/<lang>.yaml (feasts: <id>).
 
 feasts:
   - id: nativity_of_theotokos

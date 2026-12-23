@@ -15,18 +15,33 @@ package liturgy
 //	        - reader: tc.pascha.ikos
 //
 // An item is one text (choir, reader, priest, litanist, or ref without a
-// performer; repeat), a loop (each: {var, index, in} over a list, with seq),
-// a group (seq alone, usually under when), or one of the computations Go
-// keeps: lord_i_call (stichera with the psalm verses, licWithVerses),
-// prokeimenon (prokeimenonBlock) and readings (the day's lection with
-// announcements). Any item may have `when`.
+// performer; repeat), a loop (each: {var, index, in} over a list, or
+// numbered: the day's numbered texts; with seq), a group (seq alone, usually
+// under when), a check (assert, error), or one of the computations Go keeps:
+// lord_i_call (stichera with the psalm verses, licWithVerses), prokeimenon
+// (prokeimenonBlock) and readings (the day's lection with announcements).
+// Any item may have `when`.
 //
-// Strings may hold CEL expressions as ${expr}; `when`, `in` and `let` are
-// CEL. The expressions see the variables of the rules (dayEnv), `service`,
-// `praises_verses`, the slot's `let` and the loop variables, and the
-// functions ints(a, b) (a..b), ids(prefix, list) (prefix + each element),
-// fill(list, n) (fill) and last(list, n).
-// Everything is compiled when the rules are loaded.
+// A text is a unit id, or "@key": the unit of the day's book with that key
+// (missing: an error), "@?key" the same if the day has it (else the item is
+// left out). The book is the slot's or the rule's `book`: the Triodion
+// (Facts.Triodion, the default), royal (Facts.Royal, the Royal Hours) or eve
+// (Facts.Eve, the vespers and liturgy of the eve). An item {rule, slot}
+// puts the declarative slot of another rule in its place.
+//
+// Strings may hold CEL expressions as ${expr}; `when`, `in`, `assert` and
+// `let` are CEL. The expressions see the variables of the rules (dayEnv),
+// `service`, `praises_verses`, the slot's `let`, the loop variables and the
+// loop's `let`, and the functions ints(a, b) (a..b), ids(prefix, list)
+// (prefix + each element), fill(list, n) (fill), last(list, n); of the day:
+// tp(key) (the book's unit, required), tp_has(key), numbered(prefix) (the
+// book's units prefix+1, prefix+2, … in order), sequence(prefix, kinds)
+// (the units prefix+kind+".N" of several kinds in the order of N, as maps
+// {kind, n, id}), tone(id) (the tone of a unit, 0 when unknown) and
+// next_menaion(kind) (the next day's Menaion units of the kind, for the
+// vespers: Facts.NextMenaion); the feast of the eve: eve_troparion,
+// eve_kontakion. Everything is compiled when the rules
+// are loaded.
 
 import (
 	"fmt"
@@ -63,6 +78,14 @@ type SeqItem struct {
 	Each *SeqEach  `yaml:"each"`
 	Seq  []SeqItem `yaml:"seq"`
 
+	// Assert: a condition the day's texts must meet, Error the message.
+	Assert string `yaml:"assert"`
+	Error  string `yaml:"error"`
+
+	// Rule, Slot: the declarative slot of another rule, in place.
+	Rule string `yaml:"rule"`
+	Slot string `yaml:"slot"`
+
 	LordICall   string          `yaml:"lord_i_call"`
 	Prokeimenon *SeqProkeimenon `yaml:"prokeimenon"`
 	Readings    *SeqReadings    `yaml:"readings"`
@@ -71,25 +94,38 @@ type SeqItem struct {
 	performer  Performer
 	text       textTemplate
 	repeat     textTemplate
-	in         cel.Program // each.in, lord_i_call, readings.extra
+	in         cel.Program // lord_i_call, readings.extra, assert
 	tone       textTemplate
 	ref, verse textTemplate
 }
 
-// SeqEach repeats its item's seq for every element of the list In, as Var
-// (and Index, counted from 1).
+// SeqEach repeats its item's seq for every element of the list In, or of the
+// day's Triodion units Numbered+1, Numbered+2, … (a template), as Var (and
+// Index, counted from 1). Count: the list must have so many elements; Min:
+// at least so many. Let: values computed for each element.
 type SeqEach struct {
-	Var   string `yaml:"var"`
-	Index string `yaml:"index"`
-	In    string `yaml:"in"`
+	Var      string            `yaml:"var"`
+	Index    string            `yaml:"index"`
+	In       string            `yaml:"in"`
+	Numbered string            `yaml:"numbered"`
+	Count    int               `yaml:"count"`
+	Min      int               `yaml:"min"`
+	Let      map[string]string `yaml:"let"`
+
+	in       cel.Program
+	numbered textTemplate
+	let      map[string]cel.Program
 }
 
-// SeqProkeimenon is prokeimenonBlock (Once: prokeimenonOnce).
+// SeqProkeimenon is prokeimenonBlock (Once: prokeimenonOnce). Ref and Verse
+// may be "@key" / "@?key" (no verse: none); without Tone the tone is the
+// corpus's of the prokeimenon, else ToneDefault.
 type SeqProkeimenon struct {
-	Tone  string `yaml:"tone"`
-	Ref   string `yaml:"ref"`
-	Verse string `yaml:"verse"`
-	Once  bool   `yaml:"once"`
+	Tone        string `yaml:"tone"`
+	ToneDefault int    `yaml:"tone_default"`
+	Ref         string `yaml:"ref"`
+	Verse       string `yaml:"verse"`
+	Once        bool   `yaml:"once"`
 }
 
 // SeqReadings: the day's lection of Part (apostle, gospel) and the readings
@@ -115,9 +151,24 @@ func seqEnv(day *cel.Env) (*cel.Env, error) {
 		}
 		return out, true
 	}
+	late := func(name string, arg, result *cel.Type) cel.EnvOption {
+		return cel.Function(name, cel.Overload(name+"_string", []*cel.Type{arg}, result, cel.LateFunctionBinding()))
+	}
 	return day.Extend(
 		cel.Variable("service", cel.StringType),
 		cel.Variable("praises_verses", cel.ListType(cel.StringType)),
+		cel.Variable("eve_troparion", cel.StringType), // the troparion of the feast of the eve (Facts.EveFeast), ""
+		cel.Variable("eve_kontakion", cel.StringType),
+		cel.Function("sequence", cel.Overload("sequence_string_list", []*cel.Type{cel.StringType, cel.ListType(cel.StringType)},
+			cel.ListType(cel.MapType(cel.StringType, cel.DynType)), cel.LateFunctionBinding())),
+		cel.Function("places", cel.Overload("places_string_list", []*cel.Type{cel.StringType, cel.ListType(cel.StringType)},
+			cel.ListType(cel.MapType(cel.StringType, cel.DynType)), cel.LateFunctionBinding())),
+		late("tp", cel.StringType, cel.StringType),
+		late("tp_has", cel.StringType, cel.BoolType),
+		late("numbered", cel.StringType, cel.ListType(cel.StringType)),
+		late("tone", cel.StringType, cel.IntType),
+		late("next_menaion", cel.StringType, cel.ListType(cel.StringType)),
+		late("main_menaion", cel.StringType, cel.ListType(cel.StringType)), // the day's own Menaion (mainMenaion)
 		cel.Function("ints", cel.Overload("ints_int_int", []*cel.Type{cel.IntType, cel.IntType}, cel.ListType(cel.IntType),
 			cel.BinaryBinding(func(a, b ref.Val) ref.Val {
 				var out []int64
@@ -169,12 +220,8 @@ func (sel *SlotSelector) compileSeq(env *cel.Env) error {
 	if err != nil {
 		return err
 	}
-	sel.let = map[string]cel.Program{}
-	for _, k := range names {
-		// A let sees the rules' variables, not the other lets.
-		if sel.let[k], err = compileExpr(env, sel.Let[k], nil); err != nil {
-			return fmt.Errorf("let %s: %w", k, err)
-		}
+	if err := sel.compileLet(env); err != nil {
+		return err
 	}
 	if len(sel.Seq) > 0 && len(sel.Cases) > 0 {
 		return fmt.Errorf("both seq and cases")
@@ -191,6 +238,20 @@ func (sel *SlotSelector) compileSeq(env *cel.Env) error {
 		}
 	}
 	return compileItems(scope, sel.Seq)
+}
+
+// compileLet compiles the slot's let: of a declarative slot, or the values
+// `from: rule` gives the other rule's slot.
+func (sel *SlotSelector) compileLet(env *cel.Env) error {
+	sel.let = map[string]cel.Program{}
+	for _, k := range slices.Sorted(maps.Keys(sel.Let)) {
+		// A let sees the rules' variables, not the other lets.
+		var err error
+		if sel.let[k], err = compileExpr(env, sel.Let[k], nil); err != nil {
+			return fmt.Errorf("let %s: %w", k, err)
+		}
+	}
+	return nil
 }
 
 func compileItems(env *cel.Env, items []SeqItem) error {
@@ -227,14 +288,20 @@ func (it *SeqItem) compile(env *cel.Env) error {
 	switch {
 	case it.Each != nil:
 		actions++
-		if it.in, err = compileExpr(env, it.Each.In, nil); err != nil {
-			return fmt.Errorf("each: %w", err)
+		return checkActions(actions, it.Each.compile(env, it.Seq))
+	case it.Rule != "" || it.Slot != "":
+		actions++
+		if it.Rule == "" || it.Slot == "" {
+			return fmt.Errorf("an included slot needs rule and slot")
 		}
-		inner, err := withVars(env, it.Each.Var, it.Each.Index)
-		if err != nil {
-			return err
+	case it.Assert != "":
+		actions++
+		if it.Error == "" {
+			return fmt.Errorf("assert without error")
 		}
-		return checkActions(actions, compileItems(inner, it.Seq))
+		if it.in, err = compileExpr(env, it.Assert, cel.BoolType); err != nil {
+			return fmt.Errorf("assert: %w", err)
+		}
 	case it.LordICall != "":
 		actions++
 		if it.in, err = compileExpr(env, it.LordICall, nil); err != nil {
@@ -243,6 +310,9 @@ func (it *SeqItem) compile(env *cel.Env) error {
 	case it.Prokeimenon != nil:
 		actions++
 		p := it.Prokeimenon
+		if (p.Tone == "") == (p.ToneDefault == 0) {
+			return fmt.Errorf("prokeimenon: one of tone, tone_default")
+		}
 		if it.tone, err = compileTemplate(env, p.Tone); err != nil {
 			return err
 		}
@@ -271,12 +341,46 @@ func (it *SeqItem) compile(env *cel.Env) error {
 	return checkActions(actions, nil)
 }
 
+// compile compiles the loop and its body (the item's seq).
+func (e *SeqEach) compile(env *cel.Env, body []SeqItem) error {
+	var err error
+	if (e.In == "") == (e.Numbered == "") {
+		return fmt.Errorf("each: one of in, numbered")
+	}
+	if e.Var == "" {
+		return fmt.Errorf("each: no var")
+	}
+	if e.In != "" {
+		if e.in, err = compileExpr(env, e.In, nil); err != nil {
+			return fmt.Errorf("each: %w", err)
+		}
+	} else if e.numbered, err = compileTemplate(env, e.Numbered); err != nil {
+		return fmt.Errorf("each: %w", err)
+	}
+	inner, err := withVars(env, e.Var, e.Index)
+	if err != nil {
+		return err
+	}
+	names := slices.Sorted(maps.Keys(e.Let))
+	e.let = map[string]cel.Program{}
+	for _, k := range names {
+		// A let sees the loop's variables, not the other lets.
+		if e.let[k], err = compileExpr(inner, e.Let[k], nil); err != nil {
+			return fmt.Errorf("each: let %s: %w", k, err)
+		}
+	}
+	if inner, err = withVars(inner, names...); err != nil {
+		return err
+	}
+	return compileItems(inner, body)
+}
+
 func checkActions(n int, err error) error {
 	if err != nil {
 		return err
 	}
 	if n != 1 {
-		return fmt.Errorf("an item needs exactly one of choir, reader, priest, litanist, ref, each, seq, lord_i_call, prokeimenon, readings (has %d)", n)
+		return fmt.Errorf("an item needs exactly one of choir, reader, priest, litanist, ref, each, seq, rule, assert, lord_i_call, prokeimenon, readings (has %d)", n)
 	}
 	return nil
 }
@@ -355,14 +459,14 @@ func compileTemplate(env *cel.Env, s string) (textTemplate, error) {
 	return t, nil
 }
 
-func (t textTemplate) render(vars map[string]any) (string, error) {
+func (t textTemplate) render(sc seqScope) (string, error) {
 	var b strings.Builder
 	for _, p := range t {
 		if p.expr == nil {
 			b.WriteString(p.lit)
 			continue
 		}
-		v, err := evalValue(p.expr, vars)
+		v, err := sc.eval(p.expr)
 		if err != nil {
 			return "", err
 		}
@@ -371,16 +475,199 @@ func (t textTemplate) render(vars map[string]any) (string, error) {
 	return b.String(), nil
 }
 
-func evalValue(prg cel.Program, vars map[string]any) (any, error) {
-	v, _, err := prg.Eval(vars)
+// seqScope is what the expressions of a slot see: the variables, and the
+// functions over the day's texts.
+type seqScope struct {
+	f        Facts
+	bookName string            // triodion (""), royal, eve: Facts.Triodion, Royal, Eve
+	units    map[string]string // the book's units by key
+	vars     map[string]any
+	funcs    map[string]cel.LateBoundFunction
+}
+
+// books: the books of the day a slot may read ("@key", tp(), numbered()).
+var books = map[string]bool{"": true, "triodion": true, "royal": true, "eve": true}
+
+func newSeqScope(f Facts, book string, vars map[string]any) seqScope {
+	sc := seqScope{f: f, bookName: book, vars: vars}
+	switch book {
+	case "royal":
+		sc.units = f.Royal
+	case "eve":
+		sc.units = f.Eve
+	default:
+		sc.units = f.Triodion
+	}
+	str := func(args []ref.Val) string { return fmt.Sprint(args[0].Value()) }
+	sc.funcs = map[string]cel.LateBoundFunction{
+		"tp": func(_ string, args ...ref.Val) ref.Val {
+			id, err := sc.book(str(args))
+			if err != nil {
+				return types.NewErrFromString(err.Error())
+			}
+			return types.String(id)
+		},
+		"tp_has": func(_ string, args ...ref.Val) ref.Val {
+			return types.Bool(sc.units[str(args)] != "")
+		},
+		"numbered": func(_ string, args ...ref.Val) ref.Val {
+			return types.DefaultTypeAdapter.NativeToValue(numbered(sc.units, str(args)))
+		},
+		"sequence": func(_ string, args ...ref.Val) ref.Val {
+			var kinds []string
+			for _, k := range args[1].Value().([]ref.Val) {
+				kinds = append(kinds, fmt.Sprint(k.Value()))
+			}
+			return types.DefaultTypeAdapter.NativeToValue(sequence(sc.units, str(args), kinds))
+		},
+		"places": func(_ string, args ...ref.Val) ref.Val {
+			var kinds []string
+			for _, k := range args[1].Value().([]ref.Val) {
+				kinds = append(kinds, fmt.Sprint(k.Value()))
+			}
+			list, err := places(sc.units, str(args), kinds)
+			if err != nil {
+				return types.NewErrFromString(sc.label() + ": " + err.Error())
+			}
+			return types.DefaultTypeAdapter.NativeToValue(list)
+		},
+		"tone": func(_ string, args ...ref.Val) ref.Val {
+			return types.Int(f.Tones[str(args)])
+		},
+		"main_menaion": func(_ string, args ...ref.Val) ref.Val {
+			return types.DefaultTypeAdapter.NativeToValue(append([]string{}, mainMenaion(f, str(args))...))
+		},
+		"next_menaion": func(_ string, args ...ref.Val) ref.Val {
+			return types.DefaultTypeAdapter.NativeToValue(append([]string{}, f.NextMenaion[str(args)]...))
+		},
+	}
+	return sc
+}
+
+// with returns the scope with more variables.
+func (sc seqScope) with(more map[string]any) seqScope {
+	vars := maps.Clone(sc.vars)
+	maps.Copy(vars, more)
+	sc.vars = vars
+	return sc
+}
+
+// text renders a text template: a unit id, "@key" (the day's Triodion,
+// required) or "@?key" (optional: "" when the day has none).
+func (sc seqScope) text(t textTemplate) (ref string, optional bool, err error) {
+	if ref, err = t.render(sc); err != nil {
+		return "", false, err
+	}
+	if key, ok := strings.CutPrefix(ref, "@?"); ok {
+		return sc.units[key], true, nil
+	}
+	if key, ok := strings.CutPrefix(ref, "@"); ok {
+		ref, err = sc.book(key)
+		return ref, false, err
+	}
+	return ref, false, nil
+}
+
+// label names the book in errors: "Triodion great_fri", "Royal Hours
+// nativity", "Eve theophany".
+func (sc seqScope) label() string {
+	switch sc.bookName {
+	case "royal":
+		return "Royal Hours " + sc.f.RoyalHours
+	case "eve":
+		return "Eve " + sc.f.EveOf
+	}
+	return "Triodion " + sc.f.TriodionDay
+}
+
+// sequence: the units prefix+kind+"."+N of the kinds, in the order of N
+// (one numbering across the kinds: the stichera and verses of a Royal
+// Hour, the readings and troparia of the eve), as {kind, n, id}.
+func sequence(units map[string]string, prefix string, kinds []string) []map[string]any {
+	type entry struct {
+		n, k int
+		kind string
+		id   string
+	}
+	var list []entry
+	for key, id := range units {
+		rest, ok := strings.CutPrefix(key, prefix)
+		if !ok {
+			continue
+		}
+		kind, num, ok := strings.Cut(rest, ".")
+		k := slices.Index(kinds, kind)
+		n, err := strconv.Atoi(num)
+		if ok && k >= 0 && err == nil {
+			list = append(list, entry{n, k, kind, id})
+		}
+	}
+	slices.SortFunc(list, func(a, b entry) int {
+		if a.n != b.n {
+			return a.n - b.n
+		}
+		return a.k - b.k
+	})
+	out := make([]map[string]any, len(list))
+	for i, e := range list {
+		out[i] = map[string]any{"kind": e.kind, "n": int64(e.n), "id": e.id}
+	}
+	return out
+}
+
+// places: the units prefix+"<n>.<kind>" of the day's book, by n, as
+// sequence gives them; a kind not among kinds is an error.
+func places(units map[string]string, prefix string, kinds []string) ([]map[string]any, error) {
+	var keys []string
+	for key := range units {
+		if strings.HasPrefix(key, prefix) {
+			keys = append(keys, key)
+		}
+	}
+	type entry struct {
+		n    int
+		kind string
+		id   string
+	}
+	list := make([]entry, 0, len(keys))
+	for _, key := range keys {
+		num, kind, ok := strings.Cut(strings.TrimPrefix(key, prefix), ".")
+		n, err := strconv.Atoi(num)
+		if !ok || err != nil || !slices.Contains(kinds, kind) {
+			return nil, fmt.Errorf("unknown place %s", key)
+		}
+		list = append(list, entry{n, kind, units[key]})
+	}
+	slices.SortFunc(list, func(a, b entry) int { return a.n - b.n })
+	out := make([]map[string]any, len(list))
+	for i, e := range list {
+		out[i] = map[string]any{"kind": e.kind, "n": int64(e.n), "id": e.id}
+	}
+	return out, nil
+}
+
+// book: the unit of the day's book with key.
+func (sc seqScope) book(key string) (string, error) {
+	if id := sc.units[key]; id != "" {
+		return id, nil
+	}
+	return "", fmt.Errorf("%s: no %s in the corpus", sc.label(), key)
+}
+
+func (sc seqScope) eval(prg cel.Program) (any, error) {
+	act, err := cel.FunctionVars(sc.vars, sc.funcs)
+	if err != nil {
+		return nil, err
+	}
+	v, _, err := prg.Eval(act)
 	if err != nil {
 		return nil, err
 	}
 	return v.Value(), nil
 }
 
-func evalProgBool(prg cel.Program, vars map[string]any) (bool, error) {
-	v, err := evalValue(prg, vars)
+func (sc seqScope) evalBool(prg cel.Program) (bool, error) {
+	v, err := sc.eval(prg)
 	if err != nil {
 		return false, err
 	}
@@ -391,8 +678,12 @@ func evalProgBool(prg cel.Program, vars map[string]any) (bool, error) {
 	return b, nil
 }
 
-func evalList(prg cel.Program, vars map[string]any) ([]any, error) {
-	v, _, err := prg.Eval(vars)
+func (sc seqScope) evalList(prg cel.Program) ([]any, error) {
+	act, err := cel.FunctionVars(sc.vars, sc.funcs)
+	if err != nil {
+		return nil, err
+	}
+	v, _, err := prg.Eval(act)
 	if err != nil {
 		return nil, err
 	}
@@ -407,8 +698,8 @@ func evalList(prg cel.Program, vars map[string]any) ([]any, error) {
 	return out, nil
 }
 
-func evalStrings(prg cel.Program, vars map[string]any) ([]string, error) {
-	vals, err := evalList(prg, vars)
+func (sc seqScope) evalStrings(prg cel.Program) ([]string, error) {
+	vals, err := sc.evalList(prg)
 	if err != nil {
 		return nil, err
 	}
@@ -419,41 +710,68 @@ func evalStrings(prg cel.Program, vars map[string]any) ([]string, error) {
 	return out, nil
 }
 
-// resolveSeq fills a declarative slot.
-func (sel SlotSelector) resolveSeq(f Facts, service string) ([]SlotItem, error) {
-	vars := f.vars()
-	vars["service"] = service
-	vars["praises_verses"] = praisesVerses
-	for k, prg := range sel.let {
-		v, err := evalValue(prg, vars)
-		if err != nil {
-			return nil, fmt.Errorf("let %s: %w", k, err)
-		}
-		vars[k] = v
+// resolveSeq fills a declarative slot; vars replace the slot's let of the
+// same name.
+func (sel SlotSelector) resolveSeq(f Facts, service string, vars map[string]any) ([]SlotItem, error) {
+	sc := slotScope(f, sel.Book, service)
+	lets, err := sel.evalLet(sc, vars)
+	if err != nil {
+		return nil, err
 	}
+	maps.Copy(sc.vars, lets)
+	maps.Copy(sc.vars, vars)
 	if len(sel.Cases) == 0 {
-		return runSeq(f, sel.Seq, vars)
+		return runSeq(sel.Seq, sc)
 	}
 	for _, c := range sel.Cases {
 		if c.when != nil {
-			ok, err := evalProgBool(c.when, vars)
-			if err != nil || !ok {
-				if err != nil {
-					return nil, fmt.Errorf("when %q: %w", c.When, err)
-				}
+			ok, err := sc.evalBool(c.when)
+			if err != nil {
+				return nil, fmt.Errorf("when %q: %w", c.When, err)
+			}
+			if !ok {
 				continue
 			}
 		}
-		return runSeq(f, c.Seq, vars)
+		return runSeq(c.Seq, sc)
 	}
 	return nil, nil
 }
 
-func runSeq(f Facts, items []SeqItem, vars map[string]any) ([]SlotItem, error) {
+// slotScope: the variables of a declarative slot of service, the units of
+// book.
+func slotScope(f Facts, book, service string) seqScope {
+	v := f.vars()
+	v["service"] = service
+	v["praises_verses"] = praisesVerses
+	v["eve_troparion"], v["eve_kontakion"] = "", ""
+	if f.EveFeast != nil {
+		v["eve_troparion"], v["eve_kontakion"] = f.EveFeast.Troparion, f.EveFeast.Kontakion
+	}
+	return newSeqScope(f, book, v)
+}
+
+// evalLet: the values of the slot's let in sc, but for those of skip.
+func (sel SlotSelector) evalLet(sc seqScope, skip map[string]any) (map[string]any, error) {
+	out := map[string]any{}
+	for k, prg := range sel.let {
+		if _, ok := skip[k]; ok {
+			continue
+		}
+		x, err := sc.eval(prg)
+		if err != nil {
+			return nil, fmt.Errorf("let %s: %w", k, err)
+		}
+		out[k] = x
+	}
+	return out, nil
+}
+
+func runSeq(items []SeqItem, sc seqScope) ([]SlotItem, error) {
 	var out []SlotItem
 	for _, it := range items {
 		if it.when != nil {
-			ok, err := evalProgBool(it.when, vars)
+			ok, err := sc.evalBool(it.when)
 			if err != nil {
 				return nil, fmt.Errorf("when %q: %w", it.When, err)
 			}
@@ -461,7 +779,7 @@ func runSeq(f Facts, items []SeqItem, vars map[string]any) ([]SlotItem, error) {
 				continue
 			}
 		}
-		got, err := it.run(f, vars)
+		got, err := it.run(sc)
 		if err != nil {
 			return nil, err
 		}
@@ -470,16 +788,23 @@ func runSeq(f Facts, items []SeqItem, vars map[string]any) ([]SlotItem, error) {
 	return out, nil
 }
 
-func (it SeqItem) run(f Facts, vars map[string]any) ([]SlotItem, error) {
+func (it SeqItem) run(sc seqScope) ([]SlotItem, error) {
+	f := sc.f
 	switch {
 	case it.text != nil:
-		ref, err := it.text.render(vars)
+		ref, optional, err := sc.text(it.text)
 		if err != nil {
 			return nil, err
 		}
+		if ref == "" && optional {
+			return nil, nil
+		}
+		if ref == "" {
+			return nil, fmt.Errorf("empty text in %q", it.Choir+it.Reader+it.Priest+it.Litanist+it.Ref)
+		}
 		item := SlotItem{Ref: ref, Performer: it.performer}
 		if it.repeat != nil {
-			r, err := it.repeat.render(vars)
+			r, err := it.repeat.render(sc)
 			if err != nil {
 				return nil, err
 			}
@@ -489,50 +814,50 @@ func (it SeqItem) run(f Facts, vars map[string]any) ([]SlotItem, error) {
 		}
 		return []SlotItem{item}, nil
 	case it.Each != nil:
-		list, err := evalList(it.in, vars)
+		return it.Each.run(it.Seq, sc)
+	case it.Rule != "":
+		service, _ := sc.vars["service"].(string)
+		return f.ruleSlotIn(it.Rule, it.Slot, service, nil)
+	case it.Assert != "":
+		ok, err := sc.evalBool(it.in)
 		if err != nil {
-			return nil, fmt.Errorf("each %q: %w", it.Each.In, err)
+			return nil, fmt.Errorf("assert %q: %w", it.Assert, err)
 		}
-		var out []SlotItem
-		for i, v := range list {
-			inner := make(map[string]any, len(vars)+2)
-			for k, x := range vars {
-				inner[k] = x
-			}
-			inner[it.Each.Var] = v
-			if it.Each.Index != "" {
-				inner[it.Each.Index] = int64(i + 1)
-			}
-			got, err := runSeq(f, it.Seq, inner)
-			if err != nil {
-				return nil, err
-			}
-			out = append(out, got...)
+		if !ok {
+			return nil, fmt.Errorf("%s: %s", sc.label(), it.Error)
 		}
-		return out, nil
+		return nil, nil
 	case it.LordICall != "":
-		st, err := evalStrings(it.in, vars)
+		st, err := sc.evalStrings(it.in)
 		if err != nil {
 			return nil, fmt.Errorf("lord_i_call: %w", err)
 		}
 		return licWithVerses(f, st), nil
 	case it.Prokeimenon != nil:
-		t, err := it.tone.render(vars)
+		ref, _, err := sc.text(it.ref)
 		if err != nil {
 			return nil, err
 		}
-		tone, err := strconv.Atoi(t)
-		if err != nil {
-			return nil, fmt.Errorf("prokeimenon tone %q: %w", t, err)
+		if ref == "" {
+			return nil, fmt.Errorf("prokeimenon: empty text in %q", it.Prokeimenon.Ref)
 		}
-		ref, err := it.ref.render(vars)
-		if err != nil {
-			return nil, err
+		tone := it.Prokeimenon.ToneDefault
+		if t := f.Tones[ref]; t > 0 {
+			tone = t
+		}
+		if it.Prokeimenon.Tone != "" {
+			t, err := it.tone.render(sc)
+			if err != nil {
+				return nil, err
+			}
+			if tone, err = strconv.Atoi(t); err != nil {
+				return nil, fmt.Errorf("prokeimenon tone %q: %w", t, err)
+			}
 		}
 		if it.Prokeimenon.Once {
 			return prokeimenonOnce(tone, ref), nil
 		}
-		verse, err := it.verse.render(vars)
+		verse, _, err := sc.text(it.verse)
 		if err != nil {
 			return nil, err
 		}
@@ -544,12 +869,62 @@ func (it SeqItem) run(f Facts, vars map[string]any) ([]SlotItem, error) {
 			return nil, err
 		}
 		key := map[string]string{"apostle": "ap", "gospel": "gos"}[which]
-		extra, err := evalStrings(it.in, vars)
+		extra, err := sc.evalStrings(it.in)
 		if err != nil {
 			return nil, fmt.Errorf("readings: %w", err)
 		}
 		return announcedReadings(which, append([]string{fmt.Sprintf("lect.%s.%d.%d", key, l.Week, l.Weekday)}, extra...))
 	default:
-		return runSeq(f, it.Seq, vars)
+		return runSeq(it.Seq, sc)
 	}
+}
+
+// run runs body for every element of the loop's list.
+func (e *SeqEach) run(body []SeqItem, sc seqScope) ([]SlotItem, error) {
+	var list []any
+	if e.numbered != nil {
+		prefix, err := e.numbered.render(sc)
+		if err != nil {
+			return nil, err
+		}
+		for _, id := range numbered(sc.units, prefix) {
+			list = append(list, id)
+		}
+		if e.Count > 0 && len(list) != e.Count || len(list) < e.Min {
+			want := fmt.Sprint(e.Count)
+			if e.Count == 0 {
+				want = fmt.Sprintf("at least %d", e.Min)
+			}
+			return nil, fmt.Errorf("%s: %d texts %s*, want %s", sc.label(), len(list), prefix, want)
+		}
+	} else {
+		var err error
+		if list, err = sc.evalList(e.in); err != nil {
+			return nil, fmt.Errorf("each %q: %w", e.In, err)
+		}
+		if e.Count > 0 && len(list) != e.Count || len(list) < e.Min {
+			return nil, fmt.Errorf("each %q: %d elements", e.In, len(list))
+		}
+	}
+	var out []SlotItem
+	for i, v := range list {
+		vars := map[string]any{e.Var: v}
+		if e.Index != "" {
+			vars[e.Index] = int64(i + 1)
+		}
+		inner := sc.with(vars)
+		for k, prg := range e.let {
+			x, err := inner.eval(prg)
+			if err != nil {
+				return nil, fmt.Errorf("each: let %s: %w", k, err)
+			}
+			vars[k] = x
+		}
+		got, err := runSeq(body, sc.with(vars))
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, got...)
+	}
+	return out, nil
 }

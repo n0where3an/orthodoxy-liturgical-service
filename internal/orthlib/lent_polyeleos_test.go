@@ -54,12 +54,24 @@ func TestLentPolyeleosEvenings(t *testing.T) {
 	if len(w) > 0 {
 		t.Fatal(w)
 	}
-	if len(us) != 39 {
+	if len(us) != 45 {
 		t.Errorf("got %d hymns and verses", len(us))
 	}
+	text := map[string]string{}
 	for _, u := range us {
 		if u.Body == "" || strings.Contains(hip.PlainString(u.Body), " стих:") {
 			t.Error(u.ID, u.Body)
+		}
+		text[u.ID] = hip.PlainString(u.Body)
+	}
+	// The evening of the 5th Sunday (ned_5sedm): the idiomelon twice.
+	for id, start := range map[string]string{
+		"tp.w6_mon.eve.lic.1": "обнищав богатый", "tp.w6_mon.eve.lic.2": "злобою обогатихся",
+		"tp.w6_mon.eve.lic.3": "шестую от честных", "tp.w6_mon.eve.idiomelon": "чуден спсов",
+		"tp.w6_mon.eve.second": "чуден спсов", "tp.w6_mon.eve.martyr": "млтвами гдси, всех стых",
+	} {
+		if !strings.HasPrefix(strings.TrimSpace(text[id]), start) {
+			t.Errorf("%s: %q, want %q…", id, text[id], start)
 		}
 	}
 }

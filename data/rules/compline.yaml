@@ -41,16 +41,42 @@
   service: compline
   priority: 310
   # Great Friday evening (the Triodion, sub_vel.hip: «повечерие же поем в
-  # келлиах»; internal/liturgy/great_saturday.go): small compline with the
+  # келлиах»; tp.great_fri.compline.*): small compline with the
   # canon «on the Lament of the Most Holy Theotokos» of Symeon the Logothete
   # (6th tone), sung; after the 6th ode the kontakion «Нас ради распятаго»
   # and the ikos; instead of «Достойно есть» the 9th ode's irmos «Бога
   # человеком невозможно видети»; after the Trisagion the kontakion.
   when: triodion_day == "great_fri" && !feast_day
   slots:
-    canon: {from: gs_compline_canon}
-    truly_meet: {from: gs_compline_irmos}
-    troparia: {from: gs_compline_kontakion}
+    # The irmos twice, the troparia with «Слава Тебе, Боже наш, слава Тебе»,
+    # «Слава» and «И ныне» their own, the irmos «оба лика вкупе».
+    canon:
+      seq:
+        - each: {var: o, in: "[1, 3, 4, 5, 6, 7, 8, 9]"}
+          seq:
+            - reader: ch.canon.ode.${o}
+            - choir: "@compline.canon.ode.${o}.irmos"
+              repeat: 2
+            - each: {var: t, numbered: "compline.canon.ode.${o}.troparion."}
+              seq:
+                - reader: common.glory_to_thee_our_god
+                - choir: ${t}
+            - reader: common.glory
+            - choir: "@compline.canon.ode.${o}.glory"
+            - reader: common.and_now
+            - choir: "@compline.canon.ode.${o}.now"
+            - reader: ch.canon.katavasia
+            - choir: "@compline.canon.ode.${o}.irmos"
+            - when: o == 6
+              seq:
+                - reader: "@compline.kontakion"
+                - reader: "@compline.ikos"
+    truly_meet:
+      seq:
+        - choir: "@compline.canon.ode.9.irmos"
+    troparia:
+      seq:
+        - reader: "@compline.kontakion"
 
 - id: compline.great.feast
   service: compline
@@ -59,14 +85,52 @@
   # великое сице» (the Menaion, 25 December; 6 January likewise): «С нами Бог»
   # sung, the feast's troparion instead of «Просвети очи моя», its kontakion
   # instead of «Помилуй нас, Господи»; after «Слава в вышних» the litiya.
+  # The stichera: gc.<feast>.* (book: eve).
   when: (month == 12 && day == 25) || (month == 1 && day == 6)
   template: great_compline
+  book: eve
   slots:
-    troparia_1: {from: eve, part: gc_troparion}
-    troparia_2: {from: eve, part: gc_kontakion}
-    litiya: {from: eve, part: gc_litiya}
-    aposticha: {from: eve, part: gc_aposticha}
-    troparion: {from: eve, part: gc_troparion_thrice}
+    # «Вместо тропарей обычных, просвети очи мои: глаголем тропарь
+    # праздника: и вместо помилуй нас: кондак праздника».
+    troparia_1:
+      seq:
+        - assert: eve_troparion != ''
+          error: no feast
+        - reader: ${eve_troparion}
+    troparia_2:
+      seq:
+        - assert: eve_kontakion != ''
+          error: no feast
+        - reader: ${eve_kontakion}
+    # The stichera at the litiya, at the aposticha with their verses;
+    # «Слава, и ныне», or «Слава» and «И ныне» apart.
+    litiya: &gc_stichera
+      let: {sec: "'litiya'"}
+      seq:
+        - each: {var: s, index: n, numbered: "gc.${sec}.", min: 1}
+          seq:
+            - reader: "@?gc.${sec}.verse.${n}"
+            - choir: ${s}
+        - when: tp_has('gc.' + sec + '.glory_now')
+          seq:
+            - choir: common.glory_now
+            - choir: "@gc.${sec}.glory_now"
+        - when: "!tp_has('gc.' + sec + '.glory_now') && tp_has('gc.' + sec + '.glory')"
+          seq:
+            - choir: common.glory
+            - choir: "@gc.${sec}.glory"
+        - when: "!tp_has('gc.' + sec + '.glory_now') && tp_has('gc.' + sec + '.now')"
+          seq:
+            - choir: common.and_now
+            - choir: "@gc.${sec}.now"
+    aposticha: {<<: *gc_stichera, let: {sec: "'aposticha'"}}
+    # After «Ныне отпущаеши» the troparion thrice.
+    troparion:
+      seq:
+        - assert: eve_troparion != ''
+          error: no feast
+        - choir: ${eve_troparion}
+          repeat: 3
 
 - {id: compline.loaves.theophany, slot: loaves, service: compline, priority: 50, when: "month == 1 && day == 6", fill: {from: unit, refs: [sl.vespers.loaves_prayer]}}
 - {id: compline.loaves.none, slot: loaves, service: compline, priority: 10, when: "true", fill: {from: none}}
@@ -113,7 +177,8 @@
   slots:
     <<: *lent_slots
     canon: {from: none}
-    great_canon: {from: great_canon, section: compline}
+    # The whole canon, its odes as at matins.
+    great_canon: &great_canon {from: rule, rule: matins.triodion.great_canon, slot: canon_1_3, let: {last: "9"}}
 
 - id: compline.great.andrew.tue_thu
   service: compline
@@ -123,7 +188,7 @@
   slots:
     <<: *lent_tue_thu
     canon: {from: none}
-    great_canon: {from: great_canon, section: compline}
+    great_canon: *great_canon
 
 - id: compline.vigil
   service: compline

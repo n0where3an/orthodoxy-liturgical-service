@@ -57,12 +57,14 @@ type SlotItem struct {
 // on the date, service and parameters, not on language or display mode, and
 // can be cached by (date, service, params).
 type Plan struct {
-	commemorationRef string
-	feastTitle       string
-	Date             string `json:"date"`  // Julian, YYYY-MM-DD
-	Civil            string `json:"civil"` // Gregorian
-	Service          string `json:"service"`
-	Rule             string `json:"rule"`
+	// What the page names as the day's commemoration: a feast (its name
+	// in the page's language, Lang.Feasts) or the Menaion's title unit.
+	commemorationRef   string
+	commemorationFeast string
+	Date               string `json:"date"`  // Julian, YYYY-MM-DD
+	Civil              string `json:"civil"` // Gregorian
+	Service            string `json:"service"`
+	Rule               string `json:"rule"`
 	// Template: data/templates/<template>.yaml (default: the service).
 	Template string                `json:"template,omitempty"`
 	Params   Params                `json:"params"`
@@ -126,7 +128,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err != nil {
 		return nil, err
 	}
-	f := Facts{Day: day, Menaion: men, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly}
+	f := Facts{Day: day, Menaion: men, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly, rules: p.Rules}
 	if md != day.Menaion {
 		f.MainPrefix = fmt.Sprintf("me.%02d.%02d.", md.Month, md.Day)
 	}
@@ -474,20 +476,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			}
 		}
 	}
-	var feastTitle, titleRef string
-	switch {
-	case day.PaschaOffset == 0:
-		feastTitle = "Светлое Христово Воскресение. Пасха"
-	case day.PaschaOffset == -7:
-		feastTitle = "Вход Господень в Иерусалим"
-	case f.Feast != nil && f.Feast.IsFeastDay(day):
-		feastTitle = f.Feast.Title
-	case len(men["title"]) > 0:
-		titleRef = men["title"][0]
-	}
+	feast, titleRef := commemoration(day, f.Feast, men["title"])
 	y, m, dd := d.Date()
 	return &Plan{
-		commemorationRef: titleRef, feastTitle: feastTitle,
+		commemorationRef: titleRef, commemorationFeast: feast,
 		Date:     fmt.Sprintf("%04d-%02d-%02d", y, int(m), dd),
 		Civil:    d.CivilString(),
 		Service:  service,
@@ -683,4 +675,20 @@ func (p *Planner) lentHeadings(ctx context.Context, f *Facts, men map[string][]s
 	h, err := ml.UnitMeta(ctx, men["vespers.lic.theotokion"], "heading")
 	f.Headings = h
 	return err
+}
+
+// commemoration: the feast the day is named after (an id of Lang.Feasts),
+// or else the Menaion's title unit of the day.
+func commemoration(day calendar.DayContext, feast *Feast, titles []string) (feastID, titleRef string) {
+	switch {
+	case day.PaschaOffset == 0:
+		return "pascha", ""
+	case day.PaschaOffset == -7:
+		return "palm_sunday", ""
+	case feast != nil && feast.IsFeastDay(day):
+		return feast.ID, ""
+	case len(titles) > 0:
+		return "", titles[0]
+	}
+	return "", ""
 }

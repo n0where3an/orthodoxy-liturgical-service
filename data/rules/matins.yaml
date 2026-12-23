@@ -261,36 +261,126 @@
     plain_beginning: {from: none}
 
 # Palm Sunday: the feast's matins from the Triodion only, with the polyeleos
-# and the blessing of the palms (internal/liturgy/palm_vigil.go: vm_*).
+# and the blessing of the palms (Триодь постная, ned_vayi.hip; Типикон, гл.
+# 49). The readings at matins (the homilies, the synaxarion) are left out.
+# The Annunciation on that day takes the prokeimenon, the Gospel, Psalm 50
+# and the canon from here (annunciation_vigil.go, ruleSlot).
 - id: matins.triodion.palm
   service: matins
   priority: 322
   when: triodion_day == "palm" && !feast_day
   template: great_matins
   slots:
-    troparia: {from: vm_troparia}
-    sedalny_1: {from: vm_sedalny, section: k1}
-    sedalny_2: {from: vm_sedalny, section: k2}
+    # «Бог Господь», «Общее воскресение» twice, «Слава, и ныне» «Спогребшеся».
+    troparia:
+      seq:
+        - choir: "@troparion"
+          repeat: 2
+        - choir: common.glory_now
+        - choir: "@troparion.2"
+    # After each kathisma (2, 3) and the polyeleos the Triodion's sessional
+    # hymn; «Слава, и ныне» another one («иный седален»), else the same
+    # («паки тойже»).
+    sedalny_1: &palm_sedalen
+      let: {k: "'matins.sedalen.k1'"}
+      seq:
+        - choir: ${tp(k)}
+        - reader: common.glory_now
+        - choir: "${tp_has(k + '.glory_now') ? tp(k + '.glory_now') : tp(k)}"
+    sedalny_2: {<<: *palm_sedalen, let: {k: "'matins.sedalen.k2'"}}
     sedalny_3: {from: none}
     kathisma_17: {from: none}
     magnification: {from: none}
     evlogitaria: {from: none}
     hypakoe: {from: none}
-    sedalny_p: {from: vm_sedalny, section: p}
-    prokeimenon: {from: vm_prokeimenon}
-    gospel: {from: vm_gospel}
+    sedalny_p: {<<: *palm_sedalen, let: {k: "'matins.sedalen.p'"}}
+    # «Из уст младенец» (tone 4 unless the corpus gives the tone).
+    prokeimenon:
+      let:
+        p: tp('matins.prokeimenon')
+        t: "tone(tp('matins.prokeimenon')) > 0 ? tone(tp('matins.prokeimenon')) : 4"
+      seq:
+        - litanist: lit.prokeimenon.tone.${t}
+        - litanist: ${p}
+        - choir: ${p}
+        - litanist: "@matins.prokeimenon.verse"
+        - choir: ${p}
+        - litanist: ${p}
+        - choir: ${p}
+    # Mt 21:1–11, 15–17.
+    gospel:
+      let: {g: tp('matins.gospel')}
+      seq:
+        - litanist: ${g}.announce
+        - choir: sl.lit.glory_to_thee_o_lord
+        - litanist: lit.let_us_attend
+        - priest: ${g}
+        - choir: sl.lit.glory_to_thee_o_lord
     after_gospel: {from: none}
-    ps50: {from: vm_ps50}
-    canon_1_3: {from: vm_canon, section: "1-3"}
-    sedalen: {from: vm_hypakoe}
-    canon_4_6: {from: vm_canon, section: "4-6"}
-    kontakion: {from: vm_kontakion}
-    canon_7_8: {from: vm_canon, section: "7-8"}
+    # «Воскресение Христово видевше» is not said, «но абие псалом 50»; the
+    # blessing of the palms («Господу помолимся», «Господи Боже наш, седяй на
+    # херувимех»); «Слава, и ныне» «Днесь Христос входит», «Помилуй мя,
+    # Боже», «Днесь благодать».
+    ps50:
+      seq:
+        - reader: ch.psalm.50
+        - litanist: lit.let_us_pray_to_the_lord
+        - choir: common.lord_have_mercy
+        - priest: "@matins.palms_prayer"
+        - choir: common.glory
+        - choir: "@matins.ps50.glory"
+        - choir: common.and_now
+        - choir: "@matins.ps50.glory"
+        - choir: ch.matins.ps50.verse
+        - choir: "@vespers.lic.sticheron.1"
+    # St Cosmas's canon «Явишася источницы» (odes 1, 3–9): the irmos twice,
+    # the troparia, the katavasia the irmos («оба лика»). «Честнейшую» is not
+    # sung.
+    canon_1_3: &palm_canon
+      let: {odes: "[1, 3]"}
+      seq:
+        - each: {var: o, in: odes}
+          seq:
+            - reader: ch.canon.ode.${o}
+            - choir: "@canon.ode.${o}.irmos"
+              repeat: 2
+            - each: {var: t, numbered: "canon.ode.${o}.troparion.", min: 1}
+              seq:
+                - choir: ${t}
+            - reader: ch.canon.katavasia
+            - choir: "@canon.ode.${o}.irmos"
+    # After the 3rd ode the hypakoe «С ветвьми воспевше».
+    sedalen:
+      seq:
+        - choir: "@matins.hypakoe"
+    canon_4_6: {<<: *palm_canon, let: {odes: "[4, 5, 6]"}}
+    # After the 6th: the kontakion «На престоле на небеси» and the ikos.
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+    canon_7_8: {<<: *palm_canon, let: {odes: "[7, 8]"}}
     magnificat: {from: none}
-    canon_9: {from: vm_canon, section: "9"}
+    canon_9: {<<: *palm_canon, let: {odes: "[9]"}}
+    # No exapostilarion, «но абие: Свят Господь Бог наш» (in the template).
     exapostilaria: {from: none}
-    praises: {from: vm_praises}
-    end_troparia: {from: vm_end_troparia}
+    # On 6: the four idiomela, the first two twice («самогласны д,
+    # повторяюще два»); «Слава, и ныне» «Прежде шести дней».
+    praises:
+      let: {st: "numbered('matins.praises.sticheron.')"}
+      seq:
+        - assert: size(st) == 4
+          error: want 4 praises stichera
+        - each: {var: v, index: i, in: "last(praises_verses, 6)"}
+          seq:
+            - reader: ${v}
+            - choir: "${st[[0, 0, 1, 1, 2, 3][i - 1]]}"
+        - reader: common.glory_now
+        - choir: "@matins.praises.glory_now"
+    # After the great doxology «Общее воскресение».
+    end_troparia:
+      seq:
+        - choir: "@troparion"
     plain_beginning: {from: none}
 
 - id: matins.sunday
@@ -392,7 +482,18 @@
     kontakion: {from: matins_kontakion}
     canon_7_8: {from: matins_canon, section: "7-8"}
     canon_9: {from: matins_canon, section: "9"}
-    exapostilaria: {from: ts_exapostilaria}
+    # «Ексапостиларий стаго: и бгородичен»: the day's first exapostilarion;
+    # «Слава, и ныне» its theotokion, if it has one.
+    exapostilaria:
+      let: {ex: "main_menaion('matins.exapostilarion')", th: "main_menaion('matins.exapostilarion.theotokion')"}
+      seq:
+        - assert: size(ex) > 0
+          error: no exapostilarion of the day
+        - choir: ${ex[0]}
+        - when: size(th) > 0
+          seq:
+            - reader: common.glory_now
+            - choir: ${th[0]}
     praises: {from: gm_praises}
     aposticha: {from: matins_aposticha}
     end_troparia: {from: vespers_troparia}
@@ -430,50 +531,199 @@
 - id: matins.triodion.akathist
   service: matins
   priority: 297
-  # The Akathist Saturday (the 5th of Great Lent): «Бог Господь», the
-  # Akathist in four stations, the canons of the church, of the Akathist and
-  # the Triodion's triodes, the great doxology (internal/liturgy/
-  # akathist_matins.go). Not with the Annunciation (25.03).
+  # The Akathist Saturday («Похвала Пресвятой Богородицы», the 5th Saturday
+  # of Great Lent; Триодь постная, sub_akaf; Типикон, гл. 49): «Бог Господь»
+  # in the 8th tone, kathisma 16, the first station of the Akathist, kathisma
+  # 17, the second; Psalm 50 and the canons; the great doxology, the 1st hour.
+  # The homily on the Akathist and the synaxarion are left out. Not with the
+  # Annunciation (25.03), which takes the stations and the sessional hymn
+  # from here (annunciation_vigil.go, ruleSlot).
   template: akathist_matins
   when: triodion_day == "sat_akathist" && !feast_day && !(month == 3 && day == 25)
   slots:
-    troparia: {from: ak_troparia}
-    station_1: {from: ak_station, part: "1"}
-    station_2: {from: ak_station, part: "2"}
+    # «Повеленное тайно» thrice.
+    troparia:
+      seq:
+        - choir: "@troparion"
+          repeat: 3
+    # A station: «Взбранной Воеводе» sung, three ikoi (read by the priest),
+    # each followed by the next kontakion, «Взбранной Воеводе» again. The
+    # 13th kontakion thrice («сей кондак глаголи трижды»); after the fourth
+    # station «паки чтется а-й икос».
+    station_1: &akathist_station
+      let: {first: "1"}
+      seq:
+        - choir: tp.akathist.kontakion.1
+        - each: {var: n, in: "ints(first, first + 2)"}
+          seq:
+            - priest: "@akathist.ikos.${n}"
+            - choir: "@akathist.kontakion.${n + 1}"
+              repeat: "${n == 12 ? 3 : 0}"
+        - when: first == 10
+          priest: "@akathist.ikos.1"
+        - choir: tp.akathist.kontakion.1
+    station_2: {<<: *akathist_station, let: {first: "4"}}
+    # Odes 1–5 the church's canon (the Theotokos's of Sunday) and the
+    # Akathist's «Радости приятелище»; odes 6–9 the Akathist's with the
+    # Triodion's triodes (akathist_matins.go: the Octoechos and the triodes).
     canon_1_3: {from: ak_canon, section: "1-3"}
-    station_3: {from: ak_station, part: "3"}
-    sedalen: {from: ak_sedalen}
+    station_3: {<<: *akathist_station, let: {first: "7"}}
+    # «Великий воин», «слава, и ныне, тойже».
+    sedalen:
+      seq:
+        - choir: "@matins.akathist.sedalen"
+        - reader: common.glory_now
+        - choir: "@matins.akathist.sedalen"
     canon_4_6: {from: ak_canon, section: "4-6"}
-    station_4: {from: ak_station, part: "4"}
+    station_4: {<<: *akathist_station, let: {first: "10"}}
     canon_7_8: {from: ak_canon, section: "7-8"}
     canon_9: {from: ak_canon, section: "9"}
-    exapostilaria: {from: ak_exapostilaria}
-    praises: {from: ak_praises}
-    end_troparia: {from: ak_end_troparia}
+    # «Еже от века» twice, «Слава, и ныне» the same.
+    exapostilaria:
+      seq:
+        - choir: "@matins.exapostilarion.1"
+          repeat: 2
+        - reader: common.glory_now
+        - choir: "@matins.exapostilarion.1"
+    # On 4: the verses of Psalms 149 and 150 read up to the last four, the
+    # stichera on those (the first twice where there are three); «Слава, и
+    # ныне» «Языка, егоже не ведяше».
+    praises:
+      let: {st: "numbered('matins.praises.sticheron.')"}
+      seq:
+        - assert: size(st) > 0
+          error: no praises stichera
+        - seq: &praises_read_to_4
+            - each: {var: n, in: "ints(2, size(praises_verses) - 5)"}
+              seq:
+                - reader: ${praises_verses[n]}
+        - each:
+            var: v
+            index: i
+            in: last(praises_verses, 4)
+            let: {on4: "size(st) < 4 ? [st[0]] + st : st"}
+          seq:
+            - reader: ${v}
+            - choir: ${on4[(i - 1) % size(on4)]}
+        - reader: common.glory_now
+        - choir: "@matins.praises.glory_now"
+    end_troparia:
+      seq:
+        - choir: "@troparion"
 
 - id: matins.triodion.lazarus
   service: matins
   priority: 297
-  # Lazarus Saturday: «Бог Господь», «Общее воскресение», kathismata 16
-  # and 17 with «Ангельский собор», the Triodion's canons, «Свят Господь Бог
-  # наш», the praises on 8, the great doxology (internal/liturgy/
-  # lazarus_matins.go). (The Annunciation on this day: not implemented.)
+  # Lazarus Saturday (Триодь постная, sub_lasar.hip; Типикон, гл. 49, «в
+  # субботу стаго и прведнаго Лазаря»): «Бог Господь», «Общее воскресение»,
+  # kathismata 16 and 17 with «Ангельский собор», the Triodion's canons,
+  # «Свят Господь Бог наш», the praises on 8, the great doxology. No Gospel
+  # («токмо во храме стаго Лазаря»); the readings (the commentary on John,
+  # the synaxarion) are left out. The Annunciation on this day takes the
+  # canon from here (annunciation_vigil.go, ruleSlot).
   template: lazarus_matins
   when: triodion_day == "lazarus" && !feast_day
   slots:
-    troparia: {from: lz_troparia}
-    sedalen_k1: {from: lz_sedalen_k1}
+    # «Общее воскресение» thrice.
+    troparia:
+      seq:
+        - choir: "@troparion"
+          repeat: 3
+    # After kathisma 16 «Ущедрив Марфины и Мариины слезы», «Слава, и ныне»
+    # the same.
+    sedalen_k1:
+      seq:
+        - choir: "@matins.sedalen.k1"
+        - reader: common.glory_now
+        - choir: "@matins.sedalen.k1"
     evlogitaria: {from: sm_evlogitaria}
-    sedalen_k2: {from: lz_sedalen_k2}
-    canon_1_3: {from: lz_canon, section: "1-3"}
-    sedalen: {from: lz_sedalen}
-    canon_4_6: {from: lz_canon, section: "4-6"}
-    kontakion: {from: lz_kontakion}
-    canon_7_8: {from: lz_canon, section: "7-8"}
-    canon_9: {from: lz_canon, section: "9"}
-    exapostilaria: {from: lz_exapostilaria}
-    praises: {from: lz_praises}
-    end_troparia: {from: lz_end_troparia}
+    # After «Непорочны» «Источник премудрости», «Слава, и ныне» the same.
+    sedalen_k2:
+      seq:
+        - choir: "@matins.sedalen.k2"
+        - reader: common.glory_now
+        - choir: "@matins.sedalen.k2"
+    # Odes 1, 3–5: St Theophanes's canon (its irmos) and the monk John's;
+    # odes 6–9: St Cosmas's four-ode canon (its irmos twice) and Kyr John's.
+    # The katavasia «Воду прошед»; «Честнейшую» is not sung. «Слава» and «И
+    # ныне» go before the glory and theotokion of the ode's last canon: the
+    # first canon's when the second has none, else they are sung as its
+    # troparia.
+    canon_1_3: &lazarus_canon
+      let: {odes: "[1, 3]"}
+      seq:
+        - each:
+            var: o
+            in: odes
+            let:
+              second_closes: "tp_has('canon2.ode.' + string(o) + '.glory') || tp_has('canon2.ode.' + string(o) + '.theotokion')"
+          seq:
+            - reader: ch.canon.ode.${o}
+            - choir: "@canon.ode.${o}.irmos"
+              repeat: "${o >= 6 ? 2 : 0}"
+            - each: {var: t, numbered: "canon.ode.${o}.troparion.", min: 1}
+              seq:
+                - choir: ${t}
+            - when: "!second_closes && tp_has('canon.ode.' + string(o) + '.glory')"
+              reader: common.glory
+            - choir: "@?canon.ode.${o}.glory"
+            - when: "!second_closes && tp_has('canon.ode.' + string(o) + '.theotokion')"
+              reader: common.and_now
+            - choir: "@?canon.ode.${o}.theotokion"
+            - each: {var: t, numbered: "canon2.ode.${o}.troparion.", min: 1}
+              seq:
+                - choir: ${t}
+            - when: "tp_has('canon2.ode.' + string(o) + '.glory')"
+              seq:
+                - reader: common.glory
+                - choir: "@canon2.ode.${o}.glory"
+            - when: "tp_has('canon2.ode.' + string(o) + '.theotokion')"
+              seq:
+                - reader: common.and_now
+                - choir: "@canon2.ode.${o}.theotokion"
+            - reader: ch.canon.katavasia
+            - choir: "@canon.ode.${o}.katavasia"
+    # After the 3rd ode «Вкупе предстасте», «Слава, и ныне» «Проведый вся».
+    sedalen:
+      seq:
+        - choir: "@matins.sedalen.1"
+        - reader: common.glory_now
+        - choir: "@matins.sedalen.theotokion"
+    canon_4_6: {<<: *lazarus_canon, let: {odes: "[4, 5, 6]"}}
+    # After the 6th: the kontakion «Всех радость Христос» and the ikos.
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+    canon_7_8: {<<: *lazarus_canon, let: {odes: "[7, 8]"}}
+    canon_9: {<<: *lazarus_canon, let: {odes: "[9]"}}
+    # «Словом Твоим» twice, «Слава, и ныне» «Лазарем Тя Христос».
+    exapostilaria:
+      seq:
+        - choir: "@matins.exapostilarion.1"
+          repeat: 2
+        - reader: common.glory_now
+        - choir: "@matins.exapostilarion.theotokion"
+    # On 8: «Стих: Сотворити в них суд написан» before the first, then Psalm
+    # 150, the last two with the Triodion's own verses «Воскресни, Господи»
+    # and «Исповемся»; «Слава» «Велие и преславное чудо», «И ныне»
+    # «Преблагословенна еси».
+    praises:
+      let:
+        verses: "last(praises_verses, 6) + [tp('matins.praises.verse.7'), tp('matins.praises.verse.8')]"
+      seq:
+        - each: {var: st, index: i, numbered: "matins.praises.sticheron.", count: 8}
+          seq:
+            - reader: ${verses[i - 1]}
+            - choir: ${st}
+        - reader: common.glory
+        - choir: "@matins.praises.glory"
+        - reader: common.and_now
+        - choir: "@matins.praises.theotokion"
+    # After the great doxology.
+    end_troparia:
+      seq:
+        - choir: "@troparion"
 
 - id: matins.saturday.unsupported
   service: matins
@@ -484,26 +734,113 @@
   when: weekday == 6 && !(period == "ordinary" && feast != "" && !feast_day)
   unsupported: "Субботняя утреня с «Аллилуиа», родительская, в предпразднство и попразднство, со святым со знаком без паремий в Минее ещё не реализована"
 
-# Bridegroom Matins, Holy Monday through Wednesday.
+# Bridegroom Matins, Holy Monday through Wednesday (Типикон, гл. 49).
 - id: matins.triodion.bridegroom
   service: matins
   priority: 323
   when: triodion_day in ["great_mon", "great_tue", "great_wed"] && !feast_day
   template: bridegroom_matins
   slots:
-    alleluia: {from: bridegroom, part: alleluia}
+    # «Аллилуиа» in the 8th tone, the verses read.
+    alleluia:
+      seq:
+        - reader: lit.alleluia.tone.8
+        - each: {var: v, in: "ints(1, 4)"}
+          seq:
+            - reader: ch.matins.alleluia.verse.${v}
+            - choir: common.alleluia.thrice
     troparia: {from: unit, refs: [tp.great_mon.troparion], repeat: 3}
-    sedalny_1: {from: bridegroom, part: sedalen, section: "1"}
-    sedalny_2: {from: bridegroom, part: sedalen, section: "2"}
-    sedalny_3: {from: bridegroom, part: sedalen, section: "3"}
-    gospel: {from: bridegroom, part: gospel}
-    first_ode: {from: bridegroom, part: canon, section: first}
-    kontakion: {from: bridegroom, part: kontakion}
-    canon_8: {from: bridegroom, part: canon, section: "8"}
-    canon_9: {from: bridegroom, part: canon, section: "9"}
-    exapostilaria: {from: bridegroom, part: exapostilarion}
-    praises: {from: bridegroom, part: praises}
-    aposticha: {from: bridegroom, part: aposticha}
+    # After each kathisma its sessional hymn, «Слава, и ныне» the same.
+    sedalny_1: &bridegroom_sedalen
+      let: {n: "1"}
+      seq:
+        - choir: "@matins.sedalen.${n}"
+        - reader: common.glory_now
+        - choir: "@matins.sedalen.${n}"
+    sedalny_2: {<<: *bridegroom_sedalen, let: {n: "2"}}
+    sedalny_3: {<<: *bridegroom_sedalen, let: {n: "3"}}
+    gospel:
+      seq:
+        - ref: lect.${triodion_day}.matins.gospel.announce
+        - ref: lect.${triodion_day}.matins.gospel
+    # The triode: Monday begins with ode 1, Wednesday with ode 3, Tuesday has
+    # no ode before the kontakion. The irmos twice, the troparia with «Слава
+    # Тебе, Боже наш» (in the full order each refrain with its troparion: on
+    # 12), the katavasia the irmos; after the 8th «Хвалим, благословим».
+    first_ode: &bridegroom_ode
+      let: {o: "triodion_day == 'great_mon' ? 1 : triodion_day == 'great_wed' ? 3 : 0"}
+      seq:
+        - when: o > 0
+          seq:
+            - assert: size(numbered('canon.ode.' + string(o) + '.troparion.')) > 0
+              error: no troparia of the triode
+            - reader: ch.canon.ode.${o}
+            - choir: "@canon.ode.${o}.irmos"
+              repeat: 2
+            - each:
+                var: t
+                in: "typikon ? fill(numbered('canon.ode.' + string(o) + '.troparion.'), 12) : numbered('canon.ode.' + string(o) + '.troparion.')"
+              seq:
+                - reader: common.glory_to_thee_our_god
+                - choir: ${t}
+            - when: o == 8
+              reader: ir.ode.8.weekday.refrain
+            - reader: ch.canon.katavasia
+            - choir: "@canon.ode.${o}.irmos"
+    # The kontakion and the ikos; in the full order the synaxarion.
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+        - when: typikon
+          reader: "@matins.synaxarion"
+    canon_8: {<<: *bridegroom_ode, let: {o: "8"}}
+    canon_9: {<<: *bridegroom_ode, let: {o: "9"}}
+    # «Чертог Твой» thrice.
+    exapostilaria:
+      seq:
+        - choir: "@matins.exapostilarion"
+          repeat: 3
+    # «Всякое дыхание», «Хвалите Бога во святых Его»; the stichera on the
+    # last four verses (two each on Monday and Tuesday, four on Wednesday);
+    # «Слава, и ныне» (Wednesday: «Слава» and «И ныне» apart).
+    praises:
+      let:
+        st: "numbered('matins.praises.sticheron.')"
+        wed: triodion_day == 'great_wed'
+      seq:
+        - assert: "size(st) == (wed ? 4 : 2)"
+          error: wrong number of praises stichera
+        - reader: ch.matins.praises.149.verse
+        - reader: ch.matins.praises.150.1
+        - each: {var: s, index: i, in: "fill(st, 4)"}
+          seq:
+            - reader: ${last(praises_verses, 4)[i - 1]}
+            - choir: ${s}
+        - when: wed
+          seq:
+            - reader: common.glory
+            - choir: "@matins.praises.glory"
+            - reader: common.and_now
+            - choir: "@matins.praises.now"
+        - when: "!wed"
+          seq:
+            - reader: common.glory_now
+            - choir: "@matins.praises.glory_now"
+    # Three stichera (Wednesday four) with the verses «Исполнихомся заутра»…;
+    # «Слава, и ныне».
+    aposticha:
+      let: {st: "numbered('matins.aposticha.sticheron.')"}
+      seq:
+        - assert: "size(st) == (triodion_day == 'great_wed' ? 4 : 3)"
+          error: wrong number of aposticha stichera
+        - each: {var: s, index: i, in: st}
+          seq:
+            - when: i > 1
+              reader: ch.matins.aposticha.verse.${i}
+            - choir: ${s}
+        - reader: common.glory_now
+        - choir: "@matins.aposticha.glory_now"
     end_troparia: {from: unit, refs: [ch.matins.in_the_temple]}
 
 - {id: matins.kathisma_1.great_mon, slot: kathisma_1, service: matins, priority: 100, when: "triodion_day == 'great_mon'", fill: {from: unit, refs: [ps.kathisma.4.1, ps.kathisma.4.2, ps.kathisma.4.3]}}
@@ -516,101 +853,375 @@
 - {id: matins.kathisma_2.great_wed, slot: kathisma_2, service: matins, priority: 100, when: "triodion_day == 'great_wed'", fill: {from: unit, refs: [ps.kathisma.15.1, ps.kathisma.15.2, ps.kathisma.15.3]}}
 - {id: matins.kathisma_3.great_wed, slot: kathisma_3, service: matins, priority: 100, when: "triodion_day == 'great_wed'", fill: {from: unit, refs: [ps.kathisma.16.1, ps.kathisma.16.2, ps.kathisma.16.3]}}
 
-# Great Thursday: the matins with «Аллилуиа», the Gospel, St Cosmas's canon,
-# the praises on 4, the aposticha; the 1st hour joined
-# (internal/liturgy/great_thursday.go: gt_*).
+# Great Thursday (Триодь постная, cht_vel.hip; Типикон, гл. 49, «во святый и
+# великий четверток»; tp.great_thu.*, lect.great_thu.*): «начинаем абие по
+# обычаю, якоже писася в четверток 5-я недели»; no kathismata; Psalm 50
+# without «Спаси, Боже, люди Твоя»; after the aposticha «Благо есть», the
+# Trisagion, the troparion, the litany; the 1st hour joined.
 - id: matins.triodion.great_thursday
   service: matins
   priority: 323
   when: triodion_day == "great_thu" && !feast_day
   template: holy_thursday_matins
   slots:
-    alleluia: {from: gt_alleluia}
-    troparia: {from: gt_troparia}
-    gospel: {from: gt_gospel}
-    canon_1_3: {from: gt_canon, section: "1-3"}
-    sedalen: {from: gt_sedalen}
-    canon_4_6: {from: gt_canon, section: "4-6"}
-    kontakion: {from: gt_kontakion}
-    canon_7_8: {from: gt_canon, section: "7-8"}
-    canon_9: {from: gt_canon, section: "9"}
-    exapostilaria: {from: gt_exapostilaria}
-    praises: {from: gt_praises}
-    aposticha: {from: gt_aposticha}
-    end_troparia: {from: gt_end_troparia}
+    # «Аллилуиа» in the 8th tone with the verses of Isaiah 26.
+    alleluia: &holy_week_alleluia
+      seq:
+        - litanist: lit.alleluia.tone.8
+        - each: {var: v, in: "ints(1, 4)"}
+          seq:
+            - litanist: ch.matins.alleluia.verse.${v}
+            - choir: common.alleluia.thrice
+    # «Егда славнии ученицы» thrice.
+    troparia:
+      seq:
+        - choir: "@troparion"
+          repeat: 3
+    # Lk 22:1–39 («без преступки»).
+    gospel:
+      seq:
+        - litanist: lect.great_thu.matins.gospel.announce
+        - choir: sl.lit.glory_to_thee_o_lord
+        - litanist: lit.let_us_attend
+        - priest: lect.great_thu.matins.gospel
+        - choir: sl.lit.glory_to_thee_o_lord
+    # St Cosmas's canon in the 6th tone: the order of Palm Sunday's.
+    canon_1_3: {<<: *palm_canon, let: {odes: "[1, 3]"}}
+    # After the 3rd ode the sessional hymn (1st tone), «Слава» (3rd), «И
+    # ныне» (4th).
+    sedalen:
+      seq:
+        - choir: "@matins.sedalen"
+        - reader: common.glory
+        - choir: "@matins.sedalen.glory"
+        - reader: common.and_now
+        - choir: "@matins.sedalen.now"
+    canon_4_6: {<<: *palm_canon, let: {odes: "[4, 5, 6]"}}
+    # After the 6th: the kontakion «Хлеб прием» and the ikos.
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+    canon_7_8: {<<: *palm_canon, let: {odes: "[7, 8]"}}
+    canon_9: {<<: *palm_canon, let: {odes: "[9]"}}
+    # «Чертог Твой» thrice.
+    exapostilaria:
+      seq:
+        - choir: "@matins.exapostilarion"
+          repeat: 3
+    # The praises read: Ps 149 to «Сотворити в них суд», «Хвалите Бога во
+    # святых Его»; the idiomela (2nd tone) on the last four verses; «Слава, и
+    # ныне» «Егоже проповеда Агнца Исаиа».
+    praises:
+      seq:
+        - seq: *praises_read_to_4
+        - each: {var: st, index: i, numbered: "matins.praises.sticheron.", count: 4}
+          seq:
+            - reader: ${last(praises_verses, 4)[i - 1]}
+            - choir: ${st}
+        - reader: common.glory_now
+        - choir: "@matins.praises.glory_now"
+    # The aposticha (8th tone) with the verses «Ядый хлебы моя», «Исхождаше
+    # вон», «Слово законопреступное»; «Слава» «Нрав твой льсти», «И ныне»
+    # «Тайноводствуя».
+    aposticha: &holy_week_aposticha
+      seq:
+        - each: {var: st, index: i, numbered: "matins.aposticha.sticheron.", count: 4}
+          seq:
+            - when: i > 1
+              reader: "@matins.aposticha.verse.${i}"
+            - choir: ${st}
+        - reader: common.glory
+        - choir: "@matins.aposticha.glory"
+        - reader: common.and_now
+        - choir: "@matins.aposticha.now"
+    end_troparia:
+      seq:
+        - choir: "@troparion"
 
-# Great Saturday: the matins of the burial (the Lamentations), sung on
-# Friday evening (internal/liturgy/great_saturday.go: gs_*).
+# Great Saturday (Триодь постная, sub_vel.hip; Типикон, гл. 49, «во святую и
+# великую субботу»; tp.great_sat.*, lect.great_sat.*): the matins of the
+# burial («в седмый час нощи», sung on Friday evening). The canon is
+# great_saturday.go (gs_canon): the midnight office of Pascha takes it too,
+# with the Annunciation's odes or the festal verses.
 - id: matins.triodion.great_saturday
   service: matins
   priority: 325
   when: triodion_day == "great_sat" && !feast_day
   template: holy_saturday_matins
   slots:
-    troparia: {from: gs_troparia}
-    stasis_1: {from: gs_stasis, section: "1"}
-    stasis_2: {from: gs_stasis, section: "2"}
-    stasis_3: {from: gs_stasis, section: "3"}
-    evlogitaria: {from: gs_evlogitaria}
-    sedalen: {from: gs_sedalen}
+    # «Бог Господь», «Благообразный Иосиф», «Слава» «Егда снизшел еси», «И
+    # ныне» «Мироносицам женам».
+    troparia:
+      seq:
+        - choir: "@troparion"
+        - reader: common.glory
+        - choir: "@troparion.glory"
+        - reader: common.and_now
+        - choir: "@troparion.now"
+    # The Lamentations: Psalm 118 in three stases, a stanza on each verse,
+    # each stasis begun and ended by its first stanza.
+    stasis_1: &lamentations
+      let: {n: "1"}
+      seq:
+        - choir: "@matins.stasis.${n}.opener"
+        - each: {var: v, index: i, numbered: "matins.stasis.${n}.verse.", min: 1}
+          seq:
+            - reader: ${v}
+            - choir: "@matins.stasis.${n}.stanza.${i}"
+        - reader: common.glory
+        - choir: "@matins.stasis.${n}.glory"
+        - reader: common.and_now
+        - choir: "@matins.stasis.${n}.now"
+        - choir: "@matins.stasis.${n}.opener"
+    stasis_2: {<<: *lamentations, let: {n: "2"}}
+    stasis_3: {<<: *lamentations, let: {n: "3"}}
+    # The Sunday evlogitaria, the verse sung.
+    evlogitaria:
+      seq:
+        - each: {var: n, in: "ints(1, 4)"}
+          seq:
+            - choir: oc.sun.evlogitaria.verse
+            - choir: oc.sun.evlogitaria.${n}
+        - reader: common.glory
+        - choir: oc.sun.evlogitaria.glory
+        - reader: common.and_now
+        - choir: oc.sun.evlogitaria.now
+        - choir: common.alleluia_glory_to_thee
+          repeat: 3
+    # «Плащаницею чистою»; «Слава, конец. И ныне, другий»: the end of the
+    # hymn — the whole here.
+    sedalen:
+      seq:
+        - choir: "@matins.sedalen"
+        - reader: common.glory
+        - choir: "@matins.sedalen"
+        - reader: common.and_now
+        - choir: "@matins.sedalen.now"
     canon_1_3: {from: gs_canon, section: "1,3"}
-    canon_sedalen: {from: gs_canon_sedalen}
+    # After the 3rd ode «Гроб Твой, Спасе», «Слава, и ныне» the same.
+    canon_sedalen:
+      seq:
+        - choir: "@canon.sedalen"
+        - reader: common.glory_now
+        - choir: "@canon.sedalen"
     canon_4_6: {from: gs_canon, section: "4,5,6"}
-    kontakion: {from: gs_kontakion}
+    # After the 6th: «Бездну заключивый» and the ikos.
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
     canon_7_9: {from: gs_canon, section: "7,8,9"}
-    exapostilarion: {from: gs_exapostilarion}
-    praises: {from: gs_praises}
-    end_troparion: {from: gs_end_troparion}
-    prophecy: {from: gs_prophecy}
-    prokeimenon_1: {from: gs_prokeimenon_1}
-    paremia: {from: gs_paremia}
-    prokeimenon_2: {from: gs_prokeimenon_2}
-    apostle: {from: gs_apostle}
-    alleluia: {from: gs_alleluia}
-    gospel: {from: gs_gospel}
-    veneration: {from: gs_veneration}
+    # «Вместо светильна… Свят Господь Бог наш, со стихами (трижды)»
+    # (Богослужебные указания): Ps 98:5 and 98:9.
+    exapostilarion:
+      seq:
+        - choir: ch.matins.holy_is_the_lord
+        - reader: ch.matins.holy_is_the_lord.verse.1
+        - choir: ch.matins.holy_is_the_lord
+        - reader: ch.matins.holy_is_the_lord.verse.2
+        - choir: ch.matins.holy_is_the_lord
+    # On 4; «Слава» «Днешний день тайно», «И ныне» «Преблагословенна еси».
+    praises:
+      seq:
+        - seq: *praises_read_to_4
+        - each: {var: st, index: i, numbered: "matins.praises.sticheron.", count: 4}
+          seq:
+            - reader: ${last(praises_verses, 4)[i - 1]}
+            - choir: ${st}
+        - reader: common.glory
+        - choir: "@matins.praises.glory"
+        - reader: common.and_now
+        - choir: oc.sun.praises.now
+    # «И чтец абие тропарь: Благообразный Иосиф: единожды».
+    end_troparion:
+      seq:
+        - reader: "@troparion"
+    # «Содержай концы», «Слава, и ныне – тот же тропарь» (Богослужебные
+    # указания).
+    prophecy:
+      seq:
+        - choir: "@matins.prophecy.troparion"
+        - reader: common.glory_now
+        - choir: "@matins.prophecy.troparion"
+    prokeimenon_1:
+      seq:
+        - prokeimenon: {tone_default: 4, ref: "@matins.prokeimenon.1", verse: "@?matins.prokeimenon.1.verse"}
+    # Ezekiel 37:1–14.
+    paremia:
+      seq:
+        - litanist: lit.wisdom
+        - reader: "@matins.paremia.title"
+        - litanist: lit.let_us_attend
+        - reader: "@matins.paremia"
+    prokeimenon_2:
+      seq:
+        - prokeimenon: {tone_default: 7, ref: "@matins.prokeimenon.2", verse: "@?matins.prokeimenon.2.verse"}
+    # 1 Cor 5:6–8, Gal 3:13–14.
+    apostle:
+      seq:
+        - litanist: lit.wisdom
+        - reader: lect.great_sat.matins.apostle.announce
+        - litanist: lit.let_us_attend
+        - reader: lect.great_sat.matins.apostle
+    # «Да воскреснет Бог» (5th tone unless the corpus gives the tone).
+    alleluia:
+      seq:
+        - each: {var: v, index: i, numbered: "matins.alleluia.verse.", min: 1}
+          seq:
+            - when: i == 1
+              seq:
+                - reader: "lit.alleluia.tone.${tone(v) > 0 ? tone(v) : 5}"
+                - choir: common.alleluia.thrice
+            - reader: ${v}
+            - choir: common.alleluia.thrice
+    # Mt 27:62–66.
+    gospel:
+      seq:
+        - litanist: lect.great_sat.matins.gospel.announce
+        - choir: sl.lit.glory_to_thee_o_lord
+        - litanist: lit.let_us_attend
+        - priest: lect.great_sat.matins.gospel
+        - choir: sl.lit.glory_to_thee_o_lord
+    # «Приидите, ублажим Иосифа» at the veneration.
+    veneration:
+      seq:
+        - choir: "@matins.veneration"
 
-# Great Friday: the matins of the Holy Passion (the Twelve Gospels), sung on
-# Thursday evening (internal/liturgy/great_friday.go: gf_*).
+# Great Friday (Триодь постная, pt_vel.hip; Типикон, гл. 49, «во святый и
+# великий пяток»; tp.great_fri.*, lect.great_fri.*): the matins of the Holy
+# Passion (the Twelve Gospels), sung on Thursday evening. After every third
+# antiphon the small litany (before the 8th Gospel only); the doxology read;
+# the dismissal «Иже оплевания, и биения…». The 1st hour apart.
 - id: matins.triodion.great_friday
   service: matins
   priority: 324
   when: triodion_day == "great_fri" && !feast_day
   template: holy_friday_matins
   slots:
-    alleluia: {from: gf_alleluia}
-    gospel_1: {from: gf_gospel, part: "1"}
-    gospel_2: {from: gf_gospel, part: "2"}
-    gospel_3: {from: gf_gospel, part: "3"}
-    gospel_4: {from: gf_gospel, part: "4"}
-    gospel_5: {from: gf_gospel, part: "5"}
-    gospel_6: {from: gf_gospel, part: "6"}
-    gospel_7: {from: gf_gospel, part: "7"}
-    gospel_8: {from: gf_gospel, part: "8"}
-    gospel_9: {from: gf_gospel, part: "9"}
-    gospel_10: {from: gf_gospel, part: "10"}
-    gospel_11: {from: gf_gospel, part: "11"}
-    gospel_12: {from: gf_gospel, part: "12"}
-    antiphons_1_3: {from: gf_antiphons, section: "1-3"}
-    antiphons_4_6: {from: gf_antiphons, section: "4-6"}
-    antiphons_7_9: {from: gf_antiphons, section: "7-9"}
-    antiphons_10_12: {from: gf_antiphons, section: "10-12"}
-    antiphons_13_15: {from: gf_antiphons, section: "13-15"}
-    sedalen_1: {from: gf_sedalen, part: "1"}
-    sedalen_2: {from: gf_sedalen, part: "2"}
-    sedalen_3: {from: gf_sedalen, part: "3"}
-    sedalen_4: {from: gf_sedalen, part: "4"}
-    sedalen_5: {from: gf_sedalen, part: "5"}
-    beatitudes: {from: gf_beatitudes}
-    prokeimenon: {from: gf_prokeimenon}
-    canon_5: {from: gf_canon, section: "5"}
-    kontakion: {from: gf_kontakion}
-    canon_8: {from: gf_canon, section: "8"}
-    canon_9: {from: gf_canon, section: "9"}
-    exapostilaria: {from: gf_exapostilaria}
-    praises: {from: gf_praises}
-    aposticha: {from: gf_aposticha}
-    end_troparion: {from: gf_end_troparion}
+    alleluia: *holy_week_alleluia
+    # «Слава страстем Твоим, Господи» before the Gospel: the custom
+    # (Богослужебные указания; not in the Typikon); after it «Слава
+    # долготерпению Твоему, Господи» (the Typikon).
+    gospel_1: &passion_gospel
+      let: {n: "1"}
+      seq:
+        - litanist: lect.great_fri.matins.gospel.${n}.announce
+        - choir: common.glory_to_thy_passion
+        - litanist: lit.let_us_attend
+        - priest: lect.great_fri.matins.gospel.${n}
+        - choir: common.glory_to_thy_longsuffering
+    gospel_2: {<<: *passion_gospel, let: {n: "2"}}
+    gospel_3: {<<: *passion_gospel, let: {n: "3"}}
+    gospel_4: {<<: *passion_gospel, let: {n: "4"}}
+    gospel_5: {<<: *passion_gospel, let: {n: "5"}}
+    gospel_6: {<<: *passion_gospel, let: {n: "6"}}
+    gospel_7: {<<: *passion_gospel, let: {n: "7"}}
+    gospel_8: {<<: *passion_gospel, let: {n: "8"}}
+    gospel_9: {<<: *passion_gospel, let: {n: "9"}}
+    gospel_10: {<<: *passion_gospel, let: {n: "10"}}
+    gospel_11: {<<: *passion_gospel, let: {n: "11"}}
+    gospel_12: {<<: *passion_gospel, let: {n: "12"}}
+    # The antiphons: «повторяюще вся тропари», «Слава» and «И ныне» the
+    # theotokion.
+    antiphons_1_3: &passion_antiphons
+      let: {a: "ints(1, 3)"}
+      seq:
+        - each: {var: n, in: a}
+          seq:
+            - each: {var: t, numbered: "antiphon.${n}.troparion.", min: 1}
+              seq:
+                - choir: ${t}
+                  repeat: 2
+            - reader: common.glory
+            - choir: "@antiphon.${n}.theotokion"
+            - reader: common.and_now
+            - choir: "@antiphon.${n}.theotokion"
+    antiphons_4_6: {<<: *passion_antiphons, let: {a: "ints(4, 6)"}}
+    antiphons_7_9: {<<: *passion_antiphons, let: {a: "ints(7, 9)"}}
+    antiphons_10_12: {<<: *passion_antiphons, let: {a: "ints(10, 12)"}}
+    antiphons_13_15: {<<: *passion_antiphons, let: {a: "ints(13, 15)"}}
+    # «Слава: конец, И ныне: паки весь» (the Typikon; the Богослужебные
+    # указания: after every sessional hymn). The end is not a unit of its
+    # own: the whole at «Слава» too.
+    sedalen_1: &passion_sedalen
+      let: {n: "1"}
+      seq:
+        - choir: "@matins.sedalen.${n}"
+        - reader: common.glory
+        - choir: "@matins.sedalen.${n}"
+        - reader: common.and_now
+        - choir: "@matins.sedalen.${n}"
+    sedalen_2: {<<: *passion_sedalen, let: {n: "2"}}
+    sedalen_3: {<<: *passion_sedalen, let: {n: "3"}}
+    sedalen_4: {<<: *passion_sedalen, let: {n: "4"}}
+    sedalen_5: {<<: *passion_sedalen, let: {n: "5"}}
+    # The beatitudes on 8: the troparia (tone 4) after the verses 4–10.
+    beatitudes:
+      seq:
+        - each: {var: v, in: "ints(0, 3)"}
+          seq:
+            - choir: ch.typika.beatitudes.${v}
+        - each: {var: t, index: i, numbered: "beatitudes.troparion.", count: 7}
+          seq:
+            - choir: ch.typika.beatitudes.${i + 3}
+            - choir: ${t}
+        - reader: common.glory
+        - choir: "@beatitudes.glory"
+        - reader: common.and_now
+        - choir: "@beatitudes.now"
+    prokeimenon:
+      seq:
+        - prokeimenon: {tone_default: 4, ref: "@matins.prokeimenon", verse: "@?matins.prokeimenon.verse"}
+    # St Cosmas's three-ode canon: «Ирмосы по дважды, тропари на 12» with the
+    # refrain «Слава Тебе, Боже наш, слава Тебе» (the biblical odes are not
+    # said); the katavasia the irmos.
+    canon_5: &passion_canon
+      let: {o: "5"}
+      seq:
+        - reader: ch.canon.ode.${o}
+        - choir: "@canon.ode.${o}.irmos"
+          repeat: 2
+        - each: {var: t, numbered: "canon.ode.${o}.troparion.", min: 1}
+          seq:
+            - reader: common.glory_to_thee_our_god
+            - choir: ${t}
+        - reader: ch.canon.katavasia
+        - choir: "@canon.ode.${o}.irmos"
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+    canon_8: {<<: *passion_canon, let: {o: "8"}}
+    canon_9: {<<: *passion_canon, let: {o: "9"}}
+    # «Разбойника благоразумнаго»; «Слава» and «И ныне» the same.
+    exapostilaria:
+      seq:
+        - choir: "@matins.exapostilarion"
+        - reader: common.glory
+        - choir: "@matins.exapostilarion"
+        - reader: common.and_now
+        - choir: "@matins.exapostilarion"
+    # «Три, повторяюще первый»: on 4.
+    praises:
+      let: {st: "numbered('matins.praises.sticheron.')"}
+      seq:
+        - assert: size(st) == 3
+          error: want 3 praises stichera
+        - seq: *praises_read_to_4
+        - each: {var: v, index: i, in: "last(praises_verses, 4)"}
+          seq:
+            - reader: ${v}
+            - choir: "${st[[0, 0, 1, 2][i - 1]]}"
+        - reader: common.glory
+        - choir: "@matins.praises.glory"
+        - reader: common.and_now
+        - choir: "@matins.praises.now"
+    aposticha: *holy_week_aposticha
+    # «Искупил ны еси».
+    end_troparion:
+      seq:
+        - choir: "@matins.troparion"
 
 - id: matins.triodion.great_canon
   service: matins
@@ -625,15 +1236,70 @@
     kathisma_3: {from: none}
     sedalny_1: {from: lm_sedalny, section: "1"}
     life_1: {from: unit, refs: [tp.w5_thu.great.life.1]}
-    canon_1_3: {from: great_canon, section: "1-3"}
-    sedalen: {from: great_canon, section: sedalen}
+    # The odes first…last of the Great Canon in the Triodion's order: each
+    # troparion (great.ode.N.NNN.role) after its refrain («Помилуй мя,
+    # Боже», to Mary, to Andrew, to the apostles), «Слава» before the
+    # triadicon, «И ныне» before the theotokion; each irmos twice, and the
+    # ode's last (the 3rd has two) again at the end of the 9th. At matins
+    # the 3rd, 6th and 8th odes end with it too; at compline (the four evenings of the
+    # first week, the whole canon) the 6th ode with the kontakion.
+    canon_1_3: &great_canon_odes
+      let: {first: "1", last: "3"}
+      seq:
+        - each:
+            var: ode
+            in: "ints(first, last)"
+            let:
+              p: "places('great.ode.' + string(ode) + '.', ['irmos', 'glory', 'now', 'bare', 'penitential', 'mary', 'andrew', 'apostles'])"
+          seq:
+            - assert: p.exists(x, x.kind == 'irmos')
+              error: no irmos of the ode
+            - reader: ch.canon.ode.${ode}
+            - each: {var: x, in: p}
+              seq:
+                - when: x.kind == 'irmos'
+                  choir: ${x.id}
+                  repeat: 2
+                - when: x.kind == 'glory'
+                  reader: common.glory
+                - when: x.kind == 'now'
+                  reader: common.and_now
+                - when: x.kind in ['penitential', 'mary', 'andrew', 'apostles']
+                  choir: "tp.w5_thu.great.refrain.${x.kind == 'penitential' ? 'mercy' : x.kind}"
+                - when: x.kind != 'irmos'
+                  reader: ${x.id}
+            - when: ode == 9 || service != 'compline' && ode in [3, 6, 8]
+              choir: ${last(p.filter(x, x.kind == 'irmos'), 1)[0].id}
+            - when: service == 'compline' && ode == 6
+              choir: "@great.kontakion"
+    # «Слава», «И ныне» before the 2nd and 3rd.
+    sedalen:
+      seq:
+        - choir: "@great.sedalen.1"
+        - reader: common.glory
+        - choir: "@great.sedalen.2"
+        - reader: common.and_now
+        - choir: "@great.sedalen.3"
     life_2: {from: unit, refs: [tp.w5_thu.great.life.2]}
-    canon_4_6: {from: great_canon, section: "4-6"}
+    canon_4_6: {<<: *great_canon_odes, let: {first: "4", last: "6"}}
     kontakion: {from: unit, refs: [tp.w5_thu.great.kontakion, tp.w5_thu.great.ikos]}
     synaxarion: {from: unit, refs: [tp.w5_thu.great.synaxarion]}
-    beatitudes: {from: great_canon, section: beatitudes}
-    canon_7_8: {from: great_canon, section: "7-8"}
-    canon_9: {from: great_canon, section: "9"}
+    # The beatitudes in turn, the choir the odd ones; the reader «Слава», the
+    # 29th, «И ныне», the 30th.
+    beatitudes:
+      seq:
+        - each: {var: i, in: "ints(1, 28)"}
+          seq:
+            - when: i % 2 == 1
+              choir: "@great.beatitudes.${i}"
+            - when: i % 2 == 0
+              reader: "@great.beatitudes.${i}"
+        - reader: common.glory
+        - reader: "@great.beatitudes.29"
+        - reader: common.and_now
+        - reader: "@great.beatitudes.30"
+    canon_7_8: {<<: *great_canon_odes, let: {first: "7", last: "8"}}
+    canon_9: {<<: *great_canon_odes, let: {first: "9", last: "9"}}
     exapostilaria: {from: lm_exapostilaria}
     aposticha: {from: lm_aposticha}
     end_troparia: {from: lm_end_troparia}

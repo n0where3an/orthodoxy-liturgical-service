@@ -34,6 +34,7 @@ type Rule struct {
 	Unsupported  string                  `yaml:"unsupported"` // the case is recognised but not implemented yet
 	Template     string                  `yaml:"template"`    // template other than the service's own
 	Slots        map[string]SlotSelector `yaml:"slots"`
+	Book         string                  `yaml:"book"`          // the book of the declarative slots (seq.go): triodion, royal, eve
 	TempleLitiya bool                    `yaml:"temple_litiya"` // Sunday vigil without a proper litiya
 
 	prg cel.Program
@@ -54,6 +55,15 @@ type SlotSelector struct {
 	Refs            []string `yaml:"refs"` // for from: unit
 	Part            string   `yaml:"part"` // for from: feast(_and_menaion) — troparion | kontakion
 	Repeat          int      `yaml:"repeat"`
+	// from: rule — the declarative slot Slot (default: this slot's name) of
+	// the rule Rule, filled for this rule's service (Facts.ruleSlotIn): one
+	// description for the services that share it across files (YAML anchors
+	// stay in one file).
+	Rule string `yaml:"rule"`
+	Slot string `yaml:"slot"`
+	// Declarative slots (seq.go); Book: the day's book they read, else the
+	// rule's.
+	Book string `yaml:"book"`
 	// Declarative slots (seq.go): the items in order, or alternatives;
 	// Let names CEL values the items use.
 	Seq   []SeqItem         `yaml:"seq"`
@@ -163,13 +173,30 @@ func LoadRules(dataDir string) (*Rules, error) {
 			if r.prg, err = env.Program(ast); err != nil {
 				return nil, err
 			}
+			if !books[r.Book] {
+				return nil, fmt.Errorf("%s: rule %s: book %q (triodion, royal, eve)", f, r.ID, r.Book)
+			}
 			for name, sel := range r.Slots {
-				if sel.declarative() {
+				if sel.Book == "" {
+					sel.Book = r.Book
+				}
+				if !books[sel.Book] {
+					return nil, fmt.Errorf("%s: rule %s, slot %s: book %q (triodion, royal, eve)", f, r.ID, name, sel.Book)
+				}
+				r.Slots[name] = sel
+				switch {
+				case sel.declarative():
 					if err := sel.compileSeq(senv); err != nil {
 						return nil, fmt.Errorf("%s: rule %s, slot %s: %w", f, r.ID, name, err)
 					}
-					r.Slots[name] = sel
+				case sel.From == "rule":
+					if err := sel.compileLet(senv); err != nil {
+						return nil, fmt.Errorf("%s: rule %s, slot %s: %w", f, r.ID, name, err)
+					}
+				case len(sel.Let) > 0:
+					return nil, fmt.Errorf("%s: rule %s, slot %s: let without seq, cases or from: rule", f, r.ID, name)
 				}
+				r.Slots[name] = sel
 			}
 			if r.With.declarative() {
 				if err := r.With.compileSeq(senv); err != nil {
@@ -188,6 +215,9 @@ func LoadRules(dataDir string) (*Rules, error) {
 	}
 	sort.SliceStable(rs.list, byPriority(rs.list))
 	sort.SliceStable(rs.slotRules, byPriority(rs.slotRules))
+	if err := rs.checkRuleRefs(); err != nil {
+		return nil, err
+	}
 	return rs, nil
 }
 
@@ -247,6 +277,9 @@ type Facts struct {
 	// none, six_fold, doxology, polyeleos, saint_vigil, vigil; "" when the
 	// Typikon is not in the corpus.
 	Sign string
+	// rules: the rule set, for the Go code that uses the declarative slot of
+	// another rule (ruleSlot).
+	rules *Rules
 	// OdeVerses: the verses of the biblical odes by ode (matins with -typikon).
 	OdeVerses map[int][]string
 	// OdeSet: the set of the biblical odes the day takes: "weekday" (six-fold
@@ -498,6 +531,108 @@ func WeekdayKey(d time.Weekday) string {
 	return [7]string{"sun", "mon", "tue", "wed", "thu", "fri", "sat"}[d]
 }
 
+// ruleSlot fills the declarative slot of the rule with that id, for f and
+// the rule's service; vars replace the slot's let of the same name (e.g. the
+// odes of a canon). Go code that combines a service with another (the
+// Annunciation) takes the other's texts so, from its one description in the
+// rules.
+func (f Facts) ruleSlot(rule, slot string, vars map[string]any) ([]SlotItem, error) {
+	return f.ruleSlotIn(rule, slot, "", vars)
+}
+
+// ruleSlotIn is ruleSlot for service ("": the rule's own). The rules that
+// take another rule's slot (from: rule, an item {rule, slot}) pass their
+// own service: one slot serves all the hours.
+func (f Facts) ruleSlotIn(rule, slot, service string, vars map[string]any) ([]SlotItem, error) {
+	if f.rules == nil {
+		return nil, fmt.Errorf("rule %s: no rules in the facts", rule)
+	}
+	for _, r := range f.rules.list {
+		if r.ID != rule {
+			continue
+		}
+		sel, ok := r.Slots[slot]
+		if !ok || !sel.declarative() {
+			return nil, fmt.Errorf("rule %s: no declarative slot %s", rule, slot)
+		}
+		if service == "" {
+			service = r.Service
+		}
+		if service == "" && len(r.Services) > 0 {
+			service = r.Services[0]
+		}
+		items, err := sel.resolveSeq(f, service, vars)
+		if err != nil {
+			return nil, fmt.Errorf("rule %s, slot %s: %w", rule, slot, err)
+		}
+		return items, nil
+	}
+	return nil, fmt.Errorf("no rule %s", rule)
+}
+
+// checkRuleRefs: every `from: rule` and every item {rule, slot} names a
+// declarative slot of a rule.
+func (rs *Rules) checkRuleRefs() error {
+	byID := map[string]*Rule{}
+	for _, r := range rs.list {
+		byID[r.ID] = r
+	}
+	check := func(rule, slot string) error {
+		t := byID[rule]
+		if t == nil {
+			return fmt.Errorf("no rule %q", rule)
+		}
+		if ts, ok := t.Slots[slot]; !ok || !ts.declarative() {
+			return fmt.Errorf("rule %s has no declarative slot %s", rule, slot)
+		}
+		return nil
+	}
+	var items func([]SeqItem) error
+	items = func(list []SeqItem) error {
+		for _, it := range list {
+			if it.Rule != "" {
+				if err := check(it.Rule, it.Slot); err != nil {
+					return err
+				}
+			}
+			if err := items(it.Seq); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	for _, r := range rs.list {
+		for name, sel := range r.Slots {
+			err := items(sel.Seq)
+			for _, c := range sel.Cases {
+				if err == nil {
+					err = items(c.Seq)
+				}
+			}
+			if err == nil && sel.From == "rule" {
+				err = check(sel.Rule, sel.slotName(name))
+				for k := range sel.Let {
+					if _, ok := byID[sel.Rule].Slots[sel.slotName(name)].Let[k]; err == nil && !ok {
+						err = fmt.Errorf("rule %s, slot %s has no let %s", sel.Rule, sel.slotName(name), k)
+					}
+				}
+			}
+			if err != nil {
+				return fmt.Errorf("rule %s, slot %s: %w", r.ID, name, err)
+			}
+		}
+	}
+	return nil
+}
+
+// slotName: the slot of another rule that `from: rule` takes.
+func (sel SlotSelector) slotName(name string) string {
+	if sel.Slot != "" {
+		return sel.Slot
+	}
+	return name
+}
+
 // Fill resolves the rule's slot selectors into slot items for service.
 func (r *Rule) Fill(f Facts, service string) (map[string][]SlotItem, error) {
 	slots := map[string][]SlotItem{}
@@ -506,6 +641,9 @@ func (r *Rule) Fill(f Facts, service string) (map[string][]SlotItem, error) {
 		if err != nil {
 			return nil, err
 		}
+		if items == nil { // an empty slot is [] in the plan, whatever filled it
+			items = []SlotItem{}
+		}
 		slots[name] = items
 	}
 	return slots, nil
@@ -513,7 +651,7 @@ func (r *Rule) Fill(f Facts, service string) (map[string][]SlotItem, error) {
 
 func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotItem, error) {
 	if sel.declarative() {
-		items, err := sel.resolveSeq(f, service)
+		items, err := sel.resolveSeq(f, service, nil)
 		if err != nil {
 			return nil, fmt.Errorf("slot %s: %w", name, err)
 		}
@@ -522,6 +660,17 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 	items := []SlotItem{}
 	{
 		switch sel.From {
+		case "rule":
+			// The let are the other slot's, computed here.
+			vars, err := sel.evalLet(slotScope(f, sel.Book, service), nil)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			rs, err := f.ruleSlotIn(sel.Rule, sel.slotName(name), service, vars)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, rs...)
 		case "menaion":
 			avail := f.Menaion[sel.Kind]
 			if len(avail) == 0 {
@@ -533,12 +682,6 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				k = HourPosition(service)
 			}
 			items = append(items, SlotItem{Ref: avail[(k-1)%len(avail)], Repeat: sel.Repeat})
-		case "eve":
-			es, err := eveSlot(sel, f)
-			if err != nil {
-				return nil, fmt.Errorf("slot %s: %w", name, err)
-			}
-			items = append(items, es...)
 		case "ann_weekday":
 			if name == "aposticha" {
 				id, m := f.Triodion["matins.aposticha.idiomelon"], f.Triodion["matins.aposticha.martyricon"]
@@ -588,12 +731,12 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 					items = append(items, SlotItem{Ref: ch.ID(i), Performer: Reader, Heading: ch.Heading(i)})
 				}
 			}
-		case "lent_monday":
-			return lentMondayVespers(name, f)
 		case "lent_saint":
 			return lentSaintSlot(name, f)
-		case "thomas":
-			return thomasSlot(name, f)
+		case "thomas_gospel":
+			return thomasGospel(f)
+		case "thomas_canon":
+			return thomasCanon(f, sel.Section)
 		case "ann_vigil":
 			as, err := annunciationVigil(name, sel, f)
 			if err != nil {
@@ -606,90 +749,30 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, as...)
-		case "royal":
-			rs, err := royalHoursSlot(sel, f, service)
-			if err != nil {
-				return nil, fmt.Errorf("slot %s: %w", name, err)
-			}
-			items = append(items, rs...)
 		case "tv_lic", "tv_glory_now", "tv_aposticha", "tv_troparia":
 			vs, err := triodionVespersSlot(sel, f)
 			if err != nil {
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, vs...)
-		case "ts_exapostilaria":
-			// A Saturday of Lent: «ексапостиларий стаго: и бгородичен».
-			ex := mainMenaion(f, "matins.exapostilarion")
-			if len(ex) == 0 {
-				return nil, fmt.Errorf("slot %s: no exapostilarion of the day", name)
-			}
-			items = append(items, SlotItem{Ref: ex[0], Performer: Choir})
-			if th := firstMain(f, "matins.exapostilarion.theotokion"); th != "" {
-				items = append(items, reader("common.glory_now"), SlotItem{Ref: th, Performer: Choir})
-			}
 		case "ty_kontakia", "ty_beatitudes":
 			ts, err := typikaSlot(sel, f)
 			if err != nil {
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, ts...)
-		case "lh_kathisma", "lh_troparion", "lh_prophecy", "lh_kontakion", "lh_gospel":
-			ls, err := lentenHoursSlot(sel, f, service)
-			if err != nil {
-				return nil, fmt.Errorf("slot %s: %w", name, err)
-			}
-			items = append(items, ls...)
-		case "ak_troparia", "ak_end_troparia", "ak_station", "ak_canon", "ak_sedalen", "ak_exapostilaria", "ak_praises":
-			as, err := akathistMatinsSlot(sel, f)
+		case "ak_canon":
+			as, err := akathistCanon(f, sel.Section)
 			if err != nil {
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, as...)
-		case "vv_lic", "vv_glory_now", "vv_paremias", "vv_litiya", "vv_aposticha", "vv_troparia", "vm_troparia", "vm_sedalny",
-			"vm_prokeimenon", "vm_gospel", "vm_ps50", "vm_canon", "vm_hypakoe", "vm_kontakion", "vm_praises", "vm_end_troparia":
-			ps, err := palmVigilSlot(sel, f)
-			if err != nil {
-				return nil, fmt.Errorf("slot %s: %w", name, err)
-			}
-			items = append(items, ps...)
-		case "bridegroom":
-			return bridegroomSlot(sel, f)
-		case "gt_alleluia", "gt_troparia", "gt_gospel", "gt_canon", "gt_sedalen", "gt_kontakion", "gt_exapostilaria",
-			"gt_praises", "gt_aposticha", "gt_end_troparia", "gt_hour_troparion", "gt_hour_kontakion", "gt_prophecy",
-			"gt_lic", "gt_vespers_prokeimenon", "gt_vespers_readings", "gt_lit_prokeimenon", "gt_lit_apostle",
-			"gt_lit_alleluia", "gt_lit_gospel", "gt_cherubic", "gt_truly_meet", "gt_kinonik", "gt_let_our_mouths":
-			gs, err := greatThursdaySlot(sel, f, service)
+		case "gs_canon":
+			gs, err := greatSaturdayCanon(sel, f, service)
 			if err != nil {
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, gs...)
-		case "gf_alleluia", "gf_gospel", "gf_antiphons", "gf_sedalen", "gf_beatitudes", "gf_prokeimenon", "gf_canon",
-			"gf_kontakion", "gf_exapostilaria", "gf_praises", "gf_aposticha", "gf_end_troparion", "gf_lic",
-			"gf_vespers_prokeimenon", "gf_vespers_readings", "gf_apostle_prokeimenon", "gf_apostle", "gf_alleluia_vespers",
-			"gf_vespers_gospel", "gf_vespers_aposticha", "gf_vespers_troparia":
-			gs, err := greatFridaySlot(sel, f, service)
-			if err != nil {
-				return nil, fmt.Errorf("slot %s: %w", name, err)
-			}
-			items = append(items, gs...)
-		case "gs_compline_canon", "gs_compline_irmos", "gs_compline_kontakion", "gs_troparia", "gs_stasis", "gs_evlogitaria",
-			"gs_sedalen", "gs_canon", "gs_canon_sedalen", "gs_kontakion", "gs_exapostilarion", "gs_praises", "gs_end_troparion",
-			"gs_prophecy", "gs_prokeimenon_1", "gs_paremia", "gs_prokeimenon_2", "gs_apostle", "gs_alleluia", "gs_gospel",
-			"gs_veneration", "gs_hour_troparion", "gs_hour_kontakion", "gs_lic", "gs_vespers_readings", "gs_trisagion",
-			"gs_lit_prokeimenon", "gs_lit_apostle", "gs_lit_arise", "gs_lit_gospel", "gs_cherubic", "gs_truly_meet", "gs_kinonik":
-			gs, err := greatSaturdaySlot(sel, f, service)
-			if err != nil {
-				return nil, fmt.Errorf("slot %s: %w", name, err)
-			}
-			items = append(items, gs...)
-		case "lz_troparia", "lz_end_troparia", "lz_sedalen_k1", "lz_sedalen_k2", "lz_canon", "lz_sedalen", "lz_kontakion",
-			"lz_exapostilaria", "lz_praises":
-			as, err := lazarusMatinsSlot(sel, f)
-			if err != nil {
-				return nil, fmt.Errorf("slot %s: %w", name, err)
-			}
-			items = append(items, as...)
 		case "pm_alleluia", "pm_troparia", "pm_sedalny", "pm_evlogitaria", "pm_departed_sedalen", "pm_canon",
 			"pm_sedalen", "pm_kontakion", "pm_exapostilaria", "pm_praises", "pm_aposticha", "pm_end_troparia":
 			ps, err := parentalMatinsSlot(sel, f)
@@ -776,8 +859,6 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, ms...)
-		case "great_canon":
-			return greatCanonSlot(sel, f)
 		case "compline_canon", "compline_troparia":
 			cs, err := complineSlot(sel, f)
 			if err != nil {

@@ -30,7 +30,7 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 	var out []SlotItem
 	twice := func(id string) SlotItem { return SlotItem{Ref: id, Repeat: 2, Performer: Choir} }
 	station := func(part string) ([]SlotItem, error) {
-		return akathistMatinsSlot(SlotSelector{From: "ak_station", Part: part}, f)
+		return f.ruleSlot("matins.triodion.akathist", "station_"+part, nil)
 	}
 	if strings.HasPrefix(name, "canon_") {
 		return annunciationCanon(f, sel.Section)
@@ -49,7 +49,7 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 			out = append(out, litanist("lit.wisdom"), reader(id+".title"), litanist("lit.let_us_attend"), reader(id))
 		}
 		if palmSunday {
-			v, e := palmVigilSlot(SlotSelector{From: "vv_paremias"}, f)
+			v, e := f.ruleSlot("vespers.triodion.palm", "paremias", nil)
 			return append(out, v...), e
 		}
 		return out, nil
@@ -117,7 +117,7 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 		const aposticha = annFeast + "vespers.aposticha."
 		glory := ""
 		if palmSunday {
-			v, e := palmVigilSlot(SlotSelector{From: "vv_aposticha"}, f)
+			v, e := f.ruleSlot("vespers.triodion.palm", "aposticha", nil)
 			if e != nil {
 				return nil, e
 			}
@@ -153,7 +153,7 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 		return nil, nil
 	case "gospel", "ps50", "prokeimenon":
 		if palmSunday {
-			return palmVigilSlot(SlotSelector{From: "vm_" + name}, f)
+			return f.ruleSlot("matins.triodion.palm", name, nil)
 		}
 		return greatMatinsSlot(SlotSelector{From: "gm_" + name, Part: "feast"}, f)
 	case "troparia":
@@ -203,7 +203,7 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 			if e != nil {
 				return nil, e
 			}
-			s, e := akathistMatinsSlot(SlotSelector{From: "ak_sedalen"}, f)
+			s, e := f.ruleSlot("matins.triodion.akathist", "sedalen", nil)
 			return append(v, s...), e
 		}
 		if lazarusSat || crossSunday || palmSunday {
@@ -308,11 +308,11 @@ func annunciationCanon(f Facts, section string) ([]SlotItem, error) {
 				out = append(out, a[i:]...)
 				continue
 			}
-			canon, start := palmCanon, 1
+			rule, start := "matins.triodion.palm", 1
 			if day == "lazarus" {
-				canon, start = lazarusCanon, 2
+				rule, start = "matins.triodion.lazarus", 2
 			}
-			other, e := canon(f, num)
+			other, e := f.ruleSlot(rule, "canon_1_3", map[string]any{"odes": []int64{int64(o)}})
 			if e != nil {
 				return nil, e
 			}

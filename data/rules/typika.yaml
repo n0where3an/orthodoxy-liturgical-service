@@ -10,7 +10,10 @@
   # литургиа, зде не глаголем» the Creed; «достойно есть: и отпуст дне»).
   when: royal_hours != "" && ((month == 12 && day == 24) || (month == 1 && day == 5))
   slots:
-    kontakion: {from: royal, part: kontakion}
+    kontakion:
+      book: royal
+      seq:
+        - reader: "@kontakion"
     with_liturgy: {from: unit, refs: [ch.lit.it_is_truly_meet]}
 
 - id: typika.royal
@@ -19,7 +22,10 @@
   # The Royal Hours on the Friday before: no liturgy that day.
   when: royal_hours != ""
   slots:
-    kontakion: {from: royal, part: kontakion}
+    kontakion:
+      book: royal
+      seq:
+        - reader: "@kontakion"
 
 - id: typika.great_friday
   service: typika
@@ -31,7 +37,10 @@
   template: holy_friday_typika
   when: triodion_day == "great_fri" && !feast_day
   slots:
-    kontakion: {from: royal, part: kontakion}
+    kontakion:
+      book: royal
+      seq:
+        - reader: "@kontakion"
 
 - id: typika.great_saturday
   service: typika
@@ -43,7 +52,9 @@
   template: holy_saturday_typika
   when: triodion_day == "great_sat" && !feast_day
   slots:
-    kontakion: {from: gs_hour_kontakion}
+    kontakion:
+      seq:
+        - reader: "@kontakion"
 
 - id: typika.great_thursday
   service: typika
@@ -53,7 +64,9 @@
   template: holy_thursday_typika
   when: triodion_day == "great_thu" && !feast_day
   slots:
-    kontakion: {from: gt_hour_kontakion}
+    kontakion:
+      seq:
+        - reader: "@kontakion"
 
 - id: typika.lenten
   service: typika

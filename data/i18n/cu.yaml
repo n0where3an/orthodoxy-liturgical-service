@@ -208,3 +208,19 @@ books:
   gospel: "Евангелие"
   triodion: "Триодь"
   typikon: "Типикон"
+
+# The names of the feasts, shown with the service (HIP).
+feasts:
+  pascha: "Свjь'тлое хр\\сто'во воскресе'нiе"
+  palm_sunday: "Вхо'дъ гд\\сень во i=ерусали'мъ"
+  nativity_of_theotokos: "Рж\\ство` прест~ы'я бц\\ды"
+  exaltation: "Воздви'женiе честна'гw и= животворя'щагw кр\\ста`"
+  entry_of_theotokos: "Вхо'дъ во хра'мъ прест~ы'я бц\\ды"
+  nativity: "Рж\\ство` хр\\сто'во"
+  theophany: "Ст~о'е бг~оявле'нiе"
+  meeting: "Срjь'тенiе гд\\сне"
+  annunciation: "Бл~говjь'щенiе прест~ы'я бц\\ды"
+  transfiguration: "Ст~о'е преwбраже'нiе гд\\сне"
+  dormition: "О_у=спе'нiе прест~ы'я бц\\ды"
+  ascension: "Вознесе'нiе гд\\сне"
+  pentecost: "Ст~а'я пятьдеся'тница"

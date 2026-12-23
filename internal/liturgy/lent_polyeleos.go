@@ -182,34 +182,6 @@ func lentSaintLIC(f Facts) ([]SlotItem, error) {
 	return append(licWithVerses(f, st), reader("common.glory"), choir(g), reader("common.and_now"), choir(th)), nil
 }
 
-func lentMondayVespers(name string, f Facts) ([]SlotItem, error) {
-	eve := func(s string) string { return f.Triodion["eve."+s] }
-	prok := "tp.w4_mon.eve."
-	if f.TriodionDay == "w3_mon" || f.TriodionDay == "w5_mon" {
-		prok = "tp.w3_mon.eve."
-	}
-	switch name {
-	case "lord_i_call":
-		st := fill(numbered(f.Triodion, "eve.lic."), 4)
-		st = append(st, fill(mainMenaion(f, "vespers.lic.sticheron"), 6)...)
-		if len(st) != 10 {
-			return nil, fmt.Errorf("incomplete Sunday evening stichera for %s", f.TriodionDay)
-		}
-		return licWithVerses(f, st), nil
-	case "lord_i_call_glory_now":
-		g := firstMain(f, "vespers.lic.glory")
-		return []SlotItem{reader("common.glory"), choir(g), reader("common.and_now"), choir(bogorTheotokion(f.Tones[g], "lic"))}, nil
-	case "prokeimenon":
-		return []SlotItem{choir(prok + "prok")}, nil
-	case "prokeimenon_verse":
-		return []SlotItem{reader(prok + "verse.1"), choir(prok + "prok"), reader(prok + "verse.2"), choir(prok + "prok"), reader(prok + "verse.3")}, nil
-	case "aposticha":
-		g := firstMain(f, "vespers.aposticha.glory")
-		return []SlotItem{choir(eve("idiomelon")), reader("ch.vespers.aposticha.verse.2"), choir(eve("second")), reader("ch.vespers.aposticha.verse.3"), choir(eve("martyr")), reader("common.glory"), choir(g), reader("common.and_now"), choir(bogorTheotokion(f.Tones[g], "aposticha"))}, nil
-	}
-	return nil, fmt.Errorf("unknown Sunday evening slot %q", name)
-}
-
 // On ordinary Lenten Sundays the commemoration of the ascetic gives way
 // to the polyeleos. Keep the Sunday of Orthodoxy, Cross and Theodore propers.
 func lentWeekend(f Facts, service string, slots map[string][]SlotItem) error {

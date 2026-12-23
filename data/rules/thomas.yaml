@@ -30,19 +30,43 @@
     magnification: {from: none}
     sedalny_3: {from: none}
     sedalny_p: {from: unit, refs: [tc.pascha.thomas.sedalen.p, common.glory_now, tc.pascha.thomas.sedalen.p]}
-    prokeimenon: {from: thomas}
-    gospel: {from: thomas}
+    # «Похвали, Иерусалиме, Господа» in the 4th tone.
+    prokeimenon:
+      seq:
+        - litanist: lit.prokeimenon.tone.4
+        - litanist: tc.pascha.thomas.matins.prok
+        - choir: tc.pascha.thomas.matins.prok
+        - litanist: tc.pascha.thomas.matins.verse
+        - choir: tc.pascha.thomas.matins.prok
+        - litanist: tc.pascha.thomas.matins.prok
+        - choir: tc.pascha.thomas.matins.prok
+    # The 1st resurrection Gospel (thomas.go: the eleven-week cycle has not
+    # started yet).
+    gospel: {from: thomas_gospel}
     after_gospel: {from: unit, refs: [oc.1.sun.matins.resurrection_beheld], repeat: 3}
     ps50: {from: sm_ps50}
-    canon_1_3: {from: thomas}
+    # The canon, irmos «Поим, вси людие» (thomas.go: with the verses of
+    # the biblical odes in the full order); the katavasia the Paschal irmos.
+    canon_1_3: {from: thomas_canon, section: "1,3"}
     sedalen: {from: unit, refs: [tc.pascha.thomas.hypakoe]}
-    canon_4_6: {from: thomas}
+    canon_4_6: {from: thomas_canon, section: "4,5,6"}
     kontakion: {from: unit, refs: [tc.pascha.thomas.kontakion, tc.pascha.thomas.ikos]}
-    canon_7_8: {from: thomas}
+    canon_7_8: {from: thomas_canon, section: "7,8"}
     magnificat: {from: none}
-    canon_9: {from: thomas}
+    canon_9: {from: thomas_canon, section: "9"}
     exapostilaria: {from: unit, refs: [tc.pascha.thomas.light.1, common.glory_now, tc.pascha.thomas.light.2]}
-    praises: {from: thomas}
+    # On 4: three stichera, the first twice; «Слава» «По днех осмих», «И
+    # ныне» «Преблагословенна еси».
+    praises:
+      seq:
+        - each: {var: s, index: i, in: "fill(ids('tc.pascha.thomas.praise.', [1, 2, 3]), 4)"}
+          seq:
+            - reader: ${last(praises_verses, 4)[i - 1]}
+            - choir: ${s}
+        - reader: common.glory
+        - choir: tc.pascha.thomas.praise.glory
+        - reader: common.and_now
+        - choir: oc.sun.praises.now
     end_troparia: *troparion
 
 - id: thomas.liturgy
@@ -53,14 +77,43 @@
     risen_response: {from: unit, refs: [tc.pascha.troparion]}
     antiphon_1: {from: lit_antiphon, section: "1", part: sunday}
     antiphon_2: {from: lit_antiphon, section: "2", part: sunday}
-    antiphon_3: {from: thomas}
+    # The beatitudes on 6: the 3rd and the 6th odes of the canon (the irmos
+    # and the troparia), the last two at «Слава» and «И ныне».
+    antiphon_3: &thomas_beatitudes
+      let:
+        h: "ids('tc.pascha.thomas.ode.3.', ['irmos', 'troparion.1', 'troparion.2', 'troparion.3']) + ids('tc.pascha.thomas.ode.6.', ['irmos', 'troparion.1', 'troparion.2', 'troparion.3'])"
+      seq:
+        - each: {var: i, in: "ints(0, 10)"}
+          seq:
+            - choir: ch.typika.beatitudes.${i}
+            - when: i >= 5
+              choir: ${h[i - 5]}
+        - choir: common.glory
+        - choir: ${h[6]}
+        - choir: common.and_now
+        - choir: ${h[7]}
     entrance: {from: lit_entrance, part: sunday}
     troparia: {from: unit, refs: [tc.pascha.thomas.17, common.glory_now, tc.pascha.thomas.kontakion]}
     trisagion: {from: lit_trisagion}
-    prokeimena: {from: thomas}
-    apostles: {from: thomas}
-    alleluia: {from: thomas}
-    gospels: {from: thomas}
+    # «Велий Господь наш» in the 3rd tone.
+    prokeimena:
+      seq:
+        - prokeimenon: {tone: "3", ref: tc.pascha.thomas.prok, verse: tc.pascha.thomas.verse}
+    # The ordinary lections of the day (Acts 5:12–20, Jn 20:19–31).
+    apostles: &thomas_apostle
+      seq:
+        - readings: {part: apostle}
+    alleluia:
+      seq:
+        - reader: lit.alleluia.tone.8
+        - choir: common.alleluia.thrice
+        - reader: tc.pascha.thomas.alleluia.1
+        - choir: common.alleluia.thrice
+        - reader: tc.pascha.thomas.alleluia.2
+        - choir: common.alleluia.thrice
+    gospels: &thomas_gospel
+      seq:
+        - readings: {part: gospel}
     truly_meet: {from: unit, refs: [tc.pascha.angel, tc.pascha.ode.9.irmos]}
     kinonik: {from: unit, refs: [tc.pascha.thomas.kinonik, common.alleluia.thrice]}
 
@@ -70,9 +123,9 @@
   when: pascha_offset == 7
   template: festal_typika
   slots:
-    beatitudes: {from: thomas}
-    apostles: {from: thomas}
-    gospels: {from: thomas}
+    beatitudes: *thomas_beatitudes
+    apostles: *thomas_apostle
+    gospels: *thomas_gospel
     kontakion: *kontakion
 
 - id: thomas.vespers
@@ -86,12 +139,47 @@
     paschal: *opening
     kathisma: {from: none}
     paremias: {from: none}
-    lord_i_call: {from: thomas}
-    lord_i_call_glory_now: {from: thomas}
+    # On 6: the three stichera of the praises and three of the next day's
+    # saint (Facts.NextMenaion); without a saint the three twice.
+    lord_i_call:
+      let:
+        own: "ids('tc.pascha.thomas.praise.', [1, 2, 3])"
+        saint: "next_menaion('vespers.lic.sticheron')"
+      seq:
+        - lord_i_call: "size(saint) > 0 ? own + fill(saint, 3) : fill(own, 6)"
+    # «Слава» the saint's, «И ныне» «Дверем заключенным»; without one «Слава,
+    # и ныне».
+    lord_i_call_glory_now:
+      let: {glory: "next_menaion('vespers.lic.glory')"}
+      cases:
+        - when: size(glory) > 0
+          seq:
+            - reader: common.glory
+            - choir: ${glory[0]}
+            - reader: common.and_now
+            - choir: tc.pascha.thomas.eve.now
+        - seq:
+            - reader: common.glory_now
+            - choir: tc.pascha.thomas.eve.now
     prokeimenon: {from: unit, refs: [tc.pascha.eve.0.prok.1]}
-    prokeimenon_verse: {from: thomas}
+    # «Кто Бог велий» with its verses.
+    prokeimenon_verse:
+      seq:
+        - reader: tc.pascha.eve.0.prok.2
+        - choir: tc.pascha.eve.0.prok.1
+        - reader: tc.pascha.eve.0.prok.3
+        - choir: tc.pascha.eve.0.prok.1
+        - reader: tc.pascha.eve.0.prok.4
     aposticha: {from: unit, refs: [tc.pascha.thomas.eve.aposticha.1, ch.vespers.aposticha.verse.1, tc.pascha.thomas.eve.aposticha.2, ch.vespers.aposticha.verse.2, tc.pascha.thomas.eve.aposticha.3, common.glory_now, tc.pascha.thomas.eve.aposticha.glory]}
-    troparia: {from: thomas}
+    # The saint's troparion, «Слава, и ныне» «Запечатану гробу».
+    troparia:
+      let: {saint: "next_menaion('troparion')"}
+      seq:
+        - when: size(saint) > 0
+          seq:
+            - choir: ${saint[0]}
+            - reader: common.glory_now
+        - choir: tc.pascha.thomas.17
 
 - id: thomas.compline
   service: compline

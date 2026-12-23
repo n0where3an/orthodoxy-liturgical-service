@@ -6,7 +6,7 @@
   template: lenten_first_hour
   when: &weekday lent_saint && weekday >= 1 && weekday <= 5
   slots:
-    kathisma: {from: lh_kathisma}
+    kathisma: {from: rule, rule: hours.lenten.first}
     troparion: {from: lent_saint}
     kontakion: {from: lent_saint}
 
@@ -16,7 +16,7 @@
   template: lenten_third_hour
   when: lent_saint && weekday >= 1 && weekday <= 5
   slots:
-    kathisma: {from: lh_kathisma}
+    kathisma: {from: rule, rule: hours.lenten.first}
     troparion: {from: lent_saint}
     kontakion: {from: lent_saint}
 
@@ -26,10 +26,10 @@
   template: lenten_sixth_hour
   when: lent_saint && weekday >= 1 && weekday <= 5
   slots:
-    kathisma: {from: lh_kathisma}
+    kathisma: {from: rule, rule: hours.lenten.first}
     troparion: {from: lent_saint}
     kontakion: {from: lent_saint}
-    prophecy: {from: lh_prophecy}
+    prophecy: {from: rule, rule: hours.lenten.sixth}
 
 - id: polyeleos.ninth_hour
   service: ninth_hour
@@ -37,7 +37,7 @@
   template: lenten_ninth_hour
   when: lent_saint && weekday >= 1 && weekday <= 5
   slots:
-    kathisma: {from: lh_kathisma}
+    kathisma: {from: rule, rule: hours.lenten.first}
     troparion: {from: lent_saint}
     kontakion: {from: lent_saint}
 
@@ -145,12 +145,55 @@
     title: {from: unit, refs: [sl.vespers.great_title]}
     plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
     kathisma: {from: unit, refs: [ps.kathisma.1.1]}
-    lord_i_call: {from: lent_monday}
-    lord_i_call_glory_now: {from: lent_monday}
-    prokeimenon: {from: lent_monday}
-    prokeimenon_verse: {from: lent_monday}
+    # The Triodion's evening stichera (eve.lic.*) on 4, the saint's on 6.
+    lord_i_call:
+      let: {own: "numbered('eve.lic.')", saint: "main_menaion('vespers.lic.sticheron')"}
+      seq:
+        - assert: size(own) > 0 && size(saint) > 0
+          error: incomplete Sunday evening stichera
+        - lord_i_call: "fill(own, 4) + fill(saint, 6)"
+    # «Слава» the saint's, «И ныне» the resurrectional dogmatikon of its tone.
+    lord_i_call_glory_now:
+      let: {glory: "main_menaion('vespers.lic.glory')"}
+      seq:
+        - assert: size(glory) > 0 && tone(glory[0]) >= 1 && tone(glory[0]) <= 8
+          error: no «Слава» of the saint at «Господи, воззвах» with its tone
+        - reader: common.glory
+        - choir: ${glory[0]}
+        - reader: common.and_now
+        - choir: me.bogor.${tone(glory[0])}.lic
+    # The great prokeimenon of the Triodion: «Не отврати лица Твоего»
+    # (tp.w3_mon) on the days w3_mon and w5_mon, «Дал еси достояние»
+    # (tp.w4_mon) on the others.
+    prokeimenon:
+      let: &monday_prokeimenon {p: "triodion_day in ['w3_mon', 'w5_mon'] ? 'tp.w3_mon.eve.' : 'tp.w4_mon.eve.'"}
+      seq:
+        - choir: ${p}prok
+    prokeimenon_verse:
+      let: *monday_prokeimenon
+      seq:
+        - reader: ${p}verse.1
+        - choir: ${p}prok
+        - reader: ${p}verse.2
+        - choir: ${p}prok
+        - reader: ${p}verse.3
     paremias: {from: gv_paremias}
-    aposticha: {from: lent_monday}
+    # The Triodion's idiomelon and two stichera with the verses, «Слава» the
+    # saint's, «И ныне» the resurrectional theotokion of its tone.
+    aposticha:
+      let: {glory: "main_menaion('vespers.aposticha.glory')"}
+      seq:
+        - assert: size(glory) > 0 && tone(glory[0]) >= 1 && tone(glory[0]) <= 8
+          error: no «Слава» of the saint at the aposticha with its tone
+        - choir: "@eve.idiomelon"
+        - reader: ch.vespers.aposticha.verse.2
+        - choir: "@eve.second"
+        - reader: ch.vespers.aposticha.verse.3
+        - choir: "@eve.martyr"
+        - reader: common.glory
+        - choir: ${glory[0]}
+        - reader: common.and_now
+        - choir: me.bogor.${tone(glory[0])}.aposticha
     troparia: {from: lent_saint}
 
 - id: polyeleos.saturday_hours

@@ -205,3 +205,19 @@ books:
   gospel: "Gospel"
   triodion: "Triodion"
   typikon: "Typikon"
+
+# The names of the feasts, shown with the service.
+feasts:
+  pascha: "Holy Pascha: the Bright Resurrection of Christ"
+  palm_sunday: "Entry of the Lord into Jerusalem"
+  nativity_of_theotokos: "Nativity of the Most Holy Theotokos"
+  exaltation: "Exaltation of the Precious and Life-giving Cross"
+  entry_of_theotokos: "Entry of the Most Holy Theotokos into the Temple"
+  nativity: "Nativity of Christ"
+  theophany: "Holy Theophany"
+  meeting: "Meeting of the Lord"
+  annunciation: "Annunciation of the Most Holy Theotokos"
+  transfiguration: "Holy Transfiguration of the Lord"
+  dormition: "Dormition of the Most Holy Theotokos"
+  ascension: "Ascension of the Lord"
+  pentecost: "Holy Pentecost"

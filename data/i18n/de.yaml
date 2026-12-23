@@ -210,3 +210,19 @@ books:
   gospel: "Evangelium"
   triodion: "Triodion"
   typikon: "Typikon"
+
+# Die Namen der Feste, mit dem Gottesdienst angezeigt.
+feasts:
+  pascha: "Heiliges Pascha: die lichte Auferstehung Christi"
+  palm_sunday: "Einzug des Herrn in Jerusalem"
+  nativity_of_theotokos: "Geburt der allheiligen Gottesgebärerin"
+  exaltation: "Erhöhung des kostbaren und lebenspendenden Kreuzes"
+  entry_of_theotokos: "Einführung der allheiligen Gottesgebärerin in den Tempel"
+  nativity: "Geburt Christi"
+  theophany: "Heilige Theophanie"
+  meeting: "Begegnung des Herrn"
+  annunciation: "Verkündigung an die allheilige Gottesgebärerin"
+  transfiguration: "Heilige Verklärung des Herrn"
+  dormition: "Entschlafen der allheiligen Gottesgebärerin"
+  ascension: "Himmelfahrt des Herrn"
+  pentecost: "Pfingsten: Fest der Heiligen Dreiheit"

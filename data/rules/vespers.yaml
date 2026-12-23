@@ -50,8 +50,11 @@
     troparia: {from: tv_troparia}
 
 # Saturday evening before Palm Sunday: the vigil of the feast from the
-# Triodion only (internal/liturgy/palm_vigil.go: vv_*). The Annunciation on
-# that day is not implemented yet.
+# Triodion only (Триодь постная, ned_vayi.hip; Типикон, гл. 49, «в неделю
+# цветоносия»); the Sunday hymns of the Octoechos are not sung. «Блажен муж»
+# the whole kathisma; the entrance, «Господь воцарися». The Annunciation on
+# that day takes the readings and the aposticha from here
+# (annunciation_vigil.go, ruleSlot).
 - id: vespers.triodion.palm
   service: vespers
   priority: 312
@@ -61,14 +64,54 @@
     title: {from: unit, refs: [ch.vigil.title]}
     vigil: {from: unit, refs: [lit.vigil.arise]}
     kathisma: {from: unit, refs: [ps.kathisma.1.1, ps.kathisma.1.2, ps.kathisma.1.3]}
-    lord_i_call: {from: vv_lic}
-    lord_i_call_glory_now: {from: vv_glory_now}
+    # On 10: the five idiomela each twice («самогласны е, повторяюще я»).
+    lord_i_call:
+      seq:
+        - assert: size(numbered('vespers.lic.sticheron.')) == 5
+          error: want 5 stichera at «Господи, воззвах»
+        - lord_i_call: fill(numbered('vespers.lic.sticheron.'), 10)
+    # «Слава», «И ныне» the first: «Днесь благодать Святаго Духа».
+    lord_i_call_glory_now:
+      seq: &palm_glory_now
+        - reader: common.glory
+        - ref: "@vespers.lic.sticheron.1"
+        - reader: common.and_now
+        - ref: "@vespers.lic.sticheron.1"
     prokeimenon: {from: unit, refs: [ch.vespers.prokeimenon.sun]}
     prokeimenon_verse: {from: sv_prokeimenon_verses}
-    paremias: {from: vv_paremias}
-    litiya: {from: vv_litiya}
-    aposticha: {from: vv_aposticha}
-    troparia: {from: vv_troparia}
+    # Three readings: Gen 49, Zeph 3, Zech 9.
+    paremias:
+      seq:
+        - each: {var: n, in: "ints(1, 3)"}
+          seq:
+            - litanist: lit.wisdom
+            - reader: "@vespers.paremia.${n}.title"
+            - litanist: lit.let_us_attend
+            - reader: "@vespers.paremia.${n}"
+    # The Triodion's idiomela, «Слава, и ныне» «Прежде шести дней».
+    litiya:
+      seq:
+        - each: {var: st, numbered: "vespers.litiya.sticheron.", min: 1}
+          seq:
+            - ref: ${st}
+        - reader: common.glory_now
+        - ref: "@vespers.litiya.glory_now"
+    # With the verses «Из уст младенец» and «Господи Господь наш»; «Слава,
+    # и ныне» «Днесь благодать».
+    aposticha:
+      seq:
+        - each: {var: st, index: i, numbered: "vespers.aposticha.sticheron.", min: 1}
+          seq:
+            - when: i > 1
+              reader: "@?vespers.aposticha.verse.${i}"
+            - ref: ${st}
+        - seq: *palm_glory_now
+    # «Общее воскресение» twice, «Спогребшеся» once.
+    troparia:
+      seq:
+        - ref: "@troparion"
+          repeat: 2
+        - ref: "@troparion.2"
     loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
 
 # Saturday evening with a feast of the Theotokos, a saint with a sign, or in
@@ -163,22 +206,88 @@
 - id: vespers.great_friday
   service: vespers
   priority: 261
-  # Great Friday at the 10th hour of the day (internal/liturgy/great_friday.go:
-  # gf_*): «Господи, воззвах» on 6, the entrance with the Gospel, three
-  # readings, the Apostle and the composite Gospel, the aposticha, the troparia
-  # «Благообразный Иосиф», «Мироносицам женам».
+  # Great Friday at the 10th hour of the day (Триодь постная, pt_vel.hip):
+  # Psalm 103, the great litany, no kathisma; the entrance with the Gospel;
+  # the litanies, «Сподоби, Господи»; «Ныне отпущаеши», the Trisagion; the
+  # dismissal «Иже нас ради человеков… вольное погребение». The Annunciation
+  # on this day takes the prokeimena and the readings from here
+  # (liturgy.annunciation.great_friday).
   template: holy_friday_vespers
   when: triodion_day == "great_fri" && !feast_day
   slots:
-    lord_i_call: {from: gf_lic}
-    prokeimenon: {from: gf_vespers_prokeimenon}
-    paremias: {from: gf_vespers_readings}
-    apostle_prokeimenon: {from: gf_apostle_prokeimenon}
-    apostle: {from: gf_apostle}
-    alleluia: {from: gf_alleluia_vespers}
-    gospel: {from: gf_vespers_gospel}
-    aposticha: {from: gf_vespers_aposticha}
-    troparia: {from: gf_vespers_troparia}
+    # On 6: the verses 25–30; «Слава», «И ныне» the Triodion's.
+    lord_i_call:
+      seq:
+        - each: {var: st, index: i, numbered: "vespers.lic.sticheron.", count: 6}
+          seq:
+            - reader: ch.vespers.lic.verse.${24 + i}
+            - choir: ${st}
+        - reader: common.glory
+        - choir: "@vespers.lic.glory"
+        - reader: common.and_now
+        - choir: "@vespers.lic.now"
+    prokeimenon:
+      seq:
+        - prokeimenon: {tone_default: 4, ref: "@vespers.prokeimenon.1", verse: "@?vespers.prokeimenon.1.verse"}
+    # Ex 33:11–23, the second prokeimenon, Job 42:12–17, Is 52:13–54:1.
+    paremias:
+      seq:
+        - each: {var: n, in: "ints(1, 3)"}
+          seq:
+            - litanist: lit.wisdom
+            - reader: "@vespers.paremia.${n}.title"
+            - litanist: lit.let_us_attend
+            - reader: "@vespers.paremia.${n}"
+            - when: n == 1
+              seq:
+                - litanist: lit.let_us_attend
+                - prokeimenon: {tone_default: 4, ref: "@vespers.prokeimenon.2", verse: "@?vespers.prokeimenon.2.verse"}
+    apostle_prokeimenon:
+      seq:
+        - prokeimenon: {tone_default: 6, ref: "@vespers.apostle.prokeimenon", verse: "@?vespers.apostle.prokeimenon.verse"}
+    # 1 Cor 1:18–2:2.
+    apostle:
+      seq:
+        - litanist: lit.wisdom
+        - reader: lect.great_fri.vespers.apostle.announce
+        - litanist: lit.let_us_attend
+        - reader: lect.great_fri.vespers.apostle
+    # 1st tone unless the corpus gives the tone.
+    alleluia:
+      seq:
+        - each: {var: v, index: i, numbered: "vespers.alleluia.verse.", min: 1}
+          seq:
+            - when: i == 1
+              seq:
+                - reader: "lit.alleluia.tone.${tone(v) > 0 ? tone(v) : 1}"
+                - choir: common.alleluia.thrice
+            - reader: ${v}
+            - choir: common.alleluia.thrice
+    # The composite Gospel (Mt 27:1–38, Lk 23:39–43, Mt 27:39–54, Jn
+    # 19:31–37, Mt 27:55–61).
+    gospel:
+      seq:
+        - litanist: lect.great_fri.vespers.gospel.announce
+        - choir: sl.lit.glory_to_thee_o_lord
+        - litanist: lit.let_us_attend
+        - priest: lect.great_fri.vespers.gospel
+        - choir: sl.lit.glory_to_thee_o_lord
+    # Four stichera with their verses, «Слава, и ныне» «Тебе одеющагося».
+    aposticha:
+      seq:
+        - each: {var: st, index: i, numbered: "vespers.aposticha.sticheron.", count: 4}
+          seq:
+            - when: i > 1
+              reader: "@vespers.aposticha.verse.${i}"
+            - choir: ${st}
+        - reader: common.glory_now
+        - choir: "@vespers.aposticha.glory_now"
+    # «Благообразный Иосиф», «Слава, и ныне» «Мироносицам женам».
+    troparia:
+      seq:
+        - choir: "@vespers.troparion.1"
+        - reader: common.glory_now
+        - choir: "@vespers.troparion.2"
 
 - id: vespers.great_saturday
   service: vespers
@@ -250,19 +359,94 @@
   # и по возгласе прокимен», Apostle, alleluia, Gospel; the litanies, «Сподоби,
   # Господи», no aposticha; after the dismissal the feast's troparion and
   # kontakion; the Theophany's: the Great Blessing of Water before the
-  # dismissal (eve_water).
+  # dismissal (eve_water). The texts: ev.<feast>.* (book: eve;
+  # orthlib.ImportEveVespers); the liturgy of the eve on a weekday takes the
+  # stichera, the readings and the end from here.
   when: (month == 12 && day == 25) || (month == 1 && day == 6)
   template: great_vespers
+  book: eve
   slots:
     title: {from: unit, refs: [sl.vespers.great_title]}
     plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
-    lord_i_call: {from: eve, part: vespers_lic}
-    lord_i_call_glory_now: {from: eve, part: lic_glory_now}
+    # On 8 (the verses 23–30): the four stichera, each twice («дважды»).
+    lord_i_call:
+      let: {st: "numbered('lic.')"}
+      seq:
+        - assert: size(st) >= 4
+          error: fewer than 4 stichera at «Господи, воззвах»
+        - each: {var: i, in: "ints(1, 8)"}
+          seq:
+            - reader: ch.vespers.lic.verse.${22 + i}
+            - choir: ${st[(i - 1) / 2]}
+    lord_i_call_glory_now:
+      seq:
+        - choir: common.glory_now
+        - choir: "@lic.glory_now"
     prokeimenon: {from: unit, refs: ["ch.vespers.prokeimenon.{day}"]}
     prokeimenon_verse: {from: unit, refs: ["ch.vespers.prokeimenon.{day}.verse"]}
-    paremias: {from: eve, part: readings}
-    eve_gospel: {from: eve, part: vespers_gospel}
-    eve_after: {from: eve, part: after}
+    # The readings; after the 3rd and the 6th the reader's troparion with its
+    # verses, the choir singing its end (refrain, mark).
+    paremias:
+      seq:
+        - each: {var: x, in: "sequence('', ['reading', 'troparion', 'verse', 'refrain', 'mark'])", min: 1}
+          seq:
+            - when: x.kind == 'reading'
+              seq:
+                - litanist: lit.wisdom
+                - reader: "@?title.${x.n}"
+                - litanist: lit.let_us_attend
+                - reader: ${x.id}
+            - when: x.kind in ['troparion', 'verse']
+              reader: ${x.id}
+            - when: x.kind in ['refrain', 'mark']
+              choir: ${x.id}
+    # «По паремиах ектениа малая, и по возгласе прокимен…»: the Nativity's
+    # own (wv.lit.*), the Theophany's «яко предписася», the liturgy's (lit.*).
+    eve_gospel:
+      let: {pre: "tp_has('wv.lit.prokeimenon') ? 'wv.lit.' : 'lit.'"}
+      seq:
+        - assert: tp_has(pre + 'prokeimenon') && tone(tp(pre + 'prokeimenon')) > 0
+          error: no prokeimenon before the Apostle
+        - litanist: lit.let_us_attend
+        - priest: lit.peace_be_unto_all
+        - reader: lit.response.and_with_thy_spirit
+        - litanist: lit.wisdom
+        - prokeimenon: {tone: "${tone(tp(pre + 'prokeimenon'))}", ref: "@${pre}prokeimenon", verse: "@?${pre}prokeimenon.verse"}
+        - when: tp_has(pre + 'apostle')
+          seq:
+            - litanist: lit.wisdom
+            - reader: ${tp(pre + 'apostle')}.announce
+            - litanist: lit.let_us_attend
+            - reader: "@${pre}apostle"
+        - when: tp_has(pre + 'alleluia.verse.1') && tone(tp(pre + 'alleluia.verse.1')) > 0
+          seq:
+            - priest: lit.peace_be_unto_all
+            - reader: lit.response.and_with_thy_spirit
+            - reader: lit.alleluia.tone.${tone(tp(pre + 'alleluia.verse.1'))}
+            - choir: common.alleluia.thrice
+            - reader: "@${pre}alleluia.verse.1"
+            - choir: common.alleluia.thrice
+            - when: tp_has(pre + 'alleluia.verse.2')
+              seq:
+                - reader: "@${pre}alleluia.verse.2"
+                - choir: common.alleluia.thrice
+        - priest: sl.lit.wisdom_aright_gospel
+        - priest: lit.peace_be_unto_all
+        - choir: lit.response.and_with_thy_spirit
+        - litanist: ${tp(pre + 'gospel')}.announce
+        - choir: sl.lit.glory_to_thee_o_lord
+        - litanist: lit.let_us_attend
+        - litanist: "@${pre}gospel"
+        - choir: sl.lit.glory_to_thee_o_lord
+    # After the Nativity's vespers (liturgy) its troparion and kontakion
+    # before the candle.
+    eve_after:
+      seq:
+        - when: eve == 'nativity' && eve_troparion != ''
+          seq:
+            - choir: ${eve_troparion}
+            - choir: common.glory_now
+            - choir: ${eve_kontakion}
 
 - id: vespers.kathisma.eve_saturday
   slot: kathisma

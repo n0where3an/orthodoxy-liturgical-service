@@ -71,7 +71,9 @@ func (g *Generator) Generate(ctx context.Context, r Request, w io.Writer) (*Plan
 			return View{}, err
 		}
 		v := buildView(nodes, plan, mode, lang, guide)
-		v.Commemoration = plan.feastTitle
+		if v.Commemoration, err = g.feastName(lang, plan.commemorationFeast); err != nil {
+			return View{}, err
+		}
 		if tx, ok := texts[plan.commemorationRef]; ok {
 			v.Commemoration = commemorationTitle(tx.Body)
 		}
@@ -142,4 +144,25 @@ func commemorationTitle(body string) string {
 		}
 	}
 	return strings.Join(strings.Fields(body), " ")
+}
+
+// feastName: the name of the feast id in lang, else in its fallbacks ("" for
+// none).
+func (g *Generator) feastName(lang *Lang, id string) (string, error) {
+	if id == "" {
+		return "", nil
+	}
+	if s := lang.Feasts[id]; s != "" {
+		return s, nil
+	}
+	for _, code := range lang.Fallback {
+		fl, err := LoadLang(g.DataDir, code)
+		if err != nil {
+			return "", err
+		}
+		if s := fl.Feasts[id]; s != "" {
+			return s, nil
+		}
+	}
+	return "", nil
 }

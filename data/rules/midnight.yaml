@@ -20,8 +20,12 @@
   template: holy_saturday_midnight
   slots:
     kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
-    troparion: {from: gs_hour_troparion}
-    kontakion: {from: gs_hour_kontakion}
+    troparion:
+      seq:
+        - reader: "@troparion"
+    kontakion:
+      seq:
+        - reader: "@kontakion"
 
 - id: midnight.triodion
   service: midnight_office

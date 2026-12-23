@@ -68,6 +68,9 @@ type Lang struct {
 	// with "TITLE" / "DURING" to substitute before conversion.
 	Titles       map[string]string `yaml:"titles"`
 	Placeholders map[string]string `yaml:"placeholders"`
+	// Feasts: the names of the feasts (ids of data/calendar/feasts.yaml,
+	// and pascha, palm_sunday), shown with the service.
+	Feasts map[string]string `yaml:"feasts"`
 }
 
 // Placeholder builds the rubric standing for secret prayers.
@@ -113,6 +116,7 @@ func LoadLang(dataDir, code string) (*Lang, error) {
 			}
 		}
 		conv(l.Rubrics)
+		conv(l.Feasts)
 		for k, v := range l.Performers {
 			l.Performers[k] = hip.ToUnicode(v)
 		}
@@ -137,7 +141,8 @@ func derivedLang(dataDir string, l *Lang) (*Lang, error) {
 	// them after "TITLE" and "DURING" are put in.
 	out := &Lang{Code: l.Code, Name: l.Name, Fallback: l.Fallback, HIP: base.HIP, Script: l.Script,
 		Performers: map[Performer]string{}, Repeat: map[int]string{}, Rubrics: map[string]string{},
-		UI: map[string]string{}, Books: map[string]string{}, Titles: map[string]string{}, Placeholders: map[string]string{}}
+		UI: map[string]string{}, Books: map[string]string{}, Titles: map[string]string{}, Placeholders: map[string]string{},
+		Feasts: map[string]string{}}
 	for k, v := range base.Performers {
 		out.Performers[k] = civilscript.Text(v)
 	}
@@ -152,6 +157,9 @@ func derivedLang(dataDir string, l *Lang) (*Lang, error) {
 	}
 	for k, v := range base.Books {
 		out.Books[k] = civilscript.Text(v)
+	}
+	for k, v := range base.Feasts {
+		out.Feasts[k] = civilscript.Text(v)
 	}
 	for k, v := range base.Titles {
 		out.Titles[k] = v

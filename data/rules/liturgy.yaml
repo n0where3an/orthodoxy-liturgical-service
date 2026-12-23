@@ -60,42 +60,106 @@
   when: feast == "annunciation" && feast_day && pascha_offset == -2
   slots:
     eve_vespers: {from: unit, refs: [sl.vespers.title]}
-    eve_prokeimenon: {from: gf_vespers_prokeimenon}
-    eve_readings: {from: gf_vespers_readings}
+    eve_prokeimenon: {from: rule, rule: vespers.great_friday, slot: prokeimenon}
+    eve_readings: {from: rule, rule: vespers.great_friday, slot: paremias}
     trisagion: {from: lit_trisagion}
-    prokeimena: {from: gf_apostle_prokeimenon}
-    apostles: {from: gf_apostle}
-    alleluia: {from: gf_alleluia_vespers}
-    gospels: {from: gf_vespers_gospel}
+    prokeimena: {from: rule, rule: vespers.great_friday, slot: apostle_prokeimenon}
+    apostles: {from: rule, rule: vespers.great_friday, slot: apostle}
+    alleluia: {from: rule, rule: vespers.great_friday, slot: alleluia}
+    gospels: {from: rule, rule: vespers.great_friday, slot: gospel}
     truly_meet: {from: lit_truly_meet, part: feast}
     kinonik: {from: lit_kinonik, part: feast}
 
 - id: liturgy.great_thursday
   service: liturgy
   priority: 405
-  # Great Thursday: vespers joined to the liturgy of St Basil the Great
-  # (internal/liturgy/great_thursday.go): «Господи, воззвах» on 10, the
-  # entrance with the Gospel, three readings; the Triodion's prokeimenon,
-  # Apostle, alleluia and composite Gospel; «Вечери Твоея тайныя» instead
-  # of the Cherubic hymn, the communion verse and «Да исполнятся»; the irmos
-  # «Странствия Владычня» instead of «Достойно есть». The washing of the
-  # feet (in cathedrals) is not included.
+  # Great Thursday (Триодь постная, cht_vel.hip): vespers joined to the
+  # liturgy of St Basil the Great, no kathisma; the entrance with the
+  # Gospel; the small litany, the Trisagion. The washing of the feet (in
+  # cathedrals) is not included.
   when: triodion_day == "great_thu"
   slots:
     eve_vespers: {from: unit, refs: [sl.vespers.title]}
-    eve_lord_i_call: {from: gt_lic}
-    eve_prokeimenon: {from: gt_vespers_prokeimenon}
-    eve_readings: {from: gt_vespers_readings}
+    # «Господи, воззвах» on 10: the five idiomela (2nd tone) «повторяюще
+    # сия»; «Слава, и ныне» «Рождение ехидново».
+    eve_lord_i_call:
+      seq:
+        - each: {var: st, index: i, numbered: "vespers.lic.sticheron.", count: 5}
+          seq:
+            - reader: ch.vespers.lic.verse.${19 + 2 * i}
+            - choir: ${st}
+            - reader: ch.vespers.lic.verse.${20 + 2 * i}
+            - choir: ${st}
+        - choir: common.glory_now
+        - choir: "@vespers.lic.glory_now"
+    eve_prokeimenon:
+      seq:
+        - prokeimenon: {tone_default: 1, ref: "@vespers.prokeimenon.1", verse: "@?vespers.prokeimenon.1.verse"}
+    # Ex 19:10–19, the second prokeimenon, Job 38:1–23, 42:1–5, Is 50:4–11.
+    eve_readings:
+      seq:
+        - each: {var: n, in: "ints(1, 3)"}
+          seq:
+            - litanist: lit.wisdom
+            - reader: "@vespers.paremia.${n}.title"
+            - litanist: lit.let_us_attend
+            - reader: "@vespers.paremia.${n}"
+            - when: n == 1
+              seq:
+                - litanist: lit.let_us_attend
+                - prokeimenon: {tone_default: 7, ref: "@vespers.prokeimenon.2", verse: "@?vespers.prokeimenon.2.verse"}
     trisagion: {from: lit_trisagion}
-    prokeimena: {from: gt_lit_prokeimenon}
-    apostles: {from: gt_lit_apostle}
-    alleluia: {from: gt_lit_alleluia}
-    gospels: {from: gt_lit_gospel}
-    cherubic: {from: gt_cherubic}
-    cherubic_after: {from: gt_cherubic, part: after_entrance}
-    truly_meet: {from: gt_truly_meet}
-    kinonik: {from: gt_kinonik}
-    let_our_mouths: {from: gt_let_our_mouths}
+    # «Князи людстии».
+    prokeimena:
+      seq:
+        - prokeimenon: {tone_default: 7, ref: "@lit.prokeimenon", verse: "@?lit.prokeimenon.verse"}
+    # 1 Cor 11:23–32.
+    apostles: &holy_week_apostle
+      let: {a: "'lect.great_thu.lit.apostle'"}
+      seq:
+        - litanist: lit.wisdom
+        - reader: ${a}.announce
+        - litanist: lit.let_us_attend
+        - reader: ${a}
+    # Three verses, the 6th tone unless the corpus gives the tone.
+    alleluia:
+      seq:
+        - each: {var: v, index: i, numbered: "lit.alleluia.verse.", min: 1}
+          seq:
+            - when: i == 1
+              seq:
+                - reader: "lit.alleluia.tone.${tone(v) > 0 ? tone(v) : 6}"
+                - choir: common.alleluia.thrice
+            - reader: ${v}
+            - choir: common.alleluia.thrice
+    # The composite Gospel (Mt 26:1–20, Jn 13:3–17, Mt 26:21–39, Lk
+    # 22:43–45, Mt 26:40–27:2).
+    gospels: &holy_week_gospel
+      let: {g: "'lect.great_thu.lit.gospel'"}
+      seq:
+        - litanist: ${g}.announce
+        - choir: sl.lit.glory_to_thee_o_lord
+        - priest: lit.let_us_attend
+        - litanist: ${g}
+    # «Вечери Твоея тайныя»: «Трижды, лики премѣняющеся: на конечномъ же
+    # аллилуиа, трижды»: twice before the great entrance, the third time
+    # after it.
+    cherubic:
+      seq:
+        - choir: "@lit.cherubic"
+          repeat: 2
+    cherubic_after: &last_supper
+      seq:
+        - choir: "@lit.cherubic"
+        - choir: common.alleluia.thrice
+    # The irmos «Странствия Владычня» instead of «Достойно есть».
+    truly_meet:
+      seq:
+        - choir: "@canon.ode.9.irmos"
+    # «Въ причастна же мѣсто поемъ тойже тропарь… и потомъ аллилуиа,
+    # трижды. И вмѣсто, да исполнятся, поемъ тойже тропарь: и аллилуиа.»
+    kinonik: *last_supper
+    let_our_mouths: *last_supper
 
 # The evening Gospel is read after «Да исправится». As on Great
 # Friday, vespers is addressed by the civil date on which it is served.
@@ -168,51 +232,183 @@
   service: liturgy
   priority: 352
   # The eve on a weekday: vespers joined to the liturgy of St Basil the Great
-  # (internal/liturgy/eve_liturgy.go). The Theophany's: the Great Blessing
-  # of Water after the prayer behind the ambo (the Menaion, 6 January;
-  # templates/_great_blessing_of_water.yaml).
+  # (the Menaion, 25 December, 6 January; ev.<feast>.*, book: eve): the
+  # vespers as apart (vespers.nativity_theophany.weekend) with the
+  # Trisagion after the small litany; the liturgy with the eve's
+  # prokeimenon, Apostle, alleluia, Gospel and communion verse («дне же
+  # ряд… не чтется»). The Theophany's: the Great Blessing of Water after the
+  # prayer behind the ambo (templates/_great_blessing_of_water.yaml).
   when: eve != "" && weekday >= 1 && weekday <= 5
+  book: eve
   slots:
     eve_vespers: {from: unit, refs: [sl.vespers.title]}
-    eve_lord_i_call: {from: eve, part: lord_i_call}
-    eve_prokeimenon: {from: eve, part: prokeimenon}
-    eve_readings: {from: eve, part: readings}
+    eve_lord_i_call:
+      seq:
+        - {rule: vespers.nativity_theophany.weekend, slot: lord_i_call}
+        - {rule: vespers.nativity_theophany.weekend, slot: lord_i_call_glory_now}
+    # The evening's prokeimenon: of the day the vespers belong to; in the
+    # Nativity's eve on Friday the great «Кто Бог велий».
+    eve_prokeimenon:
+      let: {d: "['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][(weekday + 1) % 7]"}
+      cases:
+        - when: eve == 'nativity' && weekday == 5
+          seq:
+            - reader: lit.prokeimenon.tone.7
+            - reader: ch.vespers.prokeimenon.great.who
+            - choir: ch.vespers.prokeimenon.great.who
+            - each: {var: v, in: "ints(1, 3)"}
+              seq:
+                - reader: ch.vespers.prokeimenon.great.who.verse.${v}
+                - choir: ch.vespers.prokeimenon.great.who
+            - reader: ch.vespers.prokeimenon.great.who
+            - choir: ch.vespers.prokeimenon.great.who
+        - seq:
+            - reader: ch.vespers.prokeimenon.${d}
+            - choir: ch.vespers.prokeimenon.${d}
+            - reader: ch.vespers.prokeimenon.${d}.verse
+            - choir: ch.vespers.prokeimenon.${d}
+            - reader: ch.vespers.prokeimenon.${d}
+            - choir: ch.vespers.prokeimenon.${d}
+    eve_readings: {from: rule, rule: vespers.nativity_theophany.weekend, slot: paremias}
     trisagion: {from: lit_trisagion}
-    prokeimena: {from: eve, part: lit_prokeimena}
-    apostles: {from: eve, part: lit_apostles}
-    alleluia: {from: eve, part: lit_alleluia}
-    gospels: {from: eve, part: lit_gospels}
+    prokeimena:
+      seq:
+        - assert: tone(tp('lit.prokeimenon')) > 0
+          error: no tone of the prokeimenon
+        - prokeimenon: {tone: "${tone(tp('lit.prokeimenon'))}", ref: "@lit.prokeimenon", verse: "@?lit.prokeimenon.verse"}
+    apostles:
+      seq:
+        - litanist: lit.wisdom
+        - reader: ${tp('lit.apostle')}.announce
+        - litanist: lit.let_us_attend
+        - reader: "@lit.apostle"
+    alleluia:
+      seq:
+        - assert: tone(tp('lit.alleluia.verse.1')) > 0
+          error: no tone of the alleluia
+        - reader: lit.alleluia.tone.${tone(tp('lit.alleluia.verse.1'))}
+        - choir: common.alleluia.thrice
+        - reader: "@lit.alleluia.verse.1"
+        - choir: common.alleluia.thrice
+        - when: tp_has('lit.alleluia.verse.2')
+          seq:
+            - reader: "@lit.alleluia.verse.2"
+            - choir: common.alleluia.thrice
+    gospels:
+      seq:
+        - litanist: ${tp('lit.gospel')}.announce
+        - choir: sl.lit.glory_to_thee_o_lord
+        - priest: lit.let_us_attend
+        - litanist: "@lit.gospel"
     truly_meet: {from: unit, refs: [ch.lit.all_of_creation]}
-    kinonik: {from: eve, part: kinonik}
-    eve_after: {from: eve, part: after}
+    # The eve's own communion verse, else «Хвалите Господа с небес».
+    kinonik:
+      seq:
+        - choir: "${tp_has('lit.kinonik') ? tp('lit.kinonik') : 'sl.kinonik.sun'}"
+        - choir: common.alleluia.thrice
+    eve_after: {from: rule, rule: vespers.nativity_theophany.weekend}
 
 - id: liturgy.great_saturday
   service: liturgy
   priority: 407
-  # Great Saturday: vespers joined to the liturgy of St Basil the Great
-  # (internal/liturgy/great_saturday.go): «Господи, воззвах» on 8, the
-  # entrance with the Gospel, no prokeimenon, fifteen readings with the songs
-  # of Moses and of the three youths; «Елицы во Христа» instead of the
-  # Trisagion; the prokeimenon «Вся земля», Rom 6:3–11; «Воскресни, Боже»
-  # instead of the alleluia; Mt 28:1–20; «Да молчит всякая плоть» instead of
-  # the Cherubic hymn; «Не рыдай Мене, Мати» instead of «Достойно есть»;
-  # the communion verse «Воста, яко спя, Господь». The blessing of the loaves
-  # and wine after the dismissal is not included.
+  # Great Saturday (Триодь постная, sub_vel.hip): vespers joined to the
+  # liturgy of St Basil the Great; the entrance with the Gospel, «Свете
+  # тихий», no prokeimenon. The blessing of the loaves and wine after the
+  # dismissal is not included.
   when: triodion_day == "great_sat"
   slots:
     eve_vespers: {from: unit, refs: [sl.vespers.title]}
-    eve_lord_i_call: {from: gs_lic}
+    # «Господи, воззвах» on 8 (the verses 23–30): four of the Octoechos (1st
+    # tone) and three of the Triodion, the first twice; «Слава» «Днешний
+    # день», «И ныне» the dogmatic theotokion «Всемирную славу».
+    eve_lord_i_call:
+      seq:
+        - each: {var: st, index: i, numbered: "vespers.lic.sticheron.", count: 8}
+          seq:
+            - reader: ch.vespers.lic.verse.${22 + i}
+            - choir: ${st}
+        - choir: common.glory
+        - choir: "@vespers.lic.glory"
+        - choir: common.and_now
+        - choir: "@vespers.lic.now"
     eve_prokeimenon: {from: none}
-    eve_readings: {from: gs_vespers_readings}
-    trisagion: {from: gs_trisagion}
-    prokeimena: {from: gs_lit_prokeimenon}
-    apostles: {from: gs_lit_apostle}
-    alleluia: {from: gs_lit_arise}
-    gospels: {from: gs_lit_gospel}
-    cherubic: {from: gs_cherubic}
-    cherubic_after: {from: gs_cherubic, part: after_entrance}
-    truly_meet: {from: gs_truly_meet}
-    kinonik: {from: gs_kinonik}
+    # Fifteen readings. The 6th ends with Moses's song: «Чтец глаголет:
+    # Поим Господеви. И поют…: Славно бо прославися», the reader alone
+    # sings the refrain at the end. The 15th with the song of the three
+    # youths «Господа пойте и превозносите во вся веки», the reader sings the
+    # last verse. Jonah's prayer follows its reading (.cont).
+    eve_readings:
+      seq:
+        - each: {var: n, in: "ints(1, 15)"}
+          seq:
+            - litanist: lit.wisdom
+            - reader: "@vespers.paremia.${n}.title"
+            - litanist: lit.let_us_attend
+            - reader: "@vespers.paremia.${n}"
+            - reader: "@?vespers.paremia.${n}.cont"
+            - when: n == 6
+              seq:
+                - reader: "@vespers.song.6.cue"
+                - choir: "@vespers.song.6.refrain"
+                - each: {var: v, numbered: "vespers.song.6.verse.", min: 1}
+                  seq:
+                    - reader: ${v}
+                    - choir: "@vespers.song.6.refrain"
+                - reader: common.glory
+                - choir: "@vespers.song.6.refrain"
+                - reader: common.and_now
+                - choir: "@vespers.song.6.refrain"
+                - reader: "@vespers.song.6.refrain"
+            - when: n == 15
+              seq:
+                - choir: "@vespers.song.15.refrain.0"
+                - each: {var: v, index: i, numbered: "vespers.song.15.verse."}
+                  seq:
+                    - reader: ${v}
+                    - choir: "@vespers.song.15.refrain.${i}"
+                - reader: "@vespers.song.15.end"
+    # «Елицы во Христа крестистеся» instead of the Trisagion.
+    trisagion:
+      seq:
+        - choir: lit.trisagion.baptized
+          repeat: 3
+        - choir: common.glory_now
+        - choir: lit.trisagion.baptized
+    # «Вся земля да поклонится Тебе».
+    prokeimena:
+      seq:
+        - prokeimenon: {tone_default: 8, ref: "@lit.prokeimenon", verse: "@?lit.prokeimenon.verse"}
+    # Rom 6:3–11.
+    apostles: {<<: *holy_week_apostle, let: {a: "'lect.great_sat.lit.apostle'"}}
+    # «Аллилуиа не поется… чтец глаголет вместо аллилуиа: Воскресни, Боже…
+    # и певцы поют тожде», with the verses.
+    alleluia:
+      seq:
+        - reader: "@lit.arise.refrain"
+        - choir: "@lit.arise.refrain"
+        - each: {var: v, numbered: "lit.arise.verse.", min: 1}
+          seq:
+            - reader: ${v}
+            - choir: "@lit.arise.refrain"
+    # Mt 28:1–20.
+    gospels: {<<: *holy_week_gospel, let: {g: "'lect.great_sat.lit.gospel'"}}
+    # «Да молчит всякая плоть» up to «в снедь верным» before the great
+    # entrance, from «Предходят же Сему» after it.
+    cherubic:
+      seq:
+        - choir: "@lit.cherubic.1"
+    cherubic_after:
+      seq:
+        - choir: "@lit.cherubic.2"
+    # «За Достойно, Не рыдай Мене, Мати».
+    truly_meet:
+      seq:
+        - choir: "@canon.ode.9.irmos"
+    # «Воста, яко спя, Господь».
+    kinonik:
+      seq:
+        - choir: "@lit.kinonik"
+        - choir: common.alleluia.thrice
 
 - id: liturgy.great_friday
   service: liturgy

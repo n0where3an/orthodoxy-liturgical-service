@@ -88,6 +88,7 @@ func lentPolyeleosEvenings(root string) ([]corpus.Unit, []string, error) {
 		{"ned_2sedm", "w3_mon", [3]int{136, 138, 141}, 145, 145, 146},
 		{"ned_krest", "w4_mon", [3]int{161, 163, 165}, 168, 168, 171},
 		{"ned_4sedm", "w5_mon", [3]int{138, 139, 141}, 144, 146, 147},
+		{"ned_5sedm", "w6_mon", [3]int{124, 125, 128}, 131, 131, 132}, // самогласен «дважды»
 		{"ned_syrn", "w3_mon", [3]int{}, 0, 0, 0},
 		{"4sedm", "w4_fri", [3]int{}, 0, 0, 0},
 	} {
