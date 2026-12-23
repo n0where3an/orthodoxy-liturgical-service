@@ -81,16 +81,22 @@ func TestMaltzewSupplement(t *testing.T) {
 	}
 	for tone := 1; tone <= 8; tone++ {
 		base := fmt.Sprintf("oc.%d.sun.gvespers.", tone)
-		for _, part := range []string{"lic.dogmatikon", "aposticha.theotokion", "aposticha.sticheron.1"} {
+		for _, part := range []string{"lic.dogmatikon", "aposticha.theotokion"} {
 			if !strings.HasPrefix(seen[base+part], "de.maltzew.") {
 				t.Errorf("missing %s%s", base, part)
 			}
 		}
-		n := 5
-		if tone <= 3 {
-			n = 7
+		for j := 1; j <= 4; j++ {
+			id := fmt.Sprintf("%saposticha.sticheron.%d", base, j)
+			if !strings.HasPrefix(seen[id], "de.maltzew.") {
+				t.Errorf("missing %s", id)
+			}
 		}
-		for j := 1; j <= n; j++ {
+		for j := 1; j <= 7; j++ {
+			if tone == 6 && j == 6 {
+				// Teil 2, PDF p. 399 repeats the preceding German incipit.
+				continue
+			}
 			id := fmt.Sprintf("%slic.sticheron.%d", base, j)
 			if !strings.HasPrefix(seen[id], "de.maltzew.") {
 				t.Errorf("missing %s", id)
