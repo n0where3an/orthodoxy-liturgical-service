@@ -226,6 +226,26 @@
     end_troparia: {from: sm_end_troparion}
     plain_beginning: {from: none}
 
+# The Sundays of the fathers of the councils, nearest to 16 July and 11
+# October (internal/liturgy/council.go).
+- id: matins.sunday.council
+  service: matins
+  priority: 303
+  when: council != "" && period == "ordinary" && feast == ""
+  template: great_matins
+  slots:
+    <<: *matins_sunday_saint
+    magnification: {from: none}
+    sedalny_p: {from: none}
+    canon_1_3: {from: sm_canon, section: "1-3", part: council}
+    sedalen: {from: sm_sedalen, part: council}
+    canon_4_6: {from: sm_canon, section: "4-6", part: council}
+    kontakion: {from: sm_kontakion, part: council}
+    canon_7_8: {from: sm_canon, section: "7-8", part: council}
+    canon_9: {from: sm_canon, section: "9", part: council}
+    praises: {from: sm_praises, part: council}
+    gospel_sticheron: {from: sm_gospel_sticheron}
+
 - id: matins.triodion.lent_sunday
   service: matins
   priority: 321
@@ -1715,7 +1735,7 @@
 # Sunday in summer by the Typikon: «от сырныя недели даже до воздвижения
 # упраждняется полиелей» — the 17th kathisma instead (parish practice keeps
 # the polyeleos all year). Not with a feast or a saint with a sign.
-- {id: matins.kathisma_17.sunday_summer, slot: kathisma_17, service: matins, priority: 50, when: "weekday == 0 && typikon && period == \"ordinary\" && feast == \"\" && !menaion_great_vespers && ((month >= 5 && month <= 8) || (month == 9 && day <= 21))", fill: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}}
+- {id: matins.kathisma_17.sunday_summer, slot: kathisma_17, service: matins, priority: 50, when: "weekday == 0 && typikon && period == \"ordinary\" && feast == \"\" && (!menaion_great_vespers || council == \"six\") && ((month >= 5 && month <= 8) || (month == 9 && day <= 21))", fill: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}}
 - {id: matins.kathisma_17.renewal, slot: kathisma_17, service: matins, priority: 50, when: 'typikon && special_sunday == "before_exaltation" && day == 13 && weekday == 0', fill: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}}
 # The sign of the saint in the Typikon: red — the great doxology sung (and
 # the katavasia after every ode), black (six-fold) — the doxology read. The

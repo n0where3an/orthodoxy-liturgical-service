@@ -104,8 +104,9 @@ var commonParemiaOf = map[string]string{
 	"elijah": "elijah",
 }
 
-// The days whose own paremias are in ch. 39.
-var commonParemiasOfDay = map[string]string{"me.07.20": "elijah"}
+// The days whose own paremias are in ch. 39, and St Xenia («блаженней во
+// Христе»: a fool for Christ), whose service only refers to them.
+var commonParemiasOfDay = map[string]string{"me.07.20": "elijah", "me.01.24p": "fools"}
 
 type commonReading struct{ Title, Body string }
 

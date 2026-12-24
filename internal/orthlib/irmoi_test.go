@@ -77,6 +77,8 @@ func TestIrmoiVariants(t *testing.T) {
 		{"Ѡ҆́бразъ чи́стагѡ:", "9", "ir.irmos.1.9.1"},
 		{"Ѹ҆слы́ша прⷪ҇ро́къ:", "4", "ir.irmos.6.4.9"},
 		{"Бг҃а человѣ́кѡмъ невозмо́жнѡ:", "9", "ir.irmos.6.9.1"},
+		{"Тѧ̀ пресла́внꙋю невѣ́стꙋ и҆ всепѣ́тꙋю бцⷣꙋ:", "9", "ir.irmos.4.9.10"}, // St Xenia, 24 January
+		{"Сѣдѧ́й въ сла́вѣ, на прⷭ҇то́лѣ бж҃ества̀:", "4", "ir.irmos.4.4.2"},    // the Cross, General Menaion
 	} {
 		got, w := SupplementIrmoi(append([]corpus.Unit{{ID: "tp.test.ode." + tc.ode + ".irmos", Body: tc.cue}}, irm...))
 		if len(w) > 0 || got[0].Meta["completed_from"] != tc.want {

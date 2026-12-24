@@ -264,6 +264,7 @@ var irmosVariants = strings.NewReplacer(
 	" нбснаго ", " небеснаго ",
 	" не возможно ", " невозможно ",
 	" гдсеви ", " гдсви ",
+	" бжества ", " бжства ",
 )
 
 func irmosVariant(s string) string {
@@ -276,6 +277,8 @@ func irmosVariant(s string) string {
 		s = "во огни пламеннем"
 	case "в пещи авраамстии отроци":
 		s = "к пещи авраамстии отроци"
+	case "тя преславную невесту и всепетую бцду": // the Irmologion: «и всесвятую»
+		s = "тя преславную невесту"
 	}
 	if strings.HasPrefix(s, "услиша пророк ") || s == "услиша пророк" {
 		s = "услишах" + strings.TrimPrefix(s, "услиша")

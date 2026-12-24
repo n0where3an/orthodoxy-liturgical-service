@@ -71,14 +71,14 @@ func ImportMenaionWithProgress(root string, onMonth func(int)) ([]corpus.Unit, [
 				return nil, warnings, err
 			}
 			service := mm[1] + mm[2]
-			us, err := parseServiceDoc(d, path, fmt.Sprintf("me.%02d.%s", m, service), service)
+			us, err := parseDayDoc(d, path, fmt.Sprintf("me.%02d.%s", m, service), service)
 			if err != nil {
 				warnings = append(warnings, err.Error())
 				continue
 			}
 			// «Тропарь праздника» (the leave-taking of the Theophany, 14
 			// January): the day has none of its own.
-			if !hasKind(us, "troparion") && !hasUnit(us, fmt.Sprintf("me.%02d.%s.feast_troparion", m, service)) {
+			if !hasUnit(us, fmt.Sprintf("me.%02d.%s.troparion.1", m, service)) && !hasUnit(us, fmt.Sprintf("me.%02d.%s.feast_troparion", m, service)) {
 				warnings = append(warnings, fmt.Sprintf("me.%02d.%s: %s", m, service, warnNoTroparion))
 			}
 			units = append(units, us...)
@@ -155,7 +155,22 @@ var (
 // ParseMenaionDay extracts troparia and kontakia from one day file. service
 // is the file stem ("25", "23p").
 func ParseMenaionDay(path string, month int, service string) ([]corpus.Unit, error) {
-	return parseServiceFile(path, fmt.Sprintf("me.%02d.%s", month, service), service)
+	d, err := LoadDoc(path)
+	if err != nil {
+		return nil, err
+	}
+	return parseDayDoc(d, path, fmt.Sprintf("me.%02d.%s", month, service), service)
+}
+
+// parseDayDoc parses a day of the Menaion: its service and that of the
+// Sunday of the fathers of the councils printed after it.
+func parseDayDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error) {
+	units, err := parseServiceDoc(d, path, prefix, service)
+	if err != nil {
+		return nil, err
+	}
+	fathers, err := councilSunday(d, path, prefix, service)
+	return append(units, fathers...), err
 }
 
 // parseServiceFile parses a Menaion-like service (a day of the Menaion, a

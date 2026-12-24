@@ -26,11 +26,12 @@ var (
 	reGVStart    = regexp.MustCompile(`на велицей вечерни`)
 	reGVSmall    = regexp.MustCompile(`на малей вечерни`)
 	reGVEntrance = regexp.MustCompile(`^(вход|и вход)`)
-	reGVReading  = regexp.MustCompile(`чтение[.:]?$`)
-	reGVLitiya   = regexp.MustCompile(`^на литии`)
-	reGVAposti   = regexp.MustCompile(`^на стиховне`)
-	reGVLoaves   = regexp.MustCompile(`^на благословении хлебов`)
-	reGVStop     = regexp.MustCompile(`^(на утрени|на повечерии|на полунощнице|(?:слава, )?тропарь|канон|на литургии|по а-м стихословии)`)
+	// «Бытия чтение.», «Собрнаго послания иоаннова чтение, главы г и д.»
+	reGVReading = regexp.MustCompile(`чтение[.:]?(?:,?\s*\(?глав[аы]\s[^.]*[.)]*)?$`)
+	reGVLitiya  = regexp.MustCompile(`^на литии`)
+	reGVAposti  = regexp.MustCompile(`^на стиховне`)
+	reGVLoaves  = regexp.MustCompile(`^на благословении хлебов`)
+	reGVStop    = regexp.MustCompile(`^(на утрени|на повечерии|на полунощнице|(?:слава, )?тропарь|канон|на литургии|по а-м стихословии)`)
 	// "На велицей вечерни, на Господи, воззвах, стихиры…", "И поем стихиры…"
 	reGVLIC   = regexp.MustCompile(`на гдси,? воззвах|^(и )?поем стихиры`)
 	reGVTwice = regexp.MustCompile(`^(дважды|трижды)\.?$`)
@@ -39,6 +40,8 @@ var (
 	// «Вход. Прокимен дне: и чтения г҃. Исхода чтение.»
 	reGVTitleTail = regexp.MustCompile(`([^.:]+ чте́нїе)[.:]?\s*$`)
 	reGVChapter   = regexp.MustCompile(`^\s*\[[^\]]*\]\s*`)
+	// The chapters after the title of a reading: «чтение, (глава ки)».
+	reGVTitleChapter = regexp.MustCompile(`[.,]?\s*\(?[Гг]лав[аы].*$`)
 )
 
 func parseMenaionGreatVespers(d *Doc, prefix, path string) []corpus.Unit {
@@ -108,6 +111,9 @@ func parseMenaionGreatVespersOf(d, whole *Doc, prefix, path string) []corpus.Uni
 		}
 		red := hip.PlainString(p.RedPrefix())
 		isHead := len([]rune(strings.TrimSpace(red))) > 3 && !reGVChapter.MatchString(red)
+		if section == "paremia" && strings.HasPrefix(red, "тако глаголет") {
+			isHead = false // the beginning of a reading printed in red
+		}
 		if isHead {
 			switch {
 			case section != "" && (reGVStop.MatchString(plain) || reGVLoaves.MatchString(plain)):
@@ -146,7 +152,7 @@ func parseMenaionGreatVespersOf(d, whole *Doc, prefix, path string) []corpus.Uni
 			case section == "paremia" && reGVReading.MatchString(plain):
 				flushParemia()
 				paremia++
-				add(fmt.Sprintf("paremia.%d.title", paremia), "reading_title", "", text, nil)
+				add(fmt.Sprintf("paremia.%d.title", paremia), "reading_title", "", titleWithoutChapter(text), nil)
 				continue
 			case reGVLitiya.MatchString(plain):
 				flushParemia()
@@ -270,6 +276,14 @@ done:
 		return nil // not a great vespers
 	}
 	return units
+}
+
+// titleWithoutChapter: the title of a reading without the chapters after it.
+func titleWithoutChapter(text string) string {
+	if loc := reGVTitleChapter.FindStringIndex(text); loc != nil {
+		return strings.TrimSpace(text[:loc[0]]) + "."
+	}
+	return text
 }
 
 // citedSticheron: the sticheron (id prefix) a short cue ending with ":"

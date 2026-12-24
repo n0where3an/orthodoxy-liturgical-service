@@ -2,11 +2,9 @@ package orthlib
 
 import (
 	"fmt"
-	"path/filepath"
 	"strings"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
-	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
 )
 
 // newMartyrsService is the service of the New Martyrs and Confessors of
@@ -44,44 +42,13 @@ var newMartyrsHymns = []struct {
 // newMartyrs completes the units of the service: the hymns above, the
 // verses at the praises and the rubric of the liturgy.
 func newMartyrs(d *Doc, units []corpus.Unit) ([]corpus.Unit, error) {
-	byID := map[string]int{}
-	kept := units[:0]
-	for _, u := range units {
-		// «Слава, и ныне», taken for «Слава»; matins.sedalen.theotokion below.
-		if u.ID == newMartyrsService+".matins.sedalen.glory" {
-			continue
-		}
-		byID[u.ID] = len(kept)
-		kept = append(kept, u)
-	}
-	units = kept
-	put := func(key, kind, body string, tone int, meta map[string]any) {
-		if meta == nil {
-			meta = map[string]any{}
-		}
-		meta["file"] = filepath.Base(d.Path)
-		u := corpus.Unit{ID: newMartyrsService + "." + key, Book: "menaion", Kind: kind, Tone: tone, Lang: "cu",
-			Body: body, SourceID: "orthlib.mineya", Meta: meta}
-		if i, ok := byID[u.ID]; ok {
-			units[i] = u
-			return
-		}
-		byID[u.ID] = len(units)
-		units = append(units, u)
-	}
-	fold := func(s string) string {
-		return strings.NewReplacer("й", "и", "и\u0306", "и").Replace(strings.ToLower(hip.PlainString(s)))
-	}
+	// «Слава, и ныне», taken for «Слава»; matins.sedalen.theotokion below.
+	e := newServiceEditor(d, newMartyrsService, units, "matins.sedalen.glory")
 	found := map[string]bool{}
-	var texts, plains []string
-	for _, p := range d.Paras {
-		text := CleanText(p.Text())
-		texts, plains = append(texts, text), append(plains, fold(text))
-	}
 	for _, h := range newMartyrsHymns {
-		for i, pl := range plains {
-			if strings.HasPrefix(pl, fold(h.start)) && !found[h.key] {
-				put(h.key, h.kind, texts[i], h.tone, nil)
+		for i, pl := range e.plains {
+			if strings.HasPrefix(pl, foldPlain(h.start)) && !found[h.key] {
+				e.put(h.key, h.kind, e.texts[i], h.tone, nil)
 				found[h.key] = true
 			}
 		}
@@ -89,47 +56,15 @@ func newMartyrs(d *Doc, units []corpus.Unit) ([]corpus.Unit, error) {
 			return nil, fmt.Errorf("%s: no «%s…» (%s)", newMartyrsService, h.start, h.key)
 		}
 	}
-	// between: the words of the text from start (folded) up to end.
-	between := func(near, start, end string) (string, error) {
-		for i, pl := range plains {
-			if !strings.Contains(pl, near) {
-				continue
-			}
-			plain, pos := hip.Plain(texts[i])
-			plain = fold(plain)
-			a := strings.Index(plain, start)
-			if a < 0 {
-				continue
-			}
-			b := len(plain)
-			if end != "" {
-				k := strings.Index(plain[a:], end)
-				if k < 0 {
-					continue
-				}
-				b = a + k
-			}
-			return strings.TrimSpace(uni(texts[i], pos, plain, a, b)), nil
-		}
-		return "", fmt.Errorf("%s: no «%s…»", newMartyrsService, start)
-	}
-	var err error
-	cut := func(near, start, end string) string {
-		s, e := between(near, start, end)
-		if e != nil && err == nil {
-			err = e
-		}
-		return s
-	}
-	put("matins.praises.verse.3", "verse", cut("разжегл ны", "разжегл ны", " о славнии"), 0, nil)
-	put("matins.praises.verse.4", "verse", cut("зри на малои", "воззваша", " не человецы"), 0, nil)
+	e.put("matins.praises.verse.3", "verse", e.cut("разжегл ны", "разжегл ны", " о славнии"), 0, nil)
+	e.put("matins.praises.verse.4", "verse", e.cut("зри на малои", "воззваша", " не человецы"), 0, nil)
 	// ResolveLiturgy makes the texts and the readings of the rubric.
-	put("lit.rubric", "marker", cut("прокимен гласа", "прокимен гласа", ""), 0, map[string]any{
-		"prok": cut("прокимен гласа", "тебе ради", " апсл"), "prok_tone": 7,
-		"prok_verse": cut("аще храм стым", "вменихомся", " еиглие"),
-		"alleluia":   cut("прокимен гласа", "воззваша", " еиглие"), "alleluia_tone": 4,
-		"kinonik": strings.TrimRight(cut("прокимен гласа", "радуитеся", ""), ":"),
+	e.put("lit.rubric", "marker", e.cut("прокимен гласа", "прокимен гласа", ""), 0, map[string]any{
+		"prok": e.cut("прокимен гласа", "тебе ради", " апсл"), "prok_tone": 7,
+		"prok_verse": e.cut("аще храм стым", "вменихомся", " еиглие"),
+		"alleluia":   e.cut("прокимен гласа", "воззваша", " еиглие"), "alleluia_tone": 4,
+		"kinonik": strings.TrimRight(e.cut("прокимен гласа", "радуитеся", ""), ":"),
 		"apostle": 99, "gospel": 106, "gospel_book": "lk",
 	})
-	return units, err
+	return e.units, e.err
 }

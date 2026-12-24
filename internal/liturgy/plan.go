@@ -128,22 +128,19 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err != nil {
 		return nil, err
 	}
-	newMartyrs := false
-	if newMartyrsSunday(day) {
-		own, err := newMartyrsFacts(ctx, p.Menaion)
-		if err != nil {
-			return nil, err
-		}
-		if own != nil {
-			men, newMartyrs = own, true
-		}
+	own, ownPrefix, council, err := sundayService(ctx, p.Menaion, day)
+	if err != nil {
+		return nil, err
 	}
-	f := Facts{Day: day, Menaion: men, NewMartyrs: newMartyrs, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly, rules: p.Rules}
+	if own != nil {
+		men = own
+	}
+	f := Facts{Day: day, Menaion: men, NewMartyrs: own != nil && council == "", Council: council, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly, rules: p.Rules}
 	if md != day.Menaion {
 		f.MainPrefix = fmt.Sprintf("me.%02d.%02d.", md.Month, md.Day)
 	}
-	if newMartyrs {
-		f.MainPrefix = newMartyrsPrefix
+	if own != nil {
+		f.MainPrefix = ownPrefix
 	}
 	toneIDs := append([]string{}, men["troparion"]...)
 	for _, k := range toneKinds {
@@ -381,7 +378,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if f.Sign, err = p.daySign(ctx, day.Menaion); err != nil {
 		return nil, err
 	}
-	if newMartyrs {
+	if own != nil {
 		f.Sign = "saint_vigil"
 	}
 	if f.Day.Departed, err = p.departed(ctx, d); err != nil {
@@ -398,14 +395,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			return nil, err
 		}
 		prefix := fmt.Sprintf("me.%02d.%02d.", int(eve.Menaion.Month), eve.Menaion.Day)
-		if newMartyrsSunday(eve) {
-			own, err := newMartyrsFacts(ctx, p.Menaion)
-			if err != nil {
-				return nil, err
-			}
-			if own != nil {
-				evm, prefix = own, newMartyrsPrefix
-			}
+		if own, ownPrefix, _, err := sundayService(ctx, p.Menaion, eve); err != nil {
+			return nil, err
+		} else if own != nil {
+			evm, prefix = own, ownPrefix
 		}
 		for _, kind := range []string{"vespers.great", "gvespers.paremia"} {
 			for _, id := range evm[kind] {
@@ -540,7 +533,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		return nil, err
 	}
 	templeSticheron := r.TempleLitiya && len(slots["litiya"]) == 0 ||
-		paschalSunday && sunday.name != "myrrh"
+		paschalSunday && sunday.name != "myrrh" || f.Council != "" && service == "vespers"
 	if templeSticheron && f.Typikon && f.Temple != nil && len(slots["vigil"]) > 0 {
 		items, err := templeLitiya(ctx, p.Menaion, f.Temple, slots["litiya"])
 		if err != nil {

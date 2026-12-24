@@ -1,0 +1,660 @@
+# Machine-made from the scans of Maltzew's bilingual books: the Slavonic column
+# was matched with the corpus, the German one read by OCR twice and compared.
+# Not proofread in full. Spelling of the books; glosses in brackets left out.
+# A text sung in several places has one key: the import repeats it.
+# See doc/german-sources.ru.md.
+lang: de
+source:
+  id: de.maltzew.bittgottesdienste
+  title: "A. Maltzew, Bitt-, Dank- und Weihe-Gottesdienste"
+  license: "public domain (A. P. Maltzew, † 1915)"
+  note: "orthodoxe-bibliothek.de, BittDankWeih/Maltzew_Bitt-Dank-undWeihgottesdienste_ocr_web_Teil1–6.pdf, OCR"
+sources:
+  - id: de.maltzew.begraebnis
+    title: "A. Maltzew, Begräbniss-Ritus und einige specielle und alterthümliche Gottesdienste"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Maltzev_Begraebnisritus_und_andere_Teil1/2_ocr.pdf, OCR"
+  - id: de.maltzew.sakramente
+    title: "A. Maltzew, Die Sacramente"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Maltzev_dieSakramente_ocr.pdf, OCR"
+  - id: de.maltzew.andachtsbuch
+    title: "A. Maltzew, Andachtsbuch"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Maltzew_Andachtsbuch.pdf, OCR"
+units:
+  # Teil 1, PDF p. 163
+  - key: tc.pascha.pentecost.eve.3
+    source: de.maltzew.bittgottesdienste
+    text: "Himmlischer König, Tröster, du Geist der Wahrheit, All gegenwärtig er und Alles Erfüllender, Schatz der Güter und Lebensspender, komm und nimm Wohnung in uns, reinige uns von aller Befleckung und errette, Gütiger, unsere Seelen!"
+  - key: tc.pascha.pentecost.praise.end
+    source: de.maltzew.bittgottesdienste
+    text: "Himmlischer König, Tröster, du Geist der Wahrheit, All gegenwärtig er und Alles Erfüllender, Schatz der Güter und Lebensspender, komm und nimm Wohnung in uns, reinige uns von aller Befleckung und errette, Gütiger, unsere Seelen!"
+  # Teil 2, PDF p. 24
+  - key: ch.matins.doxology.4
+    source: de.maltzew.bittgottesdienste
+    text: "Geruhe, o Herr, dass wir uns an diesem Tage sündlos bewahren mögen. Gelobt bist du, o Herr, Gott unsrer Väter, und gelobt und verherrlicht ist dein Name in die Ewigkeiten. Amen."
+  - key: ch.matins.great_doxology.6
+    source: de.maltzew.bittgottesdienste
+    text: "Herr, du bist unsre Zuflucht für und für. Ich sprach: Herr erbarme dich mein, heile meine Seele, denn ich habe wider dich gesündigt."
+  # Teil 2, PDF p. 42
+  - key: me.russian_saints.ambo.now
+    source: de.maltzew.bittgottesdienste
+    text: "Gottesgebärerin, der Christen Helferin, wir, deine Knechte, die wir deinen Beistand erlangt haben, rufen dankbar zu dir: freue dich, allreine Gottesgebärerin, Jungfrau, und erlöse uns allezeit aus allen Nöthen durch deine Fürbitten, du Einzige, die du baldigst beistehst!"
+  # Teil 2, PDF p. 56
+  - key: ch.gcompline.with_us_god.verse.2
+    source: de.maltzew.bittgottesdienste
+    text: "Rüstet euch: ihr werdet doch überwunden; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.3
+    source: de.maltzew.bittgottesdienste
+    text: "Und wenn ihr einen Rathschluss fasset: vereiteln wird ihn der Herr; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.4
+    source: de.maltzew.bittgottesdienste
+    text: "Und wenn ihr ein Wort redet, so wird es nicht Bestand haben unter euch; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.5
+    source: de.maltzew.bittgottesdienste
+    text: "Euren Schrecken fürchten wir nicht und beben auch nicht davor; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.6
+    source: de.maltzew.bittgottesdienste
+    text: "Den Herrn, unsern Gott, halten wir heilig, der ist uns zur Furcht; denn mit uns ist Gott!"
+  # Teil 2, PDF p. 57
+  - key: ch.gcompline.with_us_god.verse.10
+    source: de.maltzew.bittgottesdienste
+    text: "Siehe, ich und meine Kinder, die mir Gott gegeben; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.8
+    source: de.maltzew.bittgottesdienste
+    text: "Und wenn ich auf ihn vertraue, so wird er mir zur Heiligung; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.9
+    source: de.maltzew.bittgottesdienste
+    text: "Und ich werde auf ihn hoffen und erlöset werden durch ihn; denn mit uns ist Gott!"
+  # Teil 2, PDF p. 58
+  - key: ch.gcompline.with_us_god.verse.16
+    source: de.maltzew.bittgottesdienste
+    text: "Und heissen wird sein Name: des grossen Rathes Engel; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.18
+    source: de.maltzew.bittgottesdienste
+    text: "Gott, der Starke, der Herrscher, der Fürst des Friedens; denn mit uns ist Gott!"
+  # Teil 2, PDF p. 150
+  - key: me.russian_saints.end.2
+    source: de.maltzew.bittgottesdienste
+    text: "Theotokion. Unter deinen Schutz flüchten wir uns, o Gottesgebärerin, Jungfrau, unsere Gebete verachte nicht in den Nöthen, sondern von allem Elende erlöse uns, du einzig Reine und Gesegnete!"
+  # Teil 2, PDF p. 180
+  - key: ir.irmos.2.7.15
+    source: de.maltzew.bittgottesdienste
+    text: "Es neigten vor dem goldnen Götterbilde sich die Jünglinge, die weisen, nicht; sie stiegen, ihre Götzen schmähend, selbst in die Flammengluth hinein; mitten in den Flammen tönte ihrer Lieder Schall; der Engel träufelte auf sie des Himmels Thau, und sagte: Eurer Lippen Flehen ward erhört!"
+  - key: me.03.11.matins.canon.2.ode.7.irmos
+    source: de.maltzew.bittgottesdienste
+    text: "Es neigten vor dem goldnen Götterbilde sich die Jünglinge, die weisen, nicht; sie stiegen, ihre Götzen schmähend, selbst in die Flammengluth hinein; mitten in den Flammen tönte ihrer Lieder Schall; der Engel träufelte auf sie des Himmels Thau, und sagte: Eurer Lippen Flehen ward erhört!"
+  # Teil 2, PDF p. 183
+  - key: ir.irmos.2.8.4
+    source: de.maltzew.bittgottesdienste
+    text: "Den Gott, der in den Flammenofen stieg hinab zu den Ebräer-Jünglingen und wandelte in Thau das Feuer, preist ihr Werke allzumal ihn als den Herrn: erhebt ihn hoch in alle Ewigkeit!"
+  - key: me.04.24.matins.canon.1.ode.8.irmos
+    source: de.maltzew.bittgottesdienste
+    text: "Den Gott, der in den Flammenofen stieg hinab zu den Ebräer-Jünglingen und wandelte in Thau das Feuer, preist ihr Werke allzumal ihn als den Herrn: erhebt ihn hoch in alle Ewigkeit!"
+  # Teil 3, PDF p. 80
+  - key: oc.6.tue.matins.canon.1.ode.4.troparion.2
+    source: de.maltzew.bittgottesdienste
+    text: "Ich reibe unablässig die Schwären meiner Seele mit Wollust, und bleibe ungeheilt, da ich selbst nicht kommen will zu der Erkenntniss: Was werde ich sein, und was werde ich thun? Christos, Freigebiger, heilend erlöse mich!"
+  # Teil 3, PDF p. 182
+  - key: me.10.26.lit.beatitudes.2
+    source: de.maltzew.bittgottesdienste
+    text: "Treuer Herr, wie du die Erde bewegtest, hast du sie wieder befestigt, ermahnend und bekehrend unsere Schwäche, indem du uns befestigen wolltest in deiner göttlichen Furcht."
+  # Teil 3, PDF p. 190
+  - key: me.10.26.matins.canon.1.ode.8.troparion.4
+    source: de.maltzew.bittgottesdienste
+    text: "Der du kennst unsere Schwachheit und gänzliche Schlüpfrigkeit und Verkehrtheit, lass ab, Barmherziger, von deinem Zorne, bringe zum Stillstande die Erschütterung, und erbarme dich in deiner Gnade, Barmherziger!"
+  # Teil 3, PDF p. 210
+  - key: tp.w3_mon.eve.prok
+    source: de.maltzew.bittgottesdienste
+    text: "Nicht wende ab dein Angesicht von deinem Knechte, denn ich bin betrübt, eilend erhöre mich; habe Acht auf meine Seele und errette sie!"
+  # Teil 4, PDF p. 1
+  - key: me.07.28.matins.canon.1.ode.9.troparion.7
+    source: de.maltzew.bittgottesdienste
+    text: "Die du vom Engel das: „Freue dich“ empfangen und den eigenen Schöpfer geboren hast, o Jungfrau, rette, die dich hochpreisen!"
+  # Teil 4, PDF p. 46
+  - key: wb.petition.3
+    source: de.maltzew.bittgottesdienste
+    text: "Auf dass ihnen möge gegeben werden die Gnade der Erlösung, der Segen des Jordans durch die Kraft und Wirksamkeit und das Überkommen des heiligen Geistes, lasset uns beten zu dem Herrn!"
+  - key: wb.petition.4
+    source: de.maltzew.bittgottesdienste
+    text: "Auf dass der Satan unter unsere Füsse in Bälde zerschmettert und jeder gegen uns gerichtete böse Anschlag vereitelt werden möge, lasset uns beten zu dem Herrn!"
+  # Teil 4, PDF p. 47
+  - key: wb.petition.7
+    source: de.maltzew.bittgottesdienste
+    text: "Auf dass Gott der Herr den Segen des Jordans herabsenden und diese Gewässer heiligen möge, lasset uns beten zu dem Herrn!"
+  - key: wb.petition.8
+    source: de.maltzew.bittgottesdienste
+    text: "Auf dass dieses Wasser werden möge zum Geschenke der Heiligung, zur Sühnung der Sünden, zur Heilung der Seele und des Leibes und zu jedem erwünschten Nutzen, lasset uns beten zu dem Herm!"
+  # Teil 4, PDF p. 48
+  - key: wb.petition.12
+    source: de.maltzew.bittgottesdienste
+    text: "Auf dass es werde zur Reinigung der Seelen und Leiber für Alle, die es im Glauben schöpfen und an ihm Theil haben, lasset uns beten zu dem Herrn!"
+  # Teil 4, PDF p. 49
+  - key: wb.petition.14
+    source: de.maltzew.bittgottesdienste
+    text: "Auf dass erhören möge Gott, der Herr, die Stimme unsers Gebetes, die wir Sünder sind, und sich unser erbarme, lasset uns beten zu dem Herrn!"
+  # Teil 4, PDF p. 63
+  - key: wb.sanctify.2
+    source: de.maltzew.bittgottesdienste
+    text: "Du selbst nun, o Gebieter, heilige dieses Wasser durch deinen heiligen Geist!"
+  # Teil 4, PDF p. 68
+  - key: me.01.12.vespers.aposticha.glory_now
+    source: de.maltzew.bittgottesdienste
+    text: "Lasset uns, ihr Gläubigen, preisen die Grösse der Fürsorge Gottes gegen uns; denn er, ob unserer Uebertretungen Mensch geworden, reinigt unsere Reinigung im Jordan, der einzig Reine und Unvergängliche, heiligend mich und die Gewässer und zermalmend die Köpfe der Drachen auf dem Wasser. So lasset uns nun Wasser schöpfen mit Freuden, Brüder! Denn denen, die es im Glauben schöpfen, wird unsichtbarer Weise die Gnadengabe des heiligen Geistes gegeben von Christos, unserm Gott und dem Heilande unserer Seelen."
+  - key: wb.sticheron
+    source: de.maltzew.bittgottesdienste
+    text: "Lasset uns, ihr Gläubigen, preisen die Grösse der Fürsorge Gottes gegen uns; denn er, ob unserer Uebertretungen Mensch geworden, reinigt unsere Reinigung im Jordan, der einzig Reine und Unvergängliche, heiligend mich und die Gewässer und zermalmend die Köpfe der Drachen auf dem Wasser. So lasset uns nun Wasser schöpfen mit Freuden, Brüder! Denn denen, die es im Glauben schöpfen, wird unsichtbarer Weise die Gnadengabe des heiligen Geistes gegeben von Christos, unserm Gott und dem Heilande unserer Seelen."
+  # Teil 4, PDF p. 87
+  - key: me.08.29.matins.canon.1.ode.1.theotokion
+    source: de.maltzew.bittgottesdienste
+    text: "Die Schaaren der Engel und der Sterblichen preisen dich, nievermählte Mutter, unablässig; denn ihren Schöpfer hast du als Kindlein auf den Armen getragen."
+  # Teil 4, PDF p. 90
+  - key: me.02.17p.matins.canon.1.ode.5.irmos
+    source: de.maltzew.bittgottesdienste
+    text: "In der Frühe rufen wir zu dir: Herr, erlöse uns, denn du bist unser Gott, ausser dir kennen wir keinen!"
+  # Teil 4, PDF p. 91
+  - key: me.08.30.matins.canon.1.ode.5.theotokion
+    source: de.maltzew.bittgottesdienste
+    text: "Als Jungfrau nach dem Gebären preisen wir dich, Gottesgebärerin! Denn du hast Gott, das Wort, der Welt im Fleische geboren!"
+  - key: tc.pascha.ascension.ode.5.first.4
+    source: de.maltzew.bittgottesdienste
+    text: "Als Jungfrau nach dem Gebären preisen wir dich, Gottesgebärerin! Denn du hast Gott, das Wort, der Welt im Fleische geboren!"
+  # Teil 4, PDF p. 96
+  - key: ir.irmos.8.9.7
+    source: de.maltzew.bittgottesdienste
+    text: "Dich, die der Ehe Unkundige, die Mutter Gottes und Jungfrau, dich, die du über die Vernunft im Schoosse trugst durch das Wort den wirklichen Gott, die du erhabener bist als die unbefleckten Kräfte, preisen wir hoch mit nie verstummenden Lobliedern."
+  # Teil 4, PDF p. 111
+  - key: sl.matins.complete_exclamation
+    source: de.maltzew.bittgottesdienste
+    text: "Denn du bist ein Gott der Barmherzigkeit, Gnade und Menschenliebe, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten."
+  # Teil 4, PDF p. 163
+  - key: me.09.01.troparion.1
+    source: de.maltzew.bittgottesdienste
+    text: "O Schöpfer aller Geschöpfe, der du die Zeiten und Jahre in deiner Macht bestimmt hast, segne den Kranz des Jahres deiner Güte, o Herr, den Kaiser und deine Stadt in Frieden bewahrend, durch die! Gebete der Gottesgebärerin, und erlöse uns!"
+  # Teil 4, PDF p. 165
+  - key: lit.matins.vouchsafe_gospel
+    source: de.maltzew.bittgottesdienste
+    text: "Auf dass wir würdig befunden werden, zu hören das heilige Evangelium, beten wir zu dem Herrn, Gott!"
+  # Teil 4, PDF p. 194
+  - key: tc.pascha.pentecost.lic.2
+    source: de.maltzew.bittgottesdienste
+    text: "Durch fremde Zungen hast du erneuert deine Jünger, o Christos, auf dass dieselben dich, Wort und Gott, verkündigten, der du giebst unsern Seelen grosse Gnade."
+  - key: tc.pascha.w8.tue.eve.end
+    source: de.maltzew.bittgottesdienste
+    text: "Durch fremde Zungen hast du erneuert deine Jünger, o Christos, auf dass dieselben dich, Wort und Gott, verkündigten, der du giebst unsern Seelen grosse Gnade."
+  # Teil 4, PDF p. 208
+  - key: me.01.25p.kontakion.2
+    source: de.maltzew.bittgottesdienste
+    text: "Sodann: Ueberlass mich nicht menschlichem Schutze, allheilige Gebieterin, sondern nimm an das Flehen deines Knechtes. Denn Trübsal besitzt mich, nicht kann ich ertragen der Dämonen Geschosse. Eine Decke besitze ich nicht und keinen Ort, wohin ich Unseliger meins Zuflucht nehmen kann, der ich von allen Seiten bekämpft werde, und keinen Trost habe ich ausser dir, Gebieterin der Welt, du Hoffnung und Schutz der Gläubigen, verachte nicht mein Flehen, thue, was zuträglich ist!"
+  # Teil 5, PDF p. 6
+  - key: ch.theotokion.dismissal.4.tue
+    source: de.maltzew.bittgottesdienste
+    text: "Zur Gottesgebärerin lasset uns nun eifrig eilen, die wir sündig und niedrig sind, und in Busse niederfallen, rufend aus der Tiefe der Seele: Gebieterin, hilf uns voll Barmherzigkeit, sorge, wir kommen um wegen der Menge der Vergehungen: Lass nicht deine Knechte leer zurückkehren, denn dich haben wir als einzige Hoffnung!"
+  - key: om.monk_martyrs.matins.sedalen.theotokion
+    source: de.maltzew.bittgottesdienste
+    text: "Zur Gottesgebärerin lasset uns nun eifrig eilen, die wir sündig und niedrig sind, und in Busse niederfallen, rufend aus der Tiefe der Seele: Gebieterin, hilf uns voll Barmherzigkeit, sorge, wir kommen um wegen der Menge der Vergehungen: Lass nicht deine Knechte leer zurückkehren, denn dich haben wir als einzige Hoffnung!"
+  # Teil 5, PDF p. 12
+  - key: me.11.23p.matins.canon.1.ode.3.theotokion
+    source: de.maltzew.bittgottesdienste
+    text: "Alle Engelheere, Vorläufer des Herrn, der Apostel Zwölfzahl, alle Heiligen, mitder Gottesgebärerin, betet, auf dass wir erlöst werden!"
+  # Teil 5, PDF p. 207
+  - key: oc.4.sat.matins.sedalen.2.2
+    source: de.maltzew.bittgottesdienste
+    text: "Geschmückt mit dem Blute deiner Martyrer auf der ganzen Welt, wie mit Byssos und Purpur, ruft deine Kirche durch dasselbe zu dir, Christos, o Gott: auf dein Volk sende herab deine Erbarmungen, schenke Frieden deiner Gemeinde und unsern Seelen grosse Gnade!"
+  - key: tc.pascha.all_saints.troparion
+    source: de.maltzew.bittgottesdienste
+    text: "Geschmückt mit dem Blute deiner Martyrer auf der ganzen Welt, wie mit Byssos und Purpur, ruft deine Kirche durch dasselbe zu dir, Christos, o Gott: auf dein Volk sende herab deine Erbarmungen, schenke Frieden deiner Gemeinde und unsern Seelen grosse Gnade!"
+  - key: tc.pascha.w5.tue.session.5
+    source: de.maltzew.bittgottesdienste
+    text: "Geschmückt mit dem Blute deiner Martyrer auf der ganzen Welt, wie mit Byssos und Purpur, ruft deine Kirche durch dasselbe zu dir, Christos, o Gott: auf dein Volk sende herab deine Erbarmungen, schenke Frieden deiner Gemeinde und unsern Seelen grosse Gnade!"
+  # Teil 5, PDF p. 214
+  - key: ir.irmos.3.3.2
+    source: de.maltzew.bittgottesdienste
+    text: "Du Feste derer, die auf dich hoffen, festige, o Herr, die Kirche, welche Du durch dein reines Blut erworben hast!"
+  - key: me.01.17.matins.canon.3.ode.3.troparion.1
+    source: de.maltzew.bittgottesdienste
+    text: "Du Feste derer, die auf dich hoffen, festige, o Herr, die Kirche, welche Du durch dein reines Blut erworben hast!"
+  # Teil 6, PDF p. 2
+  - key: me.09.13.lit.beatitudes.3
+    source: de.maltzew.bittgottesdienste
+    text: "Die Kirche, o Christos, indem sie dich zum nimmer wankenden Grunde hat, wird gekrönt mit dem Kreuze, wie mit einem königlichen Diadem."
+  # Teil 6, PDF p. 3
+  - key: me.09.13.lit.beatitudes.4
+    source: de.maltzew.bittgottesdienste
+    text: "Nach der Schönheit der ehrwürdigen Kirche hat es nun Christum, den Herrscher, verlangt, und er hat sie den Völkern zur Mutter gemacht, durch den aus der Knechtschaft zur Kindschaft aufnehmenden Geist."
+  # Teil 6, PDF p. 28
+  - key: me.02.22.troparion.1
+    source: de.maltzew.bittgottesdienste
+    text: "Deine Martyrer, o Herr, haben in ihrem Kampfe die Kronen der Unverweslichkeit von dir, unserm Gotte, empfangen, denn, nachdem sie deine Kraft erworben, haben sie die Tyrannen überwältigt und die ohnmächtige Verwegenheit der bösen Geister zerschmettert: Durch ihre Fürbitten, erlöse, Christos, o Gott, unsere Seelen!"
+  - key: me.03.06.troparion.1
+    source: de.maltzew.bittgottesdienste
+    text: "Deine Martyrer, o Herr, haben in ihrem Kampfe die Kronen der Unverweslichkeit von dir, unserm Gotte, empfangen, denn, nachdem sie deine Kraft erworben, haben sie die Tyrannen überwältigt und die ohnmächtige Verwegenheit der bösen Geister zerschmettert: Durch ihre Fürbitten, erlöse, Christos, o Gott, unsere Seelen!"
+  - key: me.11.11.troparion.1
+    source: de.maltzew.bittgottesdienste
+    text: "Deine Martyrer, o Herr, haben in ihrem Kampfe die Kronen der Unverweslichkeit von dir, unserm Gotte, empfangen, denn, nachdem sie deine Kraft erworben, haben sie die Tyrannen überwältigt und die ohnmächtige Verwegenheit der bösen Geister zerschmettert: Durch ihre Fürbitten, erlöse, Christos, o Gott, unsere Seelen!"
+  - key: oc.4.sat.matins.sedalen.2.1
+    source: de.maltzew.bittgottesdienste
+    text: "Deine Martyrer, o Herr, haben in ihrem Kampfe die Kronen der Unverweslichkeit von dir, unserm Gotte, empfangen, denn, nachdem sie deine Kraft erworben, haben sie die Tyrannen überwältigt und die ohnmächtige Verwegenheit der bösen Geister zerschmettert: Durch ihre Fürbitten, erlöse, Christos, o Gott, unsere Seelen!"
+  # Teil 6, PDF p. 29
+  - key: oc.2.sat.matins.sedalen.2.2
+    source: de.maltzew.bittgottesdienste
+    text: "Ihr Kämpfer des Herrn, selig ist die Erde, die durch euer Blut befruchtet worden ist, und heilig sind die Zelte, die eure Leiber aufgenommen haben; denn ihr habt in der Laufbahn über den Feind triumphirt, und mit Muth Christum gepredigt; drum bittet ihn nun, auf dass erlöst werden unsere Seelen."
+  # Teil 6, PDF p. 30
+  - key: tc.pascha.all_saints.lic.glory
+    source: de.maltzew.bittgottesdienste
+    text: "Der Martyrer göttliche Schaar, Grundlage der Kirche, Erfüllung des Evangeliums, ihr habt die Worte des Erlösers durch die That erfüllt; denn die geöffneten Pforten des Hades sind in euch durch die Kirche geschlossen worden; die Vergiessung eures Blutes hat die Trankopfer der Götzendiener verschwinden lassen; euer Opfertod hat die Fülle der Gläubigen hervorgebracht; ihr habt die Unkörperlichen nachgebildet; ihr steht gekrönt vor Gott; bittet unaufhörlich bei ihm für unsre Seelen."
+  # Teil 6, PDF p. 203
+  - key: lit.matins.all_christians
+    source: de.maltzew.bittgottesdienste
+    text: "Noch beten wir für alle Brüder und alle Christen!"
+  # Teil 1, PDF p. 224
+  - key: tp.sat_meatfare.matins.evlogitaria.2
+    source: de.maltzew.begraebnis
+    text: "Die ihr verkündigtet das Lamm Gottes, die ihr selbst wie Lämmer zur Schlachtbank geführt wurdet und als Heilige in das nicht alternde und ewige Leben versetzet seid, bittet dasselbe, - Vergebung der Sünden uns zu schenken!"
+  # Teil 1, PDF p. 228
+  - key: tp.sat_lent2.matins.departed.sedalen
+    source: de.maltzew.begraebnis
+    text: "Lass ruhen, o Erlöser, unter den Gerechten deinen Knecht und lass sie wohnen in deinen Hallen, wie geschrieben steht. Vergieb ihnen nach deiner Güte ihre vorsätzlichen und unvorsätzlichen Sünden nnd Alles, was sie aus Unkenntniss oder in Erkenntniss begangen haben, o Menschenliebender!"
+  - key: tp.sat_trinity.departed.1
+    source: de.maltzew.begraebnis
+    text: "Lass ruhen, o Erlöser, unter den Gerechten deinen Knecht und lass sie wohnen in deinen Hallen, wie geschrieben steht. Vergieb ihnen nach deiner Güte ihre vorsätzlichen und unvorsätzlichen Sünden nnd Alles, was sie aus Unkenntniss oder in Erkenntniss begangen haben, o Menschenliebender!"
+  # Teil 1, PDF p. 230
+  - key: tp.sat_trinity.memorial.ode.1.troparion.2
+    source: de.maltzew.begraebnis
+    text: "Indem du das All schmücktest, hast du mich, den Menschen, als gemischtes Lebewesen, mitten zwischen Niedrigkeit und Grösse zugleich erschaffen; desshalb lass die Seele deines Knechtes, o Erlöser, ruhen!"
+  - key: tp.sat_trinity.memorial.ode.1.troparion.3
+    source: de.maltzew.begraebnis
+    text: "Erst hast du mich zum Bewohner und Feldarbeiter des Paradieses bestimmt; als ich dein Gebot übertrat, verbanntest du mich; desshalb lass die Seele deines Knechtes, o Erlöser, ruhen!"
+  - key: tp.sat_trinity.memorial.ode.1.troparion.4
+    source: de.maltzew.begraebnis
+    text: "Siehe, der aus der Rippe bildete dereinst die Eva, unsere Urmutter, der bekleidet sich mit Fleisch aus deinem reinen Schoosse; hierdurch vernichtete er, o Unschuldvolle, die Macht des Todes!"
+  # Teil 1, PDF p. 231
+  - key: tp.sat_trinity.memorial.ode.3.troparion.1
+    source: de.maltzew.begraebnis
+    text: "Es kämpften gesetzmässig deine Martyrer, o Lebensspender, und mit dem Kranze des Sieges von dir geschmückt, reichen sie, bereitwillig dar, die ewige Erlösung dem gläubig Dahingeschiedenen!"
+  - key: tp.sat_trinity.memorial.ode.3.troparion.2
+    source: de.maltzew.begraebnis
+    text: "Christos, der du früher mit vielen Wundern und Zeichen mich, den Verirrten, erzogst, in der letzten Zeit hast du, dich selbst entäussernd und mich suchend als, der Mitleidsvolle, mich gefunden und erlöst!"
+  # Teil 1, PDF p. 232
+  - key: tp.sat_trinity.memorial.ode.3.troparion.4
+    source: de.maltzew.begraebnis
+    text: "Tadellos wie du, ist Niemand, allunschuldvolle Gottesmutter! Denn du allein hast den von Ewigkeit wahren Gott im Schooss empfangen, der die Kraft des Todes gebrochen hat!"
+  # Teil 1, PDF p. 233
+  - key: tp.sat_trinity.memorial.ode.4.troparion.1
+    source: de.maltzew.begraebnis
+    text: "Erkenntniss, die grösser ist in der Weisheit und vollkommener in den Gnadengaben offenbarend, hast da, o Gebieter, die Chöre der Martyrer den Engeln zugefügt!"
+  # Teil 1, PDF p. 234
+  - key: tp.sat_trinity.memorial.ode.4.troparion.2
+    source: de.maltzew.begraebnis
+    text: "Möge, o Christos, der zu dir Hingeschiedene an deiner unaussprechlichen Herrlichkeit theilnehmen dort, wo der Ort des Lebens der sich Freuenden ist und der reinen Freude Schall!"
+  - key: tp.sat_trinity.memorial.ode.4.troparion.3
+    source: de.maltzew.begraebnis
+    text: "Erbarmungsvoller, nimm ihn auf, der deine göttliche Herrschermacht preiset, und den du von der Erde hinweggenommen hast, und mache ihn zum Kinde des Lichtes, reinigend ihn von seinen Sünden!"
+  # Teil 1, PDF p. 236
+  - key: tp.sat_trinity.memorial.ode.5.troparion.4
+    source: de.maltzew.begraebnis
+    text: "Es ward der aus dir, o Gebieterin, Geborne die Stärke und der Lobgesang der Welt, und das Heil der Verlornen, entreissend aus den Pforten des Hades die gläubig dich selig Preisenden!"
+  # Teil 1, PDF p. 237
+  - key: tp.sat_trinity.memorial.ode.6.troparion.3
+    source: de.maltzew.begraebnis
+    text: "Nimmer endenden Lebens Quelle bist du, der du in göttlicher Tapferkeit, o Gebieter, die Gefesselten herausführst; deinen zu dir gläubig hinübergegangenen Knecht lass wohnen in der Wonne des Paradieses!"
+  # Teil 1, PDF p. 239
+  - key: tp.sat_trinity.memorial.ode.7.troparion.2
+    source: de.maltzew.begraebnis
+    text: "Jin den Tod gestürzt hast du den wüthenden Tod, o Leben hervorrufendes Wort; so nimm denn auch den im Glauben an dich Entschlafenen auf, der dich, o Christos, preiset und sagt: Gelobt bist du, o Gott unserer Väter!"
+  # Teil 1, PDF p. 240
+  - key: tp.sat_trinity.memorial.ode.7.troparion.3
+    source: de.maltzew.begraebnis
+    text: "Christos, dee du, mich, den Menschen, beseeltest mit deinem göttlichen Odem, Gottanfänglicher Gebieter, würdige den Hinübergenommenen deines Reiches, damit er dir, o Erlöser, singen möge: Gelobt bist du, o Gott unserer Väter!"
+  # Teil 1, PDF p. 241
+  - key: tp.sat_trinity.memorial.ode.8.troparion.1
+    source: de.maltzew.begraebnis
+    text: "Es schmücken euch, die ihr tapfer den Kampf vollendet, des Sieges Kränze, Martyrer Christi, Dulder, die ihr rufet: Dich erheben wir, Christos, in die Ewigkeiten!"
+  - key: tp.sat_trinity.memorial.ode.8.troparion.2
+    source: de.maltzew.begraebnis
+    text: "Nimm auf, o Gebieter, die Gläubigen, welche ihr Leben heilig verlassen haben und zu dir hinübergegangen sind, und bringe sanft zur Ruhe als Barmherziger die, welche dich erheben in die Ewigkeiten!"
+  - key: tp.sat_trinity.memorial.ode.8.troparion.3
+    source: de.maltzew.begraebnis
+    text: "Treuer Heiland, es sei dir wohlgefällig, alle Vorentschlafenen, welche du durch den Glauben an dich und durch die Gnade gerechtfertigt hast, nun einzuführen in das Land der Sanftmüthigen, sie, die dich erheben in alle Ewigkeiten."
+  # Teil 1, PDF p. 242
+  - key: tp.sat_trinity.memorial.ode.8.troparion.4
+    source: de.maltzew.begraebnis
+    text: "O Allseligste, wir Alle preisen dich selig, die du geboren hast das in Wirklichkeit selige Wort, welches um uns Fleisch geworden ist; dasselbe erheben wir in alle Ewigkeiten!"
+  # Teil 1, PDF p. 243
+  - key: tp.sat_trinity.memorial.ode.9.troparion.2
+    source: de.maltzew.begraebnis
+    text: "Theilhaftig lass werden, o Christos, den im Glauben Hingeschiedenen deines hellen und göttlichen Glanzes; schenke ihm, du einzig Barmherziger, die Ruhe im Schoosse Abrahams und würdige ihn der ewigen Seligkeit!"
+  - key: tp.sat_trinity.memorial.ode.9.troparion.3
+    source: de.maltzew.begraebnis
+    text: "Erlöser, der du bist dem Wesen nach gütig und huldvoll, geneigt zur Gnade und der Abgrund der Barmherzigkeit, bringe den, welchen du aus diesem Orte des Elends und des Todesschattens hinübergenommen hast, dort hin, wo da leuchtet dein Licht!"
+  # Teil 1, PDF p. 244
+  - key: tp.sat_trinity.memorial.ode.9.troparion.4
+    source: de.maltzew.begraebnis
+    text: "Nun erkennen wir, dass du, Unschuldvolle, das heilige Zelt, die Arche und die Tafel des Gesetzes der Gnade bist; denn durch dich ist Vergebung geschenkt worden jenen, die gerechtfertigt sind durch das Blut des aus deinem Schoosse körperlich Gewordenen, o Allunbefleckte!"
+  # Teil 1, PDF p. 247
+  - key: tp.sat_trinity.eve.glory
+    source: de.maltzew.begraebnis
+    text: "Zum Ursprung und Sein ist mir geworden dein schöpferisches Wort; denn du hast gewollt, dass ich ein lebendiges Wesen würde, aus sichtbarer und unsichtbarer Natur zusammengesetzt; darum hast du meinen Leib aus Erde gebildet und mir die Seele durch deinen göttlichen und belebenden Odem gegeben. Drum bringe, Christos, deinen Diener zur Ruhe in dem Lande der Lebendigen, in den Wohnungen der Gerechten!"
+  # Teil 1, PDF p. 250
+  - key: tp.w5_thu.great.beatitudes.11
+    source: de.maltzew.begraebnis
+    text: "Selig sind die Barmherzigen, denn sie werden Barmherzigkeit erlangen!"
+  # Teil 1, PDF p. 253
+  - key: tp.w5_thu.great.beatitudes.29
+    source: de.maltzew.begraebnis
+    text: "Den Vater, welcher ohne Ursprung ist sowohl bezüglich der Geburt als des Ausganges, den Erzeuger bete ich an; den Sohn, den Gezeugten, verherrliche ich; ich preise den mit dem Vater und mit dem Sohne Mitleuchtenden, den heiligen Geist!"
+  # Teil 1, PDF p. 267
+  - key: tp.sat_trinity.eve.now
+    source: de.maltzew.begraebnis
+    text: "Durch die Fürbitten derer, die dich geboren hat, o Christos, und deines Vorläufers, der Apostel, Propheten, Hohenpriester, Ehrwürdigen, Gerechten und aller Heiligen, lass ruhen deinen entschlafenen Knecht!"
+  # Teil 1, PDF p. 280
+  - key: oc.2.sun.matins.stepenna.1.1
+    source: de.maltzew.begraebnis
+    text: "Im Himmel entsende ich die Augen meines Herzens zu dir, o Erlöser! Erlöse mich durch dein Licht!"
+  # Teil 1, PDF p. 283
+  - key: oc.3.sun.matins.stepenna.1.2
+    source: de.maltzew.begraebnis
+    text: "Die im Südwind gesäet haben unter göttlichen Thränen, die werden ernten die Aehren des ewigen Lebens mit Freuden!"
+  # Teil 1, PDF p. 284
+  - key: oc.3.sun.matins.stepenna.1.glory
+    source: de.maltzew.begraebnis
+    text: "Dem heiligen Geiste entstrahlt, wie dem Vater und dem Sohne, alle gute Gabe; in ihm lebt und bewegt sich das All!"
+  # Teil 1, PDF p. 291
+  - key: oc.5.sun.matins.stepenna.1.glory
+    source: de.maltzew.begraebnis
+    text: "Durch den heiligen Geist wird alles Sichtbare und Unsichtbare beherrscht; denn selbstherrschend ist er, und Einer der Dreifaltigkeit untrüglich!"
+  # Teil 1, PDF p. 298
+  - key: tp.sat_trinity.aposticha.now
+    source: de.maltzew.begraebnis
+    text: "Du erschienest als gotteswürdige Wohnung, o Allheilige; denn du wurdest zur Stätte Gottes, und hast, unkundig des Mannes, Gott geboren, der als Kind erschien von zwei Naturen, jedoch in Einer Person; so bitte ihn, den Einziggezeugten und Erstgeborenen, der dich als reine Jungfrau bewahrt bat auch nach dem Gebären, dass er die Seele des im Glauben Entschlafenen zur Ruhe bringe im Lichte, in fleckenlosem Glänze und in Seligkeit!"
+  # Teil 1, PDF p. 302
+  - key: oc.8.sun.matins.stepenna.1.2
+    source: de.maltzew.begraebnis
+    text: "Die Sion hassen, sollen bald ausgerissen werden, wie Gras; denn Christos wird zusammenhauen ihren Nacken mit dem Streiche der Qualen!"
+  # Teil 1, PDF p. 325
+  - key: oc.6.sun.matins.stepenna.1.glory
+    source: de.maltzew.begraebnis
+    text: "Dem heiligen Geiste ist eigen die allerlösende Kraft: den er nach Verdienst anhaucht, den entreisst er schnell dem Irdischen, beflügelt ihn, zieht ihn gross, lässt ihn hoch fliegen!"
+  # Teil 1, PDF p. 369
+  - key: ir.irmos.6.6.2
+    source: de.maltzew.begraebnis
+    text: "Der äusserste Abgrund der Sünden hat mich umfangen, und, den Wellenschlag nicht ertragend, rufe ich wie Jona zu dir, dem Gebieter: Aus dem Verderben führe mich herauf!"
+  # Teil 1, PDF p. 385
+  - key: ir.irmos.6.8.4
+    source: de.maltzew.begraebnis
+    text: "Entsetze dich zitternd, o Himmel! Erbebet, ihr Grundfesten der Erde! Denn siehe, zu den Todten wird gerechnet der in den Höhen Wohnende und in einer kleinen Gruft wird er beherbergt. Lobet ihn, ihr Knaben, preiset ihn, ihr Priester, o Volk, erhebe ihn hoch in alle Ewigkeiten!"
+  - key: me.08.01.matins.canon.1.ode.8.irmos
+    source: de.maltzew.begraebnis
+    text: "Entsetze dich zitternd, o Himmel! Erbebet, ihr Grundfesten der Erde! Denn siehe, zu den Todten wird gerechnet der in den Höhen Wohnende und in einer kleinen Gruft wird er beherbergt. Lobet ihn, ihr Knaben, preiset ihn, ihr Priester, o Volk, erhebe ihn hoch in alle Ewigkeiten!"
+  - key: me.09.09a.matins.canon.2.ode.8.irmos
+    source: de.maltzew.begraebnis
+    text: "Entsetze dich zitternd, o Himmel! Erbebet, ihr Grundfesten der Erde! Denn siehe, zu den Todten wird gerechnet der in den Höhen Wohnende und in einer kleinen Gruft wird er beherbergt. Lobet ihn, ihr Knaben, preiset ihn, ihr Priester, o Volk, erhebe ihn hoch in alle Ewigkeiten!"
+  - key: me.11.27a.matins.canon.1.ode.8.irmos
+    source: de.maltzew.begraebnis
+    text: "Entsetze dich zitternd, o Himmel! Erbebet, ihr Grundfesten der Erde! Denn siehe, zu den Todten wird gerechnet der in den Höhen Wohnende und in einer kleinen Gruft wird er beherbergt. Lobet ihn, ihr Knaben, preiset ihn, ihr Priester, o Volk, erhebe ihn hoch in alle Ewigkeiten!"
+  # Teil 1, PDF p. 387
+  - key: ir.irmos.6.9.4
+    source: de.maltzew.begraebnis
+    text: "Weine nicht über mich, Mutter, schauend im Grabe den Sohn, welchen du im Schoosse ohne Samen empfangen hast. Denn ich werde auferstehen und mich verherrlichen, und erhöhen als Gott in Herrlichkeit unaufhörlich diejenigen, welche in Glauben und Liebe dich hochpreisen!"
+  # Teil 1, PDF p. 422
+  - key: ir.irmos.8.1.3
+    source: de.maltzew.begraebnis
+    text: "Durch das Wasser hindurchgegangen, wie über festes Land und der ägyptischen Bosheit entronnen, rief der Israelit: Unserm Helfer und Gott lasset und singen!"
+  # Teil 1, PDF p. 423
+  - key: me.02.17.matins.canon.1.ode.1.theotokion
+    source: de.maltzew.begraebnis
+    text: "Die du die Weisheit und das Wort Gottes auf unaussprechliche Weise geboren hast, heile die schlimme Wunde meiner Seele, und den Schmerz meines Herzens sänftige!"
+  # Teil 1, PDF p. 431
+  - key: me.09.24.matins.canon.1.ode.4.theotokion
+    source: de.maltzew.begraebnis
+    text: "Als Gottesgebärerin erkennen wir, die Erleuchteten, Alle dich an, o Allheilige: Denn die Sonne der Gerechtigkeit hast du geboren, o Immerjungfrau!"
+  # Teil 1, PDF p. 463
+  - key: oc.sun.evlogitaria.1
+    source: de.maltzew.begraebnis
+    text: "Der Engel Versammlung ist erstaunt, dich schauend, wie du den Todten zugezählt worden bist, der du, o Erlöser, des Todes Macht zerstört und mit dir den Adam auferweckt und alle aus der Hölle befreit hast!"
+  - key: oc.sun.evlogitaria.2
+    source: de.maltzew.begraebnis
+    text: "Wesshalb mischet ihr, Jüngerinnen, das Salböl mitleidvoll mit Thränen? Der im Grabe erglänzende Engel rief den Balsamträgerinnen zu: Sehet das Grab und wisset: der Erlöser ist auf erstanden aus dem Grabe!"
+  - key: oc.sun.evlogitaria.3
+    source: de.maltzew.begraebnis
+    text: "Ganz in der Frühe sind die Balsamträgerinnen weinend hingeeilt zu deinem Grabe; allein der Engel trat zu ihnen und sprach: Die Zeit des Weinens ist vorüber; weinet nicht, sondern meldet die Auferstehung den Aposteln!"
+  # Teil 1, PDF p. 479
+  - key: ir.irmos.2.1.1
+    source: de.maltzew.begraebnis
+    text: "In die Tiefe streckte einst nieder den gesammten Heerbann des Pharao die waffenüberlegene Kraft: das fleischgewordene Wort aber vernichtete die allverruchte Sünde, der ruhmreiche Herr: denn ruhmvoll ward er verherrlicht!"
+  - key: me.07.31.matins.canon.2.ode.1.irmos
+    source: de.maltzew.begraebnis
+    text: "In die Tiefe streckte einst nieder den gesammten Heerbann des Pharao die waffenüberlegene Kraft: das fleischgewordene Wort aber vernichtete die allverruchte Sünde, der ruhmreiche Herr: denn ruhmvoll ward er verherrlicht!"
+  # Teil 1, PDF p. 481
+  - key: ir.irmos.2.3.5
+    source: de.maltzew.begraebnis
+    text: "Auf den Fels des Glaubens hast du mich befestigt, weit geöffnet hast du meinen Mund wider meine Feinde; desshalb jubelt mein Geist, da ich singe: Keiner ist heilig, als unser Gott, und Keiner gerecht, ausser dir, o Herr!"
+  - key: me.01.04.matins.canon.3.ode.3.irmos
+    source: de.maltzew.begraebnis
+    text: "Auf den Fels des Glaubens hast du mich befestigt, weit geöffnet hast du meinen Mund wider meine Feinde; desshalb jubelt mein Geist, da ich singe: Keiner ist heilig, als unser Gott, und Keiner gerecht, ausser dir, o Herr!"
+  - key: me.01.26.matins.canon.1.ode.3.irmos
+    source: de.maltzew.begraebnis
+    text: "Auf den Fels des Glaubens hast du mich befestigt, weit geöffnet hast du meinen Mund wider meine Feinde; desshalb jubelt mein Geist, da ich singe: Keiner ist heilig, als unser Gott, und Keiner gerecht, ausser dir, o Herr!"
+  - key: me.06.06.matins.canon.1.ode.3.irmos
+    source: de.maltzew.begraebnis
+    text: "Auf den Fels des Glaubens hast du mich befestigt, weit geöffnet hast du meinen Mund wider meine Feinde; desshalb jubelt mein Geist, da ich singe: Keiner ist heilig, als unser Gott, und Keiner gerecht, ausser dir, o Herr!"
+  - key: me.07.28p.matins.canon.1.ode.3.irmos
+    source: de.maltzew.begraebnis
+    text: "Auf den Fels des Glaubens hast du mich befestigt, weit geöffnet hast du meinen Mund wider meine Feinde; desshalb jubelt mein Geist, da ich singe: Keiner ist heilig, als unser Gott, und Keiner gerecht, ausser dir, o Herr!"
+  - key: me.08.08p.matins.canon.1.ode.3.irmos
+    source: de.maltzew.begraebnis
+    text: "Auf den Fels des Glaubens hast du mich befestigt, weit geöffnet hast du meinen Mund wider meine Feinde; desshalb jubelt mein Geist, da ich singe: Keiner ist heilig, als unser Gott, und Keiner gerecht, ausser dir, o Herr!"
+  - key: oc.2.sat.matins.canon.2.ode.3.irmos
+    source: de.maltzew.begraebnis
+    text: "Auf den Fels des Glaubens hast du mich befestigt, weit geöffnet hast du meinen Mund wider meine Feinde; desshalb jubelt mein Geist, da ich singe: Keiner ist heilig, als unser Gott, und Keiner gerecht, ausser dir, o Herr!"
+  # Teil 1, PDF p. 482
+  - key: oc.2.sat.matins.canon.2.ode.3.glory
+    source: de.maltzew.begraebnis
+    text: "In den himmlischen Palästen lass wohnen mit den klugen Jungfrauen, die eintraten, o Gebieter, nimm an deine Licht tragenden Knechte, welche du hinübergenommen hast nach deinem Willen aus dem Zeitlichen, allein Menschenliebender!"
+  # Teil 1, PDF p. 484
+  - key: oc.2.sat.matins.canon.2.ode.4.troparion.1
+    source: de.maltzew.begraebnis
+    text: "Die in Hoffnung und Liebe gelebt haben, und in rechtgläubigem Denken, würdige deine Knechte deiner Herrlichkeit, die über das Denken ist, o Christos, durch deine grosse Menschenliebe und durch die Gebete der auserwählten Martyrer."
+  # Teil 1, PDF p. 486
+  - key: oc.2.sat.matins.canon.2.ode.5.troparion.1
+    source: de.maltzew.begraebnis
+    text: "Uns, die Getödteten, und in Verwesung Versunkenen, hast du herausgeführt aus den dunklen Kammern des Hades, und herausgerissen, o Gütiger, zugesellend uns den Heerschaaren der heiligen Engel!"
+  # Teil 1, PDF p. 490
+  - key: ir.irmos.2.7.1
+    source: de.maltzew.begraebnis
+    text: "Der widergöttliche Befehl des frevelnden Tyrannen fachte eine hohe Flamme an: Christos aber spendete den gottesfürchtigen Jünglingen den Thau des Geistes. — Er, der da ist gelobt und hochverherrlicht!"
+  - key: me.03.17.matins.canon.1.ode.7.irmos
+    source: de.maltzew.begraebnis
+    text: "Der widergöttliche Befehl des frevelnden Tyrannen fachte eine hohe Flamme an: Christos aber spendete den gottesfürchtigen Jünglingen den Thau des Geistes. — Er, der da ist gelobt und hochverherrlicht!"
+  - key: me.12.24.matins.canon.1.ode.7.irmos
+    source: de.maltzew.begraebnis
+    text: "Der widergöttliche Befehl des frevelnden Tyrannen fachte eine hohe Flamme an: Christos aber spendete den gottesfürchtigen Jünglingen den Thau des Geistes. — Er, der da ist gelobt und hochverherrlicht!"
+  # Teil 1, PDF p. 494
+  - key: oc.2.sat.matins.canon.2.ode.8.glory
+    source: de.maltzew.begraebnis
+    text: "Aufgerichtet hast du uns, o Christos, die wir in den Staub des Todes dahingesunken waren, durch deinen Tod Leben schenkend, und unendliche Nahrung und immerwährende Freude; derselben würdige jetzt die Dahingeschiedenen als Barmherziger!"
+  # Teil 1, PDF p. 496
+  - key: oc.2.sat.matins.canon.1.ode.9.glory
+    source: de.maltzew.begraebnis
+    text: "Die ruhmreiche Menge deiner Heiligen, o Christos, fleht unaufhörlich zu dir: Die du in Glauben hinübergenommen hast, erweise als theilhaftig des ewigen Lebens!"
+  # Teil 1, PDF p. 537
+  - key: tp.sat_trinity.memorial.sedalen.1
+    source: de.maltzew.begraebnis
+    text: "In Wahrheit ist Alles eitel; das Leben ist ein Traum; denn vergeblich mühet sich jeder Erdgeborne, wie die Schrift sagt: Wenn wir die ganze Welt erwerben, dann werden wir doch in das Grab einkehren, allwo zusammen sind Könige und Bettler. Desshalb, Christos, o Gott, lass ruhen den Hinübergegangenen als Menschenliebender!"
+  # Teil 1, PDF p. 538
+  - key: ir.irmos.8.4.1
+    source: de.maltzew.begraebnis
+    text: "Du bist meine Stärke, o Herr, du auch meine Kraft, du mein Gott, du meine Freude, der du, den väterlichen Schooss nicht verlassend, unser Elend heimgesucht hast; desshalb schreie ich mit dem Propheten Habakuk zu dir: Deiner Kraft sei Ehre, Menschenliebender!"
+  - key: me.01.10p.matins.canon.1.ode.4.irmos
+    source: de.maltzew.begraebnis
+    text: "Du bist meine Stärke, o Herr, du auch meine Kraft, du mein Gott, du meine Freude, der du, den väterlichen Schooss nicht verlassend, unser Elend heimgesucht hast; desshalb schreie ich mit dem Propheten Habakuk zu dir: Deiner Kraft sei Ehre, Menschenliebender!"
+  - key: me.01.18.matins.canon.1.ode.4.irmos
+    source: de.maltzew.begraebnis
+    text: "Du bist meine Stärke, o Herr, du auch meine Kraft, du mein Gott, du meine Freude, der du, den väterlichen Schooss nicht verlassend, unser Elend heimgesucht hast; desshalb schreie ich mit dem Propheten Habakuk zu dir: Deiner Kraft sei Ehre, Menschenliebender!"
+  - key: me.01.30.matins.canon.3.ode.4.irmos
+    source: de.maltzew.begraebnis
+    text: "Du bist meine Stärke, o Herr, du auch meine Kraft, du mein Gott, du meine Freude, der du, den väterlichen Schooss nicht verlassend, unser Elend heimgesucht hast; desshalb schreie ich mit dem Propheten Habakuk zu dir: Deiner Kraft sei Ehre, Menschenliebender!"
+  - key: oc.8.fri.matins.canon.2.ode.4.irmos
+    source: de.maltzew.begraebnis
+    text: "Du bist meine Stärke, o Herr, du auch meine Kraft, du mein Gott, du meine Freude, der du, den väterlichen Schooss nicht verlassend, unser Elend heimgesucht hast; desshalb schreie ich mit dem Propheten Habakuk zu dir: Deiner Kraft sei Ehre, Menschenliebender!"
+  # Teil 1, PDF p. 541
+  - key: oc.8.sat.matins.canon.2.ode.5.glory
+    source: de.maltzew.begraebnis
+    text: "Erschienen bist du uns als Versöhnung, als Gerechtigkeit und Loskaufung, und als durch deine Wunde unsere Krankheiten Heilender; du selbst nun, Mitleidiger, bringe als Gütiger die Dahingeschiedenen zur Wonne des Paradieses!"
+  # Teil 1, PDF p. 549
+  - key: oc.8.sat.matins.canon.2.ode.9.troparion.1
+    source: de.maltzew.begraebnis
+    text: "Nicht habt ihr beachtet, o Martyrer Christi, die ihr die unbesiegbare und unüberwindliche Kraft hattet, den gottlosen Befehl der Tyrannen, und des Himmelreiches wurdet ihr deutlich gewürdigt, erleuchtet durch die Strahlen der Dreifaltigkeit, o Bewunderungswürdige!"
+  - key: oc.8.sat.matins.canon.2.ode.9.troparion.2
+    source: de.maltzew.begraebnis
+    text: "Traurige Vernichtung erlitt der bittere Hades, indem du, o Menschenliebender, ihn vernichtetest und die von der Urzeit her dort Sitzenden auferwecktest; doch auch jetzt, o Gütiger, würdige die zu dir, dem Barmherzigen, Hinübergegangenen, deines abendlosen Lichtes!"
+  # Teil 1, PDF p. 577
+  - key: rh.nativity.3.psalm.1
+    source: de.maltzew.begraebnis
+    text: "Gott sei uns gnädig und segne uns; er lasse leuchten sein Angesicht über uns und erbarme sich unser! Dass man erkenne auf Erden deinen Weg, unter allen Völkern dein Heil. Preisen mögen dich die Völker, o Gott, preisen dich alle Völker! Es mögen sich freuen und jubeln die Völkergeschlechter; denn du richtest die Völker in Gerechtigkeit, und lenkest die Heiden auf Erden! Preisen mögen dich die Völker, o Gott, preisen dich alle Völker! Die Erde wird geben ihre Frucht. Es segne uns Gott, unser Gott, es segne uns Gott; und fürchten mögen ihn alle Enden der Erde!"
+  # Teil 2, PDF p. 3
+  - key: ch.gcompline.with_us_god.verse.1
+    source: de.maltzew.begraebnis
+    text: "Höret es bis ans Ende der Erde; denn mit uns ist Gott!"
+  # Teil 2, PDF p. 5
+  - key: ch.gcompline.with_us_god.verse.12
+    source: de.maltzew.begraebnis
+    text: "Die da wohnen im Lande und Schatten des Todes, über sie erstrahlt das Licht; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.13
+    source: de.maltzew.begraebnis
+    text: "Denn ein Kindlein ist uns geboren, ein Sohn und ist uns gegeben; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.14
+    source: de.maltzew.begraebnis
+    text: "Dessen Herrschaft ist auf seiner Schulter; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.15
+    source: de.maltzew.begraebnis
+    text: "Und seines Friedens ist keine Grenze; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.17
+    source: de.maltzew.begraebnis
+    text: "Der Wunderbare, der Rathgeber; denn mit uns ist Gott!"
+  # Teil 2, PDF p. 6
+  - key: ch.gcompline.with_us_god
+    source: de.maltzew.begraebnis
+    text: "Mit uns ist Gott! Berathet euch, ihr Völker, ihr werdet doch überwunden; denn mit uns ist Gott!"
+  - key: ch.gcompline.with_us_god.verse.19
+    source: de.maltzew.begraebnis
+    text: "Der Vater der kommenden Ewigkeit; denn mit uns ist Gott!"
+  # Teil 2, PDF p. 39
+  - key: sl.matins.glory_to_trinity
+    source: de.maltzew.begraebnis
+    text: "Ehre sei der heiligen und einwesentlichen und lebendigmachenden und unzertrennlichen Dreifaltigkeit allezeit, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten der Ewigkeiten!"
+  # Teil 2, PDF p. 62
+  - key: tp.great_thu.canon.ode.5.troparion.1
+    source: de.maltzew.begraebnis
+    text: "Die Weisheit Gottes, welche die unhaltbaren und hoch in der Luft befindlichen Gewässer hält, die den Abgrund bändigt und dem Meere seine Grenzen setzt, giesst Wasser in das Waschbecken, die Füsse seiner Knechte wäscht der Gebieter!"
+  # Teil 2, PDF p. 92
+  - key: ch.terce.kontakion.lenten.1
+    source: de.maltzew.begraebnis
+    text: "Troparion: Gelobt bist du, o Christos, unser Gott, der du als allweise die Fischer erwiesen hast, indem du ihnen sandtest den heiligen Geist, und durch dieselben die Welt gefangen hast. Menschenliebender, Ehre sei dir!"
+  - key: tc.pentecost.troparion
+    source: de.maltzew.begraebnis
+    text: "Troparion: Gelobt bist du, o Christos, unser Gott, der du als allweise die Fischer erwiesen hast, indem du ihnen sandtest den heiligen Geist, und durch dieselben die Welt gefangen hast. Menschenliebender, Ehre sei dir!"
+  # Teil 2, PDF p. 160
+  - key: oc.3.sat.matins.sedalen.2.3
+    source: de.maltzew.begraebnis
+    text: "Wenn wir auf dein Wort hintreten vor deinen unbestechlichen Richterstuhl, o Herr, lass nicht zu Schanden werden die an dich Glaubenden, unser Erlöser! Denn wir Alle haben gesündigt, sind aber nicht von dir abgefallen; desshalb bitten wir dich, um all deiner Gerechten willen, o Christos, auch die vor dich Hingetretenen, die du empfängst, bringe zur Ruhe; denn du allein bist ohne Sünde!"
+  # Teil 2, PDF p. 241
+  - key: tc.pascha.w5.mon.eve.3
+    source: de.maltzew.begraebnis
+    text: "Ich wollte in Thränen auslöschen, o Herr, den Schuldschein meiner Vergehungen, und die übrige Zeit meines Lebens durch Busse dir wohlgefallen; aber der Feind schmeichelt mir und bekämpft meine Seele: Herr, bevor ich gänzlich verloren gehe, erlöse mich!"
+  # Teil 2, PDF p. 288
+  - key: me.09.13.troparion.1
+    source: de.maltzew.begraebnis
+    text: "Wie der Himmelsfeste Pracht in der Höhe, so hast du auch hienieden die Schönheit der heiligen Wohnung deiner Herrlichkeit gezeigt, o Herr; festige sie in die Ewigkeit der Ewigkeit, und nimm an unsere Gebete, welche dir in ihr unaufhörlich dargebracht werden, durch die Fürbitten der Gottesgebärerin, denn du bist das Leben und die Auferstehung Aller!"
+  # Teil 2, PDF p. 333
+  - key: ir.ode.7.sunday.4
+    source: de.maltzew.begraebnis
+    text: "Zur heiligen Stadt unserer Väter, Jerusalem!"
+  # Teil 2, PDF p. 335
+  - key: ir.ode.7.lent.21
+    source: de.maltzew.begraebnis
+    text: "Damit man erkenne, dass du allein Gott bist, und verherrlicht in der ganzen Welt!"
+  # Teil 2, PDF p. 337
+  - key: ir.ode.7.lent.29
+    source: de.maltzew.begraebnis
+    text: "Gelobt bist du, Gott unserer Väter, allbesungen und hocherhoben in die Ewigkeiten!"
+  - key: tp.great_sat.vespers.song.15.refrain.1
+    source: de.maltzew.begraebnis
+    text: "Dem Herrn lobsinget und erhebet ihn hoch in die Ewigkeiten!"
+  # Teil 2, PDF p. 338
+  - key: ir.ode.8.lent.1
+    source: de.maltzew.begraebnis
+    text: "Preiset alle Werke des Herrn, den Herrn, singet und erhebet ihn hoch in die Ewigkeiten!"
+  - key: ir.ode.8.sunday.1
+    source: de.maltzew.begraebnis
+    text: "Preiset alle Werke des Herrn, den Herrn, singet und erhebet ihn hoch in die Ewigkeiten!"
+  # PDF p. 410
+  - key: ir.irmos.8.6.5
+    source: de.maltzew.sakramente
+    text: "Reiche mir das Lichtgewand, der du dich umkleidest mit Licht, wie mit einem Gewände, erbarmungsvoller Christos, unser Gott!"
+  - key: me.01.15.matins.canon.1.ode.6.irmos
+    source: de.maltzew.sakramente
+    text: "Reiche mir das Lichtgewand, der du dich umkleidest mit Licht, wie mit einem Gewände, erbarmungsvoller Christos, unser Gott!"
+  # PDF p. 648
+  - key: me.01.27.troparion.1
+    source: de.maltzew.sakramente
+    text: "Die einem Flammenzeichen gleich strahlende Anmuth deines Mundes hat den Erdkreis erleuchtet, der Welt Schätze der Uneigennützigkeit erworben, und uns die Erhabenheit der Demuth gezeigt; aber durch deine Worte erziehend, Vater Joannes Chrysostomos, bitte das Wort Christos, unsern Gott, zu erretten unsere Seelen!"
+  # PDF p. 720
+  - key: tc.pentecost.kontakion
+    source: de.maltzew.sakramente
+    text: "Als er herabfahrend die Sprachen verwirrte, schied die Völker der Höchste; als er des Feuers Zungen vertheilte, berief er alle zur Einheit; und einstimmig verherrlichen wir den allheiligen Geist!"
+  # PDF p. 770
+  - key: sl.matins.head_bowing_exclamation
+    source: de.maltzew.sakramente
+    text: "Denn dein ist es, dich zu erbarmen und uns zu erretten, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten."
+  # PDF p. 796
+  - key: ir.irmos.4.1.1
+    source: de.maltzew.sakramente
+    text: "Nachdem des rothen Meeres Wellenfluth das alte Israel trocknen Fusses durchwandelt hatte, besiegte es in der Wüste durch die kreuzförmig ausgebreiteten Hände des Mose die Macht des Volkes Amalek!"
+  - key: me.01.13.matins.canon.3.ode.1.irmos
+    source: de.maltzew.sakramente
+    text: "Nachdem des rothen Meeres Wellenfluth das alte Israel trocknen Fusses durchwandelt hatte, besiegte es in der Wüste durch die kreuzförmig ausgebreiteten Hände des Mose die Macht des Volkes Amalek!"
+  - key: me.01.18.matins.canon.2.ode.1.irmos
+    source: de.maltzew.sakramente
+    text: "Nachdem des rothen Meeres Wellenfluth das alte Israel trocknen Fusses durchwandelt hatte, besiegte es in der Wüste durch die kreuzförmig ausgebreiteten Hände des Mose die Macht des Volkes Amalek!"
+  - key: me.03.19.matins.canon.1.ode.1.irmos
+    source: de.maltzew.sakramente
+    text: "Nachdem des rothen Meeres Wellenfluth das alte Israel trocknen Fusses durchwandelt hatte, besiegte es in der Wüste durch die kreuzförmig ausgebreiteten Hände des Mose die Macht des Volkes Amalek!"
+  # PDF p. 818
+  - key: me.10.23.troparion.1
+    source: de.maltzew.sakramente
+    text: "Als des Herrn Jünger empfingst du, Gerechter, das Evangelium; als Martyrer hast du das Unentwendbare; die freie Zuversicht als Gottesbruder; die Macht, Fürbitte zu thun, als Hoherpriester. Bitte Christum, den Gott, auf dass errettet werde unsere Seelen!"
+  # PDF p. 819
+  - key: me.10.23.kontakion.1
+    source: de.maltzew.sakramente
+    text: "Des Vaters Einziggezeugter, Gott, das Wort, der zu uns kam in den letzten Zeiten, machte dich, gottkündender Jakobos, zum ersten Hirten und Lehrer der Bewohner von Jerusalem, und zum treuen Haushalter der göttlichen Geheimnisse; desshalb verehren wir Alle dich, o Apostel!"
+  # PDF p. 821
+  - key: me.10.26.troparion.1
+    source: de.maltzew.sakramente
+    text: "Einen grossen Vertheidiger in Gefahren hat in dir die Welt gefunden, Dulder, der du die Heiden überwunden hast. Wie du nun den Stolz des Lyäos gedemüthigt, und im Stadion den Nestor ermuthigt hast, so bitte nun, heiliger Demetrios, Christum, unsern Gott, uns zu schenken grosse Gnade!"
+  # PDF p. 822
+  - key: me.01.25p.matins.sedalen.1
+    source: de.maltzew.sakramente
+    text: "Heisse fürbitte und unerstürmbare Mauer, des Erbarmens Quelle und Zuflucht der Welt, inbrünstig rufen wir zu dir: Gottesgebärerin, o Gebieterin, komm zuvor, und erlöse uns aus Gefahren, die du einzig schnell Beistand gewährst!"
+  - key: me.02.05p.matins.sedalen.1
+    source: de.maltzew.sakramente
+    text: "Heisse fürbitte und unerstürmbare Mauer, des Erbarmens Quelle und Zuflucht der Welt, inbrünstig rufen wir zu dir: Gottesgebärerin, o Gebieterin, komm zuvor, und erlöse uns aus Gefahren, die du einzig schnell Beistand gewährst!"
+  - key: me.05.08.kontakion.2
+    source: de.maltzew.sakramente
+    text: "Deine Grossthaten, o Jungfräulicher, wer vermag sie zu erzählen? Denn du lässest Wunder sprossen und Heilungen quellen, und flehest für unsere Seelen als Gotteslehrer und Freund Christi."
+  - key: om.unmercenaries.troparion.1
+    source: de.maltzew.sakramente
+    text: "Heilige Uneigennützige und Wunderthäter, suchet unsere Gebrechen heim; umsonst habt ihr es erhalten, umsonst gebet es uns!"
+  # PDF p. 885
+  - key: me.07.01.matins.praises.glory
+    source: de.maltzew.sakramente
+    text: "Die ihr die Quelle der Heilungen habet, heilige Uneigennützige, ihr bietet Genesung dar Allen, die darum bitten, da ihr dieser grossen Gabe von der ewig fliessenden Quelle, unserm Erlöser, gewürdigt worden seid. Denn es spricht zu euch der Herr, als zu den Miteiferern der Apostel: Siehe, ich habe euch gegeben die Macht über die unreinen Geister, auf dass ihr sie austreibet, und heilet alle Krankheiten und alle Gebrechen. Die ihr nach seinen Geboten recht gelebt habet, umsonst empfinget ihr, umsonst gebet, heilend die Leiden unserer Seelen und Leiber."
+  # PDF p. 898
+  - key: oc.6.wed.compline.canon.ode.4.troparion.1
+    source: de.maltzew.sakramente
+    text: "Die Schaaren und Heere der Engel, die Kräfte der Himmel, scheuen die Macht deines Sohnes, o Hehre! Ich Verzweifelter aber bin jetzt ohne Furcht!"
+  # PDF p. 97
+  - key: common.alleluia.thrice
+    source: de.maltzew.andachtsbuch
+    text: "Ehre sei div, o Gott!"

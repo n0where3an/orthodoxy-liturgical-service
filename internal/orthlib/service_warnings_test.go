@@ -1,6 +1,7 @@
 package orthlib
 
 import (
+	"fmt"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -23,6 +24,9 @@ func TestServiceWarnings(t *testing.T) {
 		sign("ty.07.16.sign.1", "none"), title("me.07.16", "Афиногена"), {ID: "me.07.16.gvespers.lic.glory"},
 		taken("me.07.16.troparion.1", "om.hieromartyr.troparion.1"),
 		sign("ty.04.08.sign.1", "none"), title("me.04.08", "Апостол"),
+		// The General Menaion's troparion is known to be right; another book's.
+		sign("ty.05.27.sign.2", "doxology"), taken("me.05.27.troparion.1", "om.hieromartyr.troparion.1"),
+		sign("ty.03.17.sign.1", "doxology"), {ID: "me.03.17.troparion.1", Body: "x"},
 		// The Typikon's sign of the date is not the additional service's.
 		sign("ty.02.17.sign.1", "six_fold"), title("me.02.17p", "Ермогену"),
 	}
@@ -30,6 +34,8 @@ func TestServiceWarnings(t *testing.T) {
 		"me.03.05: no troparion found",
 		"me.03.26: no troparion found",
 		"me.07.16: no troparion found",
+		"me.05.27: no troparion found",
+		"me.03.17: no troparion found",
 		"me.04.08: no troparion found",
 		"me.03.26.lit.rubric: no Gospel pericope mt.55.half",
 		"me.02.17p: no paremias",
@@ -82,5 +88,62 @@ func TestServiceTitles(t *testing.T) {
 	}
 	if r := rankOfSegment("стых апсл"); r != "apostles" {
 		t.Errorf("a rank at the end of the segment: %q", r)
+	}
+}
+
+// The Sunday service of the fathers of the councils printed after the day's
+// saint is not the saint's.
+func TestCouncilSundayNotTheDays(t *testing.T) {
+	root := extractedRoot(t)
+	for _, c := range []struct {
+		file    string
+		month   int
+		service string
+	}{{"jul/jul/Июль/16.hip", 7, "16"}, {"oct/oct/Октябрь/11.hip", 10, "11"}} {
+		units, err := ParseMenaionDay(filepath.Join(root, "mineya", c.file), c.month, c.service)
+		if err != nil {
+			t.Fatal(err)
+		}
+		saint := false
+		for _, u := range units {
+			if strings.HasPrefix(u.ID, fmt.Sprintf("me.%02d.%spn.", c.month, c.service)) {
+				continue // theirs: TestCouncilSundayUnits
+			}
+			saint = saint || strings.Contains(u.ID, ".vespers.lic.sticheron.")
+			if strings.Contains(u.ID, ".gvespers.") {
+				t.Errorf("%s of the councils", u.ID)
+			}
+		}
+		if !saint {
+			t.Errorf("%s: no stichera of the saint", c.file)
+		}
+	}
+}
+
+func TestArchangelGabrielTypikon(t *testing.T) {
+	units, _, err := ImportAnnunciation(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	by := unitsByID(units)
+	u := by["me.03.26.troparion.1"]
+	if u.Tone != 4 || !strings.HasPrefix(strings.ToLower(hip.PlainString(u.Body)), "нбсных воинств архистратиже") {
+		t.Errorf("tone %d, %q", u.Tone, u.Body)
+	}
+}
+
+// St Nina's canon has no heading of its own.
+func TestCanonWithoutHeading(t *testing.T) {
+	units, err := ParseMenaionDay(filepath.Join(extractedRoot(t), "mineya/jan/jan/Январь/14p.hip"), 1, "14p")
+	if err != nil {
+		t.Fatal(err)
+	}
+	by := unitsByID(units)
+	for _, ode := range []string{"1", "3", "4", "5", "6", "7", "8", "9"} {
+		for _, k := range []string{"irmos", "troparion.1"} {
+			if id := "me.01.14p.matins.canon.1.ode." + ode + "." + k; by[id].Body == "" {
+				t.Errorf("no %s", id)
+			}
+		}
 	}
 }

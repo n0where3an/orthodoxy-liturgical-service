@@ -201,6 +201,9 @@ func triodionMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		return items, nil
 	case "sm_troparia", "sm_exapostilaria":
+		if sel.From == "sm_troparia" && annunciationLeave(f) {
+			return annunciationLeaveMatins(f, firstMain(v, "troparion"))
+		}
 		return sundayMatinsSlot(at("saint"), v)
 	}
 	return sundayMatinsSlot(at("sunday"), f)

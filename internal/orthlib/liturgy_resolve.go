@@ -269,8 +269,12 @@ func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string, 
 			feast, _ := m["beatitudes_feast"].(bool)
 			for i, co := range odes {
 				var srcs []string
+				from := day
+				if first, _ := m["beatitudes_first_from"].(string); first != "" && i == 0 {
+					from = first
+				}
 				for t := 1; t <= 6; t++ {
-					src := fmt.Sprintf("%smatins.canon.%d.ode.%d.troparion.%d", day, co[0], co[1], t)
+					src := fmt.Sprintf("%smatins.canon.%d.ode.%d.troparion.%d", from, co[0], co[1], t)
 					if _, ok := byID[src]; !ok {
 						break
 					}

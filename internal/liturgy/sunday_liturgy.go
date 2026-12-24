@@ -186,6 +186,9 @@ func sundayBeatitudes(f Facts) ([]SlotItem, error) {
 		}
 		return beatitudesWithTroparia(append(append([]string{}, oct[:6]...), saints...)), nil
 	}
+	if f.Council != "" {
+		return councilBeatitudes(f, oct)
+	}
 	men := mainMenaion(f, "lit.beatitudes")
 	if len(men) == 0 {
 		men = mainMenaion(f, "matins.canon.1.ode.3.troparion")
@@ -213,6 +216,9 @@ func sundayBeatitudes(f Facts) ([]SlotItem, error) {
 }
 
 func sundayTroparia(f Facts) ([]SlotItem, error) {
+	if f.Council != "" {
+		return councilTroparia(f)
+	}
 	res, kon := first(f.Octoechos, "troparion"), first(f.Octoechos, "kontakion")
 	if res == "" || kon == "" {
 		return nil, fmt.Errorf("Octoechos tone %d: no resurrectional troparion or kontakion", f.Day.Tone)

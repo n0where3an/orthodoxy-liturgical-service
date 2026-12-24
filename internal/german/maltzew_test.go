@@ -3,6 +3,7 @@ package german
 import (
 	"fmt"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strings"
 	"testing"
@@ -117,6 +118,35 @@ func TestMaltzewSupplement(t *testing.T) {
 	for _, part := range strings.Fields("troparion.1 kontakion.1 matins.magnification matins.prokeimenon vespers.aposticha.sticheron.1") {
 		if seen["me.03.25."+part] != "de.maltzew.nachtwache" {
 			t.Errorf("missing Annunciation text %s", part)
+		}
+	}
+}
+
+// The files made from the scans hold no traces of the page: neither the
+// Slavonic column nor numbers, brackets or signs the OCR read into the text.
+func TestMaltzewScans(t *testing.T) {
+	_, file, _, _ := runtime.Caller(0)
+	_, _, translations, err := orthlib.ImportManual(filepath.Join(filepath.Dir(file), "..", "..", "data", "texts"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	stray := regexp.MustCompile(`[\p{Cyrillic}\d()\[\]{}|<>=+*_~^\\/#@%&$§°«»©®™£€…]|\p{Ll}\p{Lu}|\s[,.;:!?]|\s\s`)
+	n := map[string]int{}
+	for _, u := range translations {
+		if u.Lang != "de" || !strings.HasPrefix(u.SourceID, "de.maltzew.") {
+			continue
+		}
+		n[u.SourceID]++
+		if s := stray.FindString(u.Body); s != "" {
+			t.Errorf("%s: %q in %q", u.ID, s, u.Body)
+		}
+	}
+	for id, min := range map[string]int{
+		"de.maltzew.oktoichos1": 2000, "de.maltzew.oktoichos2": 2000, "de.maltzew.karwoche": 100,
+		"de.maltzew.menologion1": 100, "de.maltzew.menologion2": 50, "de.maltzew.begraebnis": 20,
+	} {
+		if n[id] < min {
+			t.Errorf("%s: %d texts, want at least %d", id, n[id], min)
 		}
 	}
 }

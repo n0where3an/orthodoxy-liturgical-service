@@ -19,6 +19,11 @@ var serviceGaps = []struct{ text, unit string }{
 	{warnNoGospel, "lit.gospel"},
 }
 
+// commonTroparion: services with a sign whose saint has no troparion of his
+// own: the General Menaion's is right, nothing to report (27 May: the
+// doxology is for the relics of St Nilus, whose service is on 7 December).
+var commonTroparion = map[string]bool{"me.05.27": true}
+
 const (
 	warnNoTroparion = "no troparion found"
 	warnNoApostle   = "no Apostle pericope"
@@ -29,7 +34,8 @@ const (
 // after all the supplements:
 //
 //   - a service without a sign whose missing text the General Menaion gave:
-//     no warning, this is the ordinary order;
+//     no warning, this is the ordinary order; nor when another book gave
+//     it (the Archangel's troparion of 26 March, from the Typikon);
 //   - any other: with the sign and the title of the service, and what was
 //     taken from the General Menaion.
 //
@@ -39,6 +45,7 @@ func ServiceWarnings(units []corpus.Unit, warnings []string) []string {
 	titles := map[string]string{}
 	great := map[string]bool{}
 	from := map[string]string{} // unit → the General Menaion's
+	own := map[string]bool{}    // the units other books gave
 	for _, u := range units {
 		switch {
 		case strings.HasPrefix(u.ID, "ty."):
@@ -65,6 +72,8 @@ func ServiceWarnings(units []corpus.Unit, warnings []string) []string {
 			}
 			if src, _ := u.Meta["copied_from"].(string); strings.HasPrefix(src, "om.") {
 				from[u.ID] = src
+			} else {
+				own[u.ID] = true
 			}
 		}
 	}
@@ -82,13 +91,13 @@ func ServiceWarnings(units []corpus.Unit, warnings []string) []string {
 		if sign == "none" {
 			sign = ""
 		}
-		src := ""
+		src, given := "", false
 		for _, g := range serviceGaps {
 			if strings.Contains(w, g.text) {
-				src = from[p+"."+g.unit]
+				src, given = from[p+"."+g.unit], own[p+"."+g.unit]
 			}
 		}
-		if sign == "" && !great[p] && src != "" {
+		if given || src != "" && (sign == "" && !great[p] || strings.Contains(w, warnNoTroparion) && commonTroparion[p]) {
 			continue
 		}
 		label := "sign: " + sign

@@ -284,6 +284,11 @@ func parseLiturgyRubricWith(prokRe *regexp.Regexp, text, plain string, pos []int
 		}
 		if len(odes) > 0 {
 			meta["beatitudes"] = odes
+			if len(odes) == 2 && strings.Contains(clause, "канона бгоявлений и ст") {
+				// «от канона богоявлений и святыя, песнь 3-я и 6-я»: the 3rd
+				// ode of the feast, the 6th of the saint.
+				meta["beatitudes_first_from"] = "me.01.06."
+			}
 			if strings.Contains(clause, "канона праздника") {
 				meta["beatitudes_feast"] = true
 			}

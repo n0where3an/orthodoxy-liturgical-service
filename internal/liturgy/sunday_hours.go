@@ -157,6 +157,10 @@ func sundayHours(f Facts, part string, pos int) ([]SlotItem, error) {
 		// A feast of the Theotokos on Sunday: «Слава» the feast's troparion;
 		// the resurrectional kontakion and the feast's, alternately.
 		troparia, kontakia = []string{f.Feast.Troparion}, []string{resK, f.Feast.Kontakion}
+	case f.Council == "six": // «кондак воскресен»
+		troparia, kontakia = sT, []string{resK}
+	case f.Council == "seventh": // «кондак воскресен, и отцев, глаголем пременяюще»
+		troparia, kontakia = sT, append([]string{resK}, sK...)
 	case f.Special == "fathers":
 		k := f.SpecialUnits["kontakion"]
 		if fK != "" {

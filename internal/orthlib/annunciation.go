@@ -169,6 +169,15 @@ func ImportAnnunciation(root string) ([]corpus.Unit, []string, error) {
 			units = append(units, corpus.Unit{ID: ch.ID(i), Body: body, Kind: "rubric", Lang: "cu", SourceID: "orthlib.tipikon", Book: "typikon", Meta: map[string]any{"file": "48_03.hip", "paragraph": i}})
 		}
 	}
+	// The Archangel's troparion (26 March): the Menaion prints only his
+	// kontakion.
+	for i, p := range doc.Paras[:len(doc.Paras)-1] {
+		if strings.HasPrefix(strings.ToLower(hip.PlainString(p.Text())), "тропарь архаггла, глас") {
+			units = append(units, corpus.Unit{ID: "me.03.26.troparion.1", Book: "menaion", Kind: "troparion", Tone: toneOf(p.Text()),
+				Lang: "cu", Body: CleanText(pageRef.ReplaceAllString(doc.Paras[i+1].Text(), "")),
+				SourceID: "orthlib.tipikon", Meta: map[string]any{"file": "48_03.hip", "heading": CleanText(p.Text())}})
+		}
+	}
 	triodes, w, err := annunciationTriodes(root)
 	if err != nil {
 		return nil, append(warnings, w...), err

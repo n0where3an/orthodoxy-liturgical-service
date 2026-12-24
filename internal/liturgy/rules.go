@@ -91,6 +91,7 @@ func dayEnv() (*cel.Env, error) {
 		cel.Variable("feast_period", cel.BoolType),     // in a forefeast, afterfeast or apodosis of a twelve feast
 		cel.Variable("triodion_day", cel.StringType),   // publican, prodigal, sat_meatfare, meatfare, sat_cheesefare, cheesefare; ""
 		cel.Variable("special_sunday", cel.StringType), // a Sunday or Saturday with readings of its own (specialSunday, specialSaturday), ""
+		cel.Variable("council", cel.StringType),        // the Sunday of the fathers of the six councils / the seventh (councilSundayOf): six, seventh; ""
 		cel.Variable("royal_hours", cel.StringType),    // the Royal Hours of nativity / theophany / great_fri are sung (royalHours), ""
 		cel.Variable("eve", cel.StringType),            // the eve of nativity / theophany (24 December, 5 January), ""
 		cel.Variable("bright_week", cel.BoolType),
@@ -249,6 +250,9 @@ type Facts struct {
 	// NewMartyrs: the Sunday of the New Martyrs of Russia; Menaion is their
 	// service (new_martyrs.go).
 	NewMartyrs bool
+	// Council: the Sunday of the fathers of the councils, "six" or
+	// "seventh"; Menaion is their service (council.go).
+	Council string
 	// ForceTheotokosCanon: the canon of the Theotokos on 6 and the day's on 8
 	// (a Saturday of Great Lent: «канон храма… на з, и стаго… на и»);
 	// KatavasiaFixed: the katavasia is Katavasia's, not the last irmos.
@@ -364,6 +368,7 @@ func (f Facts) vars() map[string]any {
 		"feast_period":           f.inFeastPeriod(),
 		"special_sunday":         f.Special,
 		"triodion_day":           f.TriodionDay,
+		"council":                f.Council,
 		"royal_hours":            f.RoyalHours,
 		"eve":                    f.EveOf,
 		"bright_week":            f.Day.BrightWeek,
@@ -426,8 +431,8 @@ type metaLister interface {
 
 // MenaionFacts collects the Menaion troparia/kontakia of the day. Services of
 // a day are files "DD" and "DDp" etc.; the main one comes first. The service
-// of a Sunday near the day ("25pn", the New Martyrs of Russia) is not the
-// day's: newMartyrsSunday.
+// of a Sunday near the day ("25pn", the New Martyrs of Russia; "16pn",
+// "11pn", the fathers of the councils) is not the day's: sundayService.
 func MenaionFacts(ctx context.Context, l MenaionLister, md calendar.MonthDay) (map[string][]string, error) {
 	return menaionFacts(ctx, l, fmt.Sprintf("me.%02d.%02d", int(md.Month), md.Day),
 		func(service string) bool { return !strings.HasSuffix(service, "pn") })
@@ -890,7 +895,7 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 			items = append(items, as...)
 		case "sm_troparia", "sm_sedalny", "sm_evlogitaria", "sm_hypakoe", "sm_stepenna", "sm_prokeimenon", "sm_gospel",
 			"sm_after_gospel", "sm_ps50", "sm_canon", "sm_sedalen", "sm_kontakion", "sm_exapostilaria", "sm_praises",
-			"sm_end_troparion":
+			"sm_end_troparion", "sm_gospel_sticheron":
 			ms, err := sundayMatinsSlot(sel, f)
 			if err != nil {
 				return nil, fmt.Errorf("slot %s: %w", name, err)

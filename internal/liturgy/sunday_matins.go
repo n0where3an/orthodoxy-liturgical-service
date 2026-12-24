@@ -12,6 +12,7 @@ import (
 //   - "sunday": a saint without a sign (or no Menaion service);
 //   - "saint": a saint with a sign (polyeleos, vigil);
 //   - "feast": a twelve feast of the Theotokos;
+//   - "council": the fathers of the councils (council.go);
 //   - "afterfeast": the afterfeast or apodosis of a twelve feast.
 //
 // «Бог Господь»: the resurrectional troparion twice, «Слава» the saint's,
@@ -101,6 +102,11 @@ func sundayMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return smExapostilaria(f, part)
 	case "sm_praises":
 		return smPraises(f, part)
+	case "sm_gospel_sticheron": // at the procession after the dismissal
+		if f.Eothinon < 1 {
+			return nil, fmt.Errorf("no eothinon on %v", f.Day.Date)
+		}
+		return []SlotItem{choir("common.glory_now"), choir(fmt.Sprintf("oc.eothinon.%d.sticheron", f.Eothinon))}, nil
 	case "sm_end_troparion":
 		if f.Day.Tone%2 == 1 {
 			return []SlotItem{choir("oc.1.sun.matins.end_troparion")}, nil // «Днесь спасение»
@@ -259,6 +265,14 @@ func smCanon(f Facts, section, part string) ([]SlotItem, error) {
 		}
 	}
 	switch part {
+	case "council":
+		if len(men) < 2 {
+			parts = append(parts, canonPart{prefix: "matins.canon.2", on: 2, oct: true}, canonPart{prefix: "matins.canon.3", on: 2, oct: true})
+			split(6)
+			break
+		}
+		parts = append(parts, canonPart{prefix: "matins.canon.3", on: 2, oct: true})
+		split(8)
 	case "saint":
 		parts = append(parts, canonPart{prefix: "matins.canon.3", on: 2, oct: true})
 		split(8)
@@ -343,7 +357,7 @@ func smKatavasia(f Facts, part string, ode int) string {
 
 // smAfterOde: the kontakion and ikos (and after the 3rd ode the sessional
 // hymn of the Menaion): of the saint (feast) after the 3rd, the Sunday's
-// after the 6th; at a twelve feast the other way round.
+// after the 6th; at a twelve feast and with the fathers of the councils the other way round.
 func smAfterOde(f Facts, part string, ode int) ([]SlotItem, error) {
 	sunday := []SlotItem{reader(first(f.Octoechos, "kontakion")), reader(first(f.Octoechos, "matins.ikos"))}
 	if sunday[0].Ref == "" || sunday[1].Ref == "" {
@@ -361,6 +375,13 @@ func smAfterOde(f Facts, part string, ode int) ([]SlotItem, error) {
 		}
 	}
 	sedalen := func() []SlotItem {
+		if part == "council" { // «дважды»
+			items, _ := matinsMenaionSedalen(f)
+			if len(items) > 0 {
+				items[0].Repeat = 2
+			}
+			return items
+		}
 		if part == "saint" || part == "feast" {
 			if len(mainMenaion(f, "matins.sedalen")) == 0 {
 				return nil
@@ -375,11 +396,11 @@ func smAfterOde(f Facts, part string, ode int) ([]SlotItem, error) {
 		return items
 	}
 	switch {
-	case ode == 3 && part == "feast":
+	case ode == 3 && (part == "feast" || part == "council"):
 		return append(sunday, sedalen()...), nil
 	case ode == 3:
 		return append(men, sedalen()...), nil
-	case part == "feast":
+	case part == "feast" || part == "council":
 		return men, nil
 	}
 	return sunday, nil
@@ -436,7 +457,7 @@ func smPraises(f Facts, part string) ([]SlotItem, error) {
 			return nil, fmt.Errorf("missing Renewal praise verses")
 		}
 	}
-	if own := mainMenaion(f, "matins.praises.verse"); f.NewMartyrs && len(own) == 2 {
+	if own := mainMenaion(f, "matins.praises.verse"); (f.NewMartyrs || f.Council != "") && len(own) == 2 {
 		verses = append(append([]string{}, verses[:6]...), own...)
 	}
 	var items []SlotItem
@@ -449,6 +470,12 @@ func smPraises(f Facts, part string) ([]SlotItem, error) {
 			now = n
 		}
 	}
-	return append(items, reader("common.glory"), choir(fmt.Sprintf("oc.eothinon.%d.sticheron", f.Eothinon)),
+	glory := fmt.Sprintf("oc.eothinon.%d.sticheron", f.Eothinon)
+	if part == "council" {
+		if glory = firstMain(f, "matins.praises.glory"); glory == "" {
+			return nil, fmt.Errorf("no «Слава» of the fathers at the praises")
+		}
+	}
+	return append(items, reader("common.glory"), choir(glory),
 		reader("common.and_now"), choir(now)), nil
 }

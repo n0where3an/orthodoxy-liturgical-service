@@ -198,6 +198,12 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 			case reMCompline.MatchString(plain):
 				compline = true // the canon of compline (forefeasts) is not matins
 				continue
+			case !started && !compline && reMOdeOnly.MatchString(plain) && odeNumber(text) == 1:
+				// No heading «Канон» (St Nina: «оба канона праздника… и святей
+				// Нине на 6» and the odes at once).
+				started, section, expect, heading = true, "canon", "", text
+				canons, canon, ode = 1, 1, 1
+				continue
 			case !started && (compline || !(reMOde.MatchString(plain) && strings.Contains(plain, "ирмос"))):
 				if reMMatinsNote.MatchString(plain) {
 					compline = false

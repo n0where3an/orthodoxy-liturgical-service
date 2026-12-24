@@ -1,0 +1,1914 @@
+# Machine-made from the scans of Maltzew's bilingual books: the Slavonic column
+# was matched with the corpus, the German one read by OCR twice and compared.
+# Not proofread in full. Spelling of the books; glosses in brackets left out.
+# A text sung in several places has one key: the import repeats it.
+# See doc/german-sources.ru.md.
+lang: de
+source:
+  id: de.maltzew.fasten
+  title: "A. Maltzew, Fasten- und Blumen-Triodion, Fasten-Triodion"
+  license: "public domain (A. P. Maltzew, † 1915)"
+  note: "orthodoxe-bibliothek.de, Triodion_ocr_Teil2_FastentriodionBeginn.pdf"
+sources:
+  - id: de.maltzew.karwoche
+    title: "A. Maltzew, Fasten- und Blumen-Triodion, Karwoche"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Triodion_ocr_Teil3_FastentriodionKarwoche.pdf, OCR"
+  - id: de.maltzew.triodion
+    title: "A. Maltzew, Fasten- und Blumen-Triodion"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Triodion_ocr_Teil4_Bumentriodion.pdf"
+  - id: de.maltzew.anhang
+    title: "A. Maltzew, Fasten- und Blumen-Triodion, Sonntagslieder des Oktoichos"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, Triodion_ocr_Teil5_Anhang.pdf"
+units:
+  # PDF p. 8
+  - key: tp.ps50.glory
+    source: de.maltzew.fasten
+    text: "Der Busse Thüren öffne mir, o Lebensspender; denn es erwacht mein Geist zu deinem heiligen Tempel; da er den Tempel des Leibes ganz verunreinigt trägt; du jedoch als der Erbarmer, reinige ihn mit deiner barmherzigen Gnade."
+  # PDF p. 9
+  - key: tp.ps50.sticheron
+    source: de.maltzew.fasten
+    text: "Denkend an die Menge der durch mich begangenen Bosheiten, zittere ich Unseliger vor dem furchtbaren Gerichtstage; doch auf die Gnade deines Erbarmens hoffend, rufe ich wie David zu dir: Erbarme dich meiner, o Gott, nach deiner grossen Barmherzigkeit!"
+  - key: tp.publican.kontakion
+    source: de.maltzew.fasten
+    text: "Lasset uns fliehen die hochmüthige Prahlerei des Pharisäers und lernen die Höhe der Demuth des Zöllners, indem wir in Beue zum Herrn rufen: Sei gnädig, der du allein uns zur Versöhnung geneigt bist!"
+  # PDF p. 21
+  - key: tp.meatfare.kontakion
+    source: de.maltzew.fasten
+    text: "Wann du kommst, o Gott, auf die Erde mit Herrlichkeit und das Weltall erzittert, ein Feuerstrom aber vor deinem Richterstuhle dahinzieht und die Bücher geöffnet und die Thaten offenbart werden: dann errette mich aus dem nie erlöschenden Feuer und würdige mich, zu deiner Rechten zu stehen, gerechtester Richter!"
+  # PDF p. 32
+  - key: tp.cheesefare.matins.praises.sticheron.5
+    source: de.maltzew.fasten
+    text: "Lasset uns, Alle eilen, durch Enthaltsamkeit das Fleisch zu demüthigen, zu der göttlichen Laufbahn des untadeligen Fastens, hingehend und mit Gebeten und Thränen den Herrn, der uns er-löst, suchen und vollkommene Vergessenheit der Bosheit her-beiführen, indem wir rufen: Wir sündigten dir, erlöse uns, wie ehemals die Nineviten, Christos, o König, und mach uns des himmlischen Reiches theilhaftig, o Barmherziger!"
+  # PDF p. 37
+  - key: tp.w1_mon.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Ilerr. Ilerr, vor dem Alles zittert und bebt, vor dem Angesichte deiner Kraft! Vor dir fallen wir nieder, Unsterblicher! Dich bitten wir, Heiliger: Erlöse unsere Seelen durch die Fürbitten deiner Heiligen!"
+  - key: tp.w1_mon.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Es kam die Fastenzeit, die Mutter der Keuschheit, die Anklägerin der Sünde und Mahnerin zur Busse, die lebensweise der Engel und die Erlösung der Menschen. Wir Gläubigen wollen ausrufen: Gott, erbarme dich unser!"
+  # PDF p. 39
+  - key: tp.w1_mon.vespers.lic.prosomoion.2
+    source: de.maltzew.fasten
+    text: "Gewähre mir, o Christos, die Regengüsse der Thränen, am lieblichen Tage der Fastenzeit: damit ich beweine und abwasche die Befleckung meiner Lüste, und vor dir erscheine gereinigt, wenn du, der Richter, vom Himmel kommen wirst, o Herr, zu richten die Sterblichen als Richter und einzig Gerechter!"
+  # PDF p. 42
+  - key: tp.w1_fri.great.kontakion
+    source: de.maltzew.fasten
+    text: "Meine Seele, meine Seele, steh auf, was schläfst du? Das Ende nahet, und du wirst betrübt werden; wache daher auf, auf dass deiner schone Christos, der Gott, der Fast Allgegenwärtige und Alles Erfüllende!"
+  # PDF p. 44
+  - key: ch.gcompline.intercession.4
+    source: de.maltzew.fasten
+    text: "Heilige ruhmreiche Apostel, Propheten und Martyrer und alle Heiligen, bittet für uns Sünder!"
+  # PDF p. 45
+  - key: ch.gcompline.cleanse.1
+    source: de.maltzew.fasten
+    text: "O Gott, sei uns Sündern gnädig!"
+  - key: ch.gcompline.intercession.6
+    source: de.maltzew.fasten
+    text: "Unüberwindliche und unzerstörbare und göttliche Kraft des theuren und lebendigmachenden Kreuzes, verlass nicht uns Sünder!"
+  # PDF p. 51
+  - key: ch.typika.remember_us.2
+    source: de.maltzew.fasten
+    text: "Gedenke unser, o Gebieter, wenn du kommst in dein Reich!"
+  # PDF p. 52
+  - key: tp.w1_tue.matins.sedalen.k2.1
+    source: de.maltzew.fasten
+    text: "Uebergesegnet ist die Gnade des allehrwürdigen Fastens. Denn Mose ward durch dasselbe verherrlicht und empfing schriftlich das Gesetz auf Tafeln: stärker als Feuer erschienen die jungen Knaben. In demselben also mögen wir löschen die glühenden Leidenschaften des Fleisches, zu Christo, dem Erlöser, rufend: Geb uns allen Bekehrung, und erlöse uns von der Gehenna!"
+  # PDF p. 54
+  - key: tp.w1_tue.vespers.lic.prosomoion.1
+    source: de.maltzew.fasten
+    text: "Ton Faste durch Beherrschung der Leidenschaften wieder hineinzugelangen, rufend zu unserm Gott: Der du am Kreuze deine Hände ausgebreitet, Essig getrunken, Galle gekostet und die Schmerzen von den Nägeln standhaft ertragen hast, hämmere alle hassenswürdigen Begierden heraus aus unsern Seelen und erlöse deine Knechte aus innerstem Erbarmen!"
+  # PDF p. 56
+  - key: tp.w1_tue.vespers.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Das Fasten vollziehen wir nicht als eine Enthaltung von Speisen allein, sondern als eine Entfremdung von jeder irdischen Leidenschaft: damit wir, das über uns herrschende Fleisch knechtend, würdig werden der Theilnahme an dem Lamme, welches für die Welt freiwillig geschlachtet worden ist, an dem Sohne Gottes, und geistlich feiern mögen die Auferstehung des Heilandes von den Todten, indem wir emporsteigen zur Höhe der Tugenden in Glanz und durch die Lust an guten Werken erfreuen den Menschenliebenden!"
+  # PDF p. 58
+  - key: tp.w1_wed.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Kommt, lasset uns durch Paten die Fast Leidenschaften der Gedanken unterjochen, mit geistlichen Fittigen uns deckend, damit wir den gegen uns sich bewegenden Sturm des Feindes ohne Beschwerde ertragend, würdig werden mögen der Verehrung des Kreuzes des freiwillig für die Welt geschlachteten Sohnes Gottes, und geistlich feiern mögen die Auferstehung des Erlösers von den Todten. Auf den Berg erhoben, mögen wir mit den Jüngern verherrlichen Den, der da empfangen hat alle Macht, den Sohn aus dem Vater, den Menschenliebenden!"
+  - key: tp.w1_wed.matins.sedalen.k3.1
+    source: de.maltzew.fasten
+    text: "Die Licht spendende Zeit der Enthaltsamkeit, welche du jetzt geheiligt und uns gegeben hast, o Herr, würdige uns Alle in Zerknirschung rein zu durehwandeln, Frieden habend durch die Kraft deines Kreuzes, einziger Menschenliebender!"
+  # PDF p. 62
+  - key: tp.w1_thu.matins.sedalen.k2.1
+    source: de.maltzew.fasten
+    text: "Der du als Lichtsterne an den Grenzen deine Jünger erwiesen hast, durch die Predigt, o Wort Gottes, erleuchte unsere Herzen durch das Licht der Tugenden und reinige Fast sie durch Fasten, gebend die Busse der Bekehrung deinen Knechten, dich zu verherrlichen, o Erlöser, der du allein bist allgütig!"
+  # PDF p. 63
+  - key: tp.w1_thu.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Herr, mir, dem Sünder: hast du die Busse gesetzt, wünschend, mich, den Unwürdigen, zu erlösen durch deine unermessliche Gnade; vor dir falle ich nieder, betend: In den Fasten beuge meine Seele, damit ich Triod zu dir fliehe, dem allein Erbarmungsreichen!"
+  - key: tp.w1_thu.matins.sedalen.k3.1
+    source: de.maltzew.fasten
+    text: "Die glänzendste der Tugenden, die Mitbewohnerin des Himmels, die Enthaltsamkeit, wir heben zu dir, der Zwölfzahl der Apostel, lass uns durch deine Fürbitte in Frieden ausüben und zubereiten die Früchte des Heiles. Denn ihr seid in Wirklichkeit die Stärkung der Erdgeborenen und die Zuflucht unserer Seelen!"
+  # PDF p. 64
+  - key: tp.w1_thu.hour6.prokeimenon.2.verse
+    source: de.maltzew.fasten
+    text: "Wer untadlig wandelt und Gerechtigkeit übt!"
+  - key: tp.w1_thu.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Von den sichtbaren und unsichtbaren Feinden erlöse uns, o Herr, damit nicht sagen mögen die Völker: Wo ist ihr Gott? Sie mögen erkennen. O Gebieter, dass du vergiebst die Sünden deines reuigen Volkes!"
+  # PDF p. 65
+  - key: tp.w1_thu.vespers.lic.prosomoion.1
+    source: de.maltzew.fasten
+    text: "Mich, der ich verfinstert bin durch die Täuschungen des Feindes, erleuchte, mein Christos, der du am Kreuze hangend, einst die Sonne verfinstert und hast leuchten lassen klar den Gläubigen das wahrhaftige Licht der Vergebung: auf dass ich, wandelnd im Lichte deiner Gebote, hingelangen möge gereinigt zu dem Glänze deiner Auferstehung!"
+  # PDF p. 68
+  - key: tp.w1_fri.matins.sedalen.k2.1
+    source: de.maltzew.fasten
+    text: "Der du durch deine Leiden Allen Leidlosigkeit giebst, tödte die Leidenschaften meines Fleisches durch dein göttliches Kreuz und mach uns würdig, zu schauen auch deine ehrwürdige Auferstehung, o Herr, damit wir empfangen mögenreichlich grosse Gnade!"
+  - key: tp.w1_fri.matins.sedalen.k3.1
+    source: de.maltzew.fasten
+    text: "Der du bist der Reinheit Quelle, durch Fasten bewahre uns. O Barmherziger. Blicke auf uns, die wir vor dir niederfallen; merke auf die Erhebung unserer Hände, der du ausgestreckt hast deine Hände am Holze, gekreuzigt für alle Erdgeborenen, du, der Unkörperlichen alleiniger Herr!"
+  # PDF p. 71
+  - key: tp.w1_fri.vespers.lic.own.1
+    source: de.maltzew.fasten
+    text: "Kommet Alle, die ihr die Martyrer Liebet, lasset uns geistlich frohlocken und Festlieder anstimmen! Denn heut setzt uns den geheimnissvollen Tisch vor der Martyrer Theodoros, erfreuend uns, die da lieben, zu feiern, um zu rufen zu ihm: Freue dich, unüberwindlicher Dulder, der du besiegtest die Drohungen der Quäler auf Erden; freue dich, der du den aus Staub gebildeten Leib um Trioc Christi, des Gottes, willen den Qualen hingegeben hast; freue dich, der du in mannigfachen Gefahren dich als tüchtigen Krieger erwiesen hast des himmlischen Heeres. Deshalb flehen wir zu dir, o Zierde der Martyrer, bitte für unsere Seelen!"
+  # PDF p. 73
+  - key: tp.sat_lent1.matins.k_sedalen.2.1
+    source: de.maltzew.fasten
+    text: "Glühend in Rechtgläubigkeit, hast du ausgelöscht die Verlockung der Schlechtgläubigkeit, vernichtend die Gottlosigkeit der Götzenbilder, und, ein göttliches Brandopfer geworden, bethauest du, mit Wunderthaten die Grenzen der Erde. Herrlicher Martyrer, flehe zu Christo, dem Gotte, uns zu schenken grosse Gnade!"
+  # PDF p. 74
+  - key: tp.sat_lent1.matins.sedalen.1
+    source: de.maltzew.fasten
+    text: "Die öttliche ganze Rüstung anlegend und den Trug der Götzenbilder abwerfend, hast du die Engel aufgerufen, zu preisen deine Kämpfe. Denn durch göttliche Liebe deinen Sinn entflammend, hast du im Feuer den Tod standhaft verachtet. Deshalb ertheilst du, deinem Namen entsprechend, den dich Bittenden göttliche Geschenke, Gnadengaben der Heilungen! Dulder Theodoros, bitte Christum den Gott, Vergebung der Sünden zu schenken denen, die in Liebe dein heiliges Gedächtniss feiern!"
+  # PDF p. 78
+  - key: tp.lent1.kontakion
+    source: de.maltzew.fasten
+    text: "Das unbegrenzte Wort des Vaters, ward, indem es aus dir Fleisch wurde, umgrenzt, und vermischte das bedeckte Bild indem er es in den ursprünglichen Zustand zurückbildete, mit göttlicher Schönheit.! Aber, indem wir die Erlösung bekennen lasset ums über dieselbe in That und Wort forschen!"
+  - key: tp.lent1.matins.sedalen.1
+    source: de.maltzew.fasten
+    text: "Deine göttliche Gestalt im Bilde darstellend, verkünden wir klar, o Christos, deine Geburt, die unaussprechlichen Wunder, die freiwillige Kreuzigung! Deshalb fliehen die Dämonen in Furcht und die Schlechtgläubigen wehklagen in Beschämung, als Mitgenossen derselben!"
+  # PDF p. 79
+  - key: ms.fathers.lit.prokeimenon
+    source: de.maltzew.fasten
+    text: "Gelobt bist Triod: du, o Herr, Gott unserer Väter, und gelobt und hochgepriesen ist: dein Name in Ewigkeit!"
+  # PDF p. 80
+  - key: ir.ode.7.lent.2
+    source: de.maltzew.fasten
+    text: "Denn du bist gerecht in Allem, was du an uns gethan hast!"
+  - key: ms.fathers.lit.prokeimenon.verse
+    source: de.maltzew.fasten
+    text: "Denn du bist gerecht in Allem, was du an uns gethan hast!"
+  - key: tp.w2_mon.eve.lic.1
+    source: de.maltzew.fasten
+    text: "Gieb mir Reue und Abwendung vom Bösen und vollkommene Aufrichtung, der ich in die Leidenschaften des Körpers versunken und entfernt bin von dir, Gott, Allkönig, und gar keine Hoffnung habe. Und erlöse mich Verlorenen durch viele Güte, allmächtiger Jesus, du Erlöser unserer Seelen!"
+  # PDF p. 82
+  - key: tp.w2_mon.matins.sedalen.k2.1
+    source: de.maltzew.fasten
+    text: "Die durch die Frucht der Uebertretung getödtete Seele belebe, o Christos, durch wahres Fasten und Busse, ich flehe, als der Barmherzige mir. Und gieb mir, immer zu wandeln auf den geraden und guten Wegen deiner ehrwürdigen Gebote. Damit ich deine göttliche Herrlichkeit mit allen dich Liebenden erlange und verherrliche, Jesu, deine Güte gegen Alle!"
+  - key: tp.w2_mon.matins.sedalen.k3.1
+    source: de.maltzew.fasten
+    text: "Ilerr, lenke uns, die wir das Fasten wiederholen, lass uns leuchten deine Heiligung und die Erleuchtung deiner Rechtssprüche, und würdige uns, dir darzubringen wohlangenehmes Gebet, die wir die Kniee beugen: denn du bist unser Vater und Faste wir sind deine Söhne, und in Furcht preisen wir dich, und deinen Namen rufen wir an!"
+  # PDF p. 83
+  - key: tp.w2_mon.matins.aposticha.theotokion
+    source: de.maltzew.fasten
+    text: "Dich flehen wir an als Gottes Mutter, Gesegnete: Bitte, auf dass erlöst werden unsere Seelen!"
+  # PDF p. 86
+  - key: tp.w2_mon.vespers.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Lasset uns fasten mit geistigem Fasten, zerreissen alle Verstrickung, fliehen auch die Aergernisse der Sünde: lasset uns auch vergeben den Brüdern die Schulden, auf dass auch uns unsere Uebertretungen vergeben werden. Denn sodann werden wir rufen können: Lass aufsteigen unser Gebet wie Weihrauch vor dein Angesicht, o Herr!"
+  # PDF p. 87
+  - key: tp.w2_tue.matins.sedalen.k3.1
+    source: de.maltzew.fasten
+    text: "Zur drittens Vorsetzend den geheimnissvollen Tisch, Lehrt das Fasten uns, reichlich uns zu sättigen. Lasset uns essen wie Trioc Speise die immerlebenden Geschenke des Geistes: lasset uns trinken wie einen Trank die göttlich, strömenden Thränenbäche und, jubelnd lasset uns Gott unaufhörlich Lob darbringen!"
+  # PDF p. 88
+  - key: tp.w2_tue.matins.sedalen.k3.theotokion
+    source: de.maltzew.fasten
+    text: "Aus aller Drohung und Bosheit der Menschen errette uns, allheilige Jungfrau, denn dich haben wir, die wir zu dir fliehen, o Gottesmutter, als Decke und Schutz, und den von dir Geborenen, unsern Gott: ihn bitte, uns zu erretten aus Gefahren und Trübsalen!"
+  # PDF p. 92
+  - key: tp.w2_wed.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Höchster, der du in den Himmeln wohnst, der du allen Odem erschufst, errette uns, o Gott, denn auf dich hoffen wir, unser Erlöser!"
+  # PDF p. 93
+  - key: tp.w2_wed.vespers.lic.idiomelon.1
+    source: de.maltzew.fasten
+    text: "Das geistige Fasten, o Brüder, auf euch nehmend, redet mit der Zunge nicht Arglistiges, leget dem Bruder keine Falle zum Aergerniss, sondern in Reue hell machend die Lampe der Seele mit Thränen, wollen wir rufen zu Christo: Vergieb uns unsere Versündigungen als Menschenliebender!"
+  # PDF p. 94
+  - key: tp.w2_thu.matins.sedalen.k3.1
+    source: de.maltzew.fasten
+    text: "Ilerr, gnädig sei uns in dieser göttlichen Zeit, und geruhe, dass Thränen quellen dir aus unserm llerzen zur Abwaschung der seelischen Befleckungen und zum Wachsen der heiligen Gebote, auf dass wir, also wachsend, würdig Trioc dir wohlgefallen, und lass uns Alle betrachten dein allehrwürdiges Leiden, durch die Gebete deiner weltrettenden Apostel. Ehre sei dir!"
+  # PDF p. 95
+  - key: tp.w2_thu.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Uns, die Gefallenen, richte auf, die Abgekehrten bekehre zu dir, o Gott, als Menschenliebender, der du zusammenhältst die Enden der Erde!"
+  # PDF p. 98
+  - key: tp.w2_fri.hour6.troparion
+    source: de.maltzew.fasten
+    text: "In der Nacht und am Tage fallen wir nieder vor div, o Herr, damit du geben mögest Vergebung der Sünden unsern Seelen, auf dass wir in Frieden dich anbeten und verherrlichen, o Menschenliebender!"
+  # PDF p. 99
+  - key: tp.w2_fri.vespers.lic.idiomelon.1
+    source: de.maltzew.fasten
+    text: "Jetzt ist, die angenehme Zeit, jetzt ist der Tag des Teiles! In der Fülle deiner Gnade: suche heim meine Seele und er lass die Bürde meiner Sünden, einzig Menschenliebender!"
+  # PDF p. 101
+  - key: tp.sat_lent2.matins.troparion.theotokion
+    source: de.maltzew.fasten
+    text: "Heilige Mutter des unaussprechlichen Lichtes, mit Engelliedern dich ehrend, preisen wir dich hoch!"
+  # PDF p. 102
+  - key: tp.lent2.gvespers.lic.sticheron.1
+    source: de.maltzew.fasten
+    text: "Mit welchen weihevollen Liedern sollen wir besingen den Hohen-Priester? Die Trompete der Gottes-Lehre, den feuersprühenden Mund der Gnade, das ehrwürdige Gefäss des Geistes, den unerschütterlichen Pfeiler der Kirche, die grosse Freude der ganzen Welt, den Strom der Weisheit, die Fackel Triod des Lichtes, den glänzenden Stern, welcher die Welt erleuchtet!"
+  # PDF p. 103
+  - key: tp.lent2.gvespers.lic.glory
+    source: de.maltzew.fasten
+    text: "Dreimal seliger Ehrwürdiger, heiligster Vater, guter Hirt und des Erzhirten Christos Jünger, der du deine Seele eingesetzt hast für deine Schafe; du selbst, unser Vater, Gottträger Gregorios, flehe in deinen Gebeten, dass uns geschenkt werden möge grosse Gnade!"
+  # PDF p. 105
+  - key: me.11.14p.kontakion.1
+    source: de.maltzew.fasten
+    text: "Der Weisheit heiliges und göttliches Werkzeug, der Gotteslehre glänzende Trompete, einstimmig besingen wir dich, o Gregorios, Gottesredner! Aber als Geist vor den ersten Geist tretend, leite zu ihm unsern Geist, o Vater, auf dass wir rufen mögen: Sei gegrüsst, Herold der Gnade!"
+  - key: tp.lent2.matins.praises.glory
+    source: de.maltzew.fasten
+    text: "Denen, die da Faste wandeln im Dunkel der Sünde, bist du als Liebt aufgestrahlt, o, Christos. Zeige uns auch den wohlduftenden Tag deines Leidens, auf dass wir dir rufen mögen: Stehe auf, o Gott, erbarme dich unser!"
+  # PDF p. 109
+  - key: tp.w3_mon.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Mit der hässlichen Unsauberkeit meiner Sünden habe ich mich bekleidet und die Freude des Brautgemaches habe ich verschmäht. Habe Mitleid mit mir in deiner unaussprechlichen Barmherzigkeit, wie des verlornen Sohnes, o Gott, erbarme dich auch meiner!"
+  # PDF p. 110
+  - key: tp.w3_mon.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Da wir schwach und den Sünden unterworfen sind, so heile unsere Wunden, du Arzt unserer Seelen, der du kennst das Sinnen der Menschen, o Menschenliebender!"
+  # PDF p. 112
+  - key: tp.w3_mon.vespers.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Gütiger Vater, von Allem, was du mir gabst, entblösste mich die Unbesonnenheit. Ich entfernte mich von dir und diente einem Fremden; unreine Thiere hütete ich und verschmähte nicht ihr Futter. Deshalb eilte ich zu dir, kennend der grossen deine Barmherzigkeit. Bedecke meine Blösse in deiner Menschenliebe und erlöse mich!"
+  # PDF p. 113
+  - key: tp.w3_mon.vespers.aposticha.glory_now
+    source: de.maltzew.fasten
+    text: "Aus deinem jungfräulichen Schoosse erstrahlte der Welt das Licht, das Wort durch das Wort. Zu diesem flehe, ehrwürdige, allheilige Jungfrau, zu retten unsere Seelen aus den Fallstricken des Fein-les!"
+  # PDF p. 115
+  - key: tp.w3_tue.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Unser Heil bist du, o Herr, und unser Helfer am Tage der Trübsal. Erbarme dich unser nach deiner grossen Barmherzigkeit, Menschenliebender!"
+  # PDF p. 116
+  - key: tp.w3_tue.vespers.lic.prosomoion.1
+    source: de.maltzew.fasten
+    text: "O Herr, der du durch das Kreuz getödtet hast den Arglistigen, erlöse mich von seiner List, der ich gesündigt habe und getäuscht worden bin, und durch Fasten mich reinigend, gieb mir, deinen Willen zu vollziehen, auf dass ich betrachten möge, o Gebieter, in Freude deine ehrwürdigen Leiden!"
+  - key: tp.w3_tue.vespers.lic.prosomoion.3
+    source: de.maltzew.fasten
+    text: "Mit den durch Fasten erleuchteten Seelen, o Herr, mögen wir gewürdigt werden, ohne Verdammniss dein Kreuz in Freude zu betrachten und anzubeten voll Ehrfurcht. Denn es lässt erstrahlen deine freiwilligen Leiden; es sei dir wohlgefällig, uns zu denselben gelangen zu lassen, o Menschenliebender! der grossen."
+  # PDF p. 117
+  - key: tp.w3_tue.vespers.aposticha.glory_now
+    source: de.maltzew.fasten
+    text: "Als das frevelhafte Volk dich, o Erlöser, das Leben Aller, an das Holz hängte, da trauerte deine allunschuldvolle heilige Mutter dabeistehend, und wehklagte: Mein süssestes Kind, du Licht meiner Augen! Weh mir! Wie erträgst du, mitten zwischen den Uebelthätern an das Holz geheftet zu werden, der du die Erde über den Wassern aufgehängt hast?"
+  # PDF p. 118
+  - key: tp.w3_wed.matins.sedalen.k2.1
+    source: de.maltzew.fasten
+    text: "Durch Holz hast du ausgelöscht, o Gebieter, auf das Kreuz erhoben, die Flamme der Uebertretung, und tödtetest, indem du mit deiner Einwilligung getödtet wurdest, den Feind. Deshalb bitte ich dich, tödte den Willen meines Fleisches und belebe mein unglückliches Herz, durch das die Leidenschaften tödtende Fasten mich reinigend von aller Befleckung als der Barmherzige!"
+  # PDF p. 119
+  - key: tp.w3_wed.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Die Grundlage der Werke ist nicht in uns, o Herr! Barmherzig bist du, o Menschenliebender! Die Werke deiner Hände verachte nicht, o Sündloser!"
+  - key: tp.w3_wed.matins.sedalen.k3.theotokion
+    source: de.maltzew.fasten
+    text: "Die Jungfrau, deine Mutter, o Christos, am Holze dich todt hangen sehend, weinte bitter und sprach, rufend: Was ist das für ein furchtbares Geheimniss! Der du Allen das ewige Leben schenkst, wie stirbst du freiwillig am Kreuze den schmachvollsten Tod?"
+  # PDF p. 121
+  - key: tp.w3_wed.vespers.lic.prosomoion.2
+    source: de.maltzew.fasten
+    text: "Nachdem ich, der Verlorene, in das Land der Sünde ausgewandert bin, habe ich sündhaft verschwendet den Reichthum, den du, barmherziger Vater, mir gegeben hast: ich verschmachte vor Hunger nach guten Thaten, und die Schande der Uebertretung habe ich angezogen, von der göttlichen Gnade entblösst, und ich rufe zu dir: Ich habe gesündigt! Denn ich kenne deine Güte: nimm mich, Mitleidvoller, an, wie einen der Miethlinge. O Christos, durch die Fürbitten der Apostel, die dich Liebten!"
+  # PDF p. 123
+  - key: tp.w3_thu.matins.sedalen.k2.theotokion
+    source: de.maltzew.fasten
+    text: "Theotokion: Heilige Gebieterin, Gottesgebärerin, Christi, unseres Gottes, Mutter, als die, welche den Schöpfer des Alls unaussprechlich geboren hat, bitte mit den heiligen Engeln, immerdar seine Güte, von den Leiden uns zu erlösen und uns Vergebung der Sünden zu geben!"
+  # PDF p. 127
+  - key: tp.w3_thu.vespers.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Du am Holze des Kreuzes hangendes Leben des Alls, Christos, o Gott, belebe meine Seele, die erstorben ist durch die Uebertretungen. Und lass nicht gänzlich umkommen dein Schaf, o guter Hirt! Ich bin abgewichen von deinen Geboten, und den Reichthum der Sündlosigkeit, den du mir geschenkt hast, verschwendete ich durch sündenliebenden Lebenswandel. Ich bin verdorben und abscheulich geworden in den Neigungen zur Unsittlichkeit. Doch erneuere: mich, indem du mich zur Busse hinziehst, o einzige Erbarmungsvoller!"
+  # PDF p. 131
+  - key: tp.w3_fri.vespers.lic.idiomelon.1
+    source: de.maltzew.fasten
+    text: "Gleich dem Verlorenen habe ich mich entfernt von deiner Gnade, o Her! Und nachdem ich den Reichthum der Güte verschwendet hatte, eilte ich zu dir, Barmherziger, rufend zu dir: Gott, ich sündigte; erbarme dich meiner!"
+  # PDF p. 132
+  - key: tp.lent3.gvespers.lic.sticheron.1
+    source: de.maltzew.fasten
+    text: "Lass leuchten, o Kreuz des Herrn, die lichtstrahlenden Blitze deiner Gnade in die Herzen derer, die dich verehren und umfassen in gottgefälliger Liebe, du von der Welt Ersehntes, durch welches die Trübsal der Thränen aufgehoben ward und wir errettet wurden aus den Netzen des Todes und zur nimmer endenden Freude gelangt sind. Zeige die Pracht deiner Schönheit, den Lohn für die Enthaltsamkeit deinen Knechten darbietend, welche voll Zuversicht erbitten deinen reichlichen Schutz und grosse Gnade!"
+  # PDF p. 139
+  - key: me.07.10.matins.k_sedalen.1.1
+    source: de.maltzew.fasten
+    text: "Deut wird das prophetische Wort erfüllt: denn siehe, wir fallen nieder vor dem Orte, da deine Füsse standen, o Herr! Und das Holz des Heiles schmückend, erlangen wir Befreiung von den aus der Sünde kommenden Leiden, durch die Fürbitten der Gottesgebärerin, einzig Menschenliebender!"
+  - key: tp.lent3.matins.sedalen.2
+    source: de.maltzew.fasten
+    text: "Deut wird das prophetische Wort erfüllt: denn siehe, wir fallen nieder vor dem Orte, da deine Füsse standen, o Herr! Und das Holz des Heiles schmückend, erlangen wir Befreiung von den aus der Sünde kommenden Leiden, durch die Fürbitten der Gottesgebärerin, einzig Menschenliebender!"
+  # PDF p. 141
+  - key: tp.w4_mon.eve.idiomelon
+    source: de.maltzew.fasten
+    text: "Nicht wage ich Unseliger wegen meiner bösen haten das Auge zum Himmel zu erheben. Doch, wie der Zöllner, rufe ich stöhnend zu dir: Gott, sei mir Sünder gnädig und befreie mich von der pharisäischen Heuchelei, als einzig Barmherziger!"
+  # PDF p. 143
+  - key: tp.w4_mon.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Als besten Weg zur Erhöhung, o Christos, hast du die Demuth gezeigt, lieh selbst entäussernd, und Knechtsgestalt annehmend, des Pharisäers grossprahlendes Gebet nicht billigend, aber das zerknirschte Seufzen des Zöllners als untadeliges Opfer in Empfang nehmend in den Höhen. Deshalb rufe ich auch zu dir: Sei gnädig. O Gott, sei gnädig, mein Erlöser, und erlöse mich!"
+  # PDF p. 145
+  - key: tp.w4_mon.vespers.lic.prosomoion.2
+    source: de.maltzew.fasten
+    text: "Lasset uns unterdrücken die Leidenschaften des Körpers durch Abbruch von nem. Speisen, durch Abwendung von den Lüsten und das Holz des Kreuzes gläubig küssen; denn es erscheint offenbar als angebetet, und heiligt Alle durch göttliche Gnade. Und zum Herrn wollen wir rufen: Wir danken dir, o Barmherziger, der du durch dasselbe unsere Seelen erlöst hast!"
+  # PDF p. 147
+  - key: tp.w4_mon.vespers.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Der grosssprecherische Pharisäer wurde zum Greuel, indem er sieh rühmte, und der demüthige Zöllner, der mit Schweigen betete, ward gerechtfertigt. Desshalb, meine Seele, den Unterschied zwischen Heiden lernend, erwähle und begrüsse die Demuth! Denn Christos hat den Demüthigen verheissen, Ihnen Gnade zu schenken als Menschenliebender!"
+  # PDF p. 149
+  - key: tp.w4_tue.matins.aposticha.theotokion
+    source: de.maltzew.fasten
+    text: "Deine Decke. O Gottesgebärerin, Jungfrau, ist geistliches Heilmittel: denn zu Ihr flüchtend, werden wir befreit von den Krankheiten der Seele!"
+  # PDF p. 154
+  - key: tp.w4_wed.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Indem wir den Wer des Kastens, der zu deinem theuren Kreuze führt, zur Hälfte zurückgelegt haben, lass dir wohlgefällig sein, dass deinen Tag, welchen Abraham sah und sich freute, als er vom Grabe des Hügels lebend den Isaak nahm, auch wir, durch Glauben befreit vom Feinde, sehen und theilnehmen mögen an deinem geheimnissvollen Abendmahle, in Frieden rufend: du unser Licht und unser Heiland, Ehre sei dir!"
+  # PDF p. 156
+  - key: tp.w4_wed.vespers.lic.prosomoion.1
+    source: de.maltzew.fasten
+    text: "Im Wasser des Fastens mögen wir Alle unsere See len Waschen und herzutretend das theure und allehrwürdige Kreuz des Herrn gläubig anbeten, göttliche Erleuchtung schöpfend, und ewige Erlösung jetzt erwerbend, Frieden und erosse Gnade!"
+  # PDF p. 158
+  - key: tp.w4_thu.matins.sedalen.k2.1
+    source: de.maltzew.fasten
+    text: "Durch die Kraft des Kreuzes gestärkt, habt ihr in Wirklichkeit allen Trug des Feindes vernichtet, ruhmreiche Apostel, fürsprecher unserer Seelen! Desshalb freuet euch heut, bei der Anbetung desselben, indem ihr für uns fleht zu dem allein Menschenliebenden!"
+  # PDF p. 159
+  - key: tp.w4_thu.matins.aposticha.theotokion
+    source: de.maltzew.fasten
+    text: "Mach friedlich durch die Fürbitten der Gottesgebärerin unser Lieben, die wir zu dir rufen, Barmherziger: Herr. Ihre sel dir!"
+  # PDF p. 161
+  - key: tp.w4_thu.vespers.lic.prosomoion.2
+    source: de.maltzew.fasten
+    text: "Die Tödtung hast du erduldet, am Kreuze ausgespannt, indem du den Tod getödtet, die Todten aber auferweckt hast durch das lebenbringende Wort: desshalb flehe ich zu dir: Meine durch die Sünde getödtete Seele belebe, o Herr, gewährend mir Busse und Erlösung von den bösen Thaten in deinen heiligen Tagen des Fastens, o Menschenliebender!"
+  # PDF p. 171
+  - key: tp.w5_mon.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Wenn unsere Missethaten wider uns aufstehen, so stehe du auf, Herr, hilf uns! Denn du bist unser Vater, und ausser dir kennen wir einen andern nicht!"
+  # PDF p. 173
+  - key: tp.w5_mon.vespers.lic.prosomoion.2
+    source: de.maltzew.fasten
+    text: "Wie der Blinde rufe ich von Herzen zu dir: Sohn Gottes, erleuchte die Augen meines Herzens; wie die gläubige Chananäerin rufe ich zu dir: Erbarme dich meiner, o Mitleidiger, denn ich besitze eine durch Lüste von Dämonen besessene Seele; wende dieselbe ab von der Finsterniss der Leidenschaften, und gieb, dass sie künftig rein lebe, damit ich verherrlichen möge deine viele Güte!"
+  # PDF p. 176
+  - key: tp.w5_tue.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Such meine wunde und gedemüthigte Seele heim, o Herr, du Arzt der Kranken und sturmloser Hafen derer, die keine Hoffnung haben. Denn du bist es, der da kommt als Erlöser der Welt, aufzurichten aus dem Verderben den Gefallenen. Auch mich, der ich gefallen bin, richte auf durch deine grosse Gnade!"
+  # PDF p. 177
+  - key: tp.w5_tue.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Unser Schützer ist der Gott Jakobs, und unser Helfer am Tage der Trübsal!"
+  # PDF p. 181
+  - key: tp.w5_wed.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Die Höhe der Tugenden verlassend, bist du, meine Seele, zur Tiefe der Sünde hinabgestiegen, unter schlimme Wegelagerer fallend. Mit übelriechenden Wunden behaftet, legst du, hilflos niedergeworfen. Desshalb rufe zu Christos, dem Gotte, der für dieh gekreuzigt worden ist und freiwillig Striemen empfangen hat: Nimm dich meiner an, o Herr, und erlöse mich!"
+  # PDF p. 183
+  - key: tp.w5_wed.vespers.lic.idiomelon.1
+    source: de.maltzew.fasten
+    text: "Unter die Räuber meiner Gedanken gefallen, bin ich Unseliger des Verstand es beraubt worden, schrecklich geschlagen, an meiner ganzen Seele verwundet, und liege da, entblösst von Tugenden, am Wege des Lebens. Ein Priester aber, sehend, wie ich an der Verwundung leide, blickt wegen der Belästigung hinweg und schaut nicht hin. Ein levit aber wieder, nicht ertragend den seelentödtenden Schmerz, sah es auch und ging an mir vorüber. Du aber, der du geruht hast, nicht aus Samaria, sondern aus Maria im Fleische zu kommen, Christos, o Gott, gewähre mir in deiner Menschenliebe die Heilung, ausgiessend auf mich deine grosse Gnade!"
+  # PDF p. 247
+  - key: tp.w5_thu.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Unter die räuberischen Wegelagerer gefallen, o meine Seele, bist du schrecklich verwundet worden, von deinen eigenen Uebertretungen dden vernunftlosen Feinden überliefert. Aber da du Zeit hast, so rufe in Zerknirschung: du Hoffnung der Hoffnungslosen, du Leben der Verzweifelten, Erlöser, steh auf und erlöse mich!"
+  - key: tp.w5_thu.matins.aposticha.theotokion
+    source: de.maltzew.fasten
+    text: "Nimm an die Stimmen deiner Diener, allhehre Jungfrau, Gottesgebärerin, und bitte unaufhörlich, dass uns Lösung der Vergebungen und Frieden gegeben werde!"
+  # PDF p. 248
+  - key: tp.w5_thu.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Barmherziger, langmüthiger Allherrscher, Herr, giess aus deine Gnade auf dem Volk!"
+  # PDF p. 250
+  - key: tp.w5_thu.vespers.lic.prosomoion.2
+    source: de.maltzew.fasten
+    text: "Durch den Glanz des Fastens glänzend, hat Mose einst Gottes Herrlichkeit geschaut; ihm nacheifernd, meine demüthige Seele, diene dem, der am Kreuze die Hände ausbreitete deinetwegen aus Güte, durch die Werke der Enthaltsamkeit und des Gebetes, auf dass du erlangen mögest göttlichen Genuss!"
+  # PDF p. 252
+  - key: tp.w5_fri.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Der du mit Räubern an das Kreuz geheftet wurdest, Christos, o Gott, und durch deine Wunde die menschliche Natur heiltest, verachte mich nicht, der ich unter die geistigen Wegelagerer und unkörperlichen Räuber gefallen, der Tugend von ihnen entkleidet und schwer verwundet worden bin und bei Keinem der Heiligen Genesung finden kann. Denn ich bin halbtodt und habe nur noch einen kleinen liest des Lebens, die einzige Hoffnung auf dich, der Bei, du auch dem Todten das Leben darbietest. Doch verbinde meine Wunden, deine Güte mir erweisend, einzig Menschenliebender!"
+  # PDF p. 253
+  - key: tp.w1_fri.matins.aposticha.martyricon
+    source: de.maltzew.fasten
+    text: "Wie sollen wir euch nennen, o Heilige? Cherubim? Weil auf euch ruhete Christos! Seraphim? Weil ihr unablässig ihn preiset! Engel? Weil ihr ohne Körper seid! Kräfte? Ihr wirket in Wundern! Viel sind eure Namen und grösser die Gnadengaben. Bittet, auf dass erlöst werden unsere Seelen!"
+  # PDF p. 261
+  - key: me.07.12p.kontakion.2
+    source: de.maltzew.fasten
+    text: "Dir, Heerführerin, die für uns kämpfet, bringen wir Dankerfüllte Siegeslieder dar als deine Stadt. Die du. Gottesmutter, aus Gefahren hast erlöst! Du nun aber, deren Macht unüberwindlich ist, Gieb Befreiung aus vielfältigen Gefahren uns. Dass wir rufen dir: Gegrüsst sei, unvermählte Braut!"
+  # PDF p. 278
+  - key: tp.lent5.gvespers.lic.glory
+    source: de.maltzew.fasten
+    text: "Ton: Eis wirkte, o Christos, deines Kreuzes Kraft das Wunder, dass die, welche ehedem eine Buhlerin war, den asketischen Kampf kämpfte: Desshalb erhob sie sich auch, die Schwachheit abwerfend, tapfer gegen den Teufel. Nachdem sie die Ehre des Sieges errungen hat, bittet sie für unsere Seelen!"
+  # PDF p. 279
+  - key: tp.lent5.kontakion
+    source: de.maltzew.fasten
+    text: "Von allerlei Unzucht ehedem erfüllt, hast du dich heut durch Busse als eine Braut Christi erwiesen, indem du, die Lebensweise der Engel nachahmend, die Dämonen mit der Waffe des Kreuzes überwandest: desshalb erschienst du als Braut des Reiches, ruhmreiche Maria!"
+  # PDF p. 280
+  - key: tp.w6_mon.eve.lic.1
+    source: de.maltzew.fasten
+    text: "Indem du arm wurdest, o reicher Chri-stos, hast du die Sterblichen reich gemacht an Unsterblichkeit und Erleuchtung; desshalb mach mich, der ich durch die Lüste des Lebens arm geworden bin, reich an Tugenden, und geselle mich dem armen Lazaros zu, entreissend mich der Strafe des Reichen, und der mir drohenden Gehenna!"
+  - key: tp.w6_mon.eve.lic.2
+    source: de.maltzew.fasten
+    text: "An Schlechtigkeit bin ich reich geworden schrecklich, und die Süssigkeit habe ich geliebt und genossen die Lüste, die im Leben sind, und ward schuldig des Feuers der Gehenna. Mein gleich dem Lazaros hungerndes Gemüth sehend hingestreckt vor den Thoren der göttlichen Thaten, habe Mitleid mit mir, o Gebieter!"
+  # PDF p. 281
+  - key: tp.w6_mon.eve.lic.3
+    source: de.maltzew.fasten
+    text: "Die sechste Woche der ehrwürdigen Fasten eifrig beginnend, lasset uns dem Herrn, ihr Gläubigen, das Lied zur Vorfeier der Palmen singen, ihm, der da kommt in Herrlichkeit, in Kraft der Gottheit, nach Jerusalem, um zu tödten den Tod. Desshalb Lasset uns fromm bereiten die Sinnbilder des Sieges, die Zweige der Tugenden, um das Hosanna zu rufen dem Schöpfer des Alls!"
+  # PDF p. 284
+  - key: tp.w6_mon.matins.aposticha.idiomelon
+    source: de.maltzew.fasten
+    text: "Verdamme mich nicht, o Christos, zum Teuer der Gehenna, wie den Reichen wegen des Lazaros, sondern schenke mir, dem wehklagend Bittenden, den Tropfen der Menschenliebe, o Gott, und erbarme dich meiner!"
+  # PDF p. 286
+  - key: tp.w6_mon.vespers.lic.prosomoion.3
+    source: de.maltzew.fasten
+    text: "Herr, das gebiet des Jordans durchwandernd, verkündest du vorher, dass die Krankheit des Lazaros nicht zum Tode sei, sondern zu deiner, unseres Gottes, Verherrlichung geschehen sei. Ehre sei deiner Grosses wirkenden Thatkraft und deiner Allherrschaft: denn du hast den Tod vernichtet durch die Fülle deiner Gnade, o Menschenliebender!"
+  # PDF p. 290
+  - key: tp.w6_tue.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Als unüberwindliche Mauer gabst du unserer Stadt die Jungfrau, die dich gebar; durch sie, o Erlöser, entreisse aus den umringenden Uebeln, wir bitten, unsere Seelen!"
+  # PDF p. 297
+  - key: tp.w6_wed.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Nach deiner Gnade tue an uns, o Herr, und übergieb uns nicht unsern Sündern, heiliger Gebieter. Allherrscher, wir flehen zu dir!"
+  - key: tp.w6_wed.vespers.lic.idiomelon.1
+    source: de.maltzew.fasten
+    text: "Indem ich reich bin an Leidenschaften, trage ich das trügerische Gewand der Heuchelei, mich erfreuend an den Sünden der Unmässigkeit, und zeige unermessliche Hartherzigkeit, nicht achtend meines Sinnes, der hingeworfen Hegt, vor dem Thore der Busse, entbehrend alles Gute und krank an Unachtsamkeit. Doch du, o Ilerr, mach mich zum Lazaros, arm an Sünden, auf dass nicht, wenn ich bitte, mir der benetzte Finger verweigert wird, wenn meine Zunge Lechzt in dem unauslöschlichen Feuer, sondern lass mich wohnen im Schoosse des Erzvaters Abraham, als Menschenliebender!"
+  # PDF p. 298
+  - key: tp.w6_wed.vespers.lic.prosomoion.1
+    source: de.maltzew.fasten
+    text: "Am Ufer des Jordans dahinwandelnd, sprachst du, o Jesu, zu deinen Gefährten: Der soeben gestorbene Freund Lazaros wird bereits dem Grube übergeben. Desshalb freue ich mich, meine Freunde, euretwegen, dass ihr lernet, wie ich Alles weiss, indem ich als Gott unendlich bin, wenn ich auch dem Sichtbaren nach Mensch bin. Lasset uns also eilen, ihn zu beleben, damit der Tod empfinde seine Ueberwindung und vollkommene Vernichtung, welche ich schaffen werde, der Welt grosse Gnade darbietend."
+  - key: tp.w6_wed.vespers.lic.prosomoion.3
+    source: de.maltzew.fasten
+    text: "Zwei Tage weilt Lazaros im Grabe, erblickt die von der Urzeit an Gestorbenen: nem, dort schaut er entsetzliche Schrecken, eine unzählbare Menge, gehalten von den Fesseln des Hades. Desshalb wehklagen die Verwandten bitter, auf sein Grab blickend. Christos aber kommt, zu beleben seinen Freund, und zu erfüllen den einstimmigen Ruf Aller: Gelobt bist du, Erlöser, erbarme dich unser!"
+  # PDF p. 300
+  - key: tp.w6_thu.matins.sedalen.k3.1
+    source: de.maltzew.fasten
+    text: "Zwei Tage schon ist Lazaros heute todt und desshalb vergiessen die Verwandten, Maria und Martha, Thränen der Trauer, der grossen den Stein des Grabes betrachtend: es naht der Schöpfer mit seinen Jüngern, den Tod zu berauben, schenkend das Leben. Desshalb wollen wir ihm rufen: Herr. Ehre sei dir!"
+  # PDF p. 309
+  - key: tp.w6_fri.matins.aposticha.glory
+    source: de.maltzew.fasten
+    text: "Die den Seelen nützlichen vierzig Tage vollendend, bitten wir, auch die heilige Woche deines Leidens schauen zu dürfen, o Menschenliebender, um zu verherrlichen in derselben deine Grossthaten und deinen unaussprechlichen Heilsplan über uns, die wir einmüthig singen: Herr, Ihre sei dir!"
+  # PDF p. 310
+  - key: tp.w6_fri.hour6.troparion
+    source: de.maltzew.fasten
+    text: "Nicht zu ertragen, o Herr, ist der Zorn deines Dräuens wider die Sünder: und wir sind nicht würdig, aufzublicken. In deinem Zorne und in deinem Grimme vertilge uns nicht, die du aus Erde mit deiner Hand erschaffen hast!"
+  # PDF p. 312
+  - key: tp.w6_fri.vespers.lic.glory
+    source: de.maltzew.fasten
+    text: "Unser Erlöser, stehend am Grabe des Lazaros und rufend den Todten, wie aus dem Schlafe ihn erweckend, stiess zurück die Verwesung durch den Geist der Unverweslichkeit, und es kam hervor durch das Wort der mit Leichentüchern Gebundene. Alles kannst du, Alles dient dir. O Menschenliebender, Alles ist dir unterthan, unser Erlöser. Ehre sel dir!"
+  # PDF p. 317
+  - key: tp.lazarus.kontakion
+    source: de.maltzew.fasten
+    text: "Die Freude Aller. Christos, die Wahrheit, das Licht und das Leben, die Auferstehung der Welt, ist erschienen den Erdbewohnern durch seine Güte. Und er wurde ein Vorbild der Auferstehung. Allen darbietend die öttliche Vergebung!"
+  - key: tp.lazarus.matins.praises.sticheron.1
+    source: de.maltzew.fasten
+    text: "Der du bist die Auferstehung und das Leben der Menschen, Christos, du standest am Grabe des Lazaros, überzeugend uns von deinen beiden Naturen, Langmüthiger, dass du Gott bist und Mensch wurdest aus der unschuldigen Jungfrau. Denn als Mensch fragtest du: Wo ist er begraben? als Gott aber erwecktest du durch lebenbringenden Wink den seit vier Tagen Gestorbenen auf!"
+  # PDF p. 324
+  - key: tp.palm.matins.sedalen.k2.glory_now
+    source: de.maltzew.fasten
+    text: "Lobpreiset einstimmig, Völker und Stämme; denn der König der Engel besteigt jetzt das Füllen und kommt, in der Absicht, am Kreuze niederzuschlagen die Feinde als der Mächtige; desshalb rufen auch die Knaben mit Palmen das Loblied: Ehre sei dem gekommenen Sieger; Ehre dem Erlöser Christo; Ehre dir, unserm gepriesenen einzigen rott!"
+  - key: tp.palm.matins.sedalen.p
+    source: de.maltzew.fasten
+    text: "Der du sitzest auf dem Throne der Cherubim und um uns auf dem Füllen, und zu dem freiwilligen Leiden kommst, und hörst heut die Knaben rufen das Ilosanna, und die Menge antworten: Sohn Davids, eile zu erlösen die, welche du erschaffen hast, gesegneter Jesu! Denn desshalb bist du gekommen, auf dass wir erkennen möchten deine Herrlichkeit!"
+  # PDF p. 343
+  - key: tp.palm.vespers.aposticha.sticheron.3
+    source: de.maltzew.fasten
+    text: "Der du auf den Cherubim dahinfährst und besungen wirst von den Seraphim, du stiegst auf das Füllen nach dem Worte des David, o Gütiger! Und die Knaben besangen dich gotteswürdig, die Juden lästerten frevelhaft. Der Sitz auf dem Füllen stellte dar das Schwanken der Heiden, welches vom Unglauben zum Glauben umgewandelt ward. Ehre sei dir, o Christos, einzig Barmherziger und Menschenliebender!"
+  # PDF p. 2
+  - key: tp.great_mon.matins.sedalen.1
+    source: de.maltzew.karwoche
+    text: "Deine ehrwürdigen Leiden lässt der heutige Tag als heilbringende Lichter der Welt aufstrahlen. Denn Christos wird, zum Leiden durch seine Güte bewogen Er, der das Weltall in der Paust hält, wird gefangen gehalten, um erhöht zu werden am Kreuze zur Erlösung der Menschen!"
+  # PDF p. 12
+  - key: tp.great_mon.matins.praises.sticheron.1
+    source: de.maltzew.karwoche
+    text: "Als der Herr in sein freiwilliges Leiden ging, sagte er den Aposteln aufdem Wege: Siehe, wir gehen nach Jerusalem, und der Sohn des Menschen wird übergeben werden, wie geschrieben ist über ihn. Kommet denn, lasset auch uns mit gereinigtem Sinne ihm folgen, und gekreuzigt und abgetödtet werden für die Lüste des Lebens, damit wir auch leben mit ihm und ihn hören, wenn er ruft: Nicht mehr in das irdische Jerusalem gehe ich hinauf, um zu leiden, sondern ich gehe hinauf zu meinem Vater und zu eurem Vater, und zu meinem Gott und zu eurem Gott, und tech will euch miterheben in das obere Jerusalem im Himmelreiche."
+  - key: tp.great_mon.matins.praises.sticheron.2
+    source: de.maltzew.karwoche
+    text: "Nachdem wir Gläubigen gelangt sind Stil zu dem heilbringenden Leiden Christi, des Gottes, lasset uns verherrlichen die unaussprechliche Langmuth desselben, auf dass er in seiner Barmherzigkeit miterwecke auch uns, die wir todt sind durch die Sünde, als der Gütige und Menschenliebende!"
+  # PDF p. 14
+  - key: tp.great_mon.matins.aposticha.sticheron.1
+    source: de.maltzew.karwoche
+    text: "O Terr, die Mutter der Söhne des Zebedäos, welche das unaussprechliche Geheimniss deiner Heilsordnung nicht zu fassen vermochte, fragte dich nach der Zeit, in welcher die Ehre des Königreiches ihren Söhnen geschenkt werden sollte. Doch anstatt dessen kündigst du deinen Freunden an, dass sie den Kelch des Todes trinken würden. Diesen Kelch verhiessest du, selbst für sie zu trinken, zur Reinigung von den Sünden. Desshalb rufen wir dir: Du Erlösung unserer Seelen. Ehre sei dir!"
+  - key: tp.great_mon.vespers.lic.sticheron.4
+    source: de.maltzew.karwoche
+    text: "O Terr, die Mutter der Söhne des Zebedäos, welche das unaussprechliche Geheimniss deiner Heilsordnung nicht zu fassen vermochte, fragte dich nach der Zeit, in welcher die Ehre des Königreiches ihren Söhnen geschenkt werden sollte. Doch anstatt dessen kündigst du deinen Freunden an, dass sie den Kelch des Todes trinken würden. Diesen Kelch verhiessest du, selbst für sie zu trinken, zur Reinigung von den Sünden. Desshalb rufen wir dir: Du Erlösung unserer Seelen. Ehre sei dir!"
+  # PDF p. 16
+  - key: tp.great_mon.matins.aposticha.sticheron.3
+    source: de.maltzew.karwoche
+    text: "Die Strafe des wegen der Unfruchtbarkeit verdorrten Feigenbaums fürchtend, o Brüder, lasset uns würdige Früchte der Busse bringen Christo, der uns grosse Gnade gewährt!"
+  # PDF p. 24
+  - key: ir.irmos.8.2.5
+    source: de.maltzew.karwoche
+    text: "Sehet, sehet, dassich Gott bin, der da Alles, bevor das All wurde und Erde und Himmel gegründet ward, wusste, als der gänzlich im Vater Seiende und Alles in mir Tragende!"
+  - key: ir.irmos.8.8.12
+    source: de.maltzew.karwoche
+    text: "Engel und Himmel, den auf dem Throne der Herrlichkeit Daherfahrenden, und als Gott unablässig Verherrlichten, lobet, preiset und erhebet hoch inalle Ewigkeiten."
+  # PDF p. 26
+  - key: tp.great_tue.matins.sedalen.2
+    source: de.maltzew.karwoche
+    text: "Die Priester und Schriftgelehrten beriefen die Rathsversammlung des Frevels wider dich, o Erlöser, aus Mass entsetzlich zusammen und bewogen den Judas zum Verrath. Der ging schamlos hinaus, redete wider dich zu dem frevelhaften Volke. Was, sagte er, gebet ihr mir, und ich werde ihn euch in eure Hände überliefern? Von der Verdammniss desselben erlöse, o Herr, unsere Seele!"
+  # PDF p. 28
+  - key: ir.irmos.2.8.9
+    source: de.maltzew.karwoche
+    text: "Die dem tyrannischen Befehle nicht gehorchenden frommen drei Jünglinge bekannten, in den Flammenofen geworfen, Gott, indem sie sangen: Lobet, ihr Werke des Herrn, den Herrn!"
+  - key: ir.irmos.2.9.13
+    source: de.maltzew.karwoche
+    text: "Die du den unumfassbaren Gott in deinem Schoosse umfasst und Freude dem Weltall geboren hast, dir lobsingen wir, Gottesgebärerin, Jungfrau!"
+  - key: me.07.30.matins.canon.1.ode.8.irmos
+    source: de.maltzew.karwoche
+    text: "Die dem tyrannischen Befehle nicht gehorchenden frommen drei Jünglinge bekannten, in den Flammenofen geworfen, Gott, indem sie sangen: Lobet, ihr Werke des Herrn, den Herrn!"
+  - key: me.12.09p.matins.canon.2.ode.8.irmos
+    source: de.maltzew.karwoche
+    text: "Die dem tyrannischen Befehle nicht gehorchenden frommen drei Jünglinge bekannten, in den Flammenofen geworfen, Gott, indem sie sangen: Lobet, ihr Werke des Herrn, den Herrn!"
+  # PDF p. 29
+  - key: tp.great_tue.matins.praises.sticheron.1
+    source: de.maltzew.karwoche
+    text: "In den Glanz deines Heiligthums, wie soll ich Unwürdiger da eintreten? Denn wenn ich waren würde mit einzutreten in das Brautgemach, wird das Gewand mir zum Vorwurf gereichen, weil es nicht hochzeitlich ist, und gefesselt werde ich hinausgeworfen werden von den Engeln. Reinige. O Herr, die Befleckung meiner Seele, und erlöse mich. O Menschenliebender!"
+  # PDF p. 30
+  - key: tp.great_tue.matins.praises.glory_now
+    source: de.maltzew.karwoche
+    text: "Hörend die Verurtheilung dessen, der das Talent verbarg, o Seele, verbirg nicht das Wart Gottes; verkünde seine Wunder, auf dass du die Gnadengabe vermehren und eingehen mögest in die Freuden deines Herrn!"
+  # PDF p. 31
+  - key: tp.great_tue.matins.aposticha.sticheron.2
+    source: de.maltzew.karwoche
+    text: "Wann du in Herrlichkeit mit den Engelkräften kommen und sitzen wirst auf dem Throne des Gerichts, dann sondere, o guter Hirt, mich nicht ab! Denn die rechten Wege weisst du, die linken aber sind verkehrt. Vernichte mich also nicht mit den Böcken, der ich durch die Sünde grob bin, sondern zähle mich den Schafen deiner Rechten zu, und erlöse mich als Menschenliebender!"
+  # PDF p. 32
+  - key: tp.great_tue.matins.aposticha.sticheron.3
+    source: de.maltzew.karwoche
+    text: "O du mit Schönheit vor allen Menschen gezierter Bräutigam, der du uns zusammengerufen hast zum geistlichen Mahle deiner Hochzeit, entkleide mich der hässlichen Gestalt meiner Sünden durch die Theilnahme an deinem Leiden, schmücke mich mit dem Gewände der Herrlichkeit deiner Schönheit, und erweise mich als herrlichen Tischgenossen deines Reiches als Barmherziger!"
+  # PDF p. 37
+  - key: ir.irmos.2.3.7
+    source: de.maltzew.karwoche
+    text: "Meinen unfruchtbaren Sinn lass fruchtbar erscheinen, o iott, du Ackerer des Schönen, Pflanzer des Guten, durch deine Barmherzigkeit!"
+  # PDF p. 39
+  - key: tp.great_wed.matins.sedalen.2
+    source: de.maltzew.karwoche
+    text: "Der arglistige Judas, den Geizliebend, sann, dich, o Herr, den Schatz des Lebens, arglistig zu verrathen. Desshalb läuft er rasend zu den Juden, spricht zu den Gesetzlosen: Was wolltet ihr mir geben, und ich überliefere ihn euch, um ihn zu kreuzigen?"
+  # PDF p. 40
+  - key: tp.great_wed.kontakion
+    source: de.maltzew.karwoche
+    text: "Der ich mehr als die Buhlerin, o Gütiger, gesündigt habe. Thränenströme brachte ich dir nicht dar. Doch in Schweigen flehend falle ich vor dir nieder, in Liebe küssend deine unbefleckten Füsse, damit du mir die Vergebung der Sünden als Gebieter gewähren mögest, der ich rufe, o Erlöser: Aus dem Kothe meiner Werke erlöse mich!"
+  # PDF p. 43
+  - key: tp.great_wed.matins.praises.sticheron.2
+    source: de.maltzew.karwoche
+    text: "Das kostbare Myron mischte die Buhlerin mit Thränen und goss es liebend aus über deine unbefleckten Füsse. Der du jene sogleich rechtfertigest, schenke du, der du für uns littest, Vergebung und erlöse uns!"
+  # PDF p. 44
+  - key: tp.great_wed.matins.praises.sticheron.4
+    source: de.maltzew.karwoche
+    text: "O der Unseligkeit des Judas! Er sah die Buhlerin liebkosen die Füsse und sann auf den Kuss des Verrathes; jene löste die Haare, und dieser ward gebunden durch den Zorn, anstatt des Myron die übelriechende Bosheit tragend; denn der Hass wusste nicht, das Zuträgliche zu schätzen. O der Unseligkeit des Judas! Von dieser erlöse, o Gott, unsere Seelen!"
+  - key: tp.great_wed.vespers.lic.sticheron.4
+    source: de.maltzew.karwoche
+    text: "O der Unseligkeit des Judas! Er sah die Buhlerin liebkosen die Füsse und sann auf den Kuss des Verrathes; jene löste die Haare, und dieser ward gebunden durch den Zorn, anstatt des Myron die übelriechende Bosheit tragend; denn der Hass wusste nicht, das Zuträgliche zu schätzen. O der Unseligkeit des Judas! Von dieser erlöse, o Gott, unsere Seelen!"
+  # PDF p. 45
+  - key: tp.great_wed.matins.praises.now
+    source: de.maltzew.karwoche
+    text: "Die durch die Sünde in die Tiefe Untergetauchte fand dich als Hafen der Rettung, und Myron mit Thränen dir ausgiessend, rief sie: Siehe den, der da trägt die Busse der Sünder! Doch, Gebieter, erlöse mich aus der Brandung der Sünde durch deine grosse Gnade!"
+  - key: tp.great_wed.vespers.lic.sticheron.6
+    source: de.maltzew.karwoche
+    text: "Die durch die Sünde in die Tiefe Untergetauchte fand dich als Hafen der Rettung, und Myron mit Thränen dir ausgiessend, rief sie: Siehe den, der da trägt die Busse der Sünder! Doch, Gebieter, erlöse mich aus der Brandung der Sünde durch deine grosse Gnade!"
+  # PDF p. 46
+  - key: tp.great_wed.matins.aposticha.sticheron.2
+    source: de.maltzew.karwoche
+    text: "Die Dulderin öffnete ihre Haare dir, dem Gebieter, Judas öffnete seine llände den Frevlern: jene, um Vergebung zu empfangen, dieser, um Geld zu empfangen. Desshalb rufen wir dir, der uns erschaffen und frei gemacht hat: Herr, Ehre sei dir!"
+  - key: tp.great_wed.matins.aposticha.sticheron.3
+    source: de.maltzew.karwoche
+    text: "Es nahte das übelriechende und befleckte Weib, Thränen vergiessend, zu deinen Füssen. O Erlöser, das Leiden ankündigend, Wie soll ich aufblicken zu dir, dem Gebieter Denn du selbst kamst, zu erlösen die Dulderin: Richte aus der Tiefe mich, die Gestorbene, wieder auf, der du den Lazaros erwecktest aus dem Grabe, den bereits seit vier Tagen Gestorbenen, und erlöse mich!"
+  - key: tp.great_wed.vespers.lic.sticheron.9
+    source: de.maltzew.karwoche
+    text: "Es nahte das übelriechende und befleckte Weib, Thränen vergiessend, zu deinen Füssen. O Erlöser, das Leiden ankündigend, Wie soll ich aufblicken zu dir, dem Gebieter Denn du selbst kamst, zu erlösen die Dulderin: Richte aus der Tiefe mich, die Gestorbene, wieder auf, der du den Lazaros erwecktest aus dem Grabe, den bereits seit vier Tagen Gestorbenen, und erlöse mich!"
+  # PDF p. 51
+  - key: tp.great_wed.typika.response
+    source: de.maltzew.karwoche
+    text: "Gott verzeihe dir, ehrwürdiger Vater!"
+  # PDF p. 54
+  - key: tp.great_thu.matins.sedalen.now
+    source: de.maltzew.karwoche
+    text: "Sed: Indem du est o Gebieter mit deinen Jüngern, hast du geheimnissvoll offenbart deine allheilige Schlachtung, durch welche wir, die wir deine ehrwürdigen Leiden preisen, vom Verderben errettet worden sind!"
+  # PDF p. 58
+  - key: me.01.27.matins.canon.2.ode.1.irmos
+    source: de.maltzew.karwoche
+    text: "Das zertheilte rothe Meer theilt sich, die wogengenährte Tiefe aber trocknet aus, zugleich den Waffenlosen geworden zum Wege und den Schwerbewaffneten zum Grabe. Das gottesfreudige Lied aber wurde gesungen: Herrlich ward verherrlicht Christos, unser Gott!"
+  - key: tp.great_thu.canon.ode.1.irmos
+    source: de.maltzew.karwoche
+    text: "Das zertheilte rothe Meer theilt sich, die wogengenährte Tiefe aber trocknet aus, zugleich den Waffenlosen geworden zum Wege und den Schwerbewaffneten zum Grabe. Das gottesfreudige Lied aber wurde gesungen: Herrlich ward verherrlicht Christos, unser Gott!"
+  # PDF p. 59
+  - key: tp.great_thu.canon.ode.1.troparion.2
+    source: de.maltzew.karwoche
+    text: "In die Geheimnisse einführend ihre Freunde, bereitet den seelennährenden Tisch der Unsterblichkeit die wirkliche Weisheit Gottes, mischt den Becher der Gläubigen; lasset uns fromm herzutreten und rufen: Du hast dich herrlich verherrlicht, Christos, unser Gott!"
+  # PDF p. 60
+  - key: ir.irmos.6.3.2
+    source: de.maltzew.karwoche
+    text: "Obwohl du der ewige Herr und Schöpfer aller Dinge, Gott bist, eintest du, der vom Leiden Freie, dir bettelnd das Geschaffene, und denen, für welche du, der ewig Seiende, als Paschaopfer sterben wolltest, gabst du dich selbst hin, indem du riefst: „Esset meinen Leib und werdet stark im Glauben!“"
+  - key: tp.great_thu.canon.ode.3.irmos
+    source: de.maltzew.karwoche
+    text: "Obwohl du der ewige Herr und Schöpfer aller Dinge, Gott bist, eintest du, der vom Leiden Freie, dir bettelnd das Geschaffene, und denen, für welche du, der ewig Seiende, als Paschaopfer sterben wolltest, gabst du dich selbst hin, indem du riefst: „Esset meinen Leib und werdet stark im Glauben!“"
+  - key: tp.great_thu.canon.ode.3.troparion.1
+    source: de.maltzew.karwoche
+    text: "Mit dem Rettungsmittel des ganzen Menschengeschlechtes, mit deinem Eigenen, hast du deine Jünger getränkt, den Becher der Freude füllend; denn du selbst; bereitest priesterlich dich selbst als Weihespende, rufend: Trinket mein Blut, und ihr werdet im Glauben befestigt werden!"
+  - key: tp.great_thu.canon.ode.3.troparion.2
+    source: de.maltzew.karwoche
+    text: "Der unvernünftige Mann, der unter euch Stil Verräther ist, sprachst du zu deinen Jüngern, o Langmüthiger, wird dieses nicht erkennen und dieser Unverständige es nicht verstehen: doch bleibet in mir, und ihr werdet im Glauben befestigt werden!"
+  # PDF p. 62
+  - key: tp.great_thu.canon.ode.4.troparion.1
+    source: de.maltzew.karwoche
+    text: "Hinschreitend zu dem Leiden, das allen Nachkommen Adams eine Quelle der Leidlosigkeit ward, sprachst du, Christos, zu deinen Freunden: Es verlangt mich, dieses Pascha mit euch zu feiern; denn mich, den Einziggezeugten, hat der Vater zur Sühnung in die Welt gesandt!"
+  # PDF p. 64
+  - key: tp.great_thu.canon.ode.5.troparion.2
+    source: de.maltzew.karwoche
+    text: "Den Jüngeren zeigt der Gebieter ein Vorbild der Demuth. Der um die Wolken den Himmel wölbt, umgürtet sich mit dem Schurz und beugt das Knie, um die Füsse der Knechte zu waschen, du, in dessen Hand der Odem aller Wesen ist."
+  # PDF p. 65
+  - key: tp.great_thu.canon.ode.6.troparion.1
+    source: de.maltzew.karwoche
+    text: "Den Herrn und Lehrer, o Jünger, nennet mich; denn ich bin es, riefst du, o Erlöser: desshalb eifert dem Vorbilde nach, welches ihr an mir sehet!"
+  - key: tp.great_thu.canon.ode.6.troparion.2
+    source: de.maltzew.karwoche
+    text: "Werk eine Befleekung hat, bedarf nicht, dass ihm die Küsse gewaschen werden; ihr seid rein, o Jünger, doch nicht Alle; denn unstät schwankt die Wage des Einen von euch!"
+  - key: tp.great_thu.kontakion
+    source: de.maltzew.karwoche
+    text: "Nachdem er das Brod in die Hände genommen, streckt der Verräther dieselben heimlich aus und empfängt den Kaufpreis für den, der den Menschen mit seinen Händen schuf. Und ungebessert blieb Judas, der Knecht und Bösewicht!"
+  # PDF p. 69
+  - key: tp.great_thu.canon.ode.7.troparion.3
+    source: de.maltzew.karwoche
+    text: "Wer mit mir die Hand in die Schüssel taucht mit Verwegenheit, dem wäre es viel besser, wenn er durch die Thore des Lebens niemals eingegangen wäre; wer dieses war, hast du offenbart, o Gott unserer Väter!"
+  - key: tp.great_thu.canon.ode.8.troparion.1
+    source: de.maltzew.karwoche
+    text: "Die seligsten Tischgenossen, welche in Sion bei dem Worte ausharrten, gehorchten Wor dem Hirten wie Schaafe, und, zusammen seiend mit Christo, von dem sie sich nicht trennten, genährt mit dem göttlichen Worte, rieten sie dankbar aus: Den Herrn lobet, ihr Werke, und erhebet hoch in alle Ewigkeiten!"
+  # PDF p. 70
+  - key: tp.great_thu.canon.ode.8.troparion.2
+    source: de.maltzew.karwoche
+    text: "Der mit üblem Namen behaftete Iskariot, in seiner Gesinnung der Liebe zum Gesetze vergessend, wandte die Füsse, die ihm gewaschen worden, zum Verrath. Und nachdem er dein Brod gegessen, den göttlichen Leib, legte er Fallstricke wider dich, o Christos, und vermochte nicht zu rufen: Den Herrn lobet, ihr Werke, und erhebet hoch in alle Ewigkeiten!"
+  # PDF p. 71
+  - key: tp.great_thu.canon.ode.9.troparion.1
+    source: de.maltzew.karwoche
+    text: "Gehet, sprach das Wort zu den Jüngern, an dem hohen Orte, welchen der Geist bereitet hat denen, welche ich in die Geheimnisse einweihe, rüstet das Pascha zu mit dem ungesäuerten Worte der Wahrheit; preiset die Kraft der Gnade!"
+  # PDF p. 72
+  - key: tp.great_thu.canon.ode.9.troparion.3
+    source: de.maltzew.karwoche
+    text: "Wie ich Mensch bin, dem Wesen und nicht der Einbildung nach, so Gott, indem die Natur mir in der Weise der Gegengabe geeint ist; desshalb erkennet mich Christum, als den Einen, der ich erlöse das, aus welchem und in welchem ich bin."
+  # PDF p. 75
+  - key: tp.great_thu.matins.aposticha.sticheron.1
+    source: de.maltzew.karwoche
+    text: "Meut tritt gegen Christum das frevlerische Gericht zusammen und rathschlagt Nichtiges wider Ihn, zu übergeben dem Pilatos zum Tode den Unschuldigen. Deut legt Judas sich den Strick des Vermögens selbst um, und verliert beides, das zeitliche und göttliche leben. Heut weissagt Kaiaphas wider Willen: Es ist nützlich, spricht er, dass Einer sterbe für das Volk. Denn er kam, um für unsere Sünden zu leiden, um uns zu befreien aus der Knechtschaft des Feindes Feindes, als der Gütige und Menschenliebende!"
+  # PDF p. 78
+  - key: tp.great_thu.matins.aposticha.sticheron.4
+    source: de.maltzew.karwoche
+    text: "Niemand, ihr Gläubigen, der nicht eingeweiht ist in die Geheimnisse des Abendmahls des Gebieters, Niemand überhaupt wie Judas, nahe arglistig dem Hochtische. Denn, nachdem jener den Bissen empfangen hatte, ging er hinaus nach dem Brode, äusserlich ein Jünger, in der That ein Mörder, mit den Juden sieh freuend, mit den Aposteln zusammenwohnend; hassend küsste er, küssend verkaufte er den, der uns loskaufte vom Fluche, den Gott und Erlöser unserer Seelen!"
+  # PDF p. 80
+  - key: tp.great_thu.hour1.prokeimenon.1
+    source: de.maltzew.karwoche
+    text: "Es mögen erkennen die Völker, dass dein Name ist: der Herr!"
+  - key: tp.great_thu.hour1.troparion
+    source: de.maltzew.karwoche
+    text: "Der du geschlagen wurdest um des Menschengeschlechtes willen und nicht, zürntest, befreie aus der Verwesung unser lieben, o Herr, und erlöse uns!"
+  # PDF p. 99
+  - key: me.09.29.lit.beatitudes.theotokion
+    source: de.maltzew.karwoche
+    text: "Als Jungfrau hast du geboren, der Ehe Unkundige, und Jungfrau bist du geblieben unvermählte Mutter, Grottesgebärerin Maria! Bitte Christum, unsern Gott, uns zu erlösen!"
+  - key: tp.great_fri.antiphon.1.theotokion
+    source: de.maltzew.karwoche
+    text: "Als Jungfrau hast du geboren, der Ehe Unkundige, und Jungfrau bist du geblieben unvermählte Mutter, Grottesgebärerin Maria! Bitte Christum, unsern Gott, uns zu erlösen!"
+  - key: tp.great_fri.antiphon.2.troparion.1
+    source: de.maltzew.karwoche
+    text: "Judas lief, sprechend den gesetzwidrigen Schriftgelehrten: Was wollet ihr mir geben, und ich überliefere ihn euch? Inmitten der Zustimmenden standest du selbst unsichtbar, mit zustimmend. Herzenskundiger, schone unserer Seelen!"
+  # PDF p. 100
+  - key: tp.great_fri.antiphon.2.theotokion
+    source: de.maltzew.karwoche
+    text: "Denn du gebarest, o Jungfrau, in unerklärbarer Weise, lass nicht ab, ihn als den allezeit Menschenliebenden anzuflehen, auf dass er aus den Gefahren errette die zu dir sich Flüchtenden!"
+  - key: tp.great_fri.antiphon.2.troparion.2
+    source: de.maltzew.karwoche
+    text: "In Erbarmen lasset uns Gott dienen, wie Maria bei dem Abendmahle, und nicht Habsucht besitzen wie Judas, damit wir immer mit Christo, dem Gott, sein mögen!"
+  - key: tp.great_fri.antiphon.3.troparion.2
+    source: de.maltzew.karwoche
+    text: "Bei deinem Abendmahle, Christos, o Gott, sagtest du deinen Jüngern voraus: Einer von euch wird mich verrathen; doch der frevlerische Judas wollte es nicht verstehen!"
+  # PDF p. 101
+  - key: tp.great_fri.antiphon.3.troparion.3
+    source: de.maltzew.karwoche
+    text: "Dem Joannes, welcher fragte: O Ilerr, wer ist es, der dich verräth? hast du diesen durch das Brod kenntlich gemacht; doch der frevlerische Judas wollte es nicht verstehen!"
+  - key: tp.great_fri.antiphon.3.troparion.4
+    source: de.maltzew.karwoche
+    text: "Mit dreissig Silberlingen und einem arglistigen Kuss suchten die Juden, dich zu tödten. Doch der frevlerische Judas wollte es nicht verstehen!"
+  # PDF p. 104
+  - key: tp.great_fri.antiphon.4.troparion.3
+    source: de.maltzew.karwoche
+    text: "Lasset uns Bruderliebe besitzen, als Brüder in Christo, und nicht gleichgültig sein gegen unsere Nächsten, damit wir nicht wie der unbarmherzige Knecht verdammt werden wegen der Denare, und nicht, wie Judas sorgend, ohne Nutzen bleiben."
+  # PDF p. 106
+  - key: tp.great_fri.antiphon.5.theotokion
+    source: de.maltzew.karwoche
+    text: "Die du unaussprechlich in der Fülle der Zeiten empfangen und geboren hast den eigenen Schöpfer, Jungfrau, erlöse die, welche dich hochpreisen!"
+  # PDF p. 107
+  - key: tp.great_fri.antiphon.6.troparion.3
+    source: de.maltzew.karwoche
+    text: "O Herr, als du zu dem freiwilligen Leiden gingst, sprachst du zu deinen Jüngern: Wenn ihr nicht im Stande seid, eine einzige Stunde mit mir zu wachen, wie versprachet ihr, für mich zu sterben? Betrachtet den Judas, welcher nicht zaudert, sondern sich beeilt, mich den Frevlern zu übergeben! Wachet, betet, auf dass Niemand mich verleugne, wenn er mich auf dem Kreuze sieht. Langmüthiger, Ehre sei dir!"
+  # PDF p. 110
+  - key: tp.great_fri.antiphon.7.theotokion
+    source: de.maltzew.karwoche
+    text: "Als die, welche da ist die Pforte des Teiles und liebliches Paradies und des ewigen Lichtes Wolke, laser uns Alle die heilige Jungfrau besingen, sprechend zu ihr: Freue dich!"
+  # PDF p. 111
+  - key: ch.sext.theotokion
+    source: de.maltzew.karwoche
+    text: "Weil wir keine freie Zuversicht haben wegen unserer vielen Sünden, so flehe du zu dem aus dir Geborenen, Gottesgebärerin, Jungfrau! Denn viel vermag die Bitte der Mutter zum Wohlwollen des Gebieters. Verachte nicht das Flehen der Sünder, o Allehrwürdige; denn barmherzig ist und mächtig zu helfen, der auch zu leiden für uns auf sich nahm!"
+  - key: rh.nativity.6.theotokion
+    source: de.maltzew.karwoche
+    text: "Weil wir keine freie Zuversicht haben wegen unserer vielen Sünden, so flehe du zu dem aus dir Geborenen, Gottesgebärerin, Jungfrau! Denn viel vermag die Bitte der Mutter zum Wohlwollen des Gebieters. Verachte nicht das Flehen der Sünder, o Allehrwürdige; denn barmherzig ist und mächtig zu helfen, der auch zu leiden für uns auf sich nahm!"
+  - key: rh.theophany.6.theotokion
+    source: de.maltzew.karwoche
+    text: "Weil wir keine freie Zuversicht haben wegen unserer vielen Sünden, so flehe du zu dem aus dir Geborenen, Gottesgebärerin, Jungfrau! Denn viel vermag die Bitte der Mutter zum Wohlwollen des Gebieters. Verachte nicht das Flehen der Sünder, o Allehrwürdige; denn barmherzig ist und mächtig zu helfen, der auch zu leiden für uns auf sich nahm!"
+  - key: tp.great_fri.antiphon.9.troparion.1
+    source: de.maltzew.karwoche
+    text: "Sie erlegten dreissig Silberlinge, fdie Schätzung des Abgeschätzten, den sie abschätzten von den Söhnen Israel. Wachet und betet damit ihr nicht in Versuchung kommt denn der Geist ist willig, aber das Fleisch ist schwach! Desshalb wachet!"
+  # PDF p. 112
+  - key: tp.great_fri.antiphon.9.theotokion
+    source: de.maltzew.karwoche
+    text: "Die aus den Heiden preisen dich, hehre Gottesgebärerin weil du Christum, unsern Gott, geboren hast, ihn, der vom Fluche die Menschen durch dich befreite!"
+  - key: tp.great_fri.antiphon.9.troparion.2
+    source: de.maltzew.karwoche
+    text: "Sie gaben mir zur Speise Galle, und in meinem Durste tränkten sie mich mit Essig. Doch du, o Herr, lass mich auferstehen und ich will ihnen vergelten!"
+  # PDF p. 114
+  - key: tp.great_fri.antiphon.10.troparion.2
+    source: de.maltzew.karwoche
+    text: "Der Jünger verleugnete, der Räuber rief: Gedenke meiner, o Herr, in deinem Reiche!"
+  # PDF p. 115
+  - key: tp.great_fri.antiphon.11.theotokion
+    source: de.maltzew.karwoche
+    text: "Als Gott erkennen wir den, der aus dir Fleisch ward, Gottesgebärerin, Jungfrau, einzig Unschuldvolle, einzig Gesegnete! Desshalb preisen wir, ohne Unterlass lobsingend, dich hoch!"
+  # PDF p. 117
+  - key: tp.great_fri.antiphon.12.theotokion
+    source: de.maltzew.karwoche
+    text: "Freue dich, du Pforte des Königs der Herrlichkeit, die der Allerhöchste allein durchschritt und wieder verschlossen verliess, Zur Erlösung unserer Seelen!"
+  - key: tp.great_fri.matins.sedalen.4
+    source: de.maltzew.karwoche
+    text: "Da du standest vor dem Kaiaphas, du, der Gott, und überliefert wurdest Wocl dem Pilatos, du, der Richter, da erbebten die himmlischen Kräfte vor Furcht. Damals aber wurdest du auch erhöht auf das Holz inmitten zweier Missethäter und gezählet zu den Frevlern, du, der Sündlose, auf dass erlöst werde der Mensch. Langmüthiger Herr, Ehre sei dir!"
+  # PDF p. 119
+  - key: tp.great_fri.antiphon.13.theotokion
+    source: de.maltzew.karwoche
+    text: "Gottesgebärerin, die du geboren hast durch das Wort über das Wort den eigenen Schöpfer, ihn flehe an, zu erlösen unsere Seelen!"
+  # PDF p. 120
+  - key: ch.theotokion.dismissal.8.mon
+    source: de.maltzew.karwoche
+    text: "Freue dich, die du durch den Engel die Freude der Welt empfingst! Freue dich, die du gebarst deinen Schöpfer und Herrn! Freue dich, die du gewürdigt wurdest, zu werden die Mutter Christi, des Gottes!"
+  # PDF p. 122
+  - key: tp.great_fri.antiphon.15.theotokion
+    source: de.maltzew.karwoche
+    text: "Dich hängen sehend, o Christos, rief sie, die dich geboren hatte: Was für ein fremdartiges Geheimniss sehe ich, mein Sohn? Wie stirbst du, im Fleische an das Holz geheftet, des Lebens Urheber?"
+  # PDF p. 123
+  - key: ch.typika.remember_us.1
+    source: de.maltzew.karwoche
+    text: "In deinem Reiche gedenke unser, o Herr, wann du kommet in ein Reich!"
+  # PDF p. 124
+  - key: tp.great_fri.beatitudes.troparion.1
+    source: de.maltzew.karwoche
+    text: "Durch das Holz ward Adam aus dem Paradiese vertrieben, durch das Holz des Kreuzes ging der Räuber in das Paradies ein Denn der Eine übertrat durch Essen das Gebot des Schöpfers, der Andere aber, gekreuzigt, bekannte den verborgenen Gott!"
+  # PDF p. 126
+  - key: tp.great_fri.beatitudes.troparion.6
+    source: de.maltzew.karwoche
+    text: "Als du gekreuzigt wurdest, o Christos, erzitterte, es sehend, die ganze Schöpfung. Die Grundfesten der Erde erbebten aus Furcht vor deiner Macht. Die Lichtsterne verbargen sich, und der Vorhang des Tempels zerriss. Die Berge erbebten, und die Felsen spalteten sich, und der gläubige Räuber ruft mit uns, o erlöser, das Gedenke in deinem Reiche!"
+  # PDF p. 129
+  - key: tp.great_fri.canon.ode.5.troparion.1
+    source: de.maltzew.karwoche
+    text: "Gewaschen an den Füssen und gereinigt durch den Empfang des göttlichen Geheimnisses, o Christos, gingen deine Diener zusammen aus Sion nach dem grossen Oelberg, lobpreisend dich, o Menschenliebender!"
+  - key: tp.great_fri.canon.ode.5.troparion.2
+    source: de.maltzew.karwoche
+    text: "Sehet, sprachst du, meine Freunde, fürchtet euch nicht; denn die Stunde ist jetzt herangenaht, dass ich gefangen und getödtet werde von den Händen der Frevler. Ihr alle aber werdet euch zerstreuen, mich verlassend, ihr, die ich sammeln werde, um zu verkündigen mich, den Menschenliebenden!"
+  # PDF p. 133
+  - key: tp.great_fri.canon.ode.8.troparion.2
+    source: de.maltzew.karwoche
+    text: "Ein unreines Wort werde ich niemals über die Lippen lassen, o Gebieter! Mit dir will ich sterben als Wohlgesinnter, wenn auch Alle dich verleugnen, rief Petros: weder Fleisch noch Blut, dein Vater hat mir offenbart dich, den die ganze Schöpfung lobt, verherrlichend in die Ewigkeiten!"
+  - key: tp.great_fri.canon.ode.8.troparion.3
+    source: de.maltzew.karwoche
+    text: "Die Tiefe der göttlichen Weisheit und Erkenntniss hast du nicht völlig erforscht, den Abgrund meiner rechtssprüche nicht erfasst, o Mensch, sprach der Herr. Da du Fleisch bist, rühme dich nicht. Denn du wirst mich dreimal verleugnen, den die ganze Schöpfung lobt, verherrlichend in die Ewigkeiten."
+  # PDF p. 134
+  - key: me.08.16a.matins.canon.2.ode.9.irmos
+    source: de.maltzew.karwoche
+    text: "Die du geehrter bist als die Cherubim und unvergleichlich herrlicher als die Seraphim, die du unversehrt Gott, das Wort, geboren hast, in Wahrheit Gottesgebärerin, dich preisen wir hoch!"
+  - key: tp.great_fri.canon.ode.8.troparion.4
+    source: de.maltzew.karwoche
+    text: "Du verleugnest, o Simon Petros, der du bald thust, wie er gesagt, und die herbeikommende Magd versetzt dich in Schrecken. Der Herr sprach: Bitterlich weinend, wirst du zugleich versöhnt mich finden, den die ganze Schöpfung lobt, verherrlichend in die Ewigkeiten!"
+  - key: tp.great_fri.canon.ode.9.troparion.1
+    source: de.maltzew.karwoche
+    text: "Der verderbliche Same der Gottverhassten, der übelthuenden Gottesmörder Schaar, erhob sich, o Christos, wider dich, und wie einen Ungerechten ergriff sie den Schöpfer des Alls, den wir hochpreisen!"
+  # PDF p. 135
+  - key: tp.great_fri.canon.ode.9.troparion.2
+    source: de.maltzew.karwoche
+    text: "Die Gottlosen, das Gesetz nicht anerkennend, die Aussprüche der Propheten aber vergeblich erforschend, ergriffen wie ein Schaf dich, den Gebieter des Alls, ungerecht dich zu schlachten, den wir hochpreisen!"
+  - key: tp.great_fri.canon.ode.9.troparion.3
+    source: de.maltzew.karwoche
+    text: "Der den Völkern das Leben giebt, den nahmen, mit den Schriftgelehrten gemeinsam, die Priester, verwundet durch selbstneidische Bosheit, gefangen, um ihn zu tödten, ihn, der da ist seinem Wesen nach Lebensspender, den wir hochpreisen!"
+  - key: tp.great_fri.canon.ode.9.troparion.4
+    source: de.maltzew.karwoche
+    text: "Sie umringten, wie viele Hunde, und schlugen, o König, deine Wange mit Backenstreichen; sie fragten, dich, legten falsches Zeugniss ab; und Alles hast du erduldet, Alle, errettet! Sti!"
+  # PDF p. 138
+  - key: tp.great_fri.matins.praises.now
+    source: de.maltzew.karwoche
+    text: "Meinen Rücken bot ich dar zur Geisselung, mein Angesicht wandte ich nicht weg von den Anspeiungen; vor den Richterstuhl des Pilatos stellte ich mich, und erduldete das Kreuz zur Erlösung der Welt!"
+  # PDF p. 146
+  - key: rh.great_fri.1.hymn.4
+    source: de.maltzew.karwoche
+    text: "Wie ein Schaf zum Schlachten kamst du, Christos, o König, sind wie ein unschuldiges Lamm wurdest du an das Kreuz geheftet von den frevelhaften Männern, um unserer Sünde willen, so Menschenliebender!"
+  - key: rh.great_fri.1.verse.3
+    source: de.maltzew.karwoche
+    text: "Wesshalb toben die Heiden, und sinnen die Völker Eitles?"
+  # PDF p. 158
+  - key: rh.great_fri.9.hymn.4
+    source: de.maltzew.karwoche
+    text: "Als dich an das Kreuz hefteten die Frevler, den Herrn der Herrlichkeit, riefst du ihnen zu: Womit habe ich euch betrübt? Oder womit habe ich euch erzürnt? Vor mir, wer hat euch befreit aus Trübsal? Und jetzt, was vergeltet ihr mir? Böses für Gutes! Für die Feuersäule habt ihr mich an das Kreuz geheftet; für die Wolke habt ihr mir das Grab bereitet, für das Manna, mir Galle gebracht, für das Wasser mich mit Essig getränkt! Nun rufe ich die Völker, und sie werden mich verherrlichen, mit dem Vater und dem heiligen Geiste!"
+  # PDF p. 164
+  - key: tp.great_fri.vespers.lic.glory
+    source: de.maltzew.karwoche
+    text: "O, wie verurtheilte die widergesetzliche Versammlung den König der Schöpfung zum Tode, sich nicht schämend der Wohlthaten, deren gedenkend, er vorher versichert hatte, zu ihnen sprechend: Mein Volk, was habe ich euch gethan? Habe ich nicht Judäa mit Wundern erfüllt? Nicht die Todten auferweckt durch ein einziges Wort? Nicht jede Schwachheit und Krankheit geheilt? Woec Wie also vergeltet ihr mir? Wesshalb vergesset ihr meiner? Für die Heilungen Wunden mir zufügend, für die Belebung tödtend, an das Holz hängend, wie einen Uebelthäter den Wohlthäter, wie einen Gesetzeswidrigen den Gesetzgeber, wie einen Verurtheilten den König Aller: Langmüthiger Herr, Ehre sei dir!"
+  # PDF p. 173
+  - key: tp.great_fri.vespers.troparion.2
+    source: de.maltzew.karwoche
+    text: "Den salböltragenden Weibern rief der am Grabe stehende Engel zu: Das Salböl ist passend für die Verstorbenen, Christos aber hat sich als der Verwesung fremd erwiesen."
+  # PDF p. 189
+  - key: tp.great_sat.matins.stasis.1.stanza.1
+    source: de.maltzew.karwoche
+    text: "Du, das Leben, wurdest in die Gruft gelegt, Christos, und der Engel Heere entsetzten sich, deine Niederfahrt verherrlichend!"
+  # PDF p. 191
+  - key: tp.great_sat.matins.stasis.1.stanza.5
+    source: de.maltzew.karwoche
+    text: "Mein Jesus Christos, König des Alls, was suchend bist du zu den Bewohnern des Hades gekommen? Oder willst du das Menschengeschlecht befreien?"
+  - key: tp.great_sat.matins.stasis.1.stanza.6
+    source: de.maltzew.karwoche
+    text: "Der Gebieter Aller wird erblickt als Todter, und in das neue Grab wird gelegt, der da leer machte die Gräber der Todten."
+  # PDF p. 192
+  - key: tp.great_sat.matins.stasis.1.stanza.8
+    source: de.maltzew.karwoche
+    text: "Unter die Missethäter wurdest du als Missethäter gezählt, der du uns alle gerechtfertigt hast von der Sünde des ursprünglichen Falles!"
+  - key: tp.great_sat.matins.stasis.1.stanza.9
+    source: de.maltzew.karwoche
+    text: "Der du herrlich bist in Schönheit vor allen Sterblichen, erscheinst als unansehnlicher Todter, du, welcher schmückt die Natur des Alls!"
+  # PDF p. 193
+  - key: tp.great_sat.matins.stasis.1.stanza.11
+    source: de.maltzew.karwoche
+    text: "Mein süsser Jesu, und heilbringendes Licht, wie ist du in das dunkle Grab verborgen? O der unsagbaren und unaussprechlichen Geduld!"
+  - key: tp.great_sat.matins.stasis.1.stanza.12
+    source: de.maltzew.karwoche
+    text: "Es begreift nicht die geistige Natur und die unkörperliche Menge, o Christos, das Geheimniss deiner unsagbaren und unaussprechlichen Bestattung!"
+  # PDF p. 194
+  - key: tp.great_sat.matins.stasis.1.stanza.13
+    source: de.maltzew.karwoche
+    text: "O der fremdartigen Wunder! O der neuen Ereignisse! Der Urheber meines Athems wird als Athemloser getragen, bestattet durch die Hände des Joseph!"
+  - key: tp.great_sat.matins.stasis.1.stanza.14
+    source: de.maltzew.karwoche
+    text: "Du sankest in das Grab und wurdest, o Christos, doch dem, väterlichen Schoosse keineswegs entfremdet; dies ist wunderbar und unfassbar zugleich!"
+  - key: tp.great_sat.matins.stasis.1.stanza.15
+    source: de.maltzew.karwoche
+    text: "Als wahrer König des Himmels und der Erde, wenn du auch in ein sehr kleines Grab geschlossen wurdest, wirst du erkannt von der ganzen Schöpfung, o Jesu!"
+  # PDF p. 195
+  - key: tp.great_sat.matins.stasis.1.stanza.16
+    source: de.maltzew.karwoche
+    text: "Als du in, das Grab gelegt wurdest, o Schöpfer, Christos, da erbebten die Grundfesten des Hades und die Gräber der Sterblichen öffneten sich!"
+  - key: tp.great_sat.matins.stasis.1.stanza.17
+    source: de.maltzew.karwoche
+    text: "Der die Erde hält in seiner Faust, wird, getödtet dem Fleische nach, jetzt unter der Erde gefangen gehalten, befreiend die Todten aus dem Gefängniss des Hades!"
+  # PDF p. 197
+  - key: tp.great_sat.matins.stasis.1.stanza.21
+    source: de.maltzew.karwoche
+    text: "Getödtet mit deiner Einwilligung und unter die Erde gelegt, o mein Leben quellender Jesu, hast du mich belebt, den durch die schreckliche Uebertretung Getödteten!"
+  - key: tp.great_sat.matins.stasis.1.stanza.22
+    source: de.maltzew.karwoche
+    text: "Es veränderte sich die ganze Schöpfung bei deinen Leiden; denn das All, o Wort, litt mit dir mit, erkennend dich als den, welcher das All zusammenhält!"
+  - key: tp.great_sat.matins.stasis.1.stanza.23
+    source: de.maltzew.karwoche
+    text: "Des Lebens Felsen in seinen Schooss aufnehmend, spie der allfressende Hades die Todten ans, welche er von der Urzeit her verschlungen hatte!"
+  # PDF p. 198
+  - key: tp.great_sat.matins.stasis.1.stanza.24
+    source: de.maltzew.karwoche
+    text: "In ein neues Grab wurdest du gelegt, o Christos, und die Natur der Sterblichen erneuertest du, auferstehend gotteswürdig von den Todten!"
+  - key: tp.great_sat.matins.stasis.1.stanza.25
+    source: de.maltzew.karwoche
+    text: "Auf die Erde kamst du, um den Adam zu erlösen, und, als du auf Erden ihn nicht fandest, o Gebieter, kamst du bis zum Hades hinab, ihn suchend!"
+  # PDF p. 199
+  - key: tp.great_sat.matins.stasis.1.stanza.26
+    source: de.maltzew.karwoche
+    text: "Vor Furcht zitterte die ganze Erde, o Wort, und der Morgenstern verbarg seine Strahlen, als unter die Erde verborgen ward dein grössester Lichtglanz!"
+  - key: tp.great_sat.matins.stasis.1.stanza.27
+    source: de.maltzew.karwoche
+    text: "Als Mensch zwar stirbst du freiwillig, o Erlöser, aber als Gott erweckst du die Todten auf aus den Gräbern und dem Abgrunde der Sünden!"
+  # PDF p. 200
+  - key: tp.great_sat.matins.stasis.1.stanza.29
+    source: de.maltzew.karwoche
+    text: "Wie ein Weizenkorn in den Schooss der Erde gesenkt, gabst du eine Reiche Aehre, indem du auferstehen liessest die von Adam abstammenden Menschen!"
+  - key: tp.great_sat.matins.stasis.1.stanza.30
+    source: de.maltzew.karwoche
+    text: "Unter die Erde verbargst du dich, wie die Sonne jetzt, und von der Nacht des Todes wurdest du bedeckt: doch erhebe dich wieder strahlender, o Erlöser!"
+  # PDF p. 201
+  - key: tp.great_sat.matins.stasis.1.stanza.31
+    source: de.maltzew.karwoche
+    text: "Wie der Mond, o Erlöser, die Sonnenscheibe verbirgt, hat auch dich das Grab jetzt verborgen, der du im Fleische den Tod erlittest!"
+  - key: tp.great_sat.matins.stasis.1.stanza.32
+    source: de.maltzew.karwoche
+    text: "Nachdem das Leben, Christos, den Tod geschmeckt hatte, da befreite es vom Tode die Menschen, und giebt jetzt Allen das Leben!"
+  - key: tp.great_sat.matins.stasis.1.stanza.33
+    source: de.maltzew.karwoche
+    text: "Den einst aus Neid getödteten Adam führest du zum Leben durch deinen Tod, indem du, o Erlöser, im Fleische als neuer Adam erschienen bist!"
+  # PDF p. 202
+  - key: tp.great_sat.matins.stasis.1.stanza.34
+    source: de.maltzew.karwoche
+    text: "Die geistigen Heerschaaren, als einfachen Todten um unsertwillen dich sehend, erschraken, o Erlöser, sich bedeckend mit den Flügeln!"
+  - key: tp.great_sat.matins.stasis.1.stanza.35
+    source: de.maltzew.karwoche
+    text: "Dich, o Wort, als Todten vom Holze nehmend, legte Joseph jetzt in das Grab; doch stehe auf, erlösend Alle als Gott!"
+  # PDF p. 203
+  - key: tp.great_sat.matins.stasis.1.stanza.36
+    source: de.maltzew.karwoche
+    text: "Der du der Engel Freude bist, o Erlöser, du bist ihnen jetzt auch Ursache der Trauer geworden, indem du gesehen wurdest im Fleische, ohne Odem, als Todter!"
+  - key: tp.great_sat.matins.stasis.1.stanza.37
+    source: de.maltzew.karwoche
+    text: "Erhoben auf das Holz, hast du auch die lebenden Menschen mit erhoben; aber unter die Erde gekommen, hast du auch die unter ihr Liegenden auferstehen lassen!"
+  - key: tp.great_sat.matins.stasis.1.stanza.38
+    source: de.maltzew.karwoche
+    text: "Wie ein Löwe, o Erlöser, schlummernd im Fleische, wie ein junger Leu bist du, der Todte, aufgestanden, ablegend das Greisenthum des Fleisches!"
+  # PDF p. 204
+  - key: tp.great_sat.matins.stasis.1.stanza.39
+    source: de.maltzew.karwoche
+    text: "An der Rippe wurdest du durchbohrt, der du die Rippe des Adam nähmest, und aus Ihr die Eva bildetest, und du liessest hervorströmen reinigende Quellen!"
+  - key: tp.great_sat.matins.stasis.1.stanza.41
+    source: de.maltzew.karwoche
+    text: "Wer kann aussprechen das furehtbare, wirklich neue Ereigniss? Denn der Gebieter der Schöpfung nimmt heut das Leiden auf sich, und stirbt für uns!"
+  # PDF p. 205
+  - key: tp.great_sat.matins.stasis.1.stanza.42
+    source: de.maltzew.karwoche
+    text: "Des Lebens Schatz, wie wird er als Todter erblickt; erschrocken schrien die Engel: Wie wird Gott in das Grab eingeschlossen?"
+  - key: tp.great_sat.matins.stasis.1.stanza.43
+    source: de.maltzew.karwoche
+    text: "Aus deiner speerdurchbohrten Seite, o Erlöser, erweckst du durch das aus dem Leben kommende Leben, welches mich erlöste, das Leben und belebtest mich mit demselben!"
+  # PDF p. 206
+  - key: tp.great_sat.matins.stasis.1.stanza.44
+    source: de.maltzew.karwoche
+    text: "An das Holz geheftet, führtest du die Menschen zusammen; an deiner Leben ausströmenden Seite durchbohrt, lässt du Allen Vergebung quellen, o Jesu!"
+  - key: tp.great_sat.matins.stasis.1.stanza.45
+    source: de.maltzew.karwoche
+    text: "Der Ehrwürdige, o Erlöser, schmückt ich würdig voll Ehrfurcht und begräbt wie einen Todten dich in würdiger Weise, und ist ergriffen von deinem furchtbaren Anblick!"
+  # PDF p. 207
+  - key: tp.great_sat.matins.stasis.1.stanza.48
+    source: de.maltzew.karwoche
+    text: "Wenn du auch als Todter gesehen wurdest, so hast du doch, lebend als Gott, die getödteten Menschen wiederbelebt, tödtend meinen Tod!"
+  # PDF p. 209
+  - key: tp.great_sat.matins.stasis.1.stanza.52
+    source: de.maltzew.karwoche
+    text: "Als das Lamm sah, wie das Schäfchen geschlachtet wurde, von den Schwertspitzen getroffen wehklagte es da, antreibend auch die Heerde, zu rufen!"
+  # PDF p. 210
+  - key: tp.great_sat.matins.stasis.1.stanza.55
+    source: de.maltzew.karwoche
+    text: "Der Eine der Dreifaltigkeit erduldete im Fleische um uns den schmählichen Tod. Es schaudert die Sonne, und es bebt die Erde!"
+  - key: tp.great_sat.matins.stasis.1.stanza.56
+    source: de.maltzew.karwoche
+    text: "Wie aus einer bitteren Quelle, dem Stamm Juda, haben die Nachkommen in die Grube gelegt den nährenden Manna-Spender, Jesum!"
+  # PDF p. 211
+  - key: tp.great_sat.matins.stasis.1.stanza.57
+    source: de.maltzew.karwoche
+    text: "Der Richter steht als Gerichteter vor dem Richter Pilatos, und wird verurtheilt zum ungerechten Tode durch das Kreuzesholz!"
+  - key: tp.great_sat.matins.stasis.1.stanza.58
+    source: de.maltzew.karwoche
+    text: "Hochmüthiges Israel, mordbeflecktes Volk, was hast du erduldet, dass du den Barabbas befreitest, den Erlöser aber dem Kreuze übergabst!"
+  # PDF p. 212
+  - key: tp.great_sat.matins.stasis.1.stanza.61
+    source: de.maltzew.karwoche
+    text: "Wehe mir, du Licht der Welt! Weh mir, du Licht! Mein liebster Jesu! rief die Jungfrau, mit wehklagen weinend!"
+  - key: tp.great_sat.matins.stasis.1.stanza.62
+    source: de.maltzew.karwoche
+    text: "Neidisches, mörderisches und hochmüthiges Volk, selbst das Linnen und das Woc Schweisstuch beschämt dich nicht, nachdem Christos auferstanden ist!"
+  # PDF p. 213
+  - key: tp.great_sat.matins.stasis.1.stanza.63
+    source: de.maltzew.karwoche
+    text: "So komm denn, du blutbefleckter mörderischer Jünger, und zeige mir die Art deiner Bosheit, durch welche du wurdest zum Verräther Christi!"
+  # PDF p. 214
+  - key: tp.great_sat.matins.stasis.1.stanza.66
+    source: de.maltzew.karwoche
+    text: "Wenn du die Armen liebst und das zur Reinigung der Seele ausgegossene Myron dich betrübt, wie verkaufst du um Gold den Lichtstrahlenden?"
+  - key: tp.great_sat.matins.stasis.1.stanza.67
+    source: de.maltzew.karwoche
+    text: "O Gott und Wort, du meine Freude, wie soll ich ertragen deine dreitägige Grabesruhe? Jetzt empfinde ich Qualen im Innern als Mutter!"
+  # PDF p. 215
+  - key: tp.great_sat.matins.stasis.1.stanza.68
+    source: de.maltzew.karwoche
+    text: "Wer giebt mir Wasser und Thränen quellen, rief die gottesbräutliche Jungfrau, um zu beweinen meinen süssen Jesum!"
+  - key: tp.great_sat.matins.stasis.1.stanza.69
+    source: de.maltzew.karwoche
+    text: "Ihr Berge und Thäler, und du, Menge der Menschen, weinet und wehklaget Alle mit mir, der Mutter unseres Gottes!"
+  - key: tp.great_sat.matins.stasis.1.stanza.70
+    source: de.maltzew.karwoche
+    text: "Wann werde ich sehen, o Erlöser, dich, das unzeitliche Licht, die Freude und Wonne meines Herzens? rief Sti die Jungfrau wehklagend!"
+  # PDF p. 216
+  - key: tp.great_sat.matins.stasis.1.stanza.71
+    source: de.maltzew.karwoche
+    text: "Wenn du auch, o Erlöser, wie ein zum Eckstein behauener Fels, das Behauen erduldet hast, so liessest du doch hervorquellen einen lebendigen Strom, da, du bist die Quelle des Lebens!"
+  - key: tp.great_sat.matins.stasis.1.stanza.72
+    source: de.maltzew.karwoche
+    text: "Wie aus einer Quelle den zwiefachen Strom, der sich aus deiner Seite ergoss, trinkend, erwerben wir das unsterbliche Leben!"
+  # PDF p. 217
+  - key: tp.great_sat.matins.stasis.1.glory
+    source: de.maltzew.karwoche
+    text: "Wir loben, o Wort, dich, den Gott Aller, mit dem Vater und deinem heiligen Geiste, und: rühmen deine göttliche Grablegung!"
+  - key: tp.great_sat.matins.stasis.1.now
+    source: de.maltzew.karwoche
+    text: "Selig preisen wir dich, hehre Gottesgebärerin, und verehren gläubig die dreitägige Grablegung deines Sohnes und unsers Gottes!"
+  - key: tp.great_sat.matins.stasis.1.stanza.73
+    source: de.maltzew.karwoche
+    text: "Freiwillig erschienest du, o Wort, im Grabe als Todter, doch du lebst und wirst die Menschen, wie du, o mein Erlöser, voraussagtest, durch deine Auferstehung auferwecken!"
+  # PDF p. 218
+  - key: tp.great_sat.matins.stasis.2.opener
+    source: de.maltzew.karwoche
+    text: "Würdig ist es, hochzupreisen dich, den Lebensspender, der du am Kreuze die Hände ausgebreitet und die Macht des Feindes zerstört hast!"
+  - key: tp.great_sat.matins.stasis.2.stanza.2
+    source: de.maltzew.karwoche
+    text: "Es schauderte die Erde, und die Sonne, o Heiland, verbarg sich, als du, das unvergängliche Licht, o Christos, leiblich hinabsankst in das Grab!"
+  - key: tp.great_sat.matins.stasis.2.stanza.3
+    source: de.maltzew.karwoche
+    text: "Du schliefest, o Christos, den lebenspendenden Schlaf im Grabe, und wecktest auf aus dem tiefen Schlaf der Sünde das Menschengeschlecht!"
+  # PDF p. 219
+  - key: tp.great_sat.matins.stasis.2.stanza.5
+    source: de.maltzew.karwoche
+    text: "Dich, o Erlöser, oben, unräumlich mit dem Vater zusammenseiend, unten aber als Todten in die Erde gelegt sehend, erschaudern die Seraphim!"
+  # PDF p. 220
+  - key: tp.great_sat.matins.stasis.2.stanza.7
+    source: de.maltzew.karwoche
+    text: "Der du im Anfange durch einen einzigen Wink den Erdkreis befestigt hast, bist wie ein athemloser Todter unter die Erde untergegangen. Schaudere bei dem Anblick, o Himmel!"
+  # PDF p. 221
+  - key: tp.great_sat.matins.stasis.2.stanza.10
+    source: de.maltzew.karwoche
+    text: "Du bist in Wahrheit das unerschöpf-Liche Myron, o Wort; desshalb brachten auch dir, dem Lebendigen, wie einem todten Myron dar die myrontragenden Weiber!"
+  - key: tp.great_sat.matins.stasis.2.stanza.9
+    source: de.maltzew.karwoche
+    text: "Jin weihevolles Klagelied, kommet, lasset uns singen dem gestorbenen Christo, wie die myrontragenden Weiber vormals, damit wir auch hören mögen mit ihnen das: „Freue dich!“"
+  # PDF p. 222
+  - key: tp.great_sat.matins.stasis.2.stanza.11
+    source: de.maltzew.karwoche
+    text: "Nachdem du begraben bist, zertrümmerst du das Reich des Hades, tödtest den Tod durch den Tod und befreist die erdgebornen von der Verwesung!"
+  - key: tp.great_sat.matins.stasis.2.stanza.12
+    source: de.maltzew.karwoche
+    text: "Ströme des Lebens ergiessend, belebt, in das Grab eingegangen, die Weisheit Gottes die in den unzugänglichen Orten des Hades Befindlichen!"
+  # PDF p. 223
+  - key: tp.great_sat.matins.stasis.2.stanza.14
+    source: de.maltzew.karwoche
+    text: "Unter die Erde gegangen bist du, o Morgenstern der Gerechtigkeit, und erwecktest die Todten wie aus dem Schlafe, verscheuchend alles Dunkel im Hades!"
+  - key: tp.great_sat.matins.stasis.2.stanza.15
+    source: de.maltzew.karwoche
+    text: "Das zweinaturige, von Natur lebendige Korn wird in die Furchen der Erde heut unter Thränen gesät, wird aber aufblühend die Welt fröhlich machen!"
+  # PDF p. 224
+  - key: tp.great_sat.matins.stasis.2.stanza.16
+    source: de.maltzew.karwoche
+    text: "Eis erschrak Adam, als Gott im Paradiese dahinschritt, freut sich aber, da derselbe zum Hades gekommen ist, indem er, der vormals Gefallene, jetzt auferweckt ward!"
+  # PDF p. 225
+  - key: tp.great_sat.matins.stasis.2.stanza.19
+    source: de.maltzew.karwoche
+    text: "Mit Nägeln dich an das Kreuz geheftet sehend, ward deine Mutter in der Seele von Nägeln bitterer Trauer und mit Pfeilen durchbohrt!"
+  - key: tp.great_sat.matins.stasis.2.stanza.20
+    source: de.maltzew.karwoche
+    text: "Dich, die Süssigkeit des Alls, den bittern Trank trinken sehend, benetzt die Mutter mit bittern Thränen das Angesicht!"
+  # PDF p. 226
+  - key: tp.great_sat.matins.stasis.2.stanza.22
+    source: de.maltzew.karwoche
+    text: "Dein süsses Auge, und deine Lippen, wie soll ich sie schliessen, o Wort? Wie in für einen Todten gebührender Weise dich bestatten? tiefschaudernd Joseph."
+  - key: tp.great_sat.matins.stasis.2.stanza.23
+    source: de.maltzew.karwoche
+    text: "Joseph und Nikodemos singen jetzt Begräbnisslieder dem getödteten Christos; mit ihnen singen auch die Seraphim!"
+  # PDF p. 227
+  - key: tp.great_sat.matins.stasis.2.stanza.24
+    source: de.maltzew.karwoche
+    text: "Du gehst unter die Erde, o Erlöser, du Sonne der Gerechtigkeit. Sie, der Mond, deine Mutter, nimmt ab vor Trauer, deines Anblicks beraubt."
+  - key: tp.great_sat.matins.stasis.2.stanza.25
+    source: de.maltzew.karwoche
+    text: "Der Hades schauderte, o Erlöser, sehend, wie du, der Lebensspender, seinen Reichthum raubtest, und die seit der Urzeit Todten auferwecktest!"
+  - key: tp.great_sat.matins.stasis.2.stanza.26
+    source: de.maltzew.karwoche
+    text: "Die Sonne strahlt Licht nach der Nacht, o Wort! Auch du, auferstanden, strahlst nach dem Tode leuch-Wocl tend hervor, wie aus einem Palast!"
+  # PDF p. 228
+  - key: tp.great_sat.matins.stasis.2.stanza.27
+    source: de.maltzew.karwoche
+    text: "Als die Erde dich, o Schöpfer, in ihren Schooss aufgenommen hat, o Erlöser, wird sie von Zittern erfasst und bebt, aus dem Schlummer bringend, die Todten durch die Erschütterung."
+  - key: tp.great_sat.matins.stasis.2.stanza.28
+    source: de.maltzew.karwoche
+    text: "Mit Myron dich, o Christos, jetzt in würdiger Weise versehend, rufen Nikodemos und der Wohlgesinnte aus: Schaudere, o ganze Erde!"
+  # PDF p. 229
+  - key: tp.great_sat.matins.stasis.2.stanza.29
+    source: de.maltzew.karwoche
+    text: "Du gingest unter, o Lichtspender, und mit dir ging unter das Licht der Sonne: von Zittern wird die Schöpfung umfasst, dich verkündend als den Schöpfer des Alls!"
+  - key: tp.great_sat.matins.stasis.2.stanza.30
+    source: de.maltzew.karwoche
+    text: "Der behauene Stein bedeckt den Eckstein; der sterbliche Mensch birgt Gott wie einen Sterblichen jetzt in das Grab: schaudere, o Erde!"
+  - key: tp.great_sat.matins.stasis.2.stanza.31
+    source: de.maltzew.karwoche
+    text: "Siehe den Jünger, den du liebtest, und die Mutter, o Kind, und gieb den süssesten Laut! rief weinend die Unschuldvolle!"
+  # PDF p. 230
+  - key: tp.great_sat.matins.stasis.2.stanza.32
+    source: de.maltzew.karwoche
+    text: "Du hast, o Wort, indem du der Urheber des Lebens bist, an das Kreuz geheftet, die Juden nicht getödtet, sondern vielmehr auch ihre Todten auferweckt!"
+  - key: tp.great_sat.matins.stasis.2.stanza.34
+    source: de.maltzew.karwoche
+    text: "Du gingst im Fleische hinab in die Erde, Stil o abendloser Morgenstern! Und die Sonne, welche nicht ertrug, es zu sehen, verfinsterte sich am Mittag!"
+  # PDF p. 231
+  - key: tp.great_sat.matins.stasis.2.stanza.36
+    source: de.maltzew.karwoche
+    text: "Es erkannte dieh als Gott der Hauptmann, trotzdem du starbest; wie soll ich dich, o mein Gott, nun mit den Iländen zur Ruhe bestatten? ieh schaudere! rief Joseph."
+  # PDF p. 232
+  - key: tp.great_sat.matins.stasis.2.stanza.37
+    source: de.maltzew.karwoche
+    text: "Es schlummerte Adam, doch den Tod führte er aus seiner Seite heraus; indem du aber jetzt schlummerst, o Wort Gottes, lässest du aus der Seite der Welt Leben hervorquellen!"
+  - key: tp.great_sat.matins.stasis.2.stanza.38
+    source: de.maltzew.karwoche
+    text: "Du schlummertest kurze Zeit und belebtest die Todten, und auferstehend erwecktest du die von der Urzeit her Schlummernden, o Gütiger!"
+  - key: tp.great_sat.matins.stasis.2.stanza.39
+    source: de.maltzew.karwoche
+    text: "Du wurdest erhoben von der Erde, doch du liessest hervorspriessen den Wein der Erlösung, o Leben ausströmender Weinstock! Ich verherrliche dein Leiden und dein Kreuz!"
+  # PDF p. 233
+  - key: tp.great_sat.matins.stasis.2.stanza.40
+    source: de.maltzew.karwoche
+    text: "Wie ertrugen die geistigen Heerfürsten, sehend dich, o Erlöser, nackt, blutig und verurtheilt, die Verwegenheit der Kreuzigenden?"
+  # PDF p. 234
+  - key: tp.great_sat.matins.stasis.2.stanza.42
+    source: de.maltzew.karwoche
+    text: "Das Gewand der Verspottung legst du dem Gebieter des Alls an, der den Himmel befestigte und die Erde wunderbar schmückte!"
+  - key: tp.great_sat.matins.stasis.2.stanza.43
+    source: de.maltzew.karwoche
+    text: "Wie ein Pelikan an deiner Seite verwundet, o ZErlöser, hast du, deine gestorbenen Kinder belebt, ihnen lebendige Quellen strömen lassend!"
+  - key: tp.great_sat.matins.stasis.2.stanza.44
+    source: de.maltzew.karwoche
+    text: "Josua liess einst, die Heiden schlagend, die Sonne still stehen; du selbst aber verbargst, dich, niederwerfend den Urheber der Finsterniss!"
+  # PDF p. 235
+  - key: tp.great_sat.matins.stasis.2.stanza.45
+    source: de.maltzew.karwoche
+    text: "Aus dem Schoosse des Vaters nicht herausgehend, bliebst du, o Barmherziger, und geruhetest Mensch zu werden, und stiegest hinab in den Hades, o Christos!"
+  # PDF p. 236
+  - key: tp.great_sat.matins.stasis.2.stanza.49
+    source: de.maltzew.karwoche
+    text: "Wehe! Erfüllt ist die Weissagung des Symeon; denn dein Schwert durchdrang mein Herz, o emmanuel!"
+  # PDF p. 237
+  - key: tp.great_sat.matins.stasis.2.stanza.50
+    source: de.maltzew.karwoche
+    text: "Wenn ihr euch doch schämtet ob der Todten, o Juden, welche der Lebenspender erweckte, den ihr schrecklich tödtetet!"
+  - key: tp.great_sat.matins.stasis.2.stanza.51
+    source: de.maltzew.karwoche
+    text: "Das unerschaffene Licht schauderte, sehend dich, mein Christos, im Grabe verborgen und ohne Athem! und die Sonne verfinsterte das lieht!"
+  # PDF p. 238
+  - key: tp.great_sat.matins.stasis.2.stanza.52
+    source: de.maltzew.karwoche
+    text: "Es weinte bitter deine allfehlerlose Mutter, o Wort, als sie im Grabe sah dich, den unaussprechlichen und anfanglosen Gott!"
+  - key: tp.great_sat.matins.stasis.2.stanza.53
+    source: de.maltzew.karwoche
+    text: "Deine Tödtung sehend, rief deine allunversehrte Mutter, o Christos, bitter zu dir: Nicht mögest du, das Leben, verweilen bei den Todten!"
+  - key: tp.great_sat.matins.stasis.2.stanza.54
+    source: de.maltzew.karwoche
+    text: "Der schreckliche Hades erzitterte, als er dich sah, o unsterbliche Sonne der Herrlichkeit, und gab die Gefangenen frei in Eile!"
+  # PDF p. 239
+  - key: tp.great_sat.matins.stasis.2.stanza.56
+    source: de.maltzew.karwoche
+    text: "Durchstochen wirst du an der Seite, und mit Nägeln durchbohrt an den Händen, o Gebieter, heilend aus deiner Seite die Wunde und die Unenthaltsamkeit der Hände der Voreltern!"
+  - key: tp.great_sat.matins.stasis.2.stanza.57
+    source: de.maltzew.karwoche
+    text: "Binst weinte um den Sohn der Rache! Jeder im Hause: heut wehklagt um den Sohn der Jungfrau die Schaar Wocl der Jünger mit der Mutter!"
+  # PDF p. 240
+  - key: tp.great_sat.matins.stasis.2.stanza.58
+    source: de.maltzew.karwoche
+    text: "Schläge gaben sie mit den Händen auf die Wangen Christi, der mit der Hand den Menschen erschuf, und die Kinnlade des Thieres zerschmetterte!"
+  - key: tp.great_sat.matins.stasis.2.stanza.59
+    source: de.maltzew.karwoche
+    text: "Mit Liedern, o Christos, verherrlichen jetzt alle wir Gläubigen deine Kreuzigung und dein Begräbniss, die wir befreit sind vom Tode durch dein Begräbniss!"
+  # PDF p. 241
+  - key: tp.great_sat.matins.stasis.2.now
+    source: de.maltzew.karwoche
+    text: "Die du das Leben geboren hast, allunbefleckte, unschuldvolle Jungfrau, stille die Streitigkeiten der Kirche und verleihe Frieden als die Gütige!"
+  # PDF p. 242
+  - key: tp.great_sat.matins.stasis.3.opener
+    source: de.maltzew.karwoche
+    text: "Alle Geschlechter bringen ein Loblied dar deiner Grablegung, mein Christos!"
+  - key: tp.great_sat.matins.stasis.3.stanza.1
+    source: de.maltzew.karwoche
+    text: "Nachdem der von Arimathäa dich vom Holze herabgenommen hat, bestattet er dich in der Gruft!"
+  - key: tp.great_sat.matins.stasis.3.stanza.2
+    source: de.maltzew.karwoche
+    text: "Die Balsamträgerinnen kamen, Spezereien dir, mein Christos, bereitwillig besorgend!"
+  # PDF p. 243
+  - key: tp.great_sat.matins.stasis.3.stanza.4
+    source: de.maltzew.karwoche
+    text: "Wie einen Todten lasset uns Alle mit den Myronträgerinnen verständig salben den Lebendigen!"
+  - key: tp.great_sat.matins.stasis.3.stanza.5
+    source: de.maltzew.karwoche
+    text: "Dreimalseliger Joseph, bestatte den Leib Christi, des Lebenspenders!"
+  # PDF p. 244
+  - key: tp.great_sat.matins.stasis.3.stanza.6
+    source: de.maltzew.karwoche
+    text: "Die, welche das Manna genährt hatte, stiessen mit der Ferse wider den Wohlthäter!"
+  - key: tp.great_sat.matins.stasis.3.stanza.7
+    source: de.maltzew.karwoche
+    text: "Die, welche das Manna genährt hatte, bringen dem Erlöser Galle und Essig!"
+  - key: tp.great_sat.matins.stasis.3.stanza.9
+    source: de.maltzew.karwoche
+    text: "Als unvernünftiger Diener verrieth der Jünger den Abgrund der Weisheit!"
+  # PDF p. 245
+  - key: tp.great_sat.matins.stasis.3.stanza.10
+    source: de.maltzew.karwoche
+    text: "Nachdem er den Retter verkauft hatte, stand der arglistige Judas als Kriegsgefangener da!"
+  - key: tp.great_sat.matins.stasis.3.stanza.11
+    source: de.maltzew.karwoche
+    text: "Nach dem Salomon ist ein tiefes Grab der Mund der frevlerischen Hebräer!"
+  # PDF p. 246
+  - key: tp.great_sat.matins.stasis.3.stanza.13
+    source: de.maltzew.karwoche
+    text: "Joseph begräbt mit dem Nikodemos in Todten gebührender Weise den Schöpfer!"
+  - key: tp.great_sat.matins.stasis.3.stanza.14
+    source: de.maltzew.karwoche
+    text: "Lebenspender, Erlöser, Ehre sei deiner Macht, der du den Hades zerstörtest!"
+  - key: tp.great_sat.matins.stasis.3.stanza.15
+    source: de.maltzew.karwoche
+    text: "Entschlafen sehend dich, o Wort, wehklagte die Allunschuldvolle mütterlich!"
+  # PDF p. 247
+  - key: tp.great_sat.matins.stasis.3.stanza.16
+    source: de.maltzew.karwoche
+    text: "O mein süsser Lenz, mein süssestes Kind, wie ist deine Güte gekommen?"
+  - key: tp.great_sat.matins.stasis.3.stanza.18
+    source: de.maltzew.karwoche
+    text: "Weiber kommen mit Salböl, zu salben Christum, das göttliche Salböl!"
+  - key: tp.great_sat.matins.stasis.3.stanza.19
+    source: de.maltzew.karwoche
+    text: "Den Tod tödtest du durch den Tod, mein Gott, durch deine göttliche Macht!"
+  # PDF p. 248
+  - key: tp.great_sat.matins.stasis.3.stanza.20
+    source: de.maltzew.karwoche
+    text: "Betrogen wird der Betrüger, der Betrogene befreit, durch deine Weisheit, mein Gott!"
+  - key: tp.great_sat.matins.stasis.3.stanza.21
+    source: de.maltzew.karwoche
+    text: "Zum Abgrunde des Hades kam der Verräther, zum Brunnen der Verwesung!"
+  - key: tp.great_sat.matins.stasis.3.stanza.22
+    source: de.maltzew.karwoche
+    text: "Dornen und Fallstricke die Wege des dreimalverfluchten, unvernünftigen Judas!"
+  # PDF p. 249
+  - key: tp.great_sat.matins.stasis.3.stanza.24
+    source: de.maltzew.karwoche
+    text: "In den Brunnen der Verwesung, ins Verderben fallen alle Männer des Blutes!"
+  # PDF p. 250
+  - key: tp.great_sat.matins.stasis.3.stanza.26
+    source: de.maltzew.karwoche
+    text: "Die junge Kuh, das Kalb am holze hängen sehend, wehklagte!"
+  - key: tp.great_sat.matins.stasis.3.stanza.27
+    source: de.maltzew.karwoche
+    text: "Den Leben bringenden Leib bestattet. Joseph mit dem Nikodemos!"
+  # PDF p. 251
+  - key: tp.great_sat.matins.stasis.3.stanza.30
+    source: de.maltzew.karwoche
+    text: "Den Adam und die Eva zu befreien, o Mutter, o weine nicht, erleide ich dieses!"
+  - key: tp.great_sat.matins.stasis.3.stanza.31
+    source: de.maltzew.karwoche
+    text: "Ich verherrliche, o mein Sohn, deine hohe Barmherzigkeit, aus der du dieses leidest!"
+  - key: tp.great_sat.matins.stasis.3.stanza.32
+    source: de.maltzew.karwoche
+    text: "Mit Essig und Galle wurdest du getränkt, o Barmherziger, auflösend den einstmaligen Geschmack!"
+  # PDF p. 252
+  - key: tp.great_sat.matins.stasis.3.stanza.33
+    source: de.maltzew.karwoche
+    text: "An das Kreuz wurdest du geheftet, der du einst dein Volk mit der Wolkensäule decktest!"
+  - key: tp.great_sat.matins.stasis.3.stanza.34
+    source: de.maltzew.karwoche
+    text: "Die Myronträgerinnen, o Erlöser, kommen zu deinem Grabe und bringen dir Myron!"
+  - key: tp.great_sat.matins.stasis.3.stanza.35
+    source: de.maltzew.karwoche
+    text: "Erstehe auf, o Mitleidiger, uns aus den Tiefen des Hades aufrichtend!"
+  # PDF p. 253
+  - key: tp.great_sat.matins.stasis.3.stanza.37
+    source: de.maltzew.karwoche
+    text: "File dich, aufzuerstehen, o Wort, lösend die Trauer derjenigen, die in Unschuld dich geboren hat!"
+  - key: tp.great_sat.matins.stasis.3.stanza.38
+    source: de.maltzew.karwoche
+    text: "Die, himmlischen Kräfte waren ausser sich vor Schrecken, dich todt sehend!"
+  - key: tp.great_sat.matins.stasis.3.stanza.39
+    source: de.maltzew.karwoche
+    text: "Denen, die in Liebe und Furcht deine Leiden ehren, gieb Vergebung der Sünden!"
+  # PDF p. 254
+  - key: tp.great_sat.matins.stasis.3.stanza.41
+    source: de.maltzew.karwoche
+    text: "Einst, o Erlöser, flieht Joseph, dich tragend, und jetzt begräbt dich ein anderer!"
+  - key: tp.great_sat.matins.stasis.3.stanza.42
+    source: de.maltzew.karwoche
+    text: "Es weint und wehklagt um dich, der du gestorben bist, deine allunschuldvolle Mutter, o mein Erlöser!"
+  # PDF p. 255
+  - key: tp.great_sat.matins.stasis.3.glory
+    source: de.maltzew.karwoche
+    text: "O Dreifaltigkeit, mein Gott, Vater, Sohn und Geist, erbarme dich der Welt!"
+  - key: tp.great_sat.matins.stasis.3.stanza.43
+    source: de.maltzew.karwoche
+    text: "Es zittern die Geister ob deines furchtbaren und schrecklichen Begräbnisses, des Schöpfers aller Dinge!"
+  - key: tp.great_sat.matins.stasis.3.stanza.45
+    source: de.maltzew.karwoche
+    text: "Eis möge Friede deiner Kirche, Erlösung deinem Volke gegeben werden durch dein Erwachen!"
+  # PDF p. 259
+  - key: tp.great_sat.matins.sedalen.now
+    source: de.maltzew.karwoche
+    text: "Es erschraken die Chöre der Engel, sehend, wie der im Schoosse des Vaters Sitzende in das Grab gelegt wird, wie ein Todter der Unsterbliche, den die Schaaren der Engel umringen und verherrlichen mit den Tod sen im Tlades als Schöpfer und Herrn!"
+  # PDF p. 260
+  - key: tp.great_sat.canon.ode.1.irmos
+    source: de.maltzew.karwoche
+    text: "Der in den Wogenschwall des Meeres einst begrub den verfolgenden Gewaltherrscher, den begruben unter die Erde der Geretteten Söhne aber wir wollen, wie die Jünglinge, dem Herrn singen denn herrlich ward er verherrlicht."
+  # PDF p. 262
+  - key: tp.great_sat.canon.ode.3.troparion.1
+    source: de.maltzew.karwoche
+    text: "Treffende Sinnbilder deiner Grabesruhe liessest du sehen, viele Erscheinungen; jetzt aber offenbartest du gottmenschlich deine Geheimnisse auch den im Hades Befindlichen, o Gebieter, welche rufen: Keiner ist heilig ausser dir, o Herr!"
+  # PDF p. 264
+  - key: tp.great_sat.canon.ode.4.troparion.1
+    source: de.maltzew.karwoche
+    text: "Sabbathlich hast du heut den siebenten Tag geheiligt, den du vor einst segnetest durch Ruhe von den Werken. Denn du lenkst und erneuerst das All, den Sabbath feiernd, mein Erlöser, und wieder gewinnend!"
+  # PDF p. 265
+  - key: tp.great_sat.canon.ode.5.troparion.1
+    source: de.maltzew.karwoche
+    text: "Gänzlich neu machst du die Erdgeborenen, als Bildner des Thons dich bedienend, und Leichentuch und Grab erweisen sich als ein mit dir verbundenes Geheimniss. Denn der wohlgesinnte Rath führt den rathschluss deines Erzeugers aus, der in dir mich herrlich erneuert!"
+  - key: tp.great_sat.canon.ode.5.troparion.3
+    source: de.maltzew.karwoche
+    text: "Indem du hervorgegangen bist aus der Unvermählten, und durchbohrt wurdest an der Rippe, hast du aus derselben die Neuschaffung der Eva bewirkt, indem du wurdest ein Adam, schlummernd übernatürlich den lebenerzeugenden Schlaf, und Leben erwecktest du aus dem Schlafe und der Verwesung als Allmächtiger!"
+  # PDF p. 266
+  - key: tp.great_sat.canon.ode.6.troparion.2
+    source: de.maltzew.karwoche
+    text: "Die Vebertretung Adams war menschentödtend, aber nicht gotttödtend. Denn wenn auch: die materielle Natur deines Fleisches litt, so blieb Woe doch die Gottheit leidlos. Dein Verwesliches hast du zur Unverweslichkeit umgewandelt, zeigend auch unverweslichen Lebens Quelle aus der Auferstehung!"
+  # PDF p. 269
+  - key: tp.great_sat.canon.ode.7.troparion.1
+    source: de.maltzew.karwoche
+    text: "Ob der Aufnahme des mit der Lanze an der Seite Verwundeten wird der Hades im herzen verwundet und stöhnt, von göttlichem Feuer verzehrt zu unserer Erlösung, die wir singen: Befreier, o Gott, elobt bist du!"
+  - key: tp.great_sat.canon.ode.7.troparion.2
+    source: de.maltzew.karwoche
+    text: "Seliges Grab! Denn in sieh aufnehmend als Stil Schlafenden den Schöpfer, erwies es sich als göttliche Schatzkammer des Lebens zu unserer Erlösung, die wir singen: Befreier, o Gott, gelobt bist du!"
+  # PDF p. 270
+  - key: tp.great_sat.canon.ode.7.troparion.3
+    source: de.maltzew.karwoche
+    text: "Siehe, nach dem Rechte der Todten nimmt die Bestattung im Grabe das Leben des Alls an und erweist das Grab als Quelle der Auferstehung zu unserer Erlösung, die wir singen: Befreier, o Gott, gelobt bist du!"
+  - key: tp.great_sat.canon.ode.7.troparion.4
+    source: de.maltzew.karwoche
+    text: "Eins ist, ohne vom Raume umfasst zu werden, im Hades und im Grabe und in Eden die Gottheit Christi, mit dem Vater und dem Geiste, zu unserer Erlösung, die wir singen: Befreier, o Gott, gelobt bist du!"
+  # PDF p. 271
+  - key: tp.great_sat.canon.ode.8.troparion.1
+    source: de.maltzew.karwoche
+    text: "Nun ward zerstört der unbefleckte Tempel, er richtet aber auf das gesunkene Zelt, denn der in den Höhen wohnende zweite Adam kam zu dem früheren hinab bis zu den Kammern des Hades: lobet ihn, ihr Knaben, preiset ihn, ihr Priester, o Volk, erhebe ihn hoch in alle Ewigkeiten!"
+  # PDF p. 272
+  - key: tp.great_sat.canon.ode.8.troparion.3
+    source: de.maltzew.karwoche
+    text: "Ach, der neuen Wunder! O der Güte! O der unaussprechlichen Geduld! Denn freiwillig wird unter der Erde versiegelt der in den Höhen Wohnende, und fälschlich wird Gott beschuldigt. Lobet ihn, ihr Knaben, preiset ihn, ihr Priester, o Volk, erhebe ihn hoch in alle Ewigkeiten!"
+  # PDF p. 273
+  - key: tp.great_sat.canon.ode.9.troparion.2
+    source: de.maltzew.karwoche
+    text: "Auf mich gedeckt ist die Erde, doch es zittern des Hades Pforten, mich sehend, o Mutter, bekleidet mit dem blutigen Gewände der Vergeltung; denn nachdem ich die Feinde am Kreuze überwunden habe als Gott, werde ich wieder auferstehen und dich verherrlichen!"
+  # PDF p. 282
+  - key: tp.great_sat.vespers.lic.sticheron.3
+    source: de.maltzew.karwoche
+    text: "Kommet, ihr Völker, lasset uns besingen und anbeten Christum, verherrlichend seine Auferstehung von den Todten: denn er selbst ist unser Gott, der von dem Truge des Feindes die Welt frei gemacht hat!"
+  # PDF p. 287
+  - key: ir.ode.1.lent.3
+    source: de.maltzew.karwoche
+    text: "Der Herr zerschmettert die Feinde. Ilerr ist sein Name, die Wagen des Pharao und seine Macht warf er ins Meer!"
+  - key: tp.great_sat.vespers.song.6.refrain
+    source: de.maltzew.karwoche
+    text: "Herrlich hat er sich verherrlicht!"
+  - key: tp.great_sat.vespers.song.6.verse.2
+    source: de.maltzew.karwoche
+    text: "Helfer und Schild ward er mir zur Rettung."
+  - key: tp.great_sat.vespers.song.6.verse.3
+    source: de.maltzew.karwoche
+    text: "Dieser ist mem Gott, und ich will ihn preisen, der Gott meines Vaters, und ich will ihn erheben!"
+  - key: tp.great_sat.vespers.song.6.verse.4
+    source: de.maltzew.karwoche
+    text: "Der Herr zerschmettert die Feinde. Ilerr ist sein Name, die Wagen des Pharao und seine Macht warf er ins Meer!"
+  # PDF p. 289
+  - key: ir.ode.1.lent.12
+    source: de.maltzew.karwoche
+    text: "Du recktest deine rechte Hand aus, es verschlang sie die Erde! Du hast geleitet in Gerechtigkeit dieses dein Volk, welches du erlöstest."
+  - key: tp.great_sat.vespers.song.6.verse.13
+    source: de.maltzew.karwoche
+    text: "Wer ist dir gleich unter den Göttern, o Herr? Wer ist dir gleich? Verherrlicht in den Heiligen, schrecklich in Herrlichkeit, Wunder thuend?"
+  # PDF p. 290
+  - key: tp.great_sat.vespers.song.6.verse.19
+    source: de.maltzew.karwoche
+    text: "Bringe sie hinein und pflanze sie auf den Berg deines Erbes, zu einer bereiteten Wohnung, die du gemacht hast, o Herr, zum Heiligthum, die deine Hände bereitet haben!"
+  # PDF p. 291
+  - key: ir.ode.1.sunday.10
+    source: de.maltzew.karwoche
+    text: "Doch die Söhne Israel gingen trocken mitten durchs Meer."
+  # PDF p. 298
+  - key: tp.great_sat.vespers.song.15.refrain.34
+    source: de.maltzew.karwoche
+    text: "Den Herrn besingen und erheben wir in alle Ewigkeiten!"
+  # PDF p. 301
+  - key: tp.great_sat.lit.arise.refrain
+    source: de.maltzew.karwoche
+    text: "Und wieder: Stehe auf, o Gott, richte die Erde, denn du wirst erben unter den Völkern!"
+  # PDF p. 15
+  - key: me.08.17p.gvespers.aposticha.sticheron.142
+    source: de.maltzew.triodion
+    text: "Denn geheiligt und verherrlicht ist dein allgeehrter und hocherhabener Name, des Vaters und des Sohnes und des heiligen Geistes, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten!"
+  # PDF p. 60
+  - key: me.01.14p.matins.ps50.sticheron
+    source: de.maltzew.triodion
+    text: "Rette, o Gott, dein Volk"
+  # PDF p. 93
+  - key: tc.pascha.w4.sat.eve.5
+    source: de.maltzew.triodion
+    text: "Ich rühme des Vaters und des Sohnes Kraft und singe des heiligen Geistes Macht, die untrennbare, unerschaffene Gottheit, die einwesentliche Dreiheit, die da herrscht in die Ewigkeit der Ewigkeit!"
+  # PDF p. 95
+  - key: me.bogor.3.lic
+    source: de.maltzew.triodion
+    text: "Wie sollten wir nicht bewundern dein gottmännliches Rind, Hochehrwürdige? Denn, ohne mit einem Manne Umgang gepflogen zu haben, o Allunbefleckte, hast du geboren den Sohn ohne Vater im Fleische, der vor Ewigkeiten aus dem Vater gezeugt ward ohne Mutter, der durchaus keine Wandelung erlitt, oder Vermischung oder Trennung, sondern jeder Wesenheit Eigenthümlichkeit unversehrt, bewahrte. Desshalb, o jungfräuliche Mutter, Gebieterin, flehe ihn an, zu erretten die Seelen derer, die dich rechtgläubig als Gottesgebärerin bekennen!"
+  - key: oc.3.sat.vespers.lic.theotokion
+    source: de.maltzew.triodion
+    text: "Wie sollten wir nicht bewundern dein gottmännliches Rind, Hochehrwürdige? Denn, ohne mit einem Manne Umgang gepflogen zu haben, o Allunbefleckte, hast du geboren den Sohn ohne Vater im Fleische, der vor Ewigkeiten aus dem Vater gezeugt ward ohne Mutter, der durchaus keine Wandelung erlitt, oder Vermischung oder Trennung, sondern jeder Wesenheit Eigenthümlichkeit unversehrt, bewahrte. Desshalb, o jungfräuliche Mutter, Gebieterin, flehe ihn an, zu erretten die Seelen derer, die dich rechtgläubig als Gottesgebärerin bekennen!"
+  # PDF p. 117
+  - key: tc.pascha.thomas.eve.now
+    source: de.maltzew.triodion
+    text: "Als die Thüren verschlossen, die Jünger versammelt waren, tratest du plötzlich ein, o Allmächtiger, Jesu, unser Gott, und stehend in ihrer Mitte gabst du ihnen Frieden und erfülltest sie mit dem heiligen Geiste und befahlst ihnen, sich nicht von Jerusalem zu entfernen, bis sie empfangen hätten die Kraft aus der Flöhe. Desshalb rufen wir zu dir: Du unsere Erleuchtung, unsere Auferstehung und unser Friede, Ehre sei dir!"
+  - key: tc.pascha.w2.sat.lic.1
+    source: de.maltzew.triodion
+    text: "Als die Thüren verschlossen, die Jünger versammelt waren, tratest du plötzlich ein, o Allmächtiger, Jesu, unser Gott, und stehend in ihrer Mitte gabst du ihnen Frieden und erfülltest sie mit dem heiligen Geiste und befahlst ihnen, sich nicht von Jerusalem zu entfernen, bis sie empfangen hätten die Kraft aus der Flöhe. Desshalb rufen wir zu dir: Du unsere Erleuchtung, unsere Auferstehung und unser Friede, Ehre sei dir!"
+  # PDF p. 118
+  - key: tc.pascha.thomas.7
+    source: de.maltzew.triodion
+    text: "Während die Thüren verschlossen waren, tratest du, o Christos, zu deinen Jüngern. Damals befand sich Thomas nach dem Heilsplane nicht bei ihnen. Er sprach nämlich: Ich werde nicht glauben, wenn ich nicht auch den Gebieter sehe, sehe die Seite, daraus hervorkam das Blut, das Wasser, die Taufe, sehe die Wunde, aus welcher geheilt ward von seiner grossen Verwundung der Mensch, sehe, wie es nicht war ein Geist, sondern Fleisch und Knochen. Der du den Tod niedergetreten und den Thomas überzeugt hast. Herr, Ehre sei dir!"
+  - key: tc.pascha.w2.tue.aposticha.end
+    source: de.maltzew.triodion
+    text: "Während die Thüren verschlossen waren, tratest du, o Christos, zu deinen Jüngern. Damals befand sich Thomas nach dem Heilsplane nicht bei ihnen. Er sprach nämlich: Ich werde nicht glauben, wenn ich nicht auch den Gebieter sehe, sehe die Seite, daraus hervorkam das Blut, das Wasser, die Taufe, sehe die Wunde, aus welcher geheilt ward von seiner grossen Verwundung der Mensch, sehe, wie es nicht war ein Geist, sondern Fleisch und Knochen. Der du den Tod niedergetreten und den Thomas überzeugt hast. Herr, Ehre sei dir!"
+  # PDF p. 120
+  - key: tc.pascha.thomas.sedalen.2
+    source: de.maltzew.triodion
+    text: "Du tratest ein, das Leben, bei verschlossenen Thüren, o Christos, zu den Jüngern, und die Seite zeigend, und deine Hände und Füsse, die Jir-Ile weckung aus dem Grabe verbürgend. Doch Thomas hatte sich nicht eingefunden, wesshalb er sprach: Wenn ich ihn nicht sehen werde, so lasse ich mich nicht überzeugen durch eure Worte!"
+  # PDF p. 123
+  - key: tc.pascha.myrrh.kontakion
+    source: de.maltzew.triodion
+    text: "Das „freuet euch“ den Balsamträgerinnen zurufend, hast du das Weinen der Urmutter Eva gestillt durch deine Auferstehung, o Christos! deinen Aposteln aber trugest du auf zu verkündigen: der Erlöser ist auferstanden aus der Gruft!"
+  # PDF p. 139
+  - key: tc.pascha.midfeast.lic.1
+    source: de.maltzew.triodion
+    text: "Herangenaht ist die Mitte der Tage, die da beginnen mit der heilbringenden Auferstehung und besiegelt werden durch das göttliche Pfingstfest; und sie strahlt, den Glanz beider Feste habend, und beide einigend, und sie ist ehrwürdig, indem sie vorausleuchtet dem Erscheinen der Herrlichkeit der Himmelfahrt des Herrn!"
+  - key: tc.pascha.midfeast.lic.end
+    source: de.maltzew.triodion
+    text: "An dem Feste der Mitte zwischen deiner Auferstehung, o Christos, und der Ankunft deines heiligen Geistes zusammenkommend, besingen wir die Geheimnisse deiner Wunder; an demselben sende herab uns grosse Gnade!"
+  - key: tc.pascha.w4.fri.lic.end
+    source: de.maltzew.triodion
+    text: "An dem Feste der Mitte zwischen deiner Auferstehung, o Christos, und der Ankunft deines heiligen Geistes zusammenkommend, besingen wir die Geheimnisse deiner Wunder; an demselben sende herab uns grosse Gnade!"
+  # PDF p. 141
+  - key: tc.pascha.midfeast.troparion
+    source: de.maltzew.triodion
+    text: "In der Mitte der Festzeit tränke meine dürstende Seele mit den Strömen der Frömmigkeit: denn Allen riefest du als Erlöser zu: Wen da dürstet, der komme zu mir und trinke. Du Quelle des Lebens, Christos, unser Gott, Ehre sei dir!"
+  # PDF p. 142
+  - key: tc.pascha.midfeast.kontakion
+    source: de.maltzew.triodion
+    text: "In der Mitte der gesetzlichen Festzeit sprachst du, des Alls Schöpfer und Gebieter, zu den Anwesenden, Christos, o Gott: „Kommet und schöpfet das Wasser der Unsterblichkeit!“ Desshalb fallen wir vor dir nieder, und rufen gläubig aus: Deine Erbarmungen schenke uns! Denn du bist die Quelle unsers Lebens!"
+  - key: tc.pascha.midfeast.second
+    source: de.maltzew.triodion
+    text: "Der Gebieter des Alls, im Tempel stehend, in der Mitte der ehrwürdigen Pfingstfestzeit zu den Hebräern redend, rügt klar mit vielem Freimuth, als der, welcher König und Gott ist, die tyrannische Frechheit derselben; uns Allen aber giebt er aus Barmherzigkeit grosse Gnade!"
+  # PDF p. 146
+  - key: tc.pascha.w4.thu.eve.end
+    source: de.maltzew.triodion
+    text: "Mitten in der Festzeit preisen wir den, welcher inmitten der Erde Heil wirkte. Denn mitten zwischen zwei Räubern hing er, das Leben. Und er schwieg dem, der ihn schmähte, dem, der da glaubte, aber rief er zu: „Heut wirst du mit mir im Paradiese sein.“ Er kam hinab in das Grab, beraubte den Hades und erstand nach drei Tagen auf, erlösend unsere Seelen."
+  # PDF p. 147
+  - key: tc.pascha.w4.thu.session.1
+    source: de.maltzew.triodion
+    text: "Alles Menschliche nahmst du auf dich, unsere ganze Natur machtest du dir zu eigen, an das Kreuz geheftet zu werden geruhtest du, mein Schöpfer, indem du dich entschlossest, den Tod zu erdulden als Mensch, um die Menschheit zu befreien vom Tode als Gott; desshalb rufen wir zu div, dem Lebensspender: Ehre sei, o Christos, deiner Auferstehung!"
+  # PDF p. 149
+  - key: tc.pascha.w5.sat.eve.5
+    source: de.maltzew.triodion
+    text: "Die Thore des Hades hast du zertrümmert, o Herr, und durch deinen Tod des Todes Herrschaft vernichtet, das menschliche Geschlecht aber vom Verderben befreit, Leben und Unverweslichkeit der Welt schenkend und grosse Gnade!"
+  - key: tc.pascha.w5.thu.eve.1
+    source: de.maltzew.triodion
+    text: "Die Thore des Hades hast du zertrümmert, o Herr, und durch deinen Tod des Todes Herrschaft vernichtet, das menschliche Geschlecht aber vom Verderben befreit, Leben und Unverweslichkeit der Welt schenkend und grosse Gnade!"
+  # PDF p. 151
+  - key: tc.pascha.samaritan.lic.glory
+    source: de.maltzew.triodion
+    text: "Am Jakobsbrunnen die Samariterin treffend, erbittet Jesus von ihr Wasser, er, der mit Wolken bedeckt die Erde, o des Wunders Der auf den Cherubim dahinfährt, spricht mit dem buhlerischen Weibe, um Wasser bittend, er, der auf den Wassern die Erde aufgehängt hat; Wasser suchend, er, der die Quellen und Seen des Wassers ausgiesst, indem er in Wirklichkeit an sich ziehen wollte sie, die gejagt ward von dem feindlichen Widersacher, und sie tränken wollte mit Wasser des Lebens, die da schrecklich brannte in Unziemlichkeiten, als der einzig Barmherzige und Menschenliebende!"
+  - key: tc.pascha.w5.fri.lic.end
+    source: de.maltzew.triodion
+    text: "Am Jakobsbrunnen die Samariterin treffend, erbittet Jesus von ihr Wasser, er, der mit Wolken bedeckt die Erde, o des Wunders Der auf den Cherubim dahinfährt, spricht mit dem buhlerischen Weibe, um Wasser bittend, er, der auf den Wassern die Erde aufgehängt hat; Wasser suchend, er, der die Quellen und Seen des Wassers ausgiesst, indem er in Wirklichkeit an sich ziehen wollte sie, die gejagt ward von dem feindlichen Widersacher, und sie tränken wollte mit Wasser des Lebens, die da schrecklich brannte in Unziemlichkeiten, als der einzig Barmherzige und Menschenliebende!"
+  - key: tc.pascha.w5.sat.lic.end
+    source: de.maltzew.triodion
+    text: "Am Jakobsbrunnen die Samariterin treffend, erbittet Jesus von ihr Wasser, er, der mit Wolken bedeckt die Erde, o des Wunders Der auf den Cherubim dahinfährt, spricht mit dem buhlerischen Weibe, um Wasser bittend, er, der auf den Wassern die Erde aufgehängt hat; Wasser suchend, er, der die Quellen und Seen des Wassers ausgiesst, indem er in Wirklichkeit an sich ziehen wollte sie, die gejagt ward von dem feindlichen Widersacher, und sie tränken wollte mit Wasser des Lebens, die da schrecklich brannte in Unziemlichkeiten, als der einzig Barmherzige und Menschenliebende!"
+  # PDF p. 158
+  - key: tc.pascha.w6.mon.lic.end
+    source: de.maltzew.triodion
+    text: "Ob ich wegen der Sünde der Eltern augenlos geboren and? Ob ich wegen des Unglaubens der Heiden so geboren ward zum Zeichen? Ich bin nicht im Stande, zu unterscheiden, wann Nacht, wann Tag ist. Nicht ertragen meine Füsse das Anstossen der Steine: denn ich sah nie die zu leuchtende Sonne, noch im Bilde den, der mich schuf. Doch ich Flehe zu dir, Christos, o Gott: Blicke auf mich und erbarme dich meiner!"
+  # PDF p. 162
+  - key: tc.pascha.blind.kontakion
+    source: de.maltzew.triodion
+    text: "An den Augen der Seele geblendet komme ich zu dir, o Christos, wie der von Geburt Blinde, indem ich in Busse zu dir rufe O du hellstrahlendes Licht derer, die in der Finsterniss weilen!"
+  # PDF p. 165
+  - key: tc.pascha.ascension.lic.2
+    source: de.maltzew.triodion
+    text: "O Herr, ob deiner Auferstehung staunten die Cherubim, schauend dich, den Gott, auf den Wolken heraufkommen, der du auf ihnen thronest. Und wir verherrlichen dich, weil gütig ist dein Erbarmen! Ehre sei dir!"
+  - key: tc.pascha.ascension.lic.3
+    source: de.maltzew.triodion
+    text: "Auf den heiligen Bergen schauend deine Erhöhung, o Christos, du Abglanz der Herrlichkeit des Vaters, preisen wir die lichtgestaltige Form deines Angesichtes; wir beten deine Leiden an, verehren deine Auferstehung, verherrlichend deine herrliche Himmelfahrt. Erbarme dich unser!"
+  - key: tc.pascha.w6.fri.eve.end
+    source: de.maltzew.triodion
+    text: "Auf den heiligen Bergen schauend deine Erhöhung, o Christos, du Abglanz der Herrlichkeit des Vaters, preisen wir die lichtgestaltige Form deines Angesichtes; wir beten deine Leiden an, verehren deine Auferstehung, verherrlichend deine herrliche Himmelfahrt. Erbarme dich unser!"
+  # PDF p. 166
+  - key: tc.pascha.ascension.lic.4
+    source: de.maltzew.triodion
+    text: "O Herr, als deine Apostel dich sahen, wie du auf den Wolken emporgehoben wurdest, da sprachen sie unter Thränenströmen, Lebensspender Christos, erfüllt von Trauer, weinend: O Gebieter, lass uns nicht als Waise zurück, deine Knechte, die du aus Mitleid liebtest, als Barmherziger: sondern sende, wie du uns verhiessest, deinen allheiligen Geist, der da erleuchtet unsere Seelen!"
+  - key: tc.pascha.ascension.lic.5
+    source: de.maltzew.triodion
+    text: "O Herr, erfüllend das Geheimniss deiner Vorsehung, nähmest du deine Jünger, und führtest sie auf den Oelberg; und siehe, du durchschrittest die Himmelsfeste. Der du um mich arm wurdest und für mich hinaufstiegest dorthin, von wo du dich nicht entfernt hattest, sende aus deinen heiligen Geist, der da erleuchtet unsere Seelen!"
+  # PDF p. 168
+  - key: tc.pascha.ascension.eve.1
+    source: de.maltzew.triodion
+    text: "Geboren wurdest du, wie Chr du selbst wolltest; erschienen bist du, wie du selbst beschlossest; gelitten hast du im Fleische, unser Gott; von den Todten bist du auferstanden, nachdem du den Tod zertreten hattest, aufgenommen wurdest du in Herrlichkeit, der du das All, erfüllst. Sende uns auch den göttlichen Geist, auf dass wir besingen und rühmen deine Gottheit!"
+  - key: tc.pascha.ascension.litiya.1
+    source: de.maltzew.triodion
+    text: "Auffahrend in die Himmel, von wo du herabgekommen warst, mögest du uns nicht als Waise zurücklassen, o Herr! Kommen möge dein Geist und Frieden bringen der Welt. Zeige den Menschensöhnen die Werke deiner Kraft, Herr, Menschenliebender!"
+  # PDF p. 169
+  - key: ir.magnification.ascension
+    source: de.maltzew.triodion
+    text: "Wir preisen dich hoch, Lebensspender, Christos, und verehren deine göttliche Erhebung mit deinem allerreinsten Fleische!"
+  - key: tc.pascha.ascension.eve.end
+    source: de.maltzew.triodion
+    text: "Gott fuhr auf mit Triumphgeschrei, der Herr mit Trompetenklang, um zu erheben das gefallene Bild des Adam, und zu senden den Geist, den Tröster, zu heiligen unsere Seelen."
+  # PDF p. 172
+  - key: tc.ascension.kontakion
+    source: de.maltzew.triodion
+    text: "Nachdem du die Heilsordnung für uns erfüllt und das Irdische mit dem Himmlischen geeinigt hattest, bist du aufgefahren in Herrlichkeit, Christos, unser Gott, indem du keineswegs von uns gegangen sondern ungetrennt geblieben ist und denen, die dich lieben, zurufst „Ich bin mit euch, und Niemand wider euch“."
+  # PDF p. 174
+  - key: tc.pascha.ascension.ode.1.second.1
+    source: de.maltzew.triodion
+    text: "Auferstanden bist du nach drei Tagen, der du von Natur unsterblich bist, und erschienen deinen Jüngern, und aufgestiegen, o Christos, zum Vater, auf der Wolke dahin fahrend, du Schöpfer des Alls!"
+  - key: tc.pascha.ascension.ode.1.second.2
+    source: de.maltzew.triodion
+    text: "Begeistert von Gott, rief deutlich aus David im Gesange: Der Herr erhebt sich zum Himmel mit Kriegsgeschrei, und mit dem Tone der Trompete, und eilt zum Urheber des Lichtes, dem Vater!"
+  - key: tc.pascha.ascension.ode.1.second.3
+    source: de.maltzew.triodion
+    text: "Gen Himmel bist du, o Herr, nachdem du die durch viele Sünden gealterte Welt durch dem Leiden und deine Auferstehung verjüngt hattest, auf der Wolke dahinfahrend, aufgestiegen. Ehre sei deiner Jihre!"
+  # PDF p. 175
+  - key: tc.pascha.ascension.ode.1.second.4
+    source: de.maltzew.triodion
+    text: "Den Gebieter des Alls hast du im Schoosse getragen, alluntadlige Gebieterin, ihn, der das freiwillige Leiden auf sich nahm, und aufstieg zu seinem Vater, den er nicht verliess, auch nicht, als er Fleisch annahm!"
+  - key: tc.pascha.ascension.ode.3.second.1
+    source: de.maltzew.triodion
+    text: "Erhebet die himmlischen Pforten, siehe, genahet ist Christos, der König und Herr, den irdischen Körper tragend, also sprachen zu den oberen Kräften die unteren!"
+  - key: tc.pascha.ascension.ode.3.second.2
+    source: de.maltzew.triodion
+    text: "Zu suchen, o Christos, den durch den Trug der Schlange verlorenen Adam, mit der menschlichen Natur bekleidet, so kamst du und setztest dich als Mitthronender zur Rechten des Vaters, indem die Engel dich priesen!"
+  # PDF p. 176
+  - key: tc.pascha.ascension.ode.3.second.3
+    source: de.maltzew.triodion
+    text: "Es feiert die Erde und jubelt, es freut sich der Himmel ob deiner Himmelfahrt heut, der du bist der Schöpfer des Alls, und offenbar geeint hast das Getrennte durch deinen Willen!"
+  - key: tc.pascha.ascension.ode.3.second.4
+    source: de.maltzew.triodion
+    text: "Thu immerdar Fürbitte, die du den Vertilger des Todes, den einzigen unsterblichen Gott, geboren hast, o jungfräuliche Mutter, Allunschuldvolle, damit getödtet werden mögen die mir Tod bringenden Leidenschaften, und ich erlöst werde."
+  - key: tc.pascha.ascension.ode.4.second.1
+    source: de.maltzew.triodion
+    text: "Indem Jesus, der Lebensspender, die, welche er liebte, zu sich nahm, stieg er den Oelberg hinan, segnete sie, und eilte, auf der Wolke fahrend, zum väterlichen Schoosse, den er niemals verlassen hatte!"
+  # PDF p. 177
+  - key: tc.pascha.ascension.ode.4.second.2
+    source: de.maltzew.triodion
+    text: "Köstlich feiert die ganze Welt, die sichtbare und unsichtbare, in Freude; Engel und Menschen jubeln, verherrlichend unaufhörlich die Himmelfahrt dessen, der durch das Fleisch aus Güte sich mit uns vereinigte!"
+  - key: tc.pascha.ascension.ode.4.second.3
+    source: de.maltzew.triodion
+    text: "Lösend die Macht des Todes als unsterblicher König, gabst du Allen Unsterblichkeit, Menschenliebender, und wurdest aufgenommen in Herrlichkeit, indem dir nachblickten, die ehrwürdigen Jünger, Jesus, Allmächtiger!"
+  - key: tc.pascha.ascension.ode.4.second.4
+    source: de.maltzew.triodion
+    text: "Mutter, selig ist dein Schooss, Untadlige: denn du wurdest gewürdigt, den, der den Schooss des Hades wunderbar entleerte, unerklärlich zu umfassen; ihn bitte, zu erlösen uns, die wir dich preisen!"
+  # PDF p. 178
+  - key: tc.pascha.ascension.ode.5.second.1
+    source: de.maltzew.triodion
+    text: "Nachdem du getödtet, hattest den Tod durch deinen Tod, o Herr, nahmst du die, welche du liebtest, und stiegst den heiligen Oelberg hinan, und von dort aus eiltest du, o Christos, zu deinem Erzeuger empor, auf der Wolke dahinfahrend."
+  # PDF p. 179
+  - key: tc.pascha.ascension.ode.5.second.4
+    source: de.maltzew.triodion
+    text: "Preis dir! Nachdem er als Jungfrau dich bewahrt hatte nach der unbefleckten Geburt, ging Christos zum Vater empor, o Gottesmutter, den er nicht verliess, wenn er auch Fleisch annahm aus dir, vernünftiges und beseeltes, aus unaussprechlichem Erbarmen!"
+  # PDF p. 180
+  - key: tc.pascha.ascension.ode.6.second.3
+    source: de.maltzew.triodion
+    text: "Tragen sehend Christum des theuren Leidens göttliche Wahrzeichen, riefen die heiligen Engel: Wie sind so roth die Gewänder des der Schwachheit geeinigten Fleisches?"
+  # PDF p. 181
+  - key: tc.pascha.ascension.ode.7.second.1
+    source: de.maltzew.triodion
+    text: "Von der Erde nahm eine leuchtende Wolke dich, o Herr, der du Licht bist, auf über die Vernunft, und die himmlischen Schaaren einten sich mit den Aposteln, sprechend: O Gott, gelobt bist du!"
+  # PDF p. 182
+  - key: tc.pascha.ascension.ode.7.second.4
+    source: de.maltzew.triodion
+    text: "O der seltsamen Wunder! Wie umfasstest du Gott, den Unumfassbaren. Gottbegnadete, ihn, der Fleisch erbat, und mit vieler Herrlichkeit heut in den Himmel aufgenommen ward und die Menschen belebt?"
+  # PDF p. 183
+  - key: ir.ode.8.lent.18
+    source: de.maltzew.triodion
+    text: "Wir loben den Vater und den Sohn und den heiligen Geist, den Herrn!"
+  - key: me.11.30.matins.canon.3.ode.8.troparion.5
+    source: de.maltzew.triodion
+    text: "Wir loben den Vater und den Sohn und den heiligen Geist, den Herrn!"
+  - key: tc.pascha.ascension.ode.8.second.3
+    source: de.maltzew.triodion
+    text: "Nun ward erhoben über die Engel unsere einst gefallene Natur und auf den göttlichen Thron gesetzt über die Vernunft. Kommet, lasset uns lobsingen und rufen: Den Herrn preiset, ihr Werke, und erhebet hoch in alle Ewigkeiten!"
+  - key: tp.great_sat.vespers.song.15.verse.34
+    source: de.maltzew.triodion
+    text: "Wir loben den Vater und den Sohn und den heiligen Geist, den Herrn!"
+  # PDF p. 184
+  - key: ir.pripev.ascension.2.irmos
+    source: de.maltzew.triodion
+    text: "Die Engel, den Aufgang des Gebieters sehend, erschraken, wie er mit Herrlichkeit erhoben ward von der Erde nach oben!"
+  - key: tc.pascha.ascension.ode.8.second.4
+    source: de.maltzew.triodion
+    text: "Jungfräuliche Gottesgebärerin, siehe, dein Sohn, nachdem er an, seinem Kreuze den Tod besiegt, stand nach drei Tagen auf und, seinen Jüngern erschienen, fuhr er auf zum Himmel. Nach ihm verehren, preisen und rühmen wir dich in alle Ewigkeiten!"
+  # PDF p. 185
+  - key: tc.pascha.ascension.ode.9.second.2
+    source: de.maltzew.triodion
+    text: "Verweilet zu Jerusalem und ich werde euch einen anderen, Tröster senden, den Mitthronenden mit dem Vater und Gleichgeehrten mit mir, den ihr sehet aufgenommen werden und auf der Lichtwolke dahinfahren!"
+  - key: tc.pascha.ascension.ode.9.second.3
+    source: de.maltzew.triodion
+    text: "Emporgehoben ward offenbar über die Himmel die Erhabenheit des im Fleische Erniedrigten und durch die Throngemeinschaft des Vaters ward geehrt unsere gefallene Natur. Lasset uns feiern und einstimmig Alle jubeln und vor Freuden mit den Händen klatschen!"
+  # PDF p. 186
+  - key: tc.pascha.ascension.ode.9.second.4
+    source: de.maltzew.triodion
+    text: "Friedlich ist das aus dem Lichte hervorstrahlende Licht, o Allfehlerlose, aus dir aufgegangen und hat alle Schwärze der Gottlosigkeit zerstreut und die in der Nacht Sitzenden erleuchtet. Desshalb preisen wir Alle nach Gebühr dich immerdar in Ewigkeit selig!"
+  - key: tc.pascha.ascension.praise.1
+    source: de.maltzew.triodion
+    text: "Nach Art der Engel wollen wir in der Welt feiern den auf dem Throne der Herrlichkeit getragenen Gott, rufend den Lobgesang: Heilig bist du, der himmlische Vater! Das mitewige Wort, heilig bist du! Und du, der allheilige Geist!"
+  # PDF p. 187
+  - key: tc.pascha.ascension.response.2
+    source: de.maltzew.triodion
+    text: "Erlöse uns, o Sohn Gottes, der du in Herrlichkeit aufgefahren bist gen Himmel, die wir dir singen: Alleluja!"
+  # PDF p. 196
+  - key: tc.pascha.fathers.lic.glory
+    source: de.maltzew.triodion
+    text: "Wir wollen heut rühmen die geheimnissvollen Propheten des Geistes, die gotttragenden Väter, die da sangen mitten in der Kirche das harmonische Lied der Gotteslehre, die Einige Dreifaltigkeit, die unwandelbare Natur und Gottheit! Wir wollen loben sie, die Vernichter des Arios und Vorkämpfer der Rechtgläubigen, welche allezeit bitten den Herrn, zu befreien unsere Seelen!"
+  - key: tp.sat_trinity.lic.now
+    source: de.maltzew.triodion
+    text: "Wer sollte dich nicht selig preisen, allheilige Jungfrau? Wer nicht besingen dein allreines Gebären? Denn der ausserhalb aller Zeit aus dem Vater hervorstrahlende, einziggezeugte Sohn, er selbst kam aus dir, der Unschuldvollen, hervor, auf unaussprechliche Weise Fleisch geworden, welcher der Natur nach Gott ist, und der Natur nach Mensch geworden ist um unsertwillen; nicht in zwei Personen getheilt, sondern in zwei Naturen unvermischt erkannt. Ihn fliehe an, Hehre, Allseligste, dass er sich erbarmen möge unserer Seelen!"
+  # PDF p. 199
+  - key: oc.8.sat.matins.sedalen.2.theotokion
+    source: de.maltzew.triodion
+    text: "Dich haben wir als Mauer und Hafen und wohlaufgenommene Fürsprecherin bei dem Gott, welchen du geboren hast, nie vermählte Gottesgebärerin, Erlösung der Gläubigen!"
+  - key: tp.sat_trinity.theotokion
+    source: de.maltzew.triodion
+    text: "Dich haben wir als Mauer und Hafen und wohlaufgenommene Fürsprecherin bei dem Gott, welchen du geboren hast, nie vermählte Gottesgebärerin, Erlösung der Gläubigen!"
+  # PDF p. 200
+  - key: tp.sat_trinity.session.4
+    source: de.maltzew.triodion
+    text: "In die Gezelte der Auserwählten und in das Land der Lebendigen versetze, o Jesu, die fromm Entschlafenen, die du zu dir genommen hast, als zur Versöhnung geneigter Gott, erfülle sie mit deinem abendlosen Lichte und würdige sie deiner himmlischen Freude!"
+  # PDF p. 201
+  - key: tp.sat_meatfare.matins.evlogitaria.1
+    source: de.maltzew.triodion
+    text: "Die Schaar der Heiligen fand die Quelle des Lebens und die Thür des Paradieses, dass auch ich den Weg finden möchte durch die Busse! Ich bin das verlorene Schaf; rufe mich, o Heiland, zurück und rette mich!"
+  # PDF p. 202
+  - key: tp.sat_meatfare.matins.evlogitaria.3
+    source: de.maltzew.triodion
+    text: "Ihr alle, die ihr den schmalen Weg der Trübsal gegangen, und das Kreuz, als ein Joch, in eurem Leben auf euch genommen habt, und mir im Glauben nachgefolgt seid, kommet und erbet die Belohnung und die himmlischen Kronen, die euch bereitet sind!"
+  - key: tp.sat_meatfare.matins.evlogitaria.4
+    source: de.maltzew.triodion
+    text: "Ich bin das Bild deiner unaussprechlichen Herrlichkeit, ob ich gleich die Wunden der Sünden trage; habe Erbarmen mit deinem Geschöpfe, o Herr, und reinige es nach deiner Gnade: schenke mir wieder die ersehnte Heimath, und mache mich wieder zum Einwohner des Paradieses!"
+  # PDF p. 203
+  - key: tp.sat_meatfare.matins.evlogitaria.glory
+    source: de.maltzew.triodion
+    text: "Lasset uns preisen den dreifaltigen Glanz der Einen Gottheit, indem wir gläubig ausrufen: Heilig bist du, o anfangloser Vater, gleich anfangloser Sohn und göttlicher Geist! erleuchte uns, die wir dich im Glauben anbeten, und erlöse uns vom ewigen Feuer!"
+  # PDF p. 208
+  - key: ir.magnification.pentecost
+    source: de.maltzew.triodion
+    text: "Wir preisen dich hoch, Lebensspender, und verehren deinen heiligen Geist, den du vom Vater gesandt hast deinen göttlichen Jüngern!"
+  - key: tc.pascha.pentecost.ode.1.first.1
+    source: de.maltzew.triodion
+    text: "In der That, wie du einst den Jüngern verheissen hattest, Liessest du den Tröster, den Geist, sendend, der Welt das Licht erstrahlen, o Menschenliebender!"
+  # PDF p. 209
+  - key: ir.irmos.7.3.2
+    source: de.maltzew.triodion
+    text: "Früher, als bis ihr aus der Höhe die Kraft empfangen habt, sprachst du, o Christos, zu den Jüngern, verlasset nicht Jerusalem; ich aber werde anstatt meiner einen andern Tröster, meines und des Vaters Geist, senden, in welchem ihr getröstet werden sollt."
+  - key: tc.pascha.pentecost.ode.1.first.2
+    source: de.maltzew.triodion
+    text: "Ruhmvoll ist die im Gesetze und den Propheten geschehene Verheissung des heiligen Geistes heut erfüllt. Denn über alle Gläubigen ist die Gnade ausgegossen!"
+  - key: tc.pascha.pentecost.ode.3.irmos
+    source: de.maltzew.triodion
+    text: "Früher, als bis ihr aus der Höhe die Kraft empfangen habt, sprachst du, o Christos, zu den Jüngern, verlasset nicht Jerusalem; ich aber werde anstatt meiner einen andern Tröster, meines und des Vaters Geist, senden, in welchem ihr getröstet werden sollt."
+  # PDF p. 210
+  - key: ir.irmos.7.4.2
+    source: de.maltzew.triodion
+    text: "Indem der Prophet erkannte deine Ankunft, o Christos, in den letzten Zeiten, rief er: Gehört habe ich, o Herr, von deiner Macht, dass du gekommen bist, zu erlösen alle deine Christen!"
+  - key: tc.pascha.pentecost.ode.4.first.1
+    source: de.maltzew.triodion
+    text: "Er, der in den Propheten geredet hat und durch das Gesetz verkündet ward einst den weniger Vollkommenen, der wahre Gott, der Tröster, wird heut von den Dienern und Zeugen des Wortes erkannt!"
+  - key: tc.pascha.pentecost.ode.4.irmos
+    source: de.maltzew.triodion
+    text: "Indem der Prophet erkannte deine Ankunft, o Christos, in den letzten Zeiten, rief er: Gehört habe ich, o Herr, von deiner Macht, dass du gekommen bist, zu erlösen alle deine Christen!"
+  # PDF p. 211
+  - key: ir.irmos.7.5.2
+    source: de.maltzew.triodion
+    text: "Nun schafft er, der durch deine Furcht, o Herr, empfangen ward im Schoosse der Propheten, und auf die Erde: ausgegeben wurde, der Geist des Heiles, die apostolischen Herzen rein, der rechte wird erneuert in den Gläubigen, denn Licht und Recht sind deine Gebote!"
+  - key: ir.irmos.7.6.2
+    source: de.maltzew.triodion
+    text: "Umhergeworfen durch den Wogenschwall der Sorgen dieses Lebens, in das Meer, versenkt durch die mit mir: schiffenden Sünden und dem seelenmordenden Unthier vorgeworfen, rufe ich, o Christos, wie Jona zu dir: Aus der todbringenden Tiefe führe mich empor!"
+  - key: tc.pascha.pentecost.ode.5.first.1
+    source: de.maltzew.triodion
+    text: "Nehmet zu Herzen: die Kraft, welche heut herabkam, ist der gute Geist, der Geist der Weisheit Gottes, der Geist, der aus dem Vater ausgeht und durch den Sohn uns Gläubigen erscheint, mitgetheilt denen, in welchen er wohnt, durch die Natur der Gütigkeit, in welcher er-gesehen wird!"
+  - key: tc.pascha.pentecost.ode.5.irmos
+    source: de.maltzew.triodion
+    text: "Nun schafft er, der durch deine Furcht, o Herr, empfangen ward im Schoosse der Propheten, und auf die Erde: ausgegeben wurde, der Geist des Heiles, die apostolischen Herzen rein, der rechte wird erneuert in den Gläubigen, denn Licht und Recht sind deine Gebote!"
+  # PDF p. 212
+  - key: tc.pascha.pentecost.ode.6.first.1
+    source: de.maltzew.triodion
+    text: "Nun hast du von deinem Geiste, wie du gesagt, über alles Fleisch reichlich ausgegossen, und erfüllt ist das All von deiner Erkenntniss, dass du aus dem Vater als Sohn ohne Samen geboren bist und der Geist ungetrennt ausgeht!"
+  # PDF p. 213
+  - key: ch.terce.kontakion.lenten.2
+    source: de.maltzew.triodion
+    text: "Schnellen und starken Trost verleihe, o Jesu, deinen Dienern, da in Kummer zusammenbrachen unsere Geister. Nicht weiche von unsern Seelen in den Trübsalen, entferne dieh nicht von unserm Gemüthe im Unglück, sondern eile stets zu uns, nahe uns, nahe, der du bist überall. So, wie du bei deinen Aposteln immer warst, so auch denen, die nach dir sich sehnen, eine dich, o Barmherziger, auf dass wir, vereinigt mit dir, preisen und verherrlichen den allheiligen Geist!"
+  - key: tc.pascha.pentecost.ikos
+    source: de.maltzew.triodion
+    text: "Schnellen und starken Trost verleihe, o Jesu, deinen Dienern, da in Kummer zusammenbrachen unsere Geister. Nicht weiche von unsern Seelen in den Trübsalen, entferne dieh nicht von unserm Gemüthe im Unglück, sondern eile stets zu uns, nahe uns, nahe, der du bist überall. So, wie du bei deinen Aposteln immer warst, so auch denen, die nach dir sich sehnen, eine dich, o Barmherziger, auf dass wir, vereinigt mit dir, preisen und verherrlichen den allheiligen Geist!"
+  # PDF p. 215
+  - key: tc.pascha.pentecost.ode.8.first.1
+    source: de.maltzew.triodion
+    text: "Gottes Grossthaten erzählten die Fischer, als von oben mit gewaltigem Brausen der belebende Hauch des allheiligen Geistes auf sie kam: Alle Werke, lobet den Herrn, und erhebet ihn hoch in alle Ewigkeiten!"
+  # PDF p. 216
+  - key: ir.irmos.7.9.2
+    source: de.maltzew.triodion
+    text: "Tragend im Schoosse warst du als Unversehrte, und Fleisch gabst du dem, allschaffenden Worte, vom Manne unberührte Mutter, Jungfrau, Gottesgebärerin. Gefäss des nicht zu Tragenden, Wohnstätte deines unendlichen Schöpfers, dich preisen wir, hoch!"
+  - key: tc.pascha.pentecost.ode.9.first.1
+    source: de.maltzew.triodion
+    text: "Einst offenbarte der auf brausendem Feuerwagen flammenhauchende Eiferer, als er freudig auffuhr, das nun aus der Höhe auf die Apostel ausstrahlende Geisteswehen, durch welches erleuchtet, sie Allen die Dreifaltigkeit bekannt machten."
+  - key: tc.pascha.pentecost.ode.9.irmos
+    source: de.maltzew.triodion
+    text: "Tragend im Schoosse warst du als Unversehrte, und Fleisch gabst du dem, allschaffenden Worte, vom Manne unberührte Mutter, Jungfrau, Gottesgebärerin. Gefäss des nicht zu Tragenden, Wohnstätte deines unendlichen Schöpfers, dich preisen wir, hoch!"
+  # PDF p. 217
+  - key: tc.pascha.pentecost.ode.9.first.2
+    source: de.maltzew.triodion
+    text: "Nun hört man von einem die Naturgesetze übersteigenden Wunder; denn nachdem die Jünger vermittelst einer einzigen Stimme belehrt worden waren durch die Gnadengabe des heiliger Geistes, wurden in verschiedenen Sprachen belehrt die Völker, Stämme und Zungen über die Machtthaten Gottes, in die Kenntniss der Dreifaltigkeit eingeweiht."
+  # PDF p. 222
+  - key: tc.pascha.pentecost.dismissal
+    source: de.maltzew.triodion
+    text: "Entlassung: Der in Gestalt feuriger Zungen vom Himmel herabgesandt hat den allheiligen Geist auf seine heiligen Jünger und Apostel, Christos, unser wahrer Gott, wolle durch die Fürbitten seiner allreinen Mutter, seiner heiligen, ruhmreichen und allgepriesenen Apostel und aller Heiligen sich unser erbarmen und uns erretten, denn er ist gut und menschenliebend!"
+  # PDF p. 228
+  - key: tc.pascha.spirit.petition.1
+    source: de.maltzew.triodion
+    text: "Für das anwesende Volk, das da erwartet die Gnade des heiligen Geistes, lasset uns beten zu dem Herrn!"
+  - key: tc.pascha.spirit.petition.2
+    source: de.maltzew.triodion
+    text: "Für diejenigen, die da beugen ihre Herzen und Kniee vor dem Herrn, lasset uns beten zu dem Herrn!"
+  - key: tc.pascha.spirit.petition.4
+    source: de.maltzew.triodion
+    text: "Auf dass herabgesendet werden mögen reichliche Gnaden auf uns, lasset uns beten zu dem Herrn!"
+  - key: tc.pascha.spirit.petition.5
+    source: de.maltzew.triodion
+    text: "Auf dass angenommen werden möge unsere Kniebeugung wie Weihrauch vor ihm, lasset uns beten zu dem Herrn!"
+  # PDF p. 229
+  - key: tc.pascha.pentecost.praise.1
+    source: de.maltzew.triodion
+    text: "Herrliches sahen heut alle Völker in der Stadt Davids, da der heilige Geist herabstieg in feurigen Zungen, wie der gottberedte Lukas erzählt hat; denn er sagt: da die Jünger Christi beieinander waren, geschah ein Brausen, als eines gewaltigen Windes, und erfüllte das Haus, in dem sie sassen; und alle fingen an zu reden in fremden Sprachen, fremde Satzungen, fremde Lehren der heiligen Dreifaltigkeit!"
+  - key: tc.pascha.spirit.petition.6
+    source: de.maltzew.triodion
+    text: "Für die, so der Hilfe von ihm bedürfen, lasset uns beten zu dem Herrn!"
+  # PDF p. 230
+  - key: tc.pascha.pentecost.praise.2
+    source: de.maltzew.triodion
+    text: "Der heilige Geist war immerdar und ist und wird sein, ohne Anfang, ohne Ende, immerdar dem Vater und dem Sohn beigereiht und beigezählt: Leben und lebendig machend: Licht und Urheber des Lichtes: selbst der Gute und Quelle der Güte: durch den der Vater erkannt und der Sohn verherrlicht und Allen geoffenbart wird. Eine Kraft, Eine Würde, Eine Anbetung der heiligen Dreifaltigkeit!"
+  # PDF p. 237
+  - key: tc.pascha.spirit.prayer.2
+    source: de.maltzew.triodion
+    text: "Hochgelobt bist du, Herr, Gebieter, Allherrscher, der du den Tag mit dem Sonnenlicht erleuchtet und die Nacht erhellt hast mit Feuerglanz, der du uns gewürdigt hast die Tageslänge zu durchwandeln und uns zu nähern den Anfängen der Nacht: erhöre unsere und die Bitten deines ganzen Volkes; vergieb uns all die vorsätzlichen und unvorsätzlichen Sünden; nimm unser Abendgebet an, und sende über dein Erbe die Fülle deiner Gnade und deiner Erbarmungen. Umgieb uns mit deinen heiligen Engeln, waffne uns mit den Waffen deiner Gerechtigkeit; umschirme uns mit dem Pfahlwerke deiner Wahrheit; bewahre uns mit deiner Macht, errette uns von jeder Drangsal und von jedem Anschlag des Widersachers. Verleihe uns auch, dass der gegenwärtige Abend sammt der nachfolgenden Nacht vollkommen, heilig, sündlos sei, ohne Aergerniss und bösen Wahn, sowie alle Tage unseres Lebens, um der Fürbitten willen der heiligen Gottesgebärerin und aller Heiligen, welche dir von Ewigkeit an wohlgefallen haben!"
+  # PDF p. 239
+  - key: tc.pascha.spirit.kneel
+    source: de.maltzew.triodion
+    text: "Wieder und wieder lasset uns, die Kniee beugend, beten zu dem Herrn!"
+  # PDF p. 246
+  - key: tc.pascha.spirit.arise
+    source: de.maltzew.triodion
+    text: "Hilf, errette, erbarme dich, richte auf und bewahre uns, o Gott, durch deine Gnade!"
+  - key: tc.pascha.spirit.exclamation.2
+    source: de.maltzew.triodion
+    text: "Durch das Wohlgefallen und die Gnade deines einzig gezeugten Sohnes, mit dem du gelobt bist, sammt deinem allheiligen und guten und lebendig machenden Geiste, jetzt und immerdar, und in die Ewigkeiten der Ewigkeiten!"
+  # PDF p. 257
+  - key: tc.pascha.spirit.prayer.7
+    source: de.maltzew.triodion
+    text: "O Gott, Grosser und Allerhöchster, der du allein Unsterblichkeit hast und wohnest in unnahbarem Lichte, der du die ganze Schöpfung in Weisheit erschaffen, das Licht von der Finsterniss geschieden, und gesetzt hast die Sonne zur Herrschaft über den Tag, den Mond aber und die Sterne zur Herrschaft über die Nacht; der du uns Sünder gewürdigt hast, auch am gegenwärtigen Tage mit Bekenntniss vor dein Angesicht zu treten und dir die Abendverehrung darzubringen: du, menschenliebender Gott, lass unser Gebet vor dich kommen, wie Weihrauch, und nimm es an als duftenden Wohlgeruch. Lass uns die gegenwärtige Abendzeit und die kommende Nacht friedlich sein: bekleide uns mit der Rüstung des Lichtes: bewahre uns vor dem nächtlichen Grauen und vor jedem Ungemach, welches im Finstern schleicht: und gieb uns den Schlaf, den du zur Erholung unserer Schwachheit geschenkt hast, frei von allen teuflischen Träumen. Ja, du Gebieter des Alls, Spender des Guten, auf dass wir auch auf unseren Schlafstätten Reue fühlen, auch bei Nacht deines allheiligen Namens gedenken und, durch die Beobachtung deiner Gebote erleuchtet, in der Freude unserer Seelen zur Lobpreisung deiner Huld aufstehen, und Gebete und Flehen deiner Barmherzigkeit darbringen mögen für unsere eigenen Sünden und für all dein Volk, welches du um der Fürbitten willen der heiligen Gottesgebärerin heimsuchen mögest mit Gnade!"
+  # PDF p. 260
+  - key: tc.pascha.spirit.exclamation.3
+    source: de.maltzew.triodion
+    text: "Denn du bist die Ruhe unserer Seelen und unserer Leiber, und dir senden wir die Lobpreisung empor, dem Vater, und dem Sohne, und dem heiligen Geiste, jetzt und immerdar, und in die Ewigkeiten der Ewigkeiten!"
+  # PDF p. 264
+  - key: tc.pascha.spirit.dismissal
+    source: de.maltzew.triodion
+    text: "Der sich des väterlichen und göttlichen Schoosses begeben hat, vom Himmel zur Erde herabgekommen ist und unsere ganze Wesenheit angenommen und sie vergöttlicht hat, nach diesem aber wieder zum Himmel aufgefahren ist und sich zur Rechten des Gottes und Vaters gesetzt, den göttlichen und heiligen, und einwesentlichen, und gleichmächtigen, und gleich herrlichen und mitewigen Geist herabgesandt hat auf seine heiligen Jünger und Apostel, und durch denselben sie, durch sie aber die ganze Welt erleuchtet hat, Christos, unser wahrer Gott, möge durch die Fürbitten seiner allerreinsten und allunbefleckten heiligen: Mutter, der heiligen, ruhmreichen, lobwürdigen, gottkündenden und geisterfüllten Apostel und aller Heiligen, sich unser erbarmen und uns erretten, denn er ist gut und menschenliebend!"
+  # PDF p. 266
+  - key: tc.pascha.pentecost.first
+    source: de.maltzew.triodion
+    text: "Die Nachfeier und den Schluss des Festes vollziehend, lasset uns, o Gläubige, glänzend feiern! Denn heut ist Pfingsten, der Verheissung und des Vorsatzes Erfüllung. Denn an diesem Feste kam das Feuer des Trösters zur Erde, wie in Gestalt von Zungen, und erleuchtete die Jünger und erwies sie als Spender der Geheimnisse des Himmels. Das Licht des Trösters kam und erleuchtete die Welt!"
+  - key: tc.pascha.pentecost.second
+    source: de.maltzew.triodion
+    text: "Die Quelle des Geistes, weilend unter den Irdischen, in feurige Ströme übersinnlich getheilt, bethaute die Apostel, lichtbringend: und es ward ihnen eine Feuer thauende Wolke, welche sie erleuchtete, und ein Flammenregen, durch welche wir die Gnade empfingen, durch Feuer und Wasser. Das Licht des Trösters kam und erleuchtete die Welt!"
+  # PDF p. 267
+  - key: tc.pascha.spirit.compline.sedalen
+    source: de.maltzew.triodion
+    text: "Der allheilige Geist, welcher jetzt auf die Apostel herabkam in Feuergestalt, erfüllte mit Staunen die Schaaren der Völker. Denn als sie mit feurigen Zungen redeten, o Menschenliebender, hörte ein Jeglicher seine Sprache. Daher auch erschien das Wunder den Ungläubigen wie Trunkenheit, den Gläubigen aber wahrhaft heilbringend. Desshalb verherrlichen wir deine Macht, Christos, o Gott, bittend, deinen Knechten reichlich Vergebung der Sünden herabzusenden!"
+  # PDF p. 268
+  - key: tc.pascha.pentecost.lic.5
+    source: de.maltzew.triodion
+    text: "In den Propheten machtest du uns kund den Weg des Heiles, und in den Aposteln leuchtete, unser Erlöser, die Gnade deines Geistes. Du bist, o Gott, der Erste, du auch nach diesem, und in die Ewigkeiten der Ewigkeiten bist du, unser Gott!"
+  - key: tc.pascha.pentecost.lic.6
+    source: de.maltzew.triodion
+    text: "In deinen Vorhöfen will ich dich preisen, den Erlöser der Welt, und kniebeugend anbeten deine unüberwindliche Kraft. Am Abend und in der Frühe und um Mitternacht und zu aller Zeit will ich dich loben, o Herr!"
+  - key: tc.pascha.pentecost.lic.7
+    source: de.maltzew.triodion
+    text: "In deinen Vorhöfen, o Herr, das Knie der Seele, und des Körpers beugend, lobpreisen wir Gläubigen dich, den anfanglosen Vater und den mit anfanglosen Sohn und den mitewigen und allheiligen Geist, der da erleuchtet und heiligt unsere Seelen!"
+  - key: tc.pascha.spirit.praise.3
+    source: de.maltzew.triodion
+    text: "In deinen Vorhöfen, o Herr, das Knie der Seele, und des Körpers beugend, lobpreisen wir Gläubigen dich, den anfanglosen Vater und den mit anfanglosen Sohn und den mitewigen und allheiligen Geist, der da erleuchtet und heiligt unsere Seelen!"
+  - key: tc.pascha.w8.thu.aposticha.end
+    source: de.maltzew.triodion
+    text: "In deinen Vorhöfen, o Herr, das Knie der Seele, und des Körpers beugend, lobpreisen wir Gläubigen dich, den anfanglosen Vater und den mit anfanglosen Sohn und den mitewigen und allheiligen Geist, der da erleuchtet und heiligt unsere Seelen!"
+  # PDF p. 269
+  - key: tc.pascha.pentecost.eve.end
+    source: de.maltzew.triodion
+    text: "Die Zungen wurden einst verwirrt wegen des Hochmuth es des Thurmbaues; die Zungen wurden jetzt mit Weisheit begabt durch den Ruhm der Gotteserkenntniss. Dort verurtheilte Gott die Frevler durch die Sünde, hier erleuchtete Christos die Fischer durch den Geist. Damals ward bewirkt die Sprachenverwirrung zur Strafe, jetzt wird wieder erneuert die Sprachenübereinstimmung zur Erlösung unserer Seelen!"
+  # PDF p. 274
+  - key: tc.pascha.all_saints.litiya.1
+    source: de.maltzew.triodion
+    text: "In Einstimmigkeit des Glaubens lasset uns die Weltfeier derer, die von Urbeginn an Gott wohlgefallen haben, die Ehre der Patriarchen, die Zahl der Propheten, die Zierde der Apostel, die Schaar der Martyrer, den Ruhm der Asketen, aller Heiligen Gedächtniss, festlich begehen! Denn sie beten unaufhörlich, damit Friede geschenkt werde, der Welt und unseren Seelen grosse Gnade!"
+  # PDF p. 277
+  - key: ch.theotokion.dismissal.4.sat
+    source: de.maltzew.triodion
+    text: "Was ein von Ewigkeit verborgenes und den Engeln unbekanntes Geheimniss war, ist durch dich, o Gottesgebärerin, den Erdbewohnern erschienen, Gott. Fleisch geworden in nicht vermischter Vereinigung, und das Kreuz um uns auf sich nehmend, durch welches er auferweckt hat den Erstgeschaffenen, hat er erlöst vom Tode unsere Seelen!"
+  - key: oc.4.sat.matins.sedalen.1.theotokion
+    source: de.maltzew.triodion
+    text: "Was ein von Ewigkeit verborgenes und den Engeln unbekanntes Geheimniss war, ist durch dich, o Gottesgebärerin, den Erdbewohnern erschienen, Gott. Fleisch geworden in nicht vermischter Vereinigung, und das Kreuz um uns auf sich nehmend, durch welches er auferweckt hat den Erstgeschaffenen, hat er erlöst vom Tode unsere Seelen!"
+  - key: tc.pascha.w5.sat.session.now
+    source: de.maltzew.triodion
+    text: "Was ein von Ewigkeit verborgenes und den Engeln unbekanntes Geheimniss war, ist durch dich, o Gottesgebärerin, den Erdbewohnern erschienen, Gott. Fleisch geworden in nicht vermischter Vereinigung, und das Kreuz um uns auf sich nehmend, durch welches er auferweckt hat den Erstgeschaffenen, hat er erlöst vom Tode unsere Seelen!"
+  # PDF p. 280
+  - key: oc.8.sun.matins.praises.sticheron.5
+    source: de.maltzew.triodion
+    text: "Du erlittest die Kreuzigung, der du leidensunfähig bist nach deiner Gottheit; die dreitägige Grabesruhe nahmst du auf dich, um uns zu befreien von der Knechtschaft des Feindes, und unsterblich und lebendig machtest du uns, Christos, o Gott, durch deine Auferstehung, o Menschenliebender!"
+  # PDF p. 32
+  - key: oc.1.sun.matins.stepenna.2.glory
+    source: de.maltzew.anhang
+    text: "Durch den heiligen geist wird die ganze Schöpfung erneuert, zurücklaufend in den ersten Zustand. Denn von gleicher Kraft ist er, wie der Vater und das Wort!"
+  # PDF p. 49
+  - key: oc.1.sun.matins.canon.2.ode.5.troparion.1
+    source: de.maltzew.anhang
+    text: "O Reichthum und Tiefe der Weisheit Gottes! Alle Weisen umfassend, hat der Herr uns von ihrer Schlauheit errettet. Denn nachdem er freiwillig gelitten hatte nach der Schwachheit des Fleisches, ist aus eigener Kraft er, der lebendigmachende Todte, auferstanden!"
+  # PDF p. 58
+  - key: oc.1.sun.matins.canon.2.ode.7.troparion.2
+    source: de.maltzew.anhang
+    text: "Beweinen möge das gottfeindliche Volk der Juden das Wagniss der Tödtung Christi; die Heidenvölker aber mögen frohlocken, in die Hände klatschen und rufen: Der Väter Gott, gelobt bist du!"
+  # PDF p. 80
+  - key: oc.2.sun.matins.sedalen.2.1
+    source: de.maltzew.anhang
+    text: "Nachdem du nicht verhindert hattest, dass der Stein des Grabes versiegelt wurde, gewährtest du, auferstanden, den Felsen des Glaubens Allen, o Herr, Ihre sei dir!"
+  - key: tc.pascha.w3.fri.session.3
+    source: de.maltzew.anhang
+    text: "Nachdem du nicht verhindert hattest, dass der Stein des Grabes versiegelt wurde, gewährtest du, auferstanden, den Felsen des Glaubens Allen, o Herr, Ihre sei dir!"
+  # PDF p. 86
+  - key: oc.2.sun.matins.canon.1.ode.4.troparion.1
+    source: de.maltzew.anhang
+    text: "Du stehst als Angeklagter, mein Gott, vor dein Richterstuhle, nicht rufend, o Gebieter, das Urtheil überlassend den Völkern, indem du durch dein Leiden der Welt Heil gewirkt hast, o Christos!"
+  # PDF p. 88
+  - key: oc.2.sun.matins.canon.1.ode.5.theotokion
+    source: de.maltzew.anhang
+    text: "Bitte deinen Sohn und Herrn, o unschuldige Jungfrau, den Gefangenen, welche auf dich vertrauen, friedliche Errettung aus der feindlichen Noth zu verleihen!"
+  # PDF p. 92
+  - key: oc.2.sun.matins.canon.1.ode.8.troparion.2
+    source: de.maltzew.anhang
+    text: "Du. O Barmherziger, hast mein Sterbliches mit Unsterblichkeit bekleidet durch deine Auferstehung: desshalb sich freuend, singt dir, o! hristos, dankbar das auserwählte Volk, indem es ruft: Wahrlich, verschlungen ist in den Sieg der Tod!"
+  # PDF p. 99
+  - key: me.bogor.3.aposticha
+    source: de.maltzew.anhang
+    text: "Ohne Samen aus dem göttlichen Geiste hast du nach dem Willen des Vaters empfangen den Sohn Gottes, der da aus dem Vater ohne Mutter vor den Ewigkeiten erwuchs, unsertwegen aber aus dir ohne Vater geboren ward, ihn im Fleische geboren und als Kind mit Milch gesäugt. Desshalb höre nicht auf zu fliehen, damit befreit werden aus den Gefahren unsere Seelen!"
+  # PDF p. 103
+  - key: oc.3.sun.matins.stepenna.2.1
+    source: de.maltzew.anhang
+    text: "Wenn der Herr nicht das Haus der Tugenden baut, so bemühen wir uns vergebens: doch wenn er die Seelen beschützt, so erobert Niemand unsere Stadt!"
+  # PDF p. 105
+  - key: oc.3.sun.matins.canon.1.ode.3.troparion.1
+    source: de.maltzew.anhang
+    text: "Durch dein Kreuz ward zu Schanden der Gottlose: denn er machte eine Grube, und, nachdem er, sie gegraben, fiel er hinein; der Demüthigen horn aber, o Christos, ward erhöhet durch deine Auferstehung!"
+  # PDF p. 147
+  - key: tc.pascha.eve.3.lic.5
+    source: de.maltzew.anhang
+    text: "Den Urheber unserer Erlösung, Christum, wollen wir verherrlichen! Denn, als er von den Todten auferstand, wurde die Welt vom Truge errettet, freut sich der Chor der Engel, flieht der Dämonen Trug. Der gefallene Adam erstand wieder auf, der Teufel ward vernichtet!"
+  # PDF p. 173
+  - key: oc.6.sun.matins.sedalen.2.1
+    source: de.maltzew.anhang
+    text: "Das Leben lag im Grabe und das Siegel auf dem Steine lag davor; wie einen schlafenden König bewachten die Soldaten Christum, und seine Feinde mit Blindheit schlagend, ist der Herr auferstanden!"
+  # PDF p. 174
+  - key: oc.6.sun.matins.hypakoe
+    source: de.maltzew.anhang
+    text: "Nachdem du durch deinen freiwilligen und lebendigmachenden Tod, o Christos, die Pforten des Hades zertrümmert hattest als Gott, öffnetest du uns wieder das Paradies und, auferstanden von den Todten, entrissest du der Verwesung unser Leben!"
+  # PDF p. 177
+  - key: oc.6.sun.matins.canon.1.ode.1.theotokion
+    source: de.maltzew.anhang
+    text: "Da du empfingst deinen eigenen Schöpfer, welcher, wie er selbst beschloss, ohne Samen aus deinen Schoosse über die Vernunft Fleisch ward, o Hehre, erschienst du in Wahrheit als der Geschöpfe Gebieterin!"
+  # PDF p. 178
+  - key: ir.irmos.6.3.1
+    source: de.maltzew.anhang
+    text: "Keiner ist heilig wie du, Herr, mein Gott, der du erhöhest das horn deiner Gläubigen. O Gütiger, und uns stärkest auf dem Felsen deines Bekenntnisses!"
+  - key: me.01.02p.matins.canon.1.ode.3.irmos
+    source: de.maltzew.anhang
+    text: "Keiner ist heilig wie du, Herr, mein Gott, der du erhöhest das horn deiner Gläubigen. O Gütiger, und uns stärkest auf dem Felsen deines Bekenntnisses!"
+  - key: me.10.01.matins.canon.2.ode.3.irmos
+    source: de.maltzew.anhang
+    text: "Keiner ist heilig wie du, Herr, mein Gott, der du erhöhest das horn deiner Gläubigen. O Gütiger, und uns stärkest auf dem Felsen deines Bekenntnisses!"
+  # PDF p. 181
+  - key: me.08.26.matins.canon.1.ode.5.theotokion
+    source: de.maltzew.anhang
+    text: "Diejenigen, welche als Gottesgebärerin dich aus der Seele bekennen, o gütige Gebieterin der Welt, erlöse. Denn wir haben dich als unüberwindliche Schutzwehr erworben, die wahre Gottesgebärerin!"
+  - key: oc.6.sun.matins.canon.1.ode.5.theotokion
+    source: de.maltzew.anhang
+    text: "Diejenigen, welche als Gottesgebärerin dich aus der Seele bekennen, o gütige Gebieterin der Welt, erlöse. Denn wir haben dich als unüberwindliche Schutzwehr erworben, die wahre Gottesgebärerin!"
+  # PDF p. 189
+  - key: oc.6.sun.lit.beatitudes.3
+    source: de.maltzew.anhang
+    text: "Des Hades Pforten und Riegel hast du zertrümmert. O Lebensspender, alle Todten auferweckend, o Erlöser, welche riefen: Ehre sei deiner Auferstehung!"
+  - key: tc.pascha.fathers.blessed.3
+    source: de.maltzew.anhang
+    text: "Des Hades Pforten und Riegel hast du zertrümmert. O Lebensspender, alle Todten auferweckend, o Erlöser, welche riefen: Ehre sei deiner Auferstehung!"
+  # PDF p. 190
+  - key: oc.6.sun.lit.beatitudes.glory
+    source: de.maltzew.anhang
+    text: "Den Vater und den Sohn und den heiligen Geist verherrlichen wir, indem wir sprechen heilige Dreifaltigkeit, erlöse unsere Seelen!"
+  # PDF p. 199
+  - key: oc.7.sun.matins.stepenna.3.glory
+    source: de.maltzew.anhang
+    text: "Dem heiligen Geiste ist eigen der Abgrund der Gnaden, der Reichthum der Herrlichkeit, die grosse Tiefe der Rechtssprüche: denn er ist von gleicher Ihre nit dem Vater und dem Bohne, göttlich anzubeten!"
+  # PDF p. 200
+  - key: oc.7.sun.matins.canon.1.ode.1.troparion.1
+    source: de.maltzew.anhang
+    text: "Gerichtet wird die Tyrannei des Todes, der durch deinen ungerechten Tod am Holze gerichtet ward; daher ward der fürst der Finsterniss, da er deiner nicht mächtig war, mit Recht: gestürzt!"
+  # PDF p. 206
+  - key: oc.7.sun.matins.canon.1.ode.6.troparion.2
+    source: de.maltzew.anhang
+    text: "Auf dein beseeltes und nicht mit Iländen gemachtes, durch die Leiden zerstörtes Haus hoffte die Schaar der Apostel wieder zu schauen, doch den über alle Hoffnung Auferstandenen verkündete sie anbetend überall!"
+  # PDF p. 214
+  - key: oc.7.sun.lit.beatitudes.glory
+    source: de.maltzew.anhang
+    text: "Licht ist der Vater, Licht der Sohn und das Wort, Licht der heilige Geist, aber Ein Lieht sind die Drei. Denn ces ist Ein Gott in drei Personen, aber in Einer Natur und von Einem Ursprung, unzertrennlich, unvermischt, lebend als der Urewige!"
+  # PDF p. 238
+  - key: oc.8.sun.lit.beatitudes.6
+    source: de.maltzew.anhang
+    text: "O Freunde Christi, die ihr als Apostel erschienen seid und mit ihm in Herrlichkeit thronet, bittet als seine Jünger, dass auch wir in Zuversicht vor ihm stehen mögen!"

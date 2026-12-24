@@ -148,6 +148,9 @@ func triodionDaySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		return []SlotItem{choir("ch.lit.come_let_us_worship.weekday")}, nil
 	case "lit_troparia":
+		if annunciationLeave(f) {
+			return annunciationLeaveLiturgy(f, pr)
+		}
 		return triodionTroparia(f, pr)
 	case "lit_trisagion":
 		if pr.trisagion != "" {
@@ -516,6 +519,9 @@ func triodionHours(f Facts, part string, hour int) ([]SlotItem, error) {
 	}
 	if f.NewMartyrs {
 		return newMartyrsTriodionHours(f, pr, part, hour)
+	}
+	if annunciationLeave(f) {
+		return annunciationLeaveHours(f, pr, part, hour)
 	}
 	if f.TriodionDay == "lazarus" { // «Общее воскресение», «Всех радость Христос»
 		switch part {

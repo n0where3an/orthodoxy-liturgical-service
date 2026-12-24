@@ -62,15 +62,24 @@ func specialHeading(plain string) string {
 	return ""
 }
 
+// reCouncilSunday: the note before the service of the holy fathers of the
+// councils, sung on the Sunday nearest to the date and printed after the
+// day's saint (16 July: the six councils; 11 October: the seventh).
+var reCouncilSunday = regexp.MustCompile(`^(?:\[зри\] )?(?:ведомо буди|подобает ведати), яко (?:в с[ие]й|по) .*(?:стых|святых) отец`)
+
 // specialDayStart: the index of the first paragraph of a special day's
 // section in a day of the Menaion, 0 if none.
 func specialDayStart(d *Doc) int {
 	for i, p := range d.Paras {
-		if specialHeading(hip.PlainString(p.Text())) != "" {
+		if specialHeading(hip.PlainString(p.Text())) != "" || isCouncilNote(p) {
 			return i
 		}
 	}
 	return 0
+}
+
+func isCouncilNote(p hip.Paragraph) bool {
+	return reCouncilSunday.MatchString(strings.ToLower(hip.PlainString(p.Text())))
 }
 
 var (

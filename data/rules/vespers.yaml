@@ -197,6 +197,16 @@
     aposticha: {from: sv_combined_aposticha, part: saint}
     troparia: {from: sv_combined_troparia, part: saint}
 
+# The Sundays of the fathers of the councils (internal/liturgy/council.go).
+- id: vespers.sunday.council
+  service: vespers
+  priority: 303
+  when: council != "" && period == "ordinary" && feast == ""
+  template: great_vespers
+  slots:
+    <<: *vespers_sunday_saint
+    lord_i_call: {from: sv_combined_lic, part: council}
+
 - id: vespers.sunday.unsupported
   service: vespers
   priority: 299

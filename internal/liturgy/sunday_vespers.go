@@ -174,15 +174,24 @@ func sundayCombinedSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		return gvParemias(f)
 	case "sv_combined_litiya", "sv_combined_loaves": // at a vigil of the Menaion
-		if len(mainMenaion(f, "gvespers.litiya.sticheron")) == 0 {
+		if !vigilLitiya(f) {
 			return nil, nil
 		}
 		if sel.From == "sv_combined_loaves" {
 			return []SlotItem{{Ref: "sl.vespers.loaves_prayer"}}, nil
 		}
+		if f.Council != "" { // «на литии стихира храма» (templeLitiya), «Слава» the fathers'
+			return gvGloryNow(f, "litiya")
+		}
 		return gvStichera(f, "litiya")
 	}
 	return nil, fmt.Errorf("unknown Sunday vespers selector %q", sel.From)
+}
+
+// vigilLitiya: the Menaion gives the litiya (the fathers of the councils
+// only «Слава»).
+func vigilLitiya(f Facts) bool {
+	return f.Council != "" || len(mainMenaion(f, "gvespers.litiya.sticheron")) > 0
 }
 
 func svCombinedLIC(f Facts, part string) ([]SlotItem, error) {
@@ -306,7 +315,7 @@ func svCombinedAposticha(f Facts, part string) ([]SlotItem, error) {
 // troparion thrice); without the litiya «Богородице Дево» thrice.
 func svCombinedTroparia(f Facts, part string) ([]SlotItem, error) {
 	troparia := mainMenaion(f, "troparion")
-	if len(mainMenaion(f, "gvespers.litiya.sticheron")) == 0 || len(troparia) == 0 {
+	if !vigilLitiya(f) || len(troparia) == 0 {
 		return []SlotItem{{Ref: "ch.theotokos_rejoice", Repeat: 3}}, nil
 	}
 	if part == "feast" {
