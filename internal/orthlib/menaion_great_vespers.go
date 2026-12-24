@@ -30,7 +30,7 @@ var (
 	reGVLitiya   = regexp.MustCompile(`^на литии`)
 	reGVAposti   = regexp.MustCompile(`^на стиховне`)
 	reGVLoaves   = regexp.MustCompile(`^на благословении хлебов`)
-	reGVStop     = regexp.MustCompile(`^(на утрени|на повечерии|на полунощнице|тропарь|канон|на литургии|по а-м стихословии)`)
+	reGVStop     = regexp.MustCompile(`^(на утрени|на повечерии|на полунощнице|(?:слава, )?тропарь|канон|на литургии|по а-м стихословии)`)
 	// "На велицей вечерни, на Господи, воззвах, стихиры…", "И поем стихиры…"
 	reGVLIC   = regexp.MustCompile(`на гдси,? воззвах|^(и )?поем стихиры`)
 	reGVTwice = regexp.MustCompile(`^(дважды|трижды)\.?$`)

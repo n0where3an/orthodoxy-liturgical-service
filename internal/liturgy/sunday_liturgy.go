@@ -179,6 +179,13 @@ func sundayBeatitudes(f Facts) ([]SlotItem, error) {
 	if len(oct) < 6 || glory == "" || now == "" {
 		return nil, fmt.Errorf("Octoechos tone %d: no Sunday beatitudes", f.Day.Tone)
 	}
+	if f.NewMartyrs {
+		saints, err := newMartyrsBeatitudes(f)
+		if err != nil {
+			return nil, err
+		}
+		return beatitudesWithTroparia(append(append([]string{}, oct[:6]...), saints...)), nil
+	}
 	men := mainMenaion(f, "lit.beatitudes")
 	if len(men) == 0 {
 		men = mainMenaion(f, "matins.canon.1.ode.3.troparion")

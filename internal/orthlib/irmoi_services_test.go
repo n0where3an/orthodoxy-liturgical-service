@@ -24,8 +24,14 @@ func TestIrmoiServiceTones(t *testing.T) {
 		t.Fatal(err)
 	}
 	u := append(append(append(us, a...), b...), c...)
-	_, w := SupplementIrmoi(u)
+	sunday, _, err := ImportOctoechosSundayMatins(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	u, w := SupplementIrmoi(append(u, sunday...))
 	want := map[string]string{
+		"oc.1.sun.matins.canon.2.ode.8.irmos":  "ir.irmos.1.8.3",
+		"oc.8.sun.matins.canon.2.ode.4.irmos":  "ir.irmos.8.4.2",
 		"tp.lent4.canon.ode.3.irmos":           "ir.irmos.5.3.3",
 		"tp.lent5.canon.ode.4.irmos":           "ir.irmos.8.4.2",
 		"tp.meatfare.canon.ode.6.irmos":        "ir.irmos.6.6.7",
@@ -53,5 +59,7 @@ func TestIrmoiServiceTones(t *testing.T) {
 	if len(want) > 0 {
 		t.Errorf("missing: %v", want)
 	}
-	t.Log(w)
+	if len(w) != 0 {
+		t.Errorf("unresolved irmoi: %v", w)
+	}
 }

@@ -436,6 +436,9 @@ func smPraises(f Facts, part string) ([]SlotItem, error) {
 			return nil, fmt.Errorf("missing Renewal praise verses")
 		}
 	}
+	if own := mainMenaion(f, "matins.praises.verse"); f.NewMartyrs && len(own) == 2 {
+		verses = append(append([]string{}, verses[:6]...), own...)
+	}
 	var items []SlotItem
 	for i, v := range verses {
 		items = append(items, reader(v), choir(st[i]))

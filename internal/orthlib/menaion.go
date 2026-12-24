@@ -76,8 +76,10 @@ func ImportMenaionWithProgress(root string, onMonth func(int)) ([]corpus.Unit, [
 				warnings = append(warnings, err.Error())
 				continue
 			}
-			if !hasKind(us, "troparion") {
-				warnings = append(warnings, fmt.Sprintf("%02d/%s: no troparion found", m, e.Name()))
+			// «Тропарь праздника» (the leave-taking of the Theophany, 14
+			// January): the day has none of its own.
+			if !hasKind(us, "troparion") && !hasUnit(us, fmt.Sprintf("me.%02d.%s.feast_troparion", m, service)) {
+				warnings = append(warnings, fmt.Sprintf("me.%02d.%s: %s", m, service, warnNoTroparion))
 			}
 			units = append(units, us...)
 		}
@@ -140,6 +142,10 @@ func hasKind(us []corpus.Unit, kind string) bool {
 }
 
 var (
+	// «Слава, тропарь, глас д:» after the resurrectional troparion (the New
+	// Martyrs of Russia); the royal hours have such headings too.
+	reGloryTroparion = regexp.MustCompile(`^слава, тропарь([^:.]*?)глас`)
+
 	reTroparion = regexp.MustCompile(`^(?:на [^.:]*?[.:]? |по тристом,? )?(?:и )?(?:ин )?тропарь([^:.]*?)глас`)
 	reKontakion = regexp.MustCompile(`^(?:на [^.:]*?[.:]? )?(?:и )?(?:ин )?кондак([^:.]*?)глас`)
 	reGlorySec  = regexp.MustCompile(`^слава,\s*([^,:]+?),\s*глас`)
@@ -189,6 +195,7 @@ func parseServiceDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error
 	}
 
 	title := dayTitle(d.Paras)
+	gloryTroparion := false // accept reGloryTroparion headings
 	// hymns: the troparia and kontakia of d under pfx.
 	hymns := func(d *Doc, prefix string) []corpus.Unit {
 		var units []corpus.Unit
@@ -220,6 +227,8 @@ func parseServiceDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error
 				continue
 			case reTroparion.MatchString(plain):
 				kind, of = "troparion", strings.TrimSpace(reTroparion.FindStringSubmatch(plain)[1])
+			case gloryTroparion && reGloryTroparion.MatchString(plain):
+				kind, of = "troparion", strings.TrimSpace(reGloryTroparion.FindStringSubmatch(plain)[1])
 			case reKontakion.MatchString(plain):
 				kind, of = "kontakion", strings.TrimSpace(reKontakion.FindStringSubmatch(plain)[1])
 			case prevKind != "" && reGlorySec.MatchString(plain):
@@ -302,6 +311,11 @@ func parseServiceDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error
 		return units
 	}
 	units := hymns(d, prefix)
+	if !hasKind(units, "troparion") {
+		gloryTroparion = true
+		units = hymns(d, prefix)
+		gloryTroparion = false
+	}
 	units = append(units, parseMenaionLiturgy(d, prefix, path, strings.TrimPrefix(prefix, "me."))...)
 	if strings.HasPrefix(prefix, "me.") {
 		units = append(units, parseCommonRefs(d, prefix, path)...)
@@ -355,6 +369,9 @@ func parseServiceDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error
 	}
 	if prefix == "me.02.24" || prefix == "me.03.09" {
 		return lentPolyeleosMenaion(whole, prefix, units)
+	}
+	if prefix == newMartyrsService {
+		return newMartyrs(d, units)
 	}
 	if prefix == "me.09.13" {
 		units = append(units, renewalSunday(whole)...)
@@ -651,25 +668,38 @@ func podobenOf(heading string) string {
 }
 
 // dayTitle collects the commemoration title: the red paragraphs after the
-// "Месяца того же в N-й день" line.
+// "Месяца того же в N-й день" line. An additional service has one of its own,
+// «Служба святителю Феофану…» (the dative: serviceTitle).
 func dayTitle(paras []hip.Paragraph) string {
 	var parts []string
 	started := false
 	for _, p := range paras {
 		pl := hip.PlainString(p.Text())
-		if strings.HasPrefix(pl, "месяца") {
+		if strings.HasPrefix(pl, "месяца") || strings.HasPrefix(pl, "мцса") {
 			started = true
 			continue
 		}
 		if !started {
 			continue
 		}
-		if strings.HasPrefix(pl, "на ") || strings.HasPrefix(pl, "служба") || strings.HasPrefix(pl, "стихиры") || len(parts) >= 3 {
+		if len(parts) == 0 && serviceTitle(pl) {
+			if red := CleanText(p.RedPrefix()); red != "" {
+				return red // without the publisher's note after it
+			}
+			return CleanText(p.Text())
+		}
+		if strings.HasPrefix(pl, "на ") || strings.HasPrefix(pl, "служба") || strings.HasPrefix(pl, "стихиры") ||
+			len(parts) > 0 && (strings.HasPrefix(pl, "аще ") || strings.HasPrefix(pl, "[зри")) || len(parts) >= 3 {
 			break
 		}
 		parts = append(parts, CleanText(p.Text()))
 	}
 	return strings.Join(parts, " ")
+}
+
+// serviceTitle: «служба святителю …, на память …» names whose service it is.
+func serviceTitle(plain string) bool {
+	return strings.HasPrefix(plain, "служба ") && len(strings.Fields(plain)) >= 3
 }
 
 // SortUnits orders units by id for stable output.

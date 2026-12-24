@@ -246,6 +246,9 @@ type Facts struct {
 	// MainPrefix: set in a view whose Menaion map is another book's units
 	// (triodionView): mainMenaion takes them as they are.
 	MainPrefix string
+	// NewMartyrs: the Sunday of the New Martyrs of Russia; Menaion is their
+	// service (new_martyrs.go).
+	NewMartyrs bool
 	// ForceTheotokosCanon: the canon of the Theotokos on 6 and the day's on 8
 	// (a Saturday of Great Lent: «канон храма… на з, и стаго… на и»);
 	// KatavasiaFixed: the katavasia is Katavasia's, not the last irmos.
@@ -422,9 +425,16 @@ type metaLister interface {
 }
 
 // MenaionFacts collects the Menaion troparia/kontakia of the day. Services of
-// a day are files "DD" and "DDp" etc.; the main one comes first.
+// a day are files "DD" and "DDp" etc.; the main one comes first. The service
+// of a Sunday near the day ("25pn", the New Martyrs of Russia) is not the
+// day's: newMartyrsSunday.
 func MenaionFacts(ctx context.Context, l MenaionLister, md calendar.MonthDay) (map[string][]string, error) {
-	prefix := fmt.Sprintf("me.%02d.%02d", int(md.Month), md.Day)
+	return menaionFacts(ctx, l, fmt.Sprintf("me.%02d.%02d", int(md.Month), md.Day),
+		func(service string) bool { return !strings.HasSuffix(service, "pn") })
+}
+
+// menaionFacts: the units under prefix of the services (file stems) kept.
+func menaionFacts(ctx context.Context, l MenaionLister, prefix string, keep func(service string) bool) (map[string][]string, error) {
 	ids, err := l.ListIDs(ctx, prefix)
 	if err != nil {
 		return nil, err
@@ -439,7 +449,7 @@ func MenaionFacts(ctx context.Context, l MenaionLister, md calendar.MonthDay) (m
 	for _, id := range ids {
 		// me.MM.DD[suffix].<kind…>[.N]
 		parts := strings.Split(id, ".")
-		if len(parts) < 4 {
+		if len(parts) < 4 || !keep(parts[2]) {
 			continue
 		}
 		kind, n := splitKindN(parts[3:])

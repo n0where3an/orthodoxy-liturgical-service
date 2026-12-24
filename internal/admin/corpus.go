@@ -443,6 +443,8 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		fmt.Fprintf(o.out, "imported %d repeated German texts\n", len(repeated))
 	}
 
+	// Last, when every supplement has filled what it could.
+	warnings = orthlib.ServiceWarnings(all, warnings)
 	kinds := map[string]int{}
 	for _, u := range men {
 		kinds[u.Kind]++

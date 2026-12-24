@@ -383,8 +383,14 @@ func SupplementFromGeneralMenaion(units []corpus.Unit) ([]corpus.Unit, []string)
 		lit                                                      map[string]any
 	}
 	days := map[string]*day{}
+	signed := map[string]bool{} // MM.DD: a sign in the Typikon
 	var order []string
 	for _, u := range units {
+		if parts := strings.Split(u.ID, "."); len(parts) == 5 && parts[0] == "ty" && parts[3] == "sign" {
+			if sign, _ := u.Meta["sign"].(string); SignRank[sign] > 0 {
+				signed[parts[1]+"."+parts[2]] = true
+			}
+		}
 		if !strings.HasPrefix(u.ID, "me.") {
 			continue
 		}
@@ -508,7 +514,7 @@ func SupplementFromGeneralMenaion(units []corpus.Unit) ([]corpus.Unit, []string)
 		}
 		guessed = false
 		// A feast of the Lord or of the Theotokos has its own order.
-		feastDay := strings.Contains(dd.title, "бцды") || strings.Contains(dd.title, "гдса нашего")
+		feastDay := strings.Contains(dd.title, "бцды") || serviceTitle(dd.title) && strings.Contains(dd.title, "бцде") || strings.Contains(dd.title, "гдса нашего")
 		if cat == "" && !feastDay {
 			cat, guessed = rankOfTitle(dd.title), true
 			if !dd.gvespers {
@@ -524,6 +530,18 @@ func SupplementFromGeneralMenaion(units []corpus.Unit) ([]corpus.Unit, []string)
 		if dd.ref != "" && !dd.litProk {
 			for _, part := range commonLitParts {
 				copyUnit(p+".lit."+part, "om."+dd.ref+".lit."+part)
+			}
+		}
+		// A service without a sign whose Apostle or Gospel is not in the books.
+		if !dd.gvespers && !signed[strings.TrimPrefix(p, "me.")] && cat != "" {
+			for _, r := range []string{"apostle", "gospel"} {
+				if n, _ := dd.lit[r].(int); n == 0 {
+					continue
+				}
+				if _, ok := byID[p+".lit."+r]; !ok && dd.ref == "" {
+					copyGuess(p+".lit."+r, "om."+cat+".lit."+r)
+					copyGuess(p+".lit."+r+".announce", "om."+cat+".lit."+r+".announce")
+				}
 			}
 		}
 		// The troparion, kontakion and sessional hymn of the rank (the main
@@ -544,6 +562,9 @@ func SupplementFromGeneralMenaion(units []corpus.Unit) ([]corpus.Unit, []string)
 			if dd.gvespers && !dd.aposticha {
 				copyAll(p, cat, "gvespers.aposticha")
 			}
+		}
+		if p == newMartyrsService {
+			copyAll(p, newMartyrsCanon, "matins.canon")
 		}
 		// The matins Gospel of the rank, which is that of its liturgy.
 		if dd.refGospel != "" && !dd.matinsGospel {
@@ -618,10 +639,12 @@ func rankOfSegment(title string) string {
 		{"апсла", "apostle"}, {"апслов", "apostles"}, {"апсл ", "apostles"}, {"апсл,", "apostles"}, {"апсл:", "apostles"},
 		{"пророка", "prophet"}, {"архаггла", "angels"}, {"архистратига", "angels"}, {"безплотных", "angels"},
 		{"архиепископа", "hierarch"}, {"епископа", "hierarch"}, {"митрополита", "hierarch"}, {"стителя", "hierarch"},
+		{"стителю", "hierarch"}, {"прпдбному", "monk"}, {"преподобному", "monk"}, // «Служба святителю…»
 		{"патриарха", "hierarch"}, {"иже во стых", "hierarch"},
 		{"прпдбныя", "nun"}, {"преподобныя", "nun"}, {"матере нашея", "nun"},
 		{"прпдбнаго", "monk"}, {"преподобнаго", "monk"}, {"прпдбных", "monks"}, {"преподобных", "monks"},
 	}
+	title += " " // a rank at the end («святых апостол: …»)
 	best, at := "", len(title)+1
 	for _, r := range ranks {
 		if i := strings.Index(title, r.word); i >= 0 && i < at {

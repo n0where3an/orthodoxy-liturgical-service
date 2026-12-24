@@ -128,9 +128,22 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err != nil {
 		return nil, err
 	}
-	f := Facts{Day: day, Menaion: men, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly, rules: p.Rules}
+	newMartyrs := false
+	if newMartyrsSunday(day) {
+		own, err := newMartyrsFacts(ctx, p.Menaion)
+		if err != nil {
+			return nil, err
+		}
+		if own != nil {
+			men, newMartyrs = own, true
+		}
+	}
+	f := Facts{Day: day, Menaion: men, NewMartyrs: newMartyrs, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly, rules: p.Rules}
 	if md != day.Menaion {
 		f.MainPrefix = fmt.Sprintf("me.%02d.%02d.", md.Month, md.Day)
+	}
+	if newMartyrs {
+		f.MainPrefix = newMartyrsPrefix
 	}
 	toneIDs := append([]string{}, men["troparion"]...)
 	for _, k := range toneKinds {
@@ -368,6 +381,9 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if f.Sign, err = p.daySign(ctx, day.Menaion); err != nil {
 		return nil, err
 	}
+	if newMartyrs {
+		f.Sign = "saint_vigil"
+	}
 	if f.Day.Departed, err = p.departed(ctx, d); err != nil {
 		return nil, err
 	}
@@ -382,6 +398,15 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			return nil, err
 		}
 		prefix := fmt.Sprintf("me.%02d.%02d.", int(eve.Menaion.Month), eve.Menaion.Day)
+		if newMartyrsSunday(eve) {
+			own, err := newMartyrsFacts(ctx, p.Menaion)
+			if err != nil {
+				return nil, err
+			}
+			if own != nil {
+				evm, prefix = own, newMartyrsPrefix
+			}
+		}
 		for _, kind := range []string{"vespers.great", "gvespers.paremia"} {
 			for _, id := range evm[kind] {
 				if strings.HasPrefix(id, prefix) {

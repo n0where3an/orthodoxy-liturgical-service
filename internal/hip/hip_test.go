@@ -1,6 +1,9 @@
 package hip
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestToUnicode(t *testing.T) {
 	tests := []struct{ in, want string }{
@@ -59,5 +62,25 @@ func TestPlainPositions(t *testing.T) {
 	}
 	if pos[len(pos)-1] != len([]rune(s))-1 || pos[len(pos)-2] != len([]rune(s))-1 {
 		t.Errorf("ѿ positions %v", pos)
+	}
+}
+
+// A note that switches the language and does not switch it back must not
+// swallow the rest of the file (the Menaion's 25pn.hip).
+func TestParseNoteRestoresLanguage(t *testing.T) {
+	ps := Parse("<::слав>\n\nГла'съ {<::рус>Издание\nвторое, с. 5<::лат>} а~\n\nТропа'рь")
+	if len(ps) != 2 || PlainString(ps[0].Text()) != "глас а" || PlainString(ps[1].Text()) != "тропарь" {
+		t.Errorf("%#v", ps)
+	}
+}
+
+// Files whose every line is a paragraph (the Menaion's 01/16.hip).
+func TestUnwrapped(t *testing.T) {
+	long := strings.Repeat("сло'во ", 30)
+	if !unwrapped(strings.Repeat("Тропа'рь:\n"+long+"\n", 5)) {
+		t.Error("a paragraph a line: not recognised")
+	}
+	if unwrapped(strings.Repeat("Тропа'рь:\n\n"+long+"\n\n", 5)) || unwrapped(strings.Repeat("сло'во\n", 50)) {
+		t.Error("ordinary file taken for unwrapped")
 	}
 }

@@ -66,7 +66,44 @@ func ParseFile(b []byte) ([]Paragraph, error) {
 	if err != nil {
 		return nil, err
 	}
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	if unwrapped(s) {
+		s = wrap(s)
+	}
 	return Parse(s), nil
+}
+
+// wrap separates the paragraphs of an unwrapped file with blank lines and
+// marks its rubrics, printed without cinnabar, as red: they are the short
+// lines (up to 79 signs in 01/16.hip, the hymns from 113).
+func wrap(s string) string {
+	lines := strings.Split(s, "\n")
+	for i, l := range lines {
+		l = strings.TrimSpace(l)
+		if l != "" && utf8.RuneCountInString(l) < 100 && !strings.HasPrefix(l, "<::") && !strings.HasPrefix(l, "(") {
+			l = "%<" + l + "%>"
+		}
+		lines[i] = l
+	}
+	return strings.Join(lines, "\n\n")
+}
+
+// unwrapped reports a file whose every line is a paragraph (the Menaion's
+// 16 January): long lines and hardly any blank ones. The other files wrap
+// their lines and separate the paragraphs with blank lines.
+func unwrapped(s string) bool {
+	lines, long, blank := 0, 0, 0
+	for _, l := range strings.Split(s, "\n") {
+		switch n := utf8.RuneCountInString(strings.TrimSpace(l)); {
+		case n == 0:
+			blank++
+			continue
+		case n > 120:
+			long++
+		}
+		lines++
+	}
+	return long > 3 && blank*5 < lines
 }
 
 // ToUnicode converts a HIP fragment (already UTF-8) to a single Unicode string;
@@ -157,6 +194,7 @@ type parser struct {
 	src   []rune
 	i     int
 	lang  string
+	outer []string // languages outside the open {…} groups
 	red   bool
 	paras []Paragraph
 	cur   Paragraph
@@ -261,10 +299,21 @@ func (p *parser) run() {
 			p.i = end + 1
 			continue
 		}
+		// A language switch inside {…} ends with the group: some notes
+		// («{<::рус>…<::лат>}») do not switch back themselves.
+		if c == '{' {
+			p.outer = append(p.outer, p.lang)
+			p.i++
+			continue
+		}
+		if n := len(p.outer); c == '}' && n > 0 {
+			p.lang, p.outer = p.outer[n-1], p.outer[:n-1]
+			p.i++
+			continue
+		}
 		if p.lang != "слав" {
 			// Drop non-Slavonic text up to the end of the line.
-			for p.i < len(p.src) && p.src[p.i] != '\n' && !p.hasPrefix("<::") {
-				p.i++
+			for p.i++; p.i < len(p.src) && !strings.ContainsRune("\n{}", p.src[p.i]) && !p.hasPrefix("<::"); p.i++ {
 			}
 			continue
 		}
@@ -330,10 +379,6 @@ func (p *parser) word() {
 	var baseRune rune // for i-with-accent handling
 	switch {
 	case c == '&' || c == '@':
-		p.i++
-		return
-	case c == '{':
-		// grouped text: just parse inner content inline
 		p.i++
 		return
 	case c == '}':

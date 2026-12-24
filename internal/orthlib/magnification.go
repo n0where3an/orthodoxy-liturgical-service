@@ -59,7 +59,7 @@ var (
 	}{
 		{regexp.MustCompile(`прпдбн`), "venerable"},
 		{regexp.MustCompile(`стителю|стителие`), "hierarch"},
-		{regexp.MustCompile(`стрстотерп|страстотерп|мчнк|мчнц|мученик|великомчн`), "martyr"},
+		{regexp.MustCompile(`стрстотерп|страстотерп|мчнк|мчнц|мученик|великомчн|новомчн`), "martyr"},
 		{regexp.MustCompile(`апсле|апсли|апостол`), "apostle"},
 		{regexp.MustCompile(`аггл`), "bodiless"},
 		// A feast of an icon of the Theotokos: the selected psalm of her Nativity.
@@ -228,8 +228,15 @@ func SupplementMagnifications(units []corpus.Unit) []corpus.Unit {
 			continue
 		}
 		body := m.Body
+		if serviceTitle(strings.ToLower(hip.PlainString(titles[day]))) {
+			continue // the name in the dative: no vocative from it
+		}
 		if common != "bodiless" {
-			name, ok := saintName(titles[day], u.Body)
+			title := titles[day]
+			if firstSaintSigned[day] {
+				title, _, _ = strings.Cut(title, ":")
+			}
+			name, ok := saintName(title, u.Body)
 			if !ok || name == "" {
 				continue // no saint of the rank, or none named: not guessed
 			}
@@ -256,6 +263,10 @@ func SupplementMagnifications(units []corpus.Unit) []corpus.Unit {
 	}
 	return units
 }
+
+// firstSaintSigned: the polyeleos is the first saint's, not the last one's of
+// the title (saintName): St Theodosius the Great, not St Michael of Klopsk.
+var firstSaintSigned = map[string]bool{"me.01.11": true}
 
 // saintName: the name, in the vocative, of the saint of the rank in a
 // Menaion day's title («…ѻ҆ц҃а̀ на́шегѡ нїкола́а, а҆рхїепі́скопа…» →

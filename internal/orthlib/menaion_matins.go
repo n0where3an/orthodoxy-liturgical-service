@@ -44,6 +44,9 @@ var (
 	reMHeadText    = regexp.MustCompile(`^(глас \S+ )?песнь \S+ ирмос:?$|^(ин\.? )?ирмос( тойже)?[.:]?$|^глас \S+ ирмос:?$`)
 	reMSame        = regexp.MustCompile(`ирмос тойже`)
 	reMIrmosInline = regexp.MustCompile(`^(?:(?:ин|иный)\.?\s*)?ирмос\s*:`)
+	reMOdeOnly     = regexp.MustCompile(`^песнь \S+?\.?$`)
+	reMBodyInline  = regexp.MustCompile(`^(?:(?:слава,? )?и ныне,? )?(?:(?:крсто)?бгородичен|икос)\s*:`)
+	reMOtherOnly   = regexp.MustCompile(`^ин\.?$`)
 	reMIrmosOnly   = regexp.MustCompile(`^(глас \S+ )?ирмос:?$`)
 	reMCompline    = regexp.MustCompile(`^на повечерии|поется на повечерии`) // «…поется на повечерии»: the canon of compline
 	reMMatinsNote  = regexp.MustCompile(`^на утрени`)
@@ -96,6 +99,9 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 		text := CleanText(pageRef.ReplaceAllString(p.Text(), ""))
 		red := hip.PlainString(p.RedPrefix())
 		plain := hip.PlainString(text)
+		if text == "" {
+			continue // a page mark alone
+		}
 		// The 9th ode of a twelve feast («на ф-й песни… честнейшую не поем: но
 		// поем припевы праздника»; the Theophany prints no heading after
 		// it): the refrains are the Irmologion's (ir.pripev.*) — the short
@@ -145,7 +151,26 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 				continue
 			}
 		}
-		if len([]rune(strings.TrimSpace(red))) > 3 || reMHeadText.MatchString(plain) { // a heading
+		// «Ин.» alone: the troparia of the next canon, under the same irmos.
+		if started && section == "canon" && ode > 0 && reMOtherOnly.MatchString(strings.ToLower(plain)) {
+			canon++
+			expect = ""
+			continue
+		}
+		// The General Menaion prints the theotokion and the ikos the same way
+		// («Богородичен: Пречистая Мати…»): the heading and the body apart.
+		inline := false
+		if lp := strings.ToLower(plain); started && reMBodyInline.MatchString(lp) {
+			// (Not a cue: «И ныне, богородичен: Иже нас ради рождейся от Девы:».)
+			if k := strings.Index(text, ":"); k > 0 && len(strings.Fields(text[k+1:])) >= 6 && !strings.HasSuffix(text, ":") {
+				expect, heading, text = inlineKind(lp), text[:k+1], strings.TrimSpace(text[k+1:])
+				if expect == "ikos" {
+					section = "ikos"
+				}
+				inline = true
+			}
+		}
+		if !inline && (len([]rune(strings.TrimSpace(red))) > 3 || reMHeadText.MatchString(plain)) { // a heading
 			// "Канон Октоиха един, на 6: и святых два канона на 8" is the
 			// Typikon's instruction, not a canon of this service.
 			isCanon := reMCanon.MatchString(plain) && !strings.Contains(plain, "октоиха") &&
@@ -197,7 +222,7 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 				}
 				expect = ""
 				continue
-			case reMOde.MatchString(plain) && (section == "canon" || strings.Contains(plain, "ирмос")):
+			case reMOde.MatchString(plain) && (section == "canon" || strings.Contains(plain, "ирмос") || started && reMOdeOnly.MatchString(plain)):
 				started = true
 				n := odeNumber(text)
 				if n == 0 || canons <= 1 && n > 1 && n < ode && ode < 9 {
@@ -361,6 +386,17 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 		}
 	}
 	return units
+}
+
+// inlineKind: what the body after an inline heading (reMBodyInline) is.
+func inlineKind(plain string) string {
+	switch {
+	case reMIkos.MatchString(plain):
+		return "ikos"
+	case reMCross.MatchString(plain):
+		return "cross_theotokion"
+	}
+	return "theotokion"
 }
 
 // odeNumber reads the number after «Пѣ́снь» in a Unicode heading.

@@ -279,7 +279,7 @@ func svCombinedAposticha(f Facts, part string) ([]SlotItem, error) {
 	if part == "renewal" {
 		now = firstMain(f, "renewal.aposticha.now")
 	}
-	if part == "saint" {
+	if part == "saint" && !f.NewMartyrs {
 		now = "" // the theotokion in the tone of «Слава»
 	}
 	switch {

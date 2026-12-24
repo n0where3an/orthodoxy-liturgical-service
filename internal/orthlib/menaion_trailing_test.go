@@ -46,6 +46,8 @@ func TestMenaionTrailingTroparion(t *testing.T) {
 	}{
 		{"mineya/dec/dec/Декабрь/11.hip", 12, "11", "терпения столп", 1},
 		{"mineya/oct/oct/Октябрь/06.hip", 10, "06", "апсле стый фомо", 3},
+		{"mineya/jan/jan/Январь/16.hip", 1, "16", "рима не оставль", 4},
+		{"mineya/jan/jan/Январь/25pn.hip", 1, "25pn", "днесь радостно ликует", 4},
 		{"mineya/may/may/Май/02.hip", 5, "02", "столп был еси православия", 3},
 	} {
 		units, err := ParseMenaionDay(filepath.Join(root, c.file), c.month, c.service)

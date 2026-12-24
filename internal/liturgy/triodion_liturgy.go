@@ -115,6 +115,15 @@ var triodionProfiles = map[string]triodionProfile{
 //     and 6th odes of their canon, their prokeimenon, alleluia and communion
 //     verse, the day's readings and theirs.
 func triodionLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
+	items, err := triodionDaySlot(sel, f)
+	if err != nil || !f.NewMartyrs {
+		return items, err
+	}
+	return newMartyrsTriodionLiturgy(sel, f, triodionProfiles[f.TriodionDay], items)
+}
+
+// triodionDaySlot: the Triodion's day alone.
+func triodionDaySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	switch f.TriodionDay {
 	case "palm":
 		return palmLiturgySlot(sel, f)
@@ -504,6 +513,9 @@ func triodionHours(f Facts, part string, hour int) ([]SlotItem, error) {
 	sunday := f.Day.Weekday == time.Sunday
 	if f.Feast != nil && f.Feast.ID == "meeting" && !f.Feast.IsFeastDay(f.Day) && f.TriodionDay != "sat_meatfare" {
 		return meetingAfterfeastHours(f, pr, part, hour)
+	}
+	if f.NewMartyrs {
+		return newMartyrsTriodionHours(f, pr, part, hour)
 	}
 	if f.TriodionDay == "lazarus" { // «Общее воскресение», «Всех радость Христос»
 		switch part {

@@ -252,7 +252,7 @@ func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string, 
 				src += ".half"
 			}
 			if !copyUnit(base+"apostle", src) || !copyUnit(base+"apostle.announce", src+".announce") {
-				warnings = append(warnings, fmt.Sprintf("%s: no Apostle pericope %d", u.ID, n))
+				warnings = append(warnings, fmt.Sprintf("%s: %s %s", u.ID, warnNoApostle, strings.TrimPrefix(src, "lect.zach.ap.")))
 			}
 		}
 		if n, _ := m["gospel"].(int); n > 0 {
@@ -261,7 +261,7 @@ func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string, 
 				src += ".half"
 			}
 			if !copyUnit(base+"gospel", src) || !copyUnit(base+"gospel.announce", src+".announce") {
-				warnings = append(warnings, fmt.Sprintf("%s: no Gospel pericope %s %d", u.ID, m["gospel_book"], n))
+				warnings = append(warnings, fmt.Sprintf("%s: %s %s", u.ID, warnNoGospel, strings.TrimPrefix(src, "lect.zach.")))
 			}
 		}
 		if odes, ok := m["beatitudes"].([][2]int); ok {
