@@ -1,0 +1,245 @@
+# Троицкая родительская суббота. Литургия в liturgy.triodion.saturday.
+- id: trinity.hours
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 500
+  when: &day pascha_offset == 48
+  slots:
+    troparion_first: {from: none}
+    troparion: {from: unit, refs: [tp.sat_trinity.troparion]}
+    kontakion: &kontakion {from: unit, refs: [tp.sat_trinity.kontakion]}
+
+- id: trinity.midnight
+  service: midnight_office
+  priority: 500
+  when: *day
+  template: midnight_saturday
+  slots:
+    opening_prayers: {from: none}
+    kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
+
+- id: trinity.compline
+  service: compline
+  priority: 500
+  when: *day
+  slots:
+    opening_prayers: {from: none}
+    canon: {from: compline_canon}
+    troparia: *kontakion
+
+- id: trinity.typika
+  service: typika
+  priority: 500
+  when: *day
+  template: festal_typika
+  slots:
+    beatitudes: {from: lit_antiphon, section: "3", part: triodion}
+    apostles: {from: lit_apostles, part: triodion}
+    gospels: {from: lit_gospels, part: triodion}
+    kontakion: *kontakion
+
+- id: trinity.vespers
+  service: vespers
+  priority: 500
+  when: *day
+  slots:
+    lord_i_call:
+      seq:
+        - each: {var: h, numbered: "lic.", count: 6}
+          seq:
+            - choir: ${h}
+    lord_i_call_glory_now:
+      seq:
+        - reader: common.glory
+        - choir: "@lic.glory"
+        - reader: common.and_now
+        - choir: "@lic.now"
+    prokeimenon: {from: unit, refs: [common.alleluia.thrice]}
+    prokeimenon_verse:
+      seq:
+        - reader: "@alleluia.1"
+        - choir: common.alleluia.thrice
+        - reader: "@alleluia.2"
+    aposticha:
+      seq:
+        - choir: "@eve.1"
+        - reader: "@verse.1"
+        - choir: "@eve.2"
+        - reader: "@verse.2"
+        - choir: "@eve.3"
+    aposticha_glory_now:
+      seq:
+        - reader: common.glory
+        - choir: "@eve.glory"
+        - reader: common.and_now
+        - choir: "@eve.now"
+    troparia: &dismissal {from: unit, refs: [tp.sat_trinity.troparion, common.glory_now, tp.sat_trinity.theotokion]}
+    # В усыпальнице по отпусте вечерни.
+    memorial_beginning:
+      seq:
+        - when: typikon
+          seq:
+            - priest: sl.exclamation.blessed_is_our_god
+            - reader: common.amen
+            - reader: ch.sext.psalm.90
+            - choir: common.alleluia.thrice
+            - reader: "@alleluia.1"
+            - choir: "@troparion"
+            - reader: common.glory_now
+            - choir: "@theotokion"
+            - rule: trinity.matins
+              slot: evlogitaria
+    memorial_1: &memorial
+      let: {odes: "[1,3]"}
+      seq:
+        - when: typikon
+          each: {var: o, in: odes}
+          seq:
+            - when: o == 4
+              seq:
+                - choir: "@memorial.sedalen.1"
+                - reader: common.glory_now
+                - choir: "@memorial.sedalen.2"
+            - when: o == 7
+              seq:
+                - reader: "@kontakion"
+                - reader: "@ikos"
+            - reader: ch.canon.ode.${o}
+            - choir: "${o == 9 ? 'ir.irmos.6.9.1' : tp('memorial.ode.' + string(o) + '.irmos')}"
+            - each: {var: h, index: n, numbered: "memorial.ode.${o}.troparion.", count: 4}
+              seq:
+                - when: n >= 3
+                  reader: "${n == 3 ? 'common.glory' : 'common.and_now'}"
+                - choir: ${h}
+            - when: o in [3,6]
+              choir: "@memorial.ode.${o}.irmos"
+    memorial_2: {<<: *memorial, let: {odes: "[4,5,6]"}}
+    memorial_3: {<<: *memorial, let: {odes: "[7,8,9]"}}
+
+- id: trinity.matins
+  service: matins
+  priority: 500
+  when: *day
+  template: parental_matins
+  slots:
+    alleluia:
+      seq:
+        - litanist: lit.alleluia.tone.8
+        - each: {var: h, in: "ids('tp.sat_trinity.', ['alleluia.1','alleluia.2','verse.1'])"}
+          seq:
+            - litanist: ${h}
+            - choir: common.alleluia.thrice
+    troparia:
+      seq:
+        - choir: "@troparion"
+          repeat: 2
+        - reader: common.glory_now
+        - choir: "@theotokion"
+    sedalny_1:
+      seq:
+        - choir: "@session.1"
+        - each: {var: i, in: "[1,2]"}
+          seq:
+            - reader: "@session.verse.${i}"
+            - choir: "@session.${i + 1}"
+        - reader: common.glory
+        - choir: "@session.4"
+        - reader: common.and_now
+        - choir: "@session.5"
+    evlogitaria:
+      seq:
+        - each: {var: i, in: "ints(1,6)"}
+          seq:
+            - choir: tp.sat_meatfare.matins.evlogitaria.refrain
+            - choir: tp.sat_meatfare.matins.evlogitaria.${i}
+        - reader: common.glory
+        - choir: tp.sat_meatfare.matins.evlogitaria.glory
+        - reader: common.and_now
+        - choir: tp.sat_meatfare.matins.evlogitaria.theotokion
+        - choir: common.alleluia_glory_to_thee
+          repeat: 3
+    departed_sedalen:
+      seq:
+        - choir: "@departed.1"
+        - reader: common.glory_now
+        - choir: "@departed.2"
+    canon_1_3: &odes
+      let: {odes: "[1,2,3]"}
+      seq:
+        - each:
+            var: o
+            in: odes
+            let:
+              temple_ode: "'temple.ode.' + string(o) + '.'"
+              bog: "'oc.6.sun.matins.canon.3.ode.' + string(o) + '.'"
+          seq:
+            - reader: ch.canon.ode.${o}
+            - when: o != 2 && tp_has(temple_ode + 'irmos')
+              seq:
+                - choir: "@temple.ode.${o}.irmos"
+                  repeat: 2
+                - each: {var: h, numbered: "temple.ode.${o}.troparion."}
+                  seq:
+                    - choir: ${h}
+                - choir: "@?temple.ode.${o}.theotokion"
+            - when: "o != 2 && !tp_has(temple_ode + 'irmos')"
+              seq:
+                - choir: ${bog}irmos
+                  repeat: 2
+                - each: {var: h, in: "fill(ids(bog + 'troparion.',ints(1,o == 5 ? 3 : 4)),4)"}
+                  seq:
+                    - choir: ${h}
+            - when: o == 2
+              choir: "@canon.ode.2.irmos"
+              repeat: 2
+            - each: {var: h, in: "fill(numbered('canon.ode.' + string(o) + '.troparion.'),6)"}
+              seq:
+                - choir: ${h}
+            - reader: common.glory
+            - choir: "@canon.ode.${o}.glory"
+            - reader: common.and_now
+            - choir: "@canon.ode.${o}.theotokion"
+            - when: o in [1,2,3,8]
+              seq:
+                - reader: ch.canon.katavasia
+                - choir: "@canon.ode.${o}.irmos"
+    canon_4_6: {<<: *odes, let: {odes: "[4,5,6]"}}
+    canon_7_8: {<<: *odes, let: {odes: "[7,8]"}}
+    canon_9: {<<: *odes, let: {odes: "[9]"}}
+    sedalen:
+      seq:
+        - choir: "@sedalen.1"
+        - reader: common.glory
+        - choir: "@sedalen.1"
+        - reader: common.and_now
+        - choir: "@sedalen.2"
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+    exapostilaria:
+      seq:
+        - choir: "@light.1"
+        - reader: common.glory_now
+        - choir: "@light.2"
+    praises:
+      seq:
+        - each: {var: h, index: i, numbered: "praise.", count: 4}
+          seq:
+            - reader: ${last(praises_verses,4)[i - 1]}
+            - choir: ${h}
+        - reader: common.glory
+        - choir: "@praise.glory"
+        - reader: common.and_now
+        - choir: "@praise.now"
+    aposticha:
+      seq:
+        - choir: "@aposticha.1"
+        - reader: "@verse.1"
+        - choir: "@aposticha.2"
+        - reader: "@verse.2"
+        - choir: "@aposticha.3"
+        - reader: common.glory
+        - choir: "@aposticha.glory"
+        - reader: common.and_now
+        - choir: "@aposticha.now"
+    end_troparia: *dismissal

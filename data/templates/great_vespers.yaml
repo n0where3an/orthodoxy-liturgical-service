@@ -22,10 +22,17 @@ nodes:
       - {id: arise, slot: vigil, performer: litanist, voice: aloud}
       - {id: glory_to_trinity, ref: sl.matins.glory_to_trinity, performer: priest, voice: aloud}
       - {id: glory_to_trinity_amen, ref: common.amen, performer: choir}
-      # На бдении «Приидите, поклонимся» поют священнослужители.
-      - {id: come_clergy_1, ref: common.come_let_us_worship.1, performer: clergy}
-      - {id: come_clergy_2, ref: common.come_let_us_worship.2, performer: clergy}
-      - {id: come_clergy_3, ref: common.come_let_us_worship.3, performer: clergy}
+      - id: paschal_group
+        if_slot: paschal
+        children:
+          - {id: risen_vigil, slot: paschal, performer: choir}
+      - id: ordinary_vigil
+        unless_slot: paschal
+        children:
+          # На бдении «Приидите, поклонимся» поют священнослужители.
+          - {id: come_clergy_1, ref: common.come_let_us_worship.1, performer: clergy}
+          - {id: come_clergy_2, ref: common.come_let_us_worship.2, performer: clergy}
+          - {id: come_clergy_3, ref: common.come_let_us_worship.3, performer: clergy}
   - id: plain_beginning
     if_slot: plain_beginning
     children:
@@ -34,7 +41,8 @@ nodes:
       - id: come_ordinary
         unless_slot: paschal
         children:
-          - {id: come, include: come_let_us_worship}
+          - {id: come, include: come_let_us_worship, when: pascha_offset != 50}
+          - {id: king, ref: common.heavenly_king, performer: reader, when: pascha_offset == 50}
       - id: come_paschal
         if_slot: paschal
         children:
@@ -52,10 +60,26 @@ nodes:
   - {id: great_litany, include: great_litany}
 
   # --- «Блажен муж» ---
-  - {id: kathisma_rubric, rubric: blessed_is_the_man, audience: kliros}
-  - {id: blessed_is_the_man, slot: kathisma, performer: choir}
-  - {id: kathisma_doxology, include: stasis_doxology}
-  - {id: small_litany, include: small_litany}
+  - id: kathisma_group
+    when: pascha_offset != 55
+    if_slot: kathisma
+    children:
+      - {id: kathisma_rubric, rubric: blessed_is_the_man, audience: kliros}
+      - {id: blessed_is_the_man, slot: kathisma, performer: choir}
+      - {id: kathisma_doxology, include: stasis_doxology}
+      - {id: small_litany, include: small_litany}
+
+  - id: leave_kathisma
+    when: pascha_offset == 55
+    children:
+      - {id: leave_rubric, rubric: kathisma, audience: kliros}
+      - {id: leave_stasis_1, slot: kathisma, index: 1, performer: reader}
+      - {id: leave_doxology_1, include: stasis_doxology}
+      - {id: leave_stasis_2, slot: kathisma, index: 2, performer: reader}
+      - {id: leave_doxology_2, include: stasis_doxology}
+      - {id: leave_stasis_3, slot: kathisma, index: 3, performer: reader}
+      - {id: leave_doxology_3, include: stasis_doxology}
+      - {id: leave_litany, include: small_litany}
 
   # --- Господи, воззвах; вход ---
   - {id: lic_rubric, rubric: lord_i_call_great, audience: kliros, when: "!sunday"}
@@ -107,9 +131,9 @@ nodes:
       - {id: lic_verses_20_r, ref: ch.vespers.lic.verse.20, performer: reader}
   # Стихи 21–30 — в слоте, перед каждой стихирой (на 8, на 10…).
   - {id: lic_stichera, slot: lord_i_call, performer: choir}
-  - {id: entrance_prayer, ref: sl.vespers.entrance_prayer, performer: priest, voice: secret, title: vespers_entrance_prayer, during: lic_glory_now}
+  - {id: entrance_prayer, ref: sl.vespers.entrance_prayer, performer: priest, voice: secret, title: vespers_entrance_prayer, during: lic_glory_now, when: pascha_offset != 55}
   - {id: lic_glory_now, slot: lord_i_call_glory_now, performer: choir, title: lic_glory_now}
-  - {id: wisdom_aright, ref: lit.wisdom_aright, performer: litanist, voice: aloud}
+  - {id: wisdom_aright, ref: lit.wisdom_aright, performer: litanist, voice: aloud, when: pascha_offset != 55}
   - {id: gladsome_light, ref: ch.vespers.gladsome_light, performer: choir}
 
   # --- Прокимен, паремии ---
@@ -134,12 +158,15 @@ nodes:
       - {id: eve_gospel_readings, slot: eve_gospel, performer: reader}
 
   # --- Сугубая ектения, «Сподоби», просительная ---
+  - {id: kneeling_1, slot: kneeling_1, performer: priest, voice: aloud, when: pascha_offset == 50}
   - {id: let_us_say, ref: lit.augmented.let_us_say, performer: litanist, voice: aloud}
   - {id: let_us_say_r, ref: common.lord_have_mercy, performer: choir}
   - {id: almighty, ref: lit.augmented.almighty, performer: litanist, voice: aloud}
   - {id: almighty_r, ref: common.lord_have_mercy, performer: choir}
   - {id: augmented, include: augmented_litany}
+  - {id: kneeling_2, slot: kneeling_2, performer: priest, voice: aloud, when: pascha_offset == 50}
   - {id: vouchsafe, ref: ch.vespers.vouchsafe, performer: reader}
+  - {id: kneeling_3, slot: kneeling_3, performer: priest, voice: aloud, when: pascha_offset == 50}
   - {id: evening, include: evening_litany}
 
   # --- Лития ---
@@ -203,7 +230,9 @@ nodes:
       - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
       - {id: theotokos_save_us, ref: sl.vespers.most_holy_theotokos_save_us, performer: priest, voice: aloud}
       - {id: more_honorable, ref: common.more_honorable, performer: choir}
-      - {id: dismissal, include: dismissal}
+      - {id: dismissal, include: dismissal, when: pascha_offset != 50}
+      - {id: kneeling_dismissal, slot: kneeling_dismissal, performer: priest, voice: aloud, when: pascha_offset == 50}
+      - {id: kneeling_amen, ref: common.amen, performer: choir, when: pascha_offset == 50}
 
   # Навечерие Рождества: по отпусте у свечи тропарь и кондак праздника.
   - id: eve_after

@@ -19,13 +19,17 @@ func TestRunImportersFailsOnEmptyPart(t *testing.T) {
 		},
 	} {
 		var got []corpus.Unit
-		w, err := runImporters("root", []orthlibImporter{{"first", &got, ok}, {"second", &got, run}})
+		var progress strings.Builder
+		w, err := runImporters("root", []orthlibImporter{{"first", &got, ok}, {"second", &got, run}}, &progress)
+		if progress.String() != "Orthlib 1/2: first\nOrthlib 2/2: second\n" {
+			t.Errorf("progress: %q", progress.String())
+		}
 		if err == nil || !strings.Contains(err.Error(), "second") || len(w) == 0 {
 			t.Errorf("%s: err %v, warnings %v", name, err, w)
 		}
 	}
 	var got []corpus.Unit
-	if _, err := runImporters("root", []orthlibImporter{{"first", &got, ok}, {"again", &got, ok}}); err != nil || len(got) != 2 {
+	if _, err := runImporters("root", []orthlibImporter{{"first", &got, ok}, {"again", &got, ok}}, nil); err != nil || len(got) != 2 {
 		t.Fatalf("%v %v", got, err)
 	}
 }
@@ -37,7 +41,7 @@ func TestOrthlibImporters(t *testing.T) {
 		t.Skip("no extracted orthlib tree")
 	}
 	var men, oct, psalter, theot []corpus.Unit
-	if _, err := runImporters(root, orthlibImporters(&men, &oct, &psalter, &theot)); err != nil {
+	if _, err := runImporters(root, orthlibImporters(&men, &oct, &psalter, &theot), nil); err != nil {
 		t.Fatal(err)
 	}
 	t.Logf("menaion %d, octoechos/triodion %d, psalter %d, theotokia %d", len(men), len(oct), len(psalter), len(theot))

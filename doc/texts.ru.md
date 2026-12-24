@@ -71,7 +71,7 @@ README, раздел «Книги по языкам».
 | `me.ММ.ДД` | Минея (суффикс у дня: `a`, `p` и т. п. — дополнительная служба) | `me.09.25.troparion.1`, `me.08.02a.matins.canon.1.ode.4.irmos`, `me.09.11p.vespers.aposticha.sticheron.1` |
 | `oc.<глас>.<день>` | Октоих | `oc.4.sun.matins.canon.3.ode.4.irmos`, `oc.1.sun.gvespers.lic.sticheron.3`, `oc.8.sat.compline.canon.ode.5.glory` |
 | `tp.<день Триоди>` | Триодь Постная | `tp.lent3.gvespers.lic.glory`, `tp.w1_mon.hour6.reading`, `tp.great_sat.matins.stasis.1.verse.9` |
-| `tc.pascha` | Триодь Цветная | `tc.pascha.ode.1.irmos`, `tc.pascha.eve.3.prok.2`, `tc.pascha.thomas.ode.9.troparion.3` |
+| `tc.pascha` | Триодь Цветная | `tc.pascha.ode.1.irmos`, `tc.pascha.eve.3.prok.2`, `tc.pascha.thomas.ode.9.troparion.3`, `tc.pascha.myrrh.kontakion`, `tc.pascha.paralytic.prok`, `tc.pascha.samaritan.light`, `tc.pascha.midfeast.troparion`, `tc.pascha.blind.ode.9.katavasia` |
 | `om.<чин>` | Общая Минея | `om.apostle.matins.canon.1.ode.1.troparion.1` |
 | `ir` | Ирмологий | `ir.irmos.<глас>.<песнь>.<n>`, `ir.ode.<песнь>.<набор>.<n>`, `ir.pripev.<праздник>.*` |
 | `ch` | Часослов | `ch.vespers.lic.verse.30`, `ch.none.verse.1` |
@@ -81,6 +81,49 @@ README, раздел «Книги по языкам».
 | `lect` | Апостол и Евангелие | `lect.zach.lk.11`, `lect.zach.lk.11.announce`, `lect.gos.35.3` |
 | `ty` | Типикон | `ty.09.07.sign.1`, `ty.03.24.mark.152` |
 | `rh`, `ev`, `gc`, `ms`, `wb` | Царские часы, навечерия, повечерие праздников, особые дни, водосвятие | `rh.nativity.6.hymn.8`, `ev.theophany.verse.9` |
+
+Для будней Цветной Триоди ключи вида `tc.pascha.w3.tue.lic.1` обозначают
+седмицу и богослужебный день. На Преполовение полные каноны хранятся
+в `tc.pascha.midfeast.ode.N.first.*` и `second.*`, а `troparion.*` обозначает
+воскресную выборку из службы о самаряныне. На отдание Пасхи собственные
+тропари предпразднства имеют ключи `tc.pascha.leave.forefeast.ode.N.troparion.*`.
+
+В правиле `antiphon_3` для Блаженн принято следующее распределение песней
+канона. С понедельника по субботу используются песни 1, 3, 4, 5, 6 и 9.
+В попразднство Преполовения с четверга по субботу берутся песни 1, 3 и 5,
+в понедельник и вторник — 7 и 8. На Преполовение и отдание Пасхи выбраны
+песни 3 и 6, на отдание Преполовения — песнь 9 обоих канонов.
+Это распределение требует отдельной уставной сверки.
+
+Тропарь и кондак Вознесения имеют календарные ключи `tc.ascension.troparion`
+и `tc.ascension.kontakion`. Остальные тексты из `voznes.hip` находятся
+под префиксом `tc.pascha.ascension.`, из `svot.hip` — `tc.pascha.fathers.`.
+Второй канон Вознесения даёт только начала ирмосов. Правила берут их
+полностью из Ирмология, `ir.irmos.4.N.2`, для шестой песни — `ir.irmos.4.6.3`.
+Пятница и суббота после праздника находятся в конце `6sedmpaskh.hip`,
+понедельник — четверг после Недели отцов в `7sedmpaskh.hip`.
+
+Тексты `troicsubb.hip` входят в `tp.sat_trinity.*`. Тропарь, Богородичен,
+кондак и тропари Блаженн из третьей и шестой песней остаются в манифесте.
+Импортёр дополняет их остальными текстами, включая `memorial.ode.*` для
+усыпальницы и `canon.ode.2.*` для утрени. В `tc.pascha.pentecost.*`
+входят оба канона из `pentikost.hip` и Евангелие утрени Ин. 20, 19–23.
+Календарные ключи — `tc.pentecost.troparion` и `tc.pentecost.kontakion`.
+В `tc.pascha.spirit.prayer.1`…`7` хранятся семь молитв из `svduh.hip`.
+Будни из `8sedmpaskh.hip` используют ключи `tc.pascha.w8.tue.*`…`fri.*`.
+
+В `tc.pascha.all_saints.*` входят собственные тексты Недели всех святых
+из `allst.hip`. Ключи `reading.1`…`3` содержат паремии, а
+`ode.N.troparion.K` — тропари четвёртого канона. Первые три канона
+берутся из `oc.8.sun.matins.canon.*`. Стих `verse.1` используется
+на хвалитех и на «Аллилуиа» литургии.
+
+Воскресная служба Всех святых, в земле Русской просиявших, находится
+в июньской Минее (`ned2.hip`). Ключи `me.russian_saints.*` не привязаны
+к числу месяца. В `psalm.1`…`24` хранятся стихи избранного псалма без
+помет ликов и сокращённых припевов. Молитва `sl.lit.koliva` берётся из
+Служебника (`11kolivo.hip`). Чтение `lect.zach.mt.10.beatitudes` заканчивается
+на Мф. 5, 12, полное `lect.zach.mt.10` включает также стих 13.
 
 Повторяющиеся окончания: `troparion.N`, `kontakion.N`, `irmos`, `glory`
 («Слава»), `now` («И ныне»), `theotokion`, `sticheron.N`, `verse.N`,

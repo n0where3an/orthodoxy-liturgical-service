@@ -76,6 +76,16 @@ func irmosCue(body string) bool {
 var reUnitOde = regexp.MustCompile(`\.ode\.(\d)\.irmos$`)
 var reOctTone = regexp.MustCompile(`^oc\.(\d)\.`)
 
+// Longer readings of ambiguous cues, scoped to a single service and ode.
+// Match by text so that a change in Irmologion numbering is harmless.
+var irmosReadings = map[string]string{
+	"tp.lent4.canon.ode.3.irmos":    "Утверди ны Бж҃е Твоею силою, и низложи еретическая шатания",
+	"tp.lent5.canon.ode.4.irmos":    "Услышах Гдⷭ҇и смотрения Твоего таинство",
+	"tp.meatfare.canon.ode.6.irmos": "Возопих всем сердцем моим к Щедрому Бг҃у",
+	"tp.w2_wed.canon.1.ode.3.irmos": "Да утвердится сердце мое в воли Твоей",
+	"tp.w5_fri.canon.1.ode.8.irmos": "Чуда преестественнаго, росодательная изобрази пещь",
+}
+
 // SupplementIrmoi completes the irmoi given by their first words from the
 // Irmologion: the irmos of the same ode whose text begins with the cue, of
 // the unit's tone first (any tone when one only matches). Meta
@@ -83,7 +93,16 @@ var reOctTone = regexp.MustCompile(`^oc\.(\d)\.`)
 // and the cues left (warnings).
 func SupplementIrmoi(units []corpus.Unit) ([]corpus.Unit, []string) {
 	byOde := map[int][]irm{}
+	endings := map[string]string{}
 	for _, u := range units {
+		if base, ok := strings.CutSuffix(u.ID, ".katavasia"); ok && !irmosCue(u.Body) {
+			// Later words can differ between editions («разумейте» /
+			// «уразумейте»). Require a unique match beyond the cue.
+			words := strings.Fields(irmosVariant(letters(u.Body)))
+			if len(words) >= 7 {
+				endings[base+".irmos"] = strings.Join(words[:min(10, len(words))], " ")
+			}
+		}
 		if !strings.HasPrefix(u.ID, "ir.irmos.") {
 			continue
 		}
@@ -99,6 +118,11 @@ func SupplementIrmoi(units []corpus.Unit) ([]corpus.Unit, []string) {
 		}
 		ode, _ := strconv.Atoi(m[1])
 		cue := letters(u.Body)
+		if reading, ok := irmosReadings[u.ID]; ok {
+			if full := letters(reading); strings.HasPrefix(full, cue+" ") {
+				cue = full
+			}
+		}
 		if len([]rune(cue)) < 5 {
 			continue
 		}
@@ -115,12 +139,38 @@ func SupplementIrmoi(units []corpus.Unit) ([]corpus.Unit, []string) {
 				}
 			}
 		}
+		// Try attested spelling and titlo variants before dropping words.
+		if len(all) == 0 {
+			key := irmosVariant(cue)
+			for _, c := range byOde[ode] {
+				if strings.HasPrefix(irmosVariant(c.fold)+" ", key+" ") {
+					all = append(all, c)
+					if c.tone == tone {
+						same = append(same, c)
+					}
+				}
+			}
+		}
+		// A repeated irmos at the end of this very canon and ode can
+		// distinguish texts with identical first words, even within a tone.
 		var got *irm
-		switch {
-		case len(same) > 0:
-			got = &same[0]
-		case len(all) > 0 && (tone == 0 || len(all) == 1 || sameIrmos(all)):
-			got = &all[0]
+		if end := endings[u.ID]; end != "" && len(all) > 1 {
+			var repeated []irm
+			for _, c := range all {
+				if strings.HasPrefix(irmosVariant(c.fold)+" ", end+" ") {
+					repeated = append(repeated, c)
+				}
+			}
+			if len(repeated) == 1 {
+				got = &repeated[0]
+			}
+		}
+		if got == nil {
+			if len(same) > 0 && sameIrmos(same) {
+				got = &same[0]
+			} else if len(all) > 0 && sameIrmos(all) {
+				got = &all[0]
+			}
 		}
 		// The cue abbreviates or spells otherwise («прпдбным», «неверным»):
 		// its first words, while they still pick one irmos of the tone.
@@ -141,7 +191,11 @@ func SupplementIrmoi(units []corpus.Unit) ([]corpus.Unit, []string) {
 			}
 		}
 		if got == nil {
-			warnings = append(warnings, fmt.Sprintf("%s: irmos «%s» not in the Irmologion (tone %d, ode %d)", u.ID, strings.TrimSpace(u.Body), tone, ode))
+			reason := "not in the Irmologion"
+			if len(all) > 1 {
+				reason = "ambiguous in the Irmologion"
+			}
+			warnings = append(warnings, fmt.Sprintf("%s: irmos «%s» %s (tone %d, ode %d)", u.ID, strings.TrimSpace(u.Body), reason, tone, ode))
 			continue
 		}
 		units[i].Body = got.body
@@ -196,4 +250,31 @@ func sameIrmos(cs []irm) bool {
 		}
 	}
 	return true
+}
+
+// Keys use the civil spelling produced by letters (including ы → и).
+var irmosVariants = strings.NewReplacer(
+	" прпдбним ", " преподобним ",
+	" прпдбнии ", " преподобнии ",
+	" чстаго ", " чистаго ",
+	" нбснаго ", " небеснаго ",
+	" не возможно ", " невозможно ",
+	" гдсеви ", " гдсви ",
+)
+
+func irmosVariant(s string) string {
+	switch s {
+	case "от земнородних кто слиша таковое":
+		s = "от земнородних кто слиша таково"
+	case "поим гдси":
+		s = "поим гдсви"
+	case "в огни пламеннем":
+		s = "во огни пламеннем"
+	case "в пещи авраамстии отроци":
+		s = "к пещи авраамстии отроци"
+	}
+	if strings.HasPrefix(s, "услиша пророк ") || s == "услиша пророк" {
+		s = "услишах" + strings.TrimPrefix(s, "услиша")
+	}
+	return strings.TrimSpace(irmosVariants.Replace(" " + s + " "))
 }

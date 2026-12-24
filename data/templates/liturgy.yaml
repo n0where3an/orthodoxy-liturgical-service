@@ -22,7 +22,7 @@ nodes:
       - {id: bless_master, ref: lit.deacon.bless_master, performer: deacon, voice: aloud, when: deacon}
       - {id: blessed_kingdom, ref: sl.lit.blessed_is_the_kingdom, performer: priest, voice: aloud}
       - {id: amen_0, ref: common.amen, performer: choir}
-      - {id: thomas_opening, ref: tc.pascha.troparion, performer: priest, voice: aloud, repeat: 3, when: pascha_offset == 7}
+      - {id: thomas_opening, ref: tc.pascha.troparion, performer: priest, voice: aloud, repeat: 3, when: "pascha_offset >= 7 && pascha_offset < 38"}
       - id: paschal_beginning
         if_slot: paschal
         children:
@@ -411,6 +411,10 @@ nodes:
   - {id: let_us_pray_r, ref: common.lord_have_mercy, performer: choir}
   - {id: ambo_prayer, ref: sl.lit.ambo_prayer, performer: priest, voice: aloud}
   - {id: ambo_amen, ref: common.amen, performer: choir}
+  - id: after_ambo_group
+    if_slot: after_ambo
+    children:
+      - {id: after_ambo, slot: after_ambo}
   - id: eve_water
     if_slot: eve_water
     children:
@@ -435,8 +439,8 @@ nodes:
     unless_slot: paschal
     children:
       - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud}
-      - {id: dismissal_glory_now, ref: common.glory_now, performer: choir, when: pascha_offset != 7}
-      - {id: thomas_dismissal, ref: tc.pascha.troparion, performer: choir, repeat: 3, when: pascha_offset == 7}
+      - {id: dismissal_glory_now, ref: common.glory_now, performer: choir, when: "!(pascha_offset >= 7 && pascha_offset < 38)"}
+      - {id: thomas_dismissal, ref: tc.pascha.troparion, performer: choir, repeat: 3, when: "pascha_offset >= 7 && pascha_offset < 38"}
       - {id: dismissal_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
       - {id: dismissal_bless, ref: common.bless, performer: choir}
       - {id: dismissal_prefix, slot: dismissal_prefix, performer: priest, voice: aloud}

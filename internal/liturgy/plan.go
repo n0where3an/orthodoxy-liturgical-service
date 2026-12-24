@@ -167,7 +167,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		}
 	}
 	f.TriodionDay = triodionDay(day)
-	if service == "vespers" && day.PaschaOffset == 7 {
+	// Thomas Sunday evening and the two Compline transfers before All
+	// Saints use the Menaion of the following liturgical day.
+	if service == "vespers" && day.PaschaOffset == 7 ||
+		service == "compline" && (day.PaschaOffset == 54 || day.PaschaOffset == 55) {
 		if f.NextMenaion, err = MenaionFacts(ctx, p.Menaion, calendar.NewDayContext(d.AddDays(1)).Menaion); err != nil {
 			return nil, err
 		}
@@ -182,20 +185,53 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			}
 		}
 	}
-	if service == "liturgy" && day.Departed == calendar.DepartedTrinity {
+	if day.Departed == calendar.DepartedTrinity {
 		f.TriodionDay = "sat_trinity"
 	}
 	if h, ok := earlyHolyWeek[day.PaschaOffset]; ok && (HourPosition(service) > 0 || service == "matins" || service == "typika" || service == "vespers" || service == "liturgy") {
 		f.TriodionDay = h.id
 	}
+	// These Sundays have appointed resurrection Gospels before the
+	// eleven-week cycle begins on All Saints.
+	sunday, paschalSunday := pentecostarionSundays[day.PaschaOffset]
+	prefix := "tp." + f.TriodionDay + "."
+	weekdayBook, feastBook := paschalWeekdayBooks(day.PaschaOffset, WeekdayKey(day.Weekday))
+	if weekdayBook != "" {
+		f.TriodionDay = weekdayBook
+		prefix = paschal + weekdayBook + "."
+	}
+	if paschalSunday {
+		f.TriodionDay = sunday.name
+		prefix = paschal + sunday.name + "."
+	}
+	if day.PaschaOffset == 63 {
+		f.TriodionDay = "russian_saints"
+		prefix = "me.russian_saints."
+	}
 	if f.TriodionDay != "" {
-		ids, err := p.Menaion.ListIDs(ctx, "tp."+f.TriodionDay+".")
+		ids, err := p.Menaion.ListIDs(ctx, prefix)
 		if err != nil {
 			return nil, err
 		}
 		f.Triodion = map[string]string{}
 		for _, id := range ids {
-			f.Triodion[strings.TrimPrefix(id, "tp."+f.TriodionDay+".")] = id
+			f.Triodion[strings.TrimPrefix(id, prefix)] = id
+		}
+		// Weekday propers and the Sunday or Mid-Pentecost canon share
+		// the same slot scope. Keep a single corpus ID for each hymn.
+		if feastBook != "" {
+			base := paschal + feastBook + "."
+			shared := ids
+			if base != prefix {
+				shared, err = p.Menaion.ListIDs(ctx, base)
+				if err != nil {
+					return nil, err
+				}
+				ids = append(ids, shared...)
+			}
+			for _, id := range shared {
+				f.Triodion["feast."+strings.TrimPrefix(id, base)] = id
+			}
 		}
 		// The hymns the day takes from the Menaion (St Gregory's, St Mary's…): their tones.
 		if pr, ok := triodionProfiles[f.TriodionDay]; ok {
@@ -314,6 +350,21 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if f.Temple, err = p.Temples.Find(params.Temple); err != nil {
 		return nil, err
 	}
+	// On the Saturdays of the Pentecostarion the temple canon is
+	// inserted between the feast and the day's saint. A temple may
+	// designate a particular service within the Menaion (me.MM.DDp).
+	if (weekdayBook != "" || f.TriodionDay == "sat_trinity") && day.Weekday == time.Saturday && service == "matins" && f.Temple != nil {
+		if book, _, ok := strings.Cut(f.Temple.Troparion, ".troparion."); ok {
+			base := book + ".matins.canon.1."
+			ids, err := p.Menaion.ListIDs(ctx, base)
+			if err != nil {
+				return nil, err
+			}
+			for _, id := range ids {
+				f.Triodion["temple."+strings.TrimPrefix(id, base)] = id
+			}
+		}
+	}
 	if f.Sign, err = p.daySign(ctx, day.Menaion); err != nil {
 		return nil, err
 	}
@@ -403,7 +454,11 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		}
 	}
 	if service == "matins" && day.Weekday == time.Sunday {
-		if f.Eothinon = day.Eothinon; f.Eothinon > 0 {
+		f.Eothinon = day.Eothinon
+		if paschalSunday && sunday.gospel != 0 {
+			f.Eothinon = sunday.gospel
+		}
+		if f.Eothinon > 0 {
 			ids := []string{fmt.Sprintf("oc.eothinon.%d.sticheron", f.Eothinon)}
 			if tones, err := p.Menaion.UnitTones(ctx, ids); err == nil {
 				for id, t := range tones {
@@ -459,8 +514,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err := p.Rules.FillSlotRules(service, f, slots); err != nil {
 		return nil, err
 	}
-	if r.TempleLitiya && f.Typikon && f.Temple != nil && len(slots["litiya"]) == 0 && len(slots["vigil"]) > 0 {
-		items, err := templeLitiya(ctx, p.Menaion, f.Temple)
+	templeSticheron := r.TempleLitiya && len(slots["litiya"]) == 0 ||
+		paschalSunday && sunday.name != "myrrh"
+	if templeSticheron && f.Typikon && f.Temple != nil && len(slots["vigil"]) > 0 {
+		items, err := templeLitiya(ctx, p.Menaion, f.Temple, slots["litiya"])
 		if err != nil {
 			return nil, err
 		}
@@ -477,6 +534,9 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		}
 	}
 	feast, titleRef := commemoration(day, f.Feast, men["title"])
+	if f.TriodionDay == "russian_saints" || paschalSunday || weekdayBook == "midfeast" || weekdayBook == "leave" || f.TriodionDay == "sat_trinity" || weekdayBook == "spirit" {
+		feast, titleRef = "", f.Triodion["title"]
+	}
 	y, m, dd := d.Date()
 	return &Plan{
 		commemorationRef: titleRef, commemorationFeast: feast,

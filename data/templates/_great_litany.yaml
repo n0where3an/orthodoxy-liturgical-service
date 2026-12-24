@@ -18,6 +18,10 @@ nodes:
   - {id: r8, ref: common.lord_have_mercy, performer: choir}
   - {id: travellers, ref: lit.great.travellers, performer: litanist, voice: aloud}
   - {id: r9, ref: common.lord_have_mercy, performer: choir}
+  - id: pentecost_petitions
+    if_slot: kneeling_petitions
+    children:
+      - {id: petitions, slot: kneeling_petitions, performer: litanist, voice: aloud}
   - {id: deliverance, ref: lit.great.deliverance, performer: litanist, voice: aloud}
   - {id: r10, ref: common.lord_have_mercy, performer: choir}
   - {id: help, ref: lit.help_us, performer: litanist, voice: aloud}

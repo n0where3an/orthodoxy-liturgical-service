@@ -2,6 +2,7 @@ package admin
 
 import (
 	"fmt"
+	"io"
 	"strings"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
@@ -69,9 +70,19 @@ func orthlibImporters(men, oct, psalter, theot *[]corpus.Unit) []orthlibImporter
 // source file missing or truncated) or no units at all (a changed layout
 // reported only in warnings): re-import replaces whole books, so a lost
 // part would silently vanish from the database.
-func runImporters(root string, list []orthlibImporter) ([]string, error) {
+func runImporters(root string, list []orthlibImporter, progress io.Writer) ([]string, error) {
 	var warnings []string
-	for _, im := range list {
+	term, interactive := progress.(terminalProgress)
+	if interactive && len(list) > 0 {
+		defer fmt.Fprintln(term)
+	}
+	for i, im := range list {
+		if interactive {
+			// Clear the previous name when the next one is shorter.
+			term.bar("Orthlib", i, len(list), "\x1b[K "+im.name)
+		} else if progress != nil {
+			fmt.Fprintf(progress, "Orthlib %d/%d: %s\n", i+1, len(list), im.name)
+		}
 		units, w, err := im.run(root)
 		warnings = append(warnings, w...)
 		if err == nil && len(units) == 0 {
@@ -84,6 +95,9 @@ func runImporters(root string, list []orthlibImporter) ([]string, error) {
 			return warnings, fmt.Errorf("import %s from %s: %w", im.name, root, err)
 		}
 		*im.into = append(*im.into, units...)
+	}
+	if interactive && len(list) > 0 {
+		term.bar("Orthlib", len(list), len(list), "\x1b[K")
 	}
 	return warnings, nil
 }

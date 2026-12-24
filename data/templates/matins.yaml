@@ -17,34 +17,42 @@
 service: matins
 nodes:
   - {id: title, ref: ch.matins.title, heading: true}
-  - {id: beginning, include: usual_beginning}
-
-  # --- Царская часть ---
-  - {id: psalm_19, ref: ch.matins.psalm.19, performer: reader}
-  - {id: psalm_20, ref: ch.matins.psalm.20, performer: reader}
-  - {id: royal_glory_now, ref: common.glory_now, performer: reader}
-  - {id: royal_trisagion, include: trisagion_to_our_father}
-  - {id: royal_troparion, ref: ch.troparion.day.wed, performer: reader}
-  - {id: royal_glory, ref: common.glory, performer: reader}
-  - {id: royal_kontakion, ref: ch.kontakion.day.wed, performer: reader}
-  - {id: royal_now, ref: common.and_now, performer: reader}
-  - {id: royal_theotokion, ref: ch.matins.theotokion.dread, performer: reader}
-  - id: royal_litany
-    when: priest
+  - id: royal_beginning
+    unless_slot: paschal_weekday
     children:
-      - {id: royal_have_mercy, ref: lit.augmented.have_mercy, performer: litanist, voice: aloud}
-      - {id: royal_r1, ref: common.lord_have_mercy, performer: choir, repeat: 3}
-      - {id: royal_hierarchy, ref: lit.augmented.hierarchy, performer: litanist, voice: aloud}
-      - {id: royal_r2, ref: common.lord_have_mercy, performer: choir, repeat: 3}
-      - {id: royal_all_christians, ref: lit.matins.all_christians, performer: litanist, voice: aloud}
-      - {id: royal_r3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
-      - {id: royal_exclamation, ref: lit.augmented.exclamation, performer: priest, voice: aloud}
-      - {id: royal_amen, ref: common.amen, performer: choir}
-  - {id: royal_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
-  - {id: in_the_name, ref: common.in_the_name_of_the_lord_bless, performer: reader}
+      - {id: beginning, include: usual_beginning}
+
+      # --- Царская часть ---
+      - {id: psalm_19, ref: ch.matins.psalm.19, performer: reader}
+      - {id: psalm_20, ref: ch.matins.psalm.20, performer: reader}
+      - {id: royal_glory_now, ref: common.glory_now, performer: reader}
+      - {id: royal_trisagion, include: trisagion_to_our_father}
+      - {id: royal_troparion, ref: ch.troparion.day.wed, performer: reader}
+      - {id: royal_glory, ref: common.glory, performer: reader}
+      - {id: royal_kontakion, ref: ch.kontakion.day.wed, performer: reader}
+      - {id: royal_now, ref: common.and_now, performer: reader}
+      - {id: royal_theotokion, ref: ch.matins.theotokion.dread, performer: reader}
+      - id: royal_litany
+        when: priest
+        children:
+          - {id: royal_have_mercy, ref: lit.augmented.have_mercy, performer: litanist, voice: aloud}
+          - {id: royal_r1, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+          - {id: royal_hierarchy, ref: lit.augmented.hierarchy, performer: litanist, voice: aloud}
+          - {id: royal_r2, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+          - {id: royal_all_christians, ref: lit.matins.all_christians, performer: litanist, voice: aloud}
+          - {id: royal_r3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+          - {id: royal_exclamation, ref: lit.augmented.exclamation, performer: priest, voice: aloud}
+          - {id: royal_amen, ref: common.amen, performer: choir}
+      - {id: royal_lhm, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
+      - {id: in_the_name, ref: common.in_the_name_of_the_lord_bless, performer: reader}
   - {id: glory_to_trinity, ref: sl.matins.glory_to_trinity, performer: priest, voice: aloud, when: priest}
   - {id: glory_to_trinity_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
   - {id: glory_to_trinity_amen, ref: common.amen, performer: reader}
+
+  - id: paschal_beginning
+    if_slot: paschal_weekday
+    children:
+      - {id: risen, slot: paschal_weekday, performer: reader}
 
   # --- Шестопсалмие; утренние молитвы ---
   - {id: hexapsalm_rubric, rubric: hexapsalm, audience: laity}
@@ -156,6 +164,10 @@ nodes:
       - {id: k3_sedalny, slot: sedalny_3, performer: choir}
 
   # --- Псалом 50; канон ---
+  - id: resurrection_beheld
+    if_slot: paschal_weekday
+    children:
+      - {id: resurrection, ref: oc.1.sun.matins.resurrection_beheld, performer: choir}
   - {id: psalm_50, ref: ch.psalm.50, performer: reader}
   - {id: canon_rubric, rubric: matins_canon, audience: kliros}
   - {id: canon_1_3, slot: canon_1_3, performer: choir}

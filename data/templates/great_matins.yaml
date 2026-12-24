@@ -40,6 +40,14 @@ nodes:
       - {id: glory_to_trinity, ref: sl.matins.glory_to_trinity, performer: priest, voice: aloud}
       - {id: glory_to_trinity_amen, ref: common.amen, performer: reader}
 
+  - id: pentecostarion_beginning
+    if_slot: paschal_weekday
+    children:
+      - {id: paschal_blessing, ref: sl.matins.glory_to_trinity, performer: priest, voice: aloud}
+      - {id: paschal_amen, ref: common.amen, performer: reader}
+      - {id: risen, slot: paschal_weekday, performer: reader, when: pascha_offset != 38}
+      - {id: paschal_verses, include: paschal_opening, when: pascha_offset == 38}
+
   # --- Шестопсалмие ---
   - {id: hexapsalm_rubric, rubric: hexapsalm, audience: laity}
   - {id: glory_in_highest, ref: ch.hexapsalm.glory_in_the_highest, performer: reader, repeat: 3, title: hexapsalm}
@@ -257,6 +265,10 @@ nodes:
       - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud}
       - {id: he_who_is_amen, ref: common.amen, performer: choir}
       - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
+      - id: gospel_sticheron_group
+        if_slot: gospel_sticheron
+        children:
+          - {id: gospel_sticheron, slot: gospel_sticheron, performer: choir}
       - id: joined
         when: "!standalone"
         children:
@@ -266,4 +278,10 @@ nodes:
         children:
           - {id: theotokos_save_us, ref: sl.vespers.most_holy_theotokos_save_us, performer: priest, voice: aloud}
           - {id: more_honorable, ref: common.more_honorable, performer: choir}
-          - {id: dismissal, include: dismissal}
+          - {id: dismissal, include: dismissal, when: "!(pascha_offset in [49,50])"}
+          - {id: pentecost_dismissal, slot: festal_dismissal, performer: priest, voice: aloud, when: "pascha_offset in [49,50]"}
+          - {id: pentecost_amen, ref: common.amen, performer: choir, when: "pascha_offset in [49,50]"}
+  - id: veneration_group
+    if_slot: veneration
+    children:
+      - {id: veneration, slot: veneration, performer: choir}

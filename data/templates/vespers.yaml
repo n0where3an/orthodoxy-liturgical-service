@@ -15,7 +15,9 @@ nodes:
   - {id: blessed, ref: sl.exclamation.blessed_is_our_god, performer: priest, voice: aloud, when: priest}
   - {id: blessed_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
   - {id: amen_0, ref: common.amen, performer: reader}
-  - {id: come, include: come_let_us_worship}
+  - {id: come, include: come_let_us_worship, when: "pascha_offset < 8 || pascha_offset > 38"}
+  - {id: risen, ref: tc.pascha.troparion, performer: choir, repeat: 3, when: "pascha_offset >= 8 && pascha_offset < 38"}
+  - {id: paschal_verses, include: paschal_opening, when: pascha_offset == 38}
   # Светильничные молитвы священник читает тайно во время предначинательного псалма.
   - {id: lamp_1, ref: sl.vespers.lamp_prayer.1, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103, when: priest}
   - {id: lamp_2, ref: sl.vespers.lamp_prayer.2, performer: priest, voice: secret, title: lamp_prayers, during: psalm_103, when: priest}
@@ -119,7 +121,7 @@ nodes:
   - {id: peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud, when: priest}
   - {id: and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: reader, when: priest}
   - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud, when: priest}
-  - {id: prokeimenon_rubric, rubric: prokeimenon, audience: kliros}
+  - {id: prokeimenon_rubric, rubric: prokeimenon, audience: kliros, when: pascha_offset != 48}
   - {id: prokeimenon, slot: prokeimenon, performer: choir}
   - {id: prokeimenon_verse, slot: prokeimenon_verse, performer: reader}
   - {id: prokeimenon_again, slot: prokeimenon, performer: choir}
@@ -157,3 +159,19 @@ nodes:
       - {id: more_honorable_reader, ref: common.more_honorable, performer: reader}
       - {id: holy_fathers, ref: common.prayers_of_holy_fathers, performer: reader}
       - {id: amen_end, ref: common.amen, performer: reader}
+
+  # По отпусте Троицкой субботы в усыпальнице.
+  - id: trinity_memorial
+    if_slot: memorial_beginning
+    children:
+      - {id: memorial_beginning, slot: memorial_beginning, performer: reader}
+      - {id: litany_memorial, include: departed_litany, when: priest}
+      - {id: memorial_1, slot: memorial_1, performer: reader}
+      - {id: litany_3, include: departed_litany, when: priest}
+      - {id: memorial_2, slot: memorial_2, performer: reader}
+      - {id: litany_6, include: departed_litany, when: priest}
+      - {id: memorial_3, slot: memorial_3, performer: reader}
+      - {id: memorial_trisagion, include: trisagion_to_our_father}
+      - {id: memorial_troparia, slot: troparia, performer: choir}
+      - {id: litany_end, include: departed_litany, when: priest}
+      - {id: memorial_dismissal, include: dismissal}

@@ -920,19 +920,20 @@ Anfangsworten — so wird es auch ausgegeben.
 | Großer Samstag | ✅ ²⁶ (mit der Liturgie) | ✅ ²⁶ (am Freitagabend) | ✅ ²⁶ | ✅ ²⁶ (Grablegung) | ✅ ²⁶ | ✅ ²⁶ | ✅ ²⁶ |
 | Pascha und Lichte Woche (Osterstunden) | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ |
 | Thomassonntag (Antipascha) | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ |
-| Sonntage von den Myrrhenträgerinnen bis zum Blindgeborenen | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Wochentage nach dem Thomassonntag bis zum Abschluss des Paschafestes | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Mittpfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Abschluss des Paschafestes | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Vorfeier der Himmelfahrt | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Christi Himmelfahrt | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Nachfeier und Abschluss der Himmelfahrt | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Sonntag der Väter des Ersten Ökumenischen Konzils | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Wochentage zwischen Himmelfahrt und dem Gedenksamstag vor Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Gedenksamstag vor Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ ⁴ |
-| Pfingsten | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Nachfeier und Abschluss des Pfingstfestes | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Sonntag Allerheiligen | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Sonntage von den Myrrhenträgerinnen bis zum Blindgeborenen | ✅ ³³ | ✅ ³³ | ✅ ³³ | ✅ ³³ | ✅ ³³ | ✅ ³³ | ✅ ³³ |
+| Wochentage nach dem Thomassonntag bis zum Abschluss des Paschafestes | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ |
+| Mittpfingsten | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ |
+| Abschluss des Paschafestes | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ |
+| Vorfeier der Himmelfahrt | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Christi Himmelfahrt | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Nachfeier und Abschluss der Himmelfahrt | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Sonntag der Väter des Ersten Ökumenischen Konzils | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Wochentage zwischen Himmelfahrt und dem Gedenksamstag vor Pfingsten | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Gedenksamstag vor Pfingsten | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ⁴ |
+| Pfingsten | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ |
+| Nachfeier und Abschluss des Pfingstfestes | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ |
+| Sonntag Allerheiligen | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ |
+| Sonntag aller Heiligen des russischen Landes | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ |
 
 ²⁹ **Pascha und Lichte Woche.** Für den Mitternachtsgottesdienst mit dem
 Kanon des Großen Samstags, den Orthros mit der Osterpredigt des hl. Johannes
@@ -952,6 +953,58 @@ das Sonntagsdatum (2027-05-09). Die Vesper am Sonntagabend verwendet das
 Menäon vom Montag. In der kleinen Komplet ersetzt Josephs Triodion die Oden
 1, 8 und 9 des Kanons der Gottesmutter. Nach dem Neubauen die neuen Texte
 mit `var/liturgy-admin import -v` einlesen.
+
+³³ **Sonntage 3–6 der Osterzeit.** Für die Große Vesper und den Orthros
+gilt jeweils das Datum des Sonntags. 2027 sind das der 16., 23. und 30. Mai
+sowie der 6. Juni. Am Sonntag der Samariterin kommen Gesänge von Mittpfingsten
+hinzu. An den letzten beiden Sonntagen enthält die Komplet die verfügbaren
+Stichiren und Kanones des Tagesheiligen. Sonderfälle mit Vigil- und
+Patronatsfesten fehlen noch. Nach dem Neubau `var/liturgy-admin import -v`
+ausführen.
+
+³⁴ **Wochentage nach dem Thomassonntag.** Für die Vesper gilt das Datum
+des folgenden liturgischen Tages. Der erste Montag ist 2027 der 10. Mai.
+Die Vesper am Thomassonntag ist auch über das Sonntagsdatum abrufbar.
+Mittpfingsten fällt auf den 26. Mai, sein Abschluss auf den 2. Juni und
+der Abschluss des Paschafestes auf den 9. Juni. An diesem Tag enthält der
+Orthros auch den Kanon der Vorfeier von Christi Himmelfahrt. Kombinationen
+mit Polyeleos- und Patronatsfesten und die Zwischenstunden fehlen noch.
+Nach dem Neubau
+`var/liturgy-admin import -v` ausführen.
+
+³⁵ **Christi Himmelfahrt und Nachfeier.** Im Jahr 2027 erklingt der Kanon
+der Vorfeier am 9. Juni im Orthros zum Abschluss des Paschafestes.
+Die neunte Stunde beginnt bereits mit dem Trisagion. Wählen Sie für die
+Vigil den 10. Juni und für die Vesper mit dem großen Prokimenon den
+11. Juni. Der Sonntag der Väter fällt auf den 13. Juni. Am 18. Juni
+entfallen die alttestamentlichen Lesungen und der Polyeleos. Apostel und
+Evangelium folgen der Tagesordnung. An den Wochentagen kommt der Dienst
+des Tagesheiligen aus dem Menäon hinzu. Besondere Kombinationen mit
+Polyeleos- und Patronatsfesten fehlen noch.
+
+³⁶ **Gedenksamstag und Pfingsten.** Wählen Sie 2027 den 19. Juni für den
+Gedenksamstag. Im Typikon-Modus folgt auf die Entlassung der Vesper
+der Totengottesdienst. Für die Pfingstvigil gilt der 20. Juni. Die Vesper
+mit den sieben Gebeten bei drei Kniebeugungen wird am Sonntag nach der
+Liturgie gefeiert. Dafür gilt das Datum des Heilig-Geist-Montags,
+der 21. Juni. Die Komplet enthält den Kanon zum Heiligen Geist.
+Zum Festabschluss am 26. Juni entfallen Einzug und Lesungen der Vesper
+sowie Polyeleos und Evangelium im Orthros. Die Liturgie hat die Lesungen
+des Tages. Besondere Kombinationen mit Polyeleos- und Patronatsfesten
+fehlen noch. Nach dem Neubau `var/liturgy-admin import -v` ausführen.
+
+³⁷ **Sonntag Allerheiligen.** Für die Vigil und die Sonntagsgottesdienste
+den 7. Juni 2026 oder den 27. Juni 2027 wählen. Im Morgengottesdienst beginnt
+der Zyklus der Auferstehungsevangelien von Neuem. Unterstützt wird die
+übliche Ordnung mit Vigil. Die Ordnung ohne Vigil und die Sonderordnung
+für Allerheiligenkirchen fehlen noch.
+
+³⁸ **Zweiter Sonntag nach Pfingsten.** Für die Vigil und die
+Sonntagsgottesdienste den 14. Juni 2026 oder den 4. Juli 2027 wählen.
+Die Ordnung folgt dem Juni-Menäum, die Lesungen für die Heiligen den
+[liturgischen Anweisungen](https://patriarchia.ru/bu/2026-06-14).
+Die kleine Vesper, das separate Moleben und die Ordnung für das
+Patrozinium sind nicht enthalten.
 
 ³¹ **Polyeleos in der Fastenzeit.** Im julianischen Kalender gelten der
 24. Februar und der 9. März. Für den Orthros der Auffindung gilt

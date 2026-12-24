@@ -998,19 +998,20 @@ Sunday) is given by its first words only, as in the Horologion.
 | Holy Saturday | ✅ ²⁶ (with the liturgy) | ✅ ²⁶ (on Friday evening) | ✅ ²⁶ | ✅ ²⁶ (the burial) | ✅ ²⁶ | ✅ ²⁶ | ✅ ²⁶ |
 | Pascha and Bright Week (Paschal hours) | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ |
 | Thomas Sunday (Antipascha) | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ | ✅ ³⁰ |
-| Sundays from the Myrrhbearers through the Blind Man | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Weekday services after Thomas Sunday until the leave-taking of Pascha | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Mid-Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Leave-taking of Pascha | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Forefeast of the Ascension | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Ascension | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Afterfeast and leave-taking of the Ascension | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Sunday of the Fathers of the First Ecumenical Council | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Weekday services between Ascension and Trinity Saturday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Trinity Saturday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ ⁴ |
-| Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Afterfeast and leave-taking of Pentecost | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| All Saints Sunday | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Sundays from the Myrrhbearers through the Blind Man | ✅ ³³ | ✅ ³³ | ✅ ³³ | ✅ ³³ | ✅ ³³ | ✅ ³³ | ✅ ³³ |
+| Weekday services after Thomas Sunday until the leave-taking of Pascha | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ |
+| Mid-Pentecost | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ |
+| Leave-taking of Pascha | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ | ✅ ³⁴ |
+| Forefeast of the Ascension | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Ascension | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Afterfeast and leave-taking of the Ascension | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Sunday of the Fathers of the First Ecumenical Council | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Weekday services between Ascension and Trinity Saturday | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ | ✅ ³⁵ |
+| Trinity Saturday | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ⁴ |
+| Pentecost | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ |
+| Afterfeast and leave-taking of Pentecost | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ | ✅ ³⁶ |
+| All Saints Sunday | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ | ✅ ³⁷ |
+| Sunday of All Saints of the Russian Land | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ | ✅ ³⁸ |
 
 ²⁹ **Pascha and Bright Week.** Use Pascha Sunday’s date for the midnight
 office with the Great Saturday canon, Paschal Matins with St John Chrysostom’s
@@ -1029,6 +1030,51 @@ and Sunday’s date (2027-05-09) for Matins and the daytime services.
 Sunday evening Vespers uses Monday’s Menaion. At Small Compline Joseph’s
 three odes replace odes 1, 8 and 9 of the Theotokos canon. After rebuilding,
 run `var/liturgy-admin import -v` again to load the new Pentecostarion texts.
+
+³³ **Sundays 3–6 of Pascha.** Use the Sunday date for both Great Vespers
+and Matins. In 2027 the dates are May 16, 23, 30 and June 6. The Samaritan
+Woman service includes Mid-Pentecost. Compline on the last two Sundays
+includes the available stichera and canons of the saint. Special combinations
+with vigil and patronal feasts are pending. After rebuilding, run
+`var/liturgy-admin import -v`.
+
+³⁴ **Weekdays after Thomas Sunday.** Use the date of the coming liturgical
+day for Vespers. The first Monday in 2027 is May 10. Thomas Sunday evening
+can also be selected by the Sunday date. Mid-Pentecost falls on May 26,
+its leave-taking on June 2 and the leave-taking of Pascha on June 9.
+The latter includes the Ascension forefeast canon at Matins. The Interhours and
+coincidences with polyeleos or patronal feasts are pending.
+After rebuilding, run `var/liturgy-admin import -v`.
+
+³⁵ **Ascension and its afterfeast.** In 2027 the forefeast canon is sung
+at Matins on June 9, the leave-taking of Pascha. The Ninth Hour that day
+begins with the Trisagion. Use June 10 for the Ascension vigil and June 11
+for Vespers with the great prokeimenon. The Sunday of the Fathers falls
+on June 13. The leave-taking on June 18 omits the Old Testament readings
+and the polyeleos and uses the daily Epistle and Gospel. Weekdays include
+the ordinary Menaion service. Special combinations with polyeleos and
+patronal feasts are pending.
+
+³⁶ **Trinity Saturday and Pentecost.** In 2027 choose June 19 for Trinity
+Saturday. In Typikon mode the memorial service follows the dismissal of
+Vespers. Use June 20 for the Pentecost vigil and June 21, the Day of the
+Holy Spirit, for Kneeling Vespers celebrated on Sunday after the Liturgy.
+The seven prayers form three groups. Compline includes the canon to the
+Holy Spirit. On June 26 the leave-taking omits the entrance and readings
+at Vespers and the polyeleos and Gospel at Matins. The Liturgy uses the
+daily readings. Special combinations with polyeleos and patronal feasts
+are pending. After rebuilding, run `var/liturgy-admin import -v`.
+
+³⁷ **All Saints Sunday.** Use 7 June 2026 or 27 June 2027 for both the
+vigil and Sunday services. The Sunday Matins Gospel cycle restarts here.
+The standard vigil order is supported. The order without a vigil and the
+patronal order for churches dedicated to All Saints are not yet available.
+
+³⁸ **Second Sunday after Pentecost.** Use 14 June 2026 or 4 July 2027
+for the vigil and Sunday services. The order follows the June Menaion,
+with readings for the saints from the [liturgical directions](https://patriarchia.ru/bu/2026-06-14).
+The standard Sunday order excludes Little Vespers, the separate moleben
+and the patronal variant.
 
 ³¹ **Polyeleos in Lent.** The Julian dates are 24 February and 9 March.
 Use `-date 2026-03-09 -service matins` for the Finding and

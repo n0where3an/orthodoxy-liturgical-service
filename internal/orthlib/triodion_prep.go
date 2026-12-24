@@ -420,7 +420,9 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 			}
 			continue
 		}
-		if strings.Contains(plain, "канон") && toneOf(text) > 0 && ode == 0 {
+		// Only the first canon supplies these irmoi. «Иный канон» can
+		// appear after its first ode, when ode has already been reset.
+		if lastOde == 0 && ode == 0 && strings.Contains(plain, "канон") && toneOf(text) > 0 {
 			canonTone = toneOf(text)
 		}
 		switch {

@@ -99,6 +99,8 @@ nodes:
   - {id: k16_doxology_2, include: stasis_doxology}
   - {id: k16_stasis_3, ref: ps.kathisma.16.3, performer: reader}
   - {id: k16_doxology_3, include: stasis_doxology}
+  # В Троицкую субботу поминовение усопших на ектениях стихословия и канона.
+  - {id: k16_memorial, include: departed_litany, when: priest && pascha_offset == 48}
   - {id: sedalny_rubric, rubric: sedalny, audience: kliros}
   - {id: sedalny_1, slot: sedalny_1, performer: choir}
 
@@ -119,8 +121,9 @@ nodes:
   - {id: psalm_50, ref: ch.psalm.50, performer: reader}
   - {id: canon_rubric, rubric: canon_parental, audience: kliros}
   - {id: canon_1_3, slot: canon_1_3, performer: choir}
+  - {id: memorial_3, include: departed_litany, when: priest && pascha_offset == 48}
   - id: small_litany_3
-    when: priest
+    when: priest && pascha_offset != 48
     children:
       - {id: sl3, include: small_litany_open}
       - {id: sl3_exclamation, ref: sl.matins.exclamation.ode3, performer: priest, voice: aloud}
@@ -131,8 +134,9 @@ nodes:
     children:
       - {id: sedalen, slot: sedalen, performer: choir}
   - {id: canon_4_6, slot: canon_4_6, performer: choir}
+  - {id: memorial_6, include: departed_litany, when: priest && pascha_offset == 48}
   - id: small_litany_6
-    when: priest
+    when: priest && pascha_offset != 48
     children:
       - {id: sl6, include: small_litany_open}
       - {id: sl6_exclamation, ref: sl.matins.exclamation.ode6, performer: priest, voice: aloud}
@@ -156,8 +160,10 @@ nodes:
   - {id: magnificat_6, ref: ch.matins.magnificat.6, performer: choir}
   - {id: magnificat_r6, ref: common.more_honorable, performer: choir}
   - {id: canon_9, slot: canon_9, performer: choir}
+  - {id: worthy, ref: ch.lit.it_is_truly_meet, performer: choir, when: pascha_offset == 48}
+  - {id: memorial_9, include: departed_litany, when: priest && pascha_offset == 48}
   - id: small_litany_9
-    when: priest
+    when: priest && pascha_offset != 48
     children:
       - {id: sl9, include: small_litany_open}
       - {id: sl9_exclamation, ref: sl.matins.exclamation.ode9, performer: priest, voice: aloud}

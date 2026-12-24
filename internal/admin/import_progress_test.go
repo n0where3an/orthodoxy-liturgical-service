@@ -53,3 +53,19 @@ func TestTerminalImportProgress(t *testing.T) {
 		}
 	}
 }
+
+func TestOrthlibTerminalProgress(t *testing.T) {
+	var out bytes.Buffer
+	var units []corpus.Unit
+	run := func(string) ([]corpus.Unit, []string, error) {
+		return []corpus.Unit{{ID: "test"}}, nil, nil
+	}
+	list := []orthlibImporter{{"first", &units, run}, {"next", &units, run}}
+	_, err := runImporters("", list, terminalProgress{&out})
+	want := "\rOrthlib: [----------------------------]   0% (0/2)\x1b[K first" +
+		"\rOrthlib: [==============--------------]  50% (1/2)\x1b[K next" +
+		"\rOrthlib: [============================] 100% (2/2)\x1b[K\n"
+	if err != nil || out.String() != want {
+		t.Fatalf("progress %q, err %v", out.String(), err)
+	}
+}

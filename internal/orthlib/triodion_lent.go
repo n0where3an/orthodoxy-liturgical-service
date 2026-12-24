@@ -275,6 +275,9 @@ func parseTriodionLentDay(d *Doc, from, to int, prefix, path string) ([]corpus.U
 			}
 			continue
 		}
+		if ode == 0 && strings.HasPrefix(plain, "трипеснец") {
+			sec, tones[1] = "canon", toneOf(text)
+		}
 		if sec == "k2" || sec == "k3" {
 			switch {
 			case strings.HasPrefix(plain, "подобен") && words < 6:
@@ -319,6 +322,12 @@ func parseTriodionLentDay(d *Doc, from, to int, prefix, path string) ([]corpus.U
 				continue
 			}
 		}
+		// The first tone may follow the heading in a separate paragraph.
+		if sec == "canon" && ode == 0 && (strings.HasPrefix(plain, "и стихословится") || strings.HasPrefix(plain, "глас ")) {
+			if t := toneOf(text); t > 0 {
+				tones[1] = t
+			}
+		}
 		if m := reTLOde.FindStringSubmatchIndex(plain); m != nil && (sec == "canon" || sec == "k2" || sec == "k3" || sec == "") {
 			_, pos := hip.Plain(text)
 			sec, c, k = "canon", 1, 0
@@ -361,9 +370,11 @@ func parseTriodionLentDay(d *Doc, from, to int, prefix, path string) ([]corpus.U
 				continue
 			case reTLOther.MatchString(plain) && words < 12:
 				c, k = c+1, 0
-				tones[c] = tones[c-1]
+				// Later odes usually just say «Иный», retaining this triode's tone.
 				if t := toneOf(text); t > 0 {
 					tones[c] = t
+				} else if tones[c] == 0 || strings.Contains(plain, "глас тойже") {
+					tones[c] = tones[c-1]
 				}
 				_, pos := hip.Plain(text)
 				if strings.Contains(plain, "ирмос тойже") {

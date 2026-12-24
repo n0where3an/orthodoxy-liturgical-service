@@ -58,6 +58,8 @@ var (
 func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 	var units []corpus.Unit
 	seen := map[string]bool{}
+	canonTones := map[int]int{}
+	canon, canons, ode := 0, 0, 0
 	add := func(key, kind, heading, body string, meta map[string]any) {
 		body = CleanText(body)
 		if body == "" || seen[key] {
@@ -68,15 +70,22 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 		for k, v := range meta {
 			m[k] = v
 		}
+		tone := toneOf(heading)
+		if kind == "irmos" {
+			if tone == 0 {
+				tone = canonTones[canon]
+			} else {
+				canonTones[canon] = tone
+			}
+		}
 		units = append(units, corpus.Unit{
-			ID: prefix + ".matins." + key, Book: "menaion", Kind: kind, Tone: toneOf(heading),
+			ID: prefix + ".matins." + key, Book: "menaion", Kind: kind, Tone: tone,
 			Podoben: podobenOf(heading), Lang: "cu", Body: body, SourceID: "orthlib.mineya", Meta: m,
 		})
 	}
 	started := false
 	section := ""             // canon | sedalen | kontakion | ikos | svetilen | aposticha
 	expect, heading := "", "" // what the next body paragraph is
-	canon, canons, ode := 0, 0, 0
 	nTrop := map[string]int{}
 	nSed, nIkos, nSvet, nApost := 0, 0, 0, 0
 	irmos := map[int]string{}
@@ -274,6 +283,9 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 			case reMGlory.MatchString(plain):
 				expect, heading = "glory", text
 				continue
+			case section == "canon" && expect == "irmos" && reMOtherSaint.MatchString(plain):
+				// A short cue can be entirely red («Неизреченною мудростию:»).
+				// Fall through to the body parser below.
 			case section == "canon" && ode > 0 && reMOtherSaint.MatchString(plain):
 				// "Преподобнаго:" — the troparia of the second saint's canon,
 				// printed under the same irmos.

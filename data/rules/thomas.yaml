@@ -128,10 +128,11 @@
     gospels: *thomas_gospel
     kontakion: *kontakion
 
+# Вечер самой Антипасхи и канун понедельника — одна служба.
 - id: thomas.vespers
   service: vespers
-  priority: 500
-  when: pascha_offset == 7
+  priority: 510
+  when: pascha_offset in [7,8]
   template: great_vespers
   slots:
     title: {from: unit, refs: [sl.vespers.great_title]}
@@ -144,13 +145,13 @@
     lord_i_call:
       let:
         own: "ids('tc.pascha.thomas.praise.', [1, 2, 3])"
-        saint: "next_menaion('vespers.lic.sticheron')"
+        saint: "pascha_offset == 7 ? next_menaion('vespers.lic.sticheron') : main_menaion('vespers.lic.sticheron')"
       seq:
         - lord_i_call: "size(saint) > 0 ? own + fill(saint, 3) : fill(own, 6)"
     # «Слава» the saint's, «И ныне» «Дверем заключенным»; without one «Слава,
     # и ныне».
     lord_i_call_glory_now:
-      let: {glory: "next_menaion('vespers.lic.glory')"}
+      let: {glory: "pascha_offset == 7 ? next_menaion('vespers.lic.glory') : main_menaion('vespers.lic.glory')"}
       cases:
         - when: size(glory) > 0
           seq:
@@ -170,10 +171,10 @@
         - reader: tc.pascha.eve.0.prok.3
         - choir: tc.pascha.eve.0.prok.1
         - reader: tc.pascha.eve.0.prok.4
-    aposticha: {from: unit, refs: [tc.pascha.thomas.eve.aposticha.1, ch.vespers.aposticha.verse.1, tc.pascha.thomas.eve.aposticha.2, ch.vespers.aposticha.verse.2, tc.pascha.thomas.eve.aposticha.3, common.glory_now, tc.pascha.thomas.eve.aposticha.glory]}
+    aposticha: {from: unit, refs: [tc.pascha.thomas.eve.aposticha.1, ch.vespers.aposticha.verse.2, tc.pascha.thomas.eve.aposticha.2, ch.vespers.aposticha.verse.3, tc.pascha.thomas.eve.aposticha.3, common.glory_now, tc.pascha.thomas.eve.aposticha.glory]}
     # The saint's troparion, «Слава, и ныне» «Запечатану гробу».
     troparia:
-      let: {saint: "next_menaion('troparion')"}
+      let: {saint: "pascha_offset == 7 ? next_menaion('troparion') : main_menaion('troparion')"}
       seq:
         - when: size(saint) > 0
           seq:

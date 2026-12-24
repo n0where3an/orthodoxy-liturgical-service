@@ -1,0 +1,672 @@
+# Отдание Пасхи с каноном предпразднства (+38) см. paschal_weekdays.yaml.
+# +39 Вознесение, +42 Неделя отцов, +47 отдание. Вечерня под датой утра.
+# После отдания Пасхи девятый час перед Вознесением уже с Трисвятого.
+- id: ascension.eve_ninth
+  service: ninth_hour
+  slot: opening_prayers
+  priority: 110
+  when: pascha_offset == 38
+  fill: {from: none}
+
+- id: ascension.hours
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 500
+  when: &days pascha_offset >= 39 && pascha_offset <= 47
+  slots:
+    troparion_first:
+      seq:
+        - when: weekday == 0
+          reader: oc.6.sun.troparion
+        - when: "!(pascha_offset in [39,42,47]) && size(main_menaion('troparion')) > 0"
+          reader: tc.ascension.troparion
+    troparion:
+      let: {saint: "main_menaion('troparion')"}
+      cases:
+        - when: weekday == 0 && service in ["third_hour","ninth_hour"]
+          seq:
+            - reader: "@troparion"
+        - when: "!(pascha_offset in [39,42,47]) && size(saint) > 0"
+          seq:
+            - reader: ${saint[0]}
+        - seq:
+            - reader: tc.ascension.troparion
+    kontakion:
+      seq:
+        - reader: "${weekday == 0 && service in ['third_hour','ninth_hour'] ? tp('kontakion') : 'tc.ascension.kontakion'}"
+
+- id: ascension.midnight
+  service: midnight_office
+  priority: 500
+  when: weekday in [1,2,3,4,5] && pascha_offset >= 39 && pascha_offset <= 47
+  slots:
+    opening_prayers: {from: none}
+    basil_prayers: {from: none}
+    kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
+    festal_troparion:
+      seq:
+        - when: pascha_offset == 39
+          reader: tc.ascension.troparion
+    festal_kontakion:
+      seq:
+        - when: pascha_offset == 39
+          reader: tc.ascension.kontakion
+
+- id: ascension.midnight_saturday
+  service: midnight_office
+  priority: 500
+  when: pascha_offset == 41
+  template: midnight_saturday
+  slots:
+    opening_prayers: {from: none}
+    kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
+
+- id: fathers.midnight
+  service: midnight_office
+  priority: 500
+  when: pascha_offset == 42
+  template: midnight_sunday
+  slots:
+    opening_prayers: {from: none}
+    canon: {from: midnight_canon}
+    hypakoe: {from: midnight_hypakoe}
+
+- id: ascension.compline
+  service: compline
+  priority: 500
+  when: *days
+  slots:
+    opening_prayers: {from: none}
+    canon: {from: compline_canon}
+    transferred_saint:
+      seq:
+        - when: pascha_offset in [39,47]
+          rule: paschal_sundays.compline
+          slot: transferred_saint
+    troparia: &kontakia
+      seq:
+        - when: weekday == 0
+          seq:
+            - reader: "@kontakion"
+            - reader: common.glory_now
+        - reader: tc.ascension.kontakion
+
+- id: ascension.vespers
+  service: vespers
+  priority: 500
+  when: &festal pascha_offset in [39,42,47]
+  template: great_vespers
+  slots:
+    title:
+      seq:
+        - reader: "${pascha_offset == 47 ? 'sl.vespers.great_title' : 'ch.vigil.title'}"
+    vigil:
+      seq:
+        - when: pascha_offset != 47
+          litanist: lit.vigil.arise
+    plain_beginning:
+      seq:
+        - when: pascha_offset == 47
+          priest: sl.exclamation.blessed_is_our_god
+    kathisma:
+      seq:
+        - when: weekday == 0
+          choir: ps.kathisma.1.1
+    lord_i_call:
+      cases:
+        - when: weekday == 0
+          seq:
+            - lord_i_call: "ids('oc.6.sun.gvespers.lic.sticheron.',[1,2,3]) + ids('tc.pascha.ascension.lic.',[1,2,3]) + numbered('lic.')"
+        - seq:
+            - lord_i_call: "fill(numbered('lic.'),8)"
+    lord_i_call_glory_now:
+      cases:
+        - when: weekday == 0
+          seq:
+            - rule: paschal_sundays.vespers
+              slot: lord_i_call_glory_now
+        - seq:
+            - reader: common.glory_now
+            - choir: "@lic.end"
+    prokeimenon: &prok {from: unit, refs: ["ch.vespers.prokeimenon.{day}"]}
+    prokeimenon_verse:
+      cases:
+        - when: weekday == 0
+          seq:
+            - reader: ch.vespers.prokeimenon.sun.verse
+            - choir: ch.vespers.prokeimenon.sun
+            - reader: ch.vespers.prokeimenon.sun.verse.2
+            - choir: ch.vespers.prokeimenon.sun
+            - reader: ch.vespers.prokeimenon.sun.verse.3
+        - seq:
+            - reader: "${weekday == 4 ? 'ch.vespers.prokeimenon.thu.verse' : 'ch.vespers.prokeimenon.fri.verse'}"
+    paremias:
+      seq:
+        - when: pascha_offset != 47
+          rule: midfeast.vespers
+          slot: paremias
+    litiya:
+      seq:
+        - when: typikon && pascha_offset == 39
+          seq:
+            - each: {var: h, numbered: "litiya.", count: 6}
+              seq:
+                - choir: ${h}
+            - reader: common.glory_now
+            - choir: "@litiya.end"
+        - when: typikon && weekday == 0
+          seq:
+            - choir: "@feast.litiya.1"
+            - reader: common.glory
+            - choir: "@litiya.glory"
+            - reader: common.and_now
+            - choir: "@feast.lic.5"
+    loaves:
+      seq:
+        - when: typikon && pascha_offset != 47
+          priest: sl.vespers.loaves_prayer
+    aposticha:
+      cases:
+        - when: weekday == 0
+          seq:
+            - choir: oc.6.sun.gvespers.aposticha.sticheron.1
+            - each: {var: i, in: "ints(1,3)"}
+              seq:
+                - reader: oc.6.sun.gvespers.aposticha.verse.${i + 1}
+                - choir: oc.6.sun.gvespers.aposticha.sticheron.${i + 1}
+            - reader: common.glory
+            - choir: "@eve.glory"
+            - reader: common.and_now
+            - choir: "@feast.litiya.end"
+        - seq: &eve
+            - choir: "@eve.1"
+            - each: {var: i, in: "[1,2]"}
+              seq:
+                - reader: "@feast.verse.${i}"
+                - choir: "@eve.${i + 1}"
+            - reader: common.glory_now
+            - choir: "@eve.end"
+    troparia:
+      seq:
+        - when: weekday == 0
+          choir: "@troparion"
+          repeat: 2
+        - when: pascha_offset == 39
+          choir: tc.ascension.troparion
+          repeat: 2
+        - choir: tc.ascension.troparion
+
+- id: ascension.weekday_vespers
+  service: vespers
+  priority: 500
+  when: &weekdays pascha_offset in [40,41,43,44,45,46]
+  slots: &ordinary_vespers
+    lord_i_call:
+      let: {saint: "main_menaion('vespers.lic.sticheron')"}
+      seq:
+        - each: {var: h, in: "size(saint) == 0 ? fill(numbered('lic.'),6) : numbered('lic.') + fill(saint,3)"}
+          seq:
+            - choir: ${h}
+    lord_i_call_glory_now:
+      seq:
+        - when: pascha_offset == 43
+          seq:
+            - reader: common.glory
+            - choir: "@lic.glory"
+            - reader: common.and_now
+        - when: pascha_offset != 43
+          reader: common.glory_now
+        - choir: "@lic.end"
+    prokeimenon: *prok
+    prokeimenon_verse: {from: unit, refs: ["ch.vespers.prokeimenon.{day}.verse"]}
+    aposticha:
+      cases:
+        - when: pascha_offset == 43
+          seq:
+            - choir: tc.pascha.fathers.praise.1
+            - each: {var: i, in: "[1,2]"}
+              seq:
+                - reader: tc.pascha.fathers.verse.${i}
+                - choir: tc.pascha.fathers.praise.${i + 1}
+            - reader: common.glory
+            - choir: "@eve.glory"
+            - reader: common.and_now
+            - choir: "@eve.end"
+        - seq: *eve
+    aposticha_glory_now: {from: none}
+    troparia:
+      seq:
+        - when: pascha_offset == 43
+          seq:
+            - choir: tc.pascha.fathers.troparion
+            - reader: common.glory_now
+        - choir: tc.ascension.troparion
+
+# Вечером в день Вознесения вход и великий прокимен без кафисмы.
+- id: ascension.evening
+  service: vespers
+  priority: 510
+  when: pascha_offset == 40
+  template: great_vespers
+  slots:
+    <<: *ordinary_vespers
+    title: {from: unit, refs: [sl.vespers.great_title]}
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    kathisma: {from: none}
+    paremias: {from: none}
+    lord_i_call:
+      let: {saint: "main_menaion('vespers.lic.sticheron')"}
+      seq:
+        - lord_i_call: "size(saint) == 0 ? fill(numbered('lic.'),6) : numbered('lic.') + fill(saint,3)"
+    prokeimenon: {from: unit, refs: [tc.pascha.w6.fri.prok.1]}
+    prokeimenon_verse:
+      seq:
+        - reader: "@prok.2"
+        - choir: "@prok.1"
+        - reader: "@prok.3"
+        - choir: "@prok.1"
+        - reader: "@prok.4"
+
+- id: ascension.weekday_matins
+  service: matins
+  priority: 500
+  when: *weekdays
+  slots:
+    great_doxology: {from: none}
+    troparia: &triple {from: unit, refs: [tc.ascension.troparion], repeat: 3}
+    sedalny_1: &first
+      seq:
+        - choir: "@first"
+        - reader: common.glory_now
+        - choir: "@first"
+    sedalny_2: &second
+      seq:
+        - choir: "@second"
+        - reader: common.glory_now
+        - choir: "@second"
+    sedalny_3: {from: none}
+    canon_1_3: &weekday_odes
+      let: {odes: "[1,3]"}
+      seq:
+        - each:
+            var: o
+            in: odes
+            let:
+              base: "'feast.ode.' + string(o) + '.'"
+              alternate: "pascha_offset in [41,43,45]"
+              irmos: "pascha_offset in [41,43,45] ? 'ir.irmos.4.' + string(o) + (o == 6 ? '.3' : '.2') : tp('feast.ode.' + string(o) + '.irmos')"
+              m: "'matins.canon.1.ode.' + string(o) + '.'"
+          seq:
+            - reader: ch.canon.ode.${o}
+            - choir: "${irmos}"
+              repeat: 2
+            - each: {var: h, in: "fill(numbered(base + (alternate ? 'second.' : 'first.')),6)"}
+              seq:
+                - reader: common.glory_to_thee_our_god
+                - choir: ${h}
+            - each: {var: c, in: "[1,2]", let: {p: "'matins.canon.' + string(c) + '.ode.' + string(o) + '.'"}}
+              seq:
+                - each: {var: h, in: "main_menaion(p + 'troparion') + main_menaion(p + 'theotokion')"}
+                  seq:
+                    - choir: ${h}
+            - when: o in [3,6,8,9]
+              seq:
+                - reader: ch.canon.katavasia
+                - choir: "${size(main_menaion(m + 'irmos')) > 0 ? main_menaion(m + 'irmos')[0] : irmos}"
+    canon_4_6: {<<: *weekday_odes, let: {odes: "[4,5,6]"}}
+    canon_7_8: {<<: *weekday_odes, let: {odes: "[7,8]"}}
+    canon_9: {<<: *weekday_odes, let: {odes: "[9]"}}
+    sedalen: {from: rule, rule: paschal_weekdays.matins, slot: sedalen}
+    kontakion: &kontakion
+      seq:
+        - choir: tc.ascension.kontakion
+        - reader: "@feast.ikos"
+    exapostilaria:
+      seq:
+        - choir: "@feast.light"
+        - each: {var: h, in: "main_menaion('matins.exapostilarion')"}
+          seq:
+            - reader: common.glory
+            - choir: ${h}
+        - reader: "${size(main_menaion('matins.exapostilarion')) == 0 ? 'common.glory_now' : 'common.and_now'}"
+        - choir: "@feast.light"
+    praises: {from: none}
+    aposticha:
+      seq:
+        - choir: "@aposticha.1"
+        - each: {var: i, in: "[1,2]"}
+          seq:
+            - reader: "@feast.verse.${i}"
+            - choir: "@aposticha.${i + 1}"
+        - reader: common.glory_now
+        - choir: "@aposticha.end"
+    end_troparia: &dismissal {from: unit, refs: [tc.ascension.troparion]}
+
+- id: ascension.matins
+  service: matins
+  priority: 500
+  when: pascha_offset in [39,47]
+  template: great_matins
+  slots:
+    plain_beginning:
+      seq:
+        - when: pascha_offset == 47
+          priest: sl.exclamation.blessed_is_our_god
+    troparia: *triple
+    sedalny_1: *first
+    sedalny_2: *second
+    sedalny_3: {from: none}
+    magnification:
+      seq:
+        - choir: ir.magnification.ascension
+        - when: typikon
+          each: {var: n, in: "ints(1,18)"}
+          seq:
+            - reader: ir.magnification.ascension.verse.${n}
+            - choir: ir.magnification.ascension
+        - reader: common.glory_now
+        - choir: ir.magnification.alleluia
+          repeat: 3
+    sedalny_p:
+      seq:
+        - choir: "@poly"
+        - reader: common.glory_now
+        - choir: "@poly"
+    prokeimenon:
+      seq:
+        - litanist: lit.prokeimenon.tone.4
+        - litanist: "@antiphon.1.4"
+        - choir: "@antiphon.1.4"
+        - litanist: "@antiphon.1.1"
+        - choir: "@antiphon.1.4"
+        - litanist: "@antiphon.1.4"
+        - choir: "@antiphon.1.4"
+    gospel:
+      seq:
+        - when: pascha_offset == 39
+          seq:
+            - litanist: lect.zach.mk.71.announce
+            - choir: sl.lit.glory_to_thee_o_lord
+            - litanist: lit.let_us_attend
+            - priest: lect.zach.mk.71
+            - choir: sl.lit.glory_to_thee_o_lord
+    after_gospel: &beheld {from: unit, refs: [oc.1.sun.matins.resurrection_beheld]}
+    ps50:
+      seq:
+        - reader: ch.psalm.50
+        - when: pascha_offset == 39
+          seq:
+            - choir: common.glory
+            - choir: ch.matins.ps50.glory
+            - choir: common.and_now
+            - choir: ch.matins.ps50.now
+            - choir: ch.matins.ps50.verse
+            - choir: "@ps50"
+    canon_1_3: &odes
+      let: {odes: "[1,3]"}
+      seq:
+        - each:
+            var: o
+            in: odes
+            let: {b: "'feast.ode.' + string(o) + '.'"}
+          seq:
+            - reader: ch.canon.ode.${o}
+            - when: o == 9
+              choir: "@refrain.1"
+            - choir: "@ode.${o}.irmos"
+              repeat: 2
+            - each: {var: h, in: "fill(numbered(b + 'first.'),6)"}
+              seq:
+                - reader: "${o == 9 ? tp('refrain.1') : 'common.glory_to_thee_our_god'}"
+                - choir: ${h}
+            - when: o == 9
+              choir: "@refrain.2"
+            # «Отверзу уста» в Ирмологии, в шестой песни третий ирмос.
+            - choir: "ir.irmos.4.${o}.${o == 6 ? 3 : 2}"
+            - each: {var: h, index: i, in: "fill(numbered(b + 'second.'),5)"}
+              seq:
+                - reader: "${o == 9 ? tp('refrain.2') : i == 5 ? 'common.and_now' : i == 4 ? 'common.glory' : 'common.glory_to_thee_our_god'}"
+                - choir: ${h}
+            - reader: ch.canon.katavasia
+            - choir: "@ode.${o}.katavasia"
+    canon_4_6: {<<: *odes, let: {odes: "[4,5,6]"}}
+    canon_7_8: {<<: *odes, let: {odes: "[7,8]"}}
+    canon_9: {<<: *odes, let: {odes: "[9]"}}
+    magnificat: {from: none}
+    sedalen:
+      seq:
+        - choir: "@sedalen"
+        - reader: common.glory_now
+        - choir: "@sedalen"
+    kontakion: *kontakion
+    exapostilaria: {from: unit, refs: [tc.pascha.ascension.light], repeat: 3}
+    praises: {from: rule, rule: paschal_weekdays.matins, slot: praises}
+    end_troparia: *dismissal
+
+- id: fathers.matins
+  service: matins
+  priority: 500
+  when: pascha_offset == 42
+  template: great_matins
+  slots:
+    plain_beginning: {from: none}
+    troparia:
+      seq:
+        - choir: oc.6.sun.troparion
+          repeat: 2
+        - reader: common.glory
+        - choir: "@troparion"
+        - reader: common.and_now
+        - choir: tc.ascension.troparion
+    sedalny_1: {from: sm_sedalny, section: "1"}
+    sedalny_2: {from: sm_sedalny, section: "2"}
+    sedalny_3: {from: none}
+    magnification: {from: none}
+    kathisma_17: {from: rule, rule: paschal_sundays.matins, slot: kathisma_17}
+    evlogitaria: {from: sm_evlogitaria}
+    hypakoe: {from: sm_hypakoe}
+    sedalny_p: {from: none}
+    stepenna: {from: sm_stepenna}
+    prokeimenon: {from: sm_prokeimenon}
+    gospel: {from: sm_gospel}
+    after_gospel: *beheld
+    ps50: {from: sm_ps50}
+    canon_1_3: &fathers_odes
+      let: {odes: "[1,3]"}
+      seq:
+        - each:
+            var: o
+            in: odes
+            let: {b: "'ode.' + string(o) + '.'"}
+          seq:
+            - reader: ch.canon.ode.${o}
+            - choir: "@ode.${o}.irmos"
+            - each: {var: h, numbered: "ode.${o}.res.", count: 3}
+              seq:
+                - choir: ${h}
+            - each: {var: h, in: "fill(numbered('feast.' + b + 'first.'),4)"}
+              seq:
+                - reader: common.glory_to_thee_our_god
+                - choir: ${h}
+            - each: {var: h, index: i, in: "fill(numbered(b + 'fathers.'),6)"}
+              seq:
+                - when: i >= 5
+                  reader: "${i == 5 ? 'common.glory' : 'common.and_now'}"
+                - choir: ${h}
+            - reader: ch.canon.katavasia
+            - choir: "@feast.ode.${o}.katavasia"
+    canon_4_6: {<<: *fathers_odes, let: {odes: "[4,5,6]"}}
+    canon_7_8: {<<: *fathers_odes, let: {odes: "[7,8]"}}
+    canon_9: {<<: *fathers_odes, let: {odes: "[9]"}}
+    magnificat: {from: unit, refs: [ch.matins.magnificat.1]}
+    sedalen:
+      seq:
+        - choir: tc.ascension.kontakion
+        - reader: "@feast.ikos"
+        - choir: "@sedalen.1"
+        - reader: common.glory
+        - choir: "@sedalen.2"
+        - reader: common.and_now
+        - choir: "@sedalen.3"
+    kontakion:
+      seq:
+        - choir: "@kontakion"
+        - reader: "@ikos"
+    exapostilaria:
+      seq:
+        - choir: oc.eothinon.10.exapostilarion
+        - reader: common.glory
+        - choir: "@light"
+        - reader: common.and_now
+        - choir: "@feast.light"
+    praises:
+      seq:
+        - each: {var: i, in: "ints(1,8)"}
+          seq:
+            - reader: "${i <= 6 ? praises_verses[i - 1] : tp('verse.' + string(i - 6))}"
+            - choir: "${i <= 4 ? 'oc.6.sun.matins.praises.sticheron.' + string(i) : tp('praise.' + string(i == 8 ? 1 : i - 4))}"
+        - reader: common.glory
+        - choir: "@praise.glory"
+        - reader: common.and_now
+        - choir: oc.sun.praises.now
+    end_troparia: {from: sm_end_troparion}
+    gospel_sticheron: {from: unit, refs: [common.glory_now, oc.eothinon.10.sticheron]}
+
+- id: ascension.liturgy
+  service: liturgy
+  priority: 500
+  when: *days
+  slots: &liturgy
+    risen_response: *dismissal
+    antiphon_1: {from: lit_antiphon, section: "1", part: sunday}
+    antiphon_2: {from: lit_antiphon, section: "2", part: sunday}
+    antiphon_3: &beatitudes
+      # Две песни на праздник и отдание, три в Неделю отцов.
+      let:
+        b: "'feast.ode.' + string([3,1,3,4,5,6,7,8,9][pascha_offset - 39]) + '.'"
+        alt: "pascha_offset in [41,43,45]"
+        second_irmos: "'ir.irmos.4.' + string([3,1,3,4,5,6,7,8,9][pascha_offset - 39]) + '.2'"
+        other: "pascha_offset == 47 ? 'feast.ode.9.' : 'feast.ode.6.'"
+        count_hymns: "weekday == 0 ? 12 : pascha_offset in [39,47] ? 8 : 6"
+      seq:
+        - each:
+            var: i
+            in: "ints(0,12)"
+            let:
+              first_set: "[alt ? second_irmos : tp(b + 'irmos')] + numbered(b + (alt ? 'second.' : 'first.'))"
+              j: "i + count_hymns - 13"
+          seq:
+            - when: i <= 10
+              choir: ch.typika.beatitudes.${i}
+            - when: i == 11
+              choir: common.glory
+            - when: i == 12
+              choir: common.and_now
+            - when: j >= 0 && count_hymns == 12
+              choir: "${(numbered('blessed.') + fill(first_set,4) + numbered('ode.6.fathers.'))[j]}"
+            - when: j >= 0 && count_hymns == 8
+              choir: "${(fill(first_set,4) + fill([pascha_offset == 47 ? 'ir.irmos.4.9.2' : 'ir.irmos.4.6.3'] + numbered(other + 'second.'),4))[j]}"
+            - when: j >= 0 && count_hymns == 6
+              choir: ${fill(first_set,6)[j]}
+    entrance:
+      seq:
+        - choir: "${weekday == 0 ? 'ch.lit.come_let_us_worship.sunday' : 'ch.lit.come_let_us_worship.weekday'}"
+    troparia:
+      let: {saints: "pascha_offset in [39,42,47] ? [] : main_menaion('kontakion')"}
+      seq:
+        - when: weekday == 0
+          choir: oc.6.sun.troparion
+        - choir: tc.ascension.troparion
+        - when: weekday == 0
+          choir: "@troparion"
+        - when: "!(pascha_offset in [39,42,47])"
+          each: {var: h, in: "main_menaion('troparion')"}
+          seq:
+            - choir: ${h}
+        - when: weekday == 0 || size(saints) > 0
+          seq:
+            - reader: common.glory
+            - when: weekday == 0
+              choir: "@kontakion"
+            - each: {var: h, in: saints}
+              seq:
+                - choir: ${h}
+            - reader: common.and_now
+        - when: weekday != 0 && size(saints) == 0
+          reader: common.glory_now
+        - choir: tc.ascension.kontakion
+    trisagion: {from: lit_trisagion}
+    prokeimena:
+      cases:
+        - when: weekday == 0
+          seq:
+            - prokeimenon: {tone: 4, ref: "@prok", verse: "@prok.verse"}
+        - seq:
+            - prokeimenon: {tone: 6, ref: "@feast.prok", verse: "@feast.prok.verse"}
+    apostles: &apostles
+      seq:
+        - readings: {part: apostle}
+    alleluia:
+      seq:
+        - reader: "${weekday == 0 ? 'lit.alleluia.tone.1' : 'lit.alleluia.tone.2'}"
+        - choir: common.alleluia.thrice
+        - each: {var: i, in: "[1,2]"}
+          seq:
+            - reader: "${weekday == 0 ? tp('alleluia.' + string(i)) : tp('feast.antiphon.1.' + string(i == 1 ? 4 : 1))}"
+            - choir: common.alleluia.thrice
+    gospels: &gospels
+      seq:
+        - readings: {part: gospel}
+    truly_meet: {from: unit, refs: [tc.pascha.ascension.ode.9.irmos]}
+    kinonik:
+      cases:
+        - when: weekday == 0
+          seq:
+            - choir: sl.kinonik.sun
+            - choir: sl.kinonik.sat
+            - choir: common.alleluia.thrice
+        - seq:
+            - choir: "@feast.antiphon.1.4"
+            - choir: common.alleluia.thrice
+
+- id: ascension.feast_liturgy
+  service: liturgy
+  priority: 510
+  when: pascha_offset == 39
+  slots:
+    <<: *liturgy
+    antiphon_1:
+      seq:
+        - each: {var: i, in: "ints(1,4)"}
+          seq:
+            - choir: "@antiphon.1.${i}"
+            - choir: "@response.1"
+        - reader: common.glory_now
+        - choir: "@response.1"
+    antiphon_2:
+      seq:
+        - each: {var: i, in: "ints(1,4)"}
+          seq:
+            - choir: "@antiphon.2.${i}"
+            - choir: "@response.2"
+        - reader: common.glory_now
+        - choir: ch.typika.only_begotten
+    antiphon_3:
+      seq:
+        - each: {var: i, in: "ints(1,4)"}
+          seq:
+            - choir: "@antiphon.3.${i}"
+            - choir: tc.ascension.troparion
+    entrance:
+      seq:
+        - litanist: "@antiphon.1.4"
+
+- id: ascension.typika
+  service: typika
+  priority: 500
+  when: *days
+  template: festal_typika
+  slots:
+    beatitudes: *beatitudes
+    apostles: *apostles
+    gospels: *gospels
+    kontakion: *kontakia

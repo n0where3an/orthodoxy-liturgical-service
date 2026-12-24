@@ -52,7 +52,7 @@ func Import(ctx context.Context, args []string) error {
 	maltzew := fs.String("maltzew", cli.DataPath("data/german/maltzew.yaml"), "the variable parts of the Liturgy in Maltzew's German (1911), where the OBKD books have none")
 	germanUnits := fs.String("german-units", cli.DataPath("data/german/units.yaml"), "where the German texts stand in the books")
 	ponomar := fs.String("ponomar", os.Getenv("PONOMAR_DIR"), "Ponomar checkout (lectionary table); empty to skip the readings")
-	verbose := fs.Bool("v", false, "print batch progress and warnings")
+	verbose := fs.Bool("v", false, "print preparation stages, batch progress and warnings")
 	fs.Parse(args)
 	o := importOptions{root: *root, manifest: *manifest, textsDir: *textsDir, englishMD: *englishMD, coverdale: *coverdale,
 		stSergius: *stSergius, germanDir: *germanDir, luther: *luther, lutherFixes: *lutherFixes, lutherIncipits: *lutherIncipits,
@@ -123,34 +123,52 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	}
 
 	progress := o.progress
-	if progress != nil {
-		fmt.Fprintln(progress, "Preparing corpus...")
+	stage := func(format string, args ...any) {
+		if progress != nil {
+			fmt.Fprintf(progress, format+"\n", args...)
+		}
 	}
+	stage("Preparing corpus...")
 
 	m, err := orthlib.LoadManifest(o.manifest)
 	if err != nil {
 		return err
 	}
+	stage("Extracting fixed texts...")
 	fixed, err := m.Extract(o.root)
 	if err != nil {
 		return err
 	}
-	men, warnings, err := orthlib.ImportMenaion(o.root)
+	men, warnings, err := orthlib.ImportMenaionWithProgress(o.root, func(month int) {
+		if term, ok := progress.(terminalProgress); ok {
+			term.bar("Menaion", month-1, 12, "")
+		} else {
+			stage("Menaion: month %d/12", month)
+		}
+	})
+	if term, ok := progress.(terminalProgress); ok {
+		if err == nil {
+			term.bar("Menaion", 12, 12, "")
+		}
+		fmt.Fprintln(term)
+	}
 	if err != nil {
 		return err
 	}
 	var oct, psalter, theot []corpus.Unit
-	w, err := runImporters(o.root, orthlibImporters(&men, &oct, &psalter, &theot))
+	w, err := runImporters(o.root, orthlibImporters(&men, &oct, &psalter, &theot), progress)
 	warnings = append(warnings, w...)
 	if err != nil {
 		return err
 	}
+	stage("Reading manual texts...")
 	manualSrc, manual, manualTr, err := orthlib.ImportManual(o.textsDir)
 	if err != nil {
 		return err
 	}
 	var readings []corpus.Unit
 	if o.ponomar != "" {
+		stage("Reading lectionary...")
 		readings, w, err = orthlib.ImportReadings(o.root, filepath.Join(o.ponomar, "scripts/Perl/data/lectionary.tsv"))
 		if err != nil {
 			return err
@@ -159,6 +177,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		manualSrc = append(manualSrc, orthlib.LectionarySource)
 	}
 
+	stage("Opening database and registering sources...")
 	st, closeStore, err := open()
 	if err != nil {
 		return err
@@ -169,6 +188,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return err
 		}
 	}
+	stage("Reading pericopes...")
 	zach, w, err := orthlib.ImportZachala(o.root)
 	if err != nil {
 		return err
@@ -176,19 +196,24 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	warnings = append(warnings, w...)
 	all := append(append(append(append(append(append(append(fixed, men...), oct...), psalter...), theot...), manual...), readings...), zach...)
 	// The Menaion's liturgy rubrics and cited texts.
+	stage("Resolving liturgy references...")
 	all, w, err = orthlib.ResolveLiturgy(o.root, all)
 	if err != nil {
 		return err
 	}
 	warnings = append(warnings, w...)
 	// The common parts of the General Menaion for the days that lack them.
+	stage("Applying General Menaion...")
 	all, w = orthlib.SupplementFromGeneralMenaion(all)
 	warnings = append(warnings, w...)
 	// The magnifications and selected psalms of the Irmologion.
+	stage("Resolving magnifications...")
 	all = orthlib.SupplementMagnifications(all)
 	// The irmoi given by their first words: the Irmologion's.
+	stage("Resolving irmoi...")
 	all, w = orthlib.SupplementIrmoi(all)
 	warnings = append(warnings, w...)
+	stage("Checking unit keys...")
 	if dup := duplicateIDs(all); len(dup) > 0 {
 		return fmt.Errorf("duplicate unit keys: %v", dup)
 	}
@@ -197,6 +222,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	for _, u := range all {
 		books[u.Book] = true
 	}
+	stage("Replacing books in database...")
 	for _, b := range slices.Sorted(maps.Keys(books)) {
 		if _, err := st.DeleteBook(ctx, b); err != nil {
 			return err
@@ -445,10 +471,18 @@ func duplicateIDs(us []corpus.Unit) []string {
 
 type terminalProgress struct{ io.Writer }
 
+// bar redraws the current line. Only completed items count toward the total.
+func (t terminalProgress) bar(label string, done, total int, detail string) {
+	const width = 28
+	filled := done * width / total
+	fmt.Fprintf(t, "\r%s: [%s%s] %3d%% (%d/%d)%s", label,
+		strings.Repeat("=", filled), strings.Repeat("-", width-filled), done*100/total, done, total, detail)
+}
+
 func importBatches(out io.Writer, label string, units []corpus.Unit, write func([]corpus.Unit) error) error {
 	const batch = 500
 	total := len(units)
-	_, interactive := out.(terminalProgress)
+	term, interactive := out.(terminalProgress)
 	if interactive && total > 0 {
 		defer fmt.Fprintln(out)
 	}
@@ -459,10 +493,7 @@ func importBatches(out io.Writer, label string, units []corpus.Unit, write func(
 		}
 		percent := done * 100 / total
 		if interactive {
-			const width = 28
-			filled := done * width / total
-			fmt.Fprintf(out, "\r%s: [%s%s] %3d%% (%d/%d)", label,
-				strings.Repeat("=", filled), strings.Repeat("-", width-filled), percent, done, total)
+			term.bar(label, done, total, "")
 		} else if percent != last {
 			fmt.Fprintf(out, "%s: %d%% (%d/%d)\n", label, percent, done, total)
 			last = percent

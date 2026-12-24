@@ -31,7 +31,7 @@ package liturgy
 //
 // Strings may hold CEL expressions as ${expr}; `when`, `in`, `assert` and
 // `let` are CEL. The expressions see the variables of the rules (dayEnv),
-// `service`, `praises_verses`, the slot's `let`, the loop variables and the
+// `service`, `praises_verses`, `ode_verses` (by ode number), the slot's `let`, the loop variables and the
 // loop's `let`, and the functions ints(a, b) (a..b), ids(prefix, list)
 // (prefix + each element), fill(list, n) (fill), last(list, n); of the day:
 // tp(key) (the book's unit, required), tp_has(key), numbered(prefix) (the
@@ -156,6 +156,9 @@ func seqEnv(day *cel.Env) (*cel.Env, error) {
 	}
 	return day.Extend(
 		cel.Variable("service", cel.StringType),
+		cel.Variable("temple_troparion", cel.StringType),
+		cel.Variable("temple_kontakion", cel.StringType),
+		cel.Variable("ode_verses", cel.MapType(cel.IntType, cel.ListType(cel.StringType))),
 		cel.Variable("praises_verses", cel.ListType(cel.StringType)),
 		cel.Variable("eve_troparion", cel.StringType), // the troparion of the feast of the eve (Facts.EveFeast), ""
 		cel.Variable("eve_kontakion", cel.StringType),
@@ -168,6 +171,7 @@ func seqEnv(day *cel.Env) (*cel.Env, error) {
 		late("numbered", cel.StringType, cel.ListType(cel.StringType)),
 		late("tone", cel.StringType, cel.IntType),
 		late("next_menaion", cel.StringType, cel.ListType(cel.StringType)),
+		late("octoechos", cel.StringType, cel.ListType(cel.StringType)),
 		late("main_menaion", cel.StringType, cel.ListType(cel.StringType)), // the day's own Menaion (mainMenaion)
 		cel.Function("ints", cel.Overload("ints_int_int", []*cel.Type{cel.IntType, cel.IntType}, cel.ListType(cel.IntType),
 			cel.BinaryBinding(func(a, b ref.Val) ref.Val {
@@ -534,6 +538,9 @@ func newSeqScope(f Facts, book string, vars map[string]any) seqScope {
 		"tone": func(_ string, args ...ref.Val) ref.Val {
 			return types.Int(f.Tones[str(args)])
 		},
+		"octoechos": func(_ string, args ...ref.Val) ref.Val {
+			return types.DefaultTypeAdapter.NativeToValue(append([]string{}, f.Octoechos[str(args)]...))
+		},
 		"main_menaion": func(_ string, args ...ref.Val) ref.Val {
 			return types.DefaultTypeAdapter.NativeToValue(append([]string{}, mainMenaion(f, str(args))...))
 		},
@@ -743,7 +750,12 @@ func (sel SlotSelector) resolveSeq(f Facts, service string, vars map[string]any)
 func slotScope(f Facts, book, service string) seqScope {
 	v := f.vars()
 	v["service"] = service
+	v["temple_troparion"], v["temple_kontakion"] = "", ""
+	if f.Temple != nil {
+		v["temple_troparion"], v["temple_kontakion"] = f.Temple.Troparion, f.Temple.Kontakion
+	}
 	v["praises_verses"] = praisesVerses
+	v["ode_verses"] = f.OdeVerses
 	v["eve_troparion"], v["eve_kontakion"] = "", ""
 	if f.EveFeast != nil {
 		v["eve_troparion"], v["eve_kontakion"] = f.EveFeast.Troparion, f.EveFeast.Kontakion

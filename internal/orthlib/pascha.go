@@ -19,7 +19,8 @@ func ImportPascha(root string) ([]corpus.Unit, []string, error) {
 	for _, src := range []struct {
 		file string
 		n    int
-	}{{"paskha", 134}, {"svetlaya", 260}, {"chas_new", 17}, {"paskh_liturgy", 19}, {"mironos", 273}, {"antipaskha", 167}, {"tripesn_iwsif", 28}} {
+	}{{"paskha", 134}, {"svetlaya", 260}, {"chas_new", 17}, {"paskh_liturgy", 19}, {"mironos", 323}, {"razsl", 229}, {"sam", 284}, {"slep", 223}, {"prepol", 213}, {"otdanie", 105},
+		{"2sedmpaskh", 288}, {"3sedmpaskh", 299}, {"4sedmpaskh", 454}, {"5sedmpaskh", 255}, {"6sedmpaskh", 492}, {"7sedmpaskh", 140}, {"troicsubb", 289}, {"pentikost", 197}, {"svduh", 191}, {"8sedmpaskh", 162}, {"voznes", 214}, {"svot", 325}, {"allst", 355}, {"antipaskha", 167}, {"tripesn_iwsif", 28}} {
 		file, n := src.file, src.n
 		d, e := LoadDoc(filepath.Join(root, "triodion", "tst", file+".hip"))
 		if e != nil {
@@ -33,6 +34,7 @@ func ImportPascha(root string) ([]corpus.Unit, []string, error) {
 	// Bounds name the text immediately before and after the hymn.
 	// A sequence separated by | advances through repeated verse markers.
 	file := "chas_new"
+	prefix := "tc.pascha."
 	add := func(key, kind string, i int, bounds ...string) {
 		body := CleanText(pageRef.ReplaceAllString(docs[file].Paras[i].Text(), ""))
 		plain, pos := hip.Plain(body)
@@ -55,7 +57,7 @@ func ImportPascha(root string) ([]corpus.Unit, []string, error) {
 			return
 		}
 		body = uni(body, pos, plain, start, end)
-		units = append(units, corpus.Unit{ID: "tc.pascha." + key, Book: "triodion", SourceID: "orthlib.triodion_tsvetnaya", Kind: kind, Body: body, Lang: "cu", Meta: map[string]any{"file": file + ".hip", "paragraph": i}})
+		units = append(units, corpus.Unit{ID: prefix + key, Book: "triodion", SourceID: "orthlib.triodion_tsvetnaya", Kind: kind, Body: body, Lang: "cu", Meta: map[string]any{"file": file + ".hip", "paragraph": i}})
 	}
 	for j, k := range []string{"resurrection", "hypakoe", "in_tomb", "life_bearing", "theotokion"} {
 		add(k, "hymn", []int{4, 6, 10, 12, 14}[j])
@@ -263,5 +265,142 @@ func ImportPascha(root string) ([]corpus.Unit, []string, error) {
 	if err := addReading(root, map[string]*Book{}, &units, &warnings, "tc.pascha.eve.gospel", "Jn_20:19-20:25"); err != nil {
 		return nil, warnings, err
 	}
+	// Sundays 3–6. Paragraph numbers refer to the full hymns, not
+	// the incipits at small vespers. Reuse the Octoechos for the tone.
+	for _, day := range []struct {
+		name, doc                                                     string
+		tone, kontakionTone, sedalenTone                              int
+		lic                                                           []int
+		glory, aposticha, sedalen, now, kontakion, light, praise, lit int
+		// First and last troparion of each ode, including Glory and Now.
+		odes [8][2]int
+	}{
+		{"myrrh", "mironos", 2, 2, 2, []int{39, 41, 43}, 45, 61, 154, 156, 218, 292, 314, 322,
+			[8][2]int{{120, 130}, {139, 151}, {165, 177}, {186, 198}, {207, 216}, {233, 242}, {251, 263}, {275, 288}}},
+		{"paralytic", "razsl", 3, 3, 3, []int{28, 29}, 31, 44, 116, 118, 156, 203, 216, 228,
+			[8][2]int{{93, 102}, {105, 113}, {121, 130}, {133, 142}, {145, 154}, {165, 174}, {177, 186}, {190, 199}}},
+		{"samaritan", "sam", 4, 8, 4, []int{30, 32, 33}, 35, 44, 137, 139, 191, 254, 272, 283,
+			[8][2]int{{110, 117}, {127, 134}, {148, 155}, {165, 172}, {182, 189}, {208, 215}, {225, 232}, {244, 251}}},
+		{"blind", "slep", 5, 4, 8, []int{31, 32}, 34, 46, 115, 115, 151, 196, 212, 222,
+			[8][2]int{{93, 100}, {104, 111}, {119, 126}, {130, 137}, {141, 148}, {161, 168}, {172, 179}, {185, 192}}},
+	} {
+		file = day.doc
+		put := func(key, kind string, i, tone int, bounds ...string) {
+			n := len(units)
+			add(day.name+"."+key, kind, i, bounds...)
+			if len(units) > n {
+				units[n].Tone = tone
+			}
+		}
+		if day.name == "myrrh" {
+			put("title", "title", 1, 0)
+		} else {
+			put("title", "title", 0, 0)
+		}
+		for j, i := range day.lic {
+			t := 2
+			if day.tone == 3 || i == 30 {
+				t = 1
+			}
+			put(fmt.Sprintf("lic.%d", j+1), "sticheron", i, t)
+		}
+		k := day.tone - 2
+		if day.name == "myrrh" {
+			for j := 1; j <= 3; j++ {
+				put(fmt.Sprintf("litiya.%d", j), "sticheron", 49+j, 1)
+			}
+		}
+		litiyaTone := []int{6, 5, 3, 4}[k]
+		put("litiya.glory", "sticheron", []int{54, 37, 40, 39}[k], litiyaTone)
+		if day.name != "samaritan" {
+			put("litiya.now", "sticheron", []int{56, 39, 0, 41}[k], litiyaTone)
+		}
+		put("lic.glory", "sticheron", day.glory, []int{6, 5, 6, 5}[k])
+		put("aposticha.glory", "sticheron", day.aposticha, []int{5, 8, 8, 8}[k])
+		put("sedalen", "sedalen", day.sedalen, day.sedalenTone)
+		if day.now != day.sedalen {
+			put("sedalen.now", "sedalen", day.now, day.sedalenTone)
+		}
+		put("kontakion", "kontakion", day.kontakion, day.kontakionTone)
+		put("ikos", "ikos", day.kontakion+2, 0)
+		put("light", "exapostilarion", day.light, 0)
+		put("praise.glory", "sticheron", day.praise, []int{2, 8, 6, 8}[k])
+		put("prok", "prokeimenon", day.lit, []int{6, 1, 3, 8}[k], "прокимен, глас |:", " стих:")
+		put("verse", "verse", day.lit, 0, "прокимен, глас |стих:", " апсл")
+		put("alleluia.1", "verse", day.lit, 0, "аллилуиа, глас |:", " стих:")
+		put("alleluia.2", "verse", day.lit, 0, "аллилуиа, глас |стих:", " еиглие")
+		for j, r := range day.odes {
+			o := []int{1, 3, 4, 5, 6, 7, 8, 9}[j]
+			b := fmt.Sprintf("ode.%d.", o)
+			mark := "ирмос:"
+			if strings.HasPrefix(hip.PlainString(docs[file].Paras[r[0]-1].Text()), "ирмос.") {
+				mark = "ирмос."
+			}
+			put(b+"irmos", "irmos", r[0]-1, day.tone, mark)
+			n := 0
+			for i := r[0]; i <= r[1]; i++ {
+				if i == r[1]-3 || i == r[1]-1 {
+					continue
+				}
+				n++
+				start := ""
+				if o == 8 && i == r[1]-2 && day.tone >= 4 {
+					start = "трочен:"
+				}
+				put(fmt.Sprintf("%stroparion.%d", b, n), "troparion", i, day.tone, start)
+			}
+			if day.name == "blind" {
+				put(b+"katavasia", "irmos", []int{101, 112, 127, 138, 149, 169, 181, 193}[j], 5, "катавасиа:")
+			}
+		}
+		switch day.name {
+		case "myrrh":
+			put("joseph", "troparion", 70, 2)
+			put("women", "troparion", 72, 2)
+		case "samaritan":
+			put("praise.7", "sticheron", 267, 3)
+			put("praise.8", "sticheron", 270, 6)
+			day.name = "midfeast"
+			put("troparion", "troparion", 48, 8)
+			put("light", "exapostilarion", 256, 0)
+			for j, i := range []int{101, 120, 142, 158, 175, 201, 218, 237} {
+				for t := 0; t < 4; t++ {
+					p := i + t
+					if t == 3 && i != 142 {
+						p++
+					}
+					put(fmt.Sprintf("ode.%d.troparion.%d", []int{1, 3, 4, 5, 6, 7, 8, 9}[j], t+1), "troparion", p, 8)
+				}
+			}
+			file = "prepol"
+			for j := 1; j <= 3; j++ {
+				put(fmt.Sprintf("lic.%d", j), "sticheron", 3+j, 4)
+			}
+			put("kontakion", "kontakion", 134, 4)
+			put("ikos", "ikos", 135, 0, "икос:")
+		case "blind":
+			put("light.now", "exapostilarion", 198, 0)
+			put("praise.8", "sticheron", 210, 8)
+		}
+	}
+	put := func(doc, key, kind string, i, tone int, bounds ...string) {
+		file = doc
+		n := len(units)
+		add(key, kind, i, bounds...)
+		if len(units) > n {
+			units[n].Tone = tone
+		}
+	}
+	pentecostarionWeekdays(docs, put)
+	ascensionServices(docs, put)
+	pentecostServices(docs, put)
+	allSaints(docs["allst"], put)
+	// The appointed Gospel ends at «имже держите, держатся».
+	if err := addReading(root, map[string]*Book{}, &units, &warnings, "tc.pascha.pentecost.gospel", "Jn_20:19-20:23"); err != nil {
+		return nil, warnings, err
+	}
+	// Keep the existing namespace of the Saturday Liturgy (units.yaml).
+	prefix = "tp.sat_trinity."
+	trinitySaturday(docs, put)
 	return units, warnings, nil
 }

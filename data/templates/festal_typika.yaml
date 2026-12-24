@@ -1,7 +1,7 @@
 service: typika
 nodes:
   - {id: title, ref: ch.typika.title, heading: true}
-  - {id: risen, ref: tc.pascha.troparion, performer: reader, repeat: 3, when: pascha_offset == 7}
+  - {id: risen, ref: tc.pascha.troparion, performer: reader, repeat: 3, when: "pascha_offset >= 7 && pascha_offset <= 38"}
   - {id: psalm_102, ref: ch.typika.psalm_102, performer: reader}
   - {id: glory_1, ref: common.glory, performer: reader}
   - {id: psalm_145, ref: ch.typika.psalm_145, performer: reader}

@@ -328,7 +328,7 @@ func svCombinedTroparia(f Facts, part string) ([]SlotItem, error) {
 // Typikon ch. 2, Gaslov & Kashkin p. 33: one temple sticheron without
 // verses, followed by the aposticha theotokion in its tone for a saint's
 // church, or the temple feast's own hymn for Christ and the Theotokos.
-func templeLitiya(ctx context.Context, corpus MenaionLister, t *Temple) ([]SlotItem, error) {
+func templeLitiya(ctx context.Context, corpus MenaionLister, t *Temple, properEnding []SlotItem) ([]SlotItem, error) {
 	prefix := t.LitiyaPrefix
 	if prefix == "" {
 		day := "me." + strings.ReplaceAll(t.Date, "-", ".")
@@ -350,6 +350,9 @@ func templeLitiya(ctx context.Context, corpus MenaionLister, t *Temple) ([]SlotI
 	}
 	if !slices.Contains(ids, first) {
 		return nil, missing("в корпусе нет литийной стихиры")
+	}
+	if len(properEnding) > 0 {
+		return append([]SlotItem{choir(first)}, properEnding...), nil
 	}
 	var ending string
 	if t.Kind == TempleSaint {

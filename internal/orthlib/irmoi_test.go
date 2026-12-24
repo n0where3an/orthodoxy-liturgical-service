@@ -47,3 +47,40 @@ func TestIrmoi(t *testing.T) {
 		t.Errorf("abbreviated cue: %q", got[1].Body)
 	}
 }
+
+func TestIrmoiUnknownTone(t *testing.T) {
+	units := []corpus.Unit{
+		{ID: "tp.w3_thu.canon.1.ode.8.irmos", Body: "И҆з̾ пла́мене прпⷣбнымъ:"},
+		{ID: "tp.w3_thu.canon.2.ode.8.irmos", Body: "Преподо́бнїи твоѝ ѻ҆́троцы:"},
+		{ID: "ir.irmos.6.8.1", Tone: 6, Body: "И҆з̾ пла́мене преподѡ́бнымъ росꙋ источилъ еси"},
+		{ID: "ir.irmos.5.8.6", Tone: 5, Body: "Прпⷣбнїи твоѝ ѻ҆́троцы въ пещи Христе"},
+		{ID: "ir.irmos.6.8.5", Tone: 6, Body: "Прпⷣбнїи твоѝ ѻ҆́троцы въ пещи херувими"},
+	}
+	got, w := SupplementIrmoi(units)
+	if got[0].Body != units[2].Body || got[0].Meta["completed_from"] != units[2].ID {
+		t.Errorf("unexpected completion: %+v", got[0])
+	}
+	if len(w) != 1 || !strings.Contains(w[0], "ambiguous") || got[1].Meta != nil {
+		t.Errorf("ambiguous cue: %+v, %v", got[1], w)
+	}
+}
+
+func TestIrmoiVariants(t *testing.T) {
+	irm, _, err := ImportIrmoi(extractedRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ cue, ode, want string }{
+		{"Ѿ земноро́дныхъ кто̀ слы́ша таково́е:", "9", "ir.irmos.2.9.5"},
+		{"И҆з̾ пла́мене прпⷣбнымъ:", "8", "ir.irmos.6.8.1"},
+		{"Небе́снагѡ крꙋ́га:", "3", "ir.irmos.8.3.3"},
+		{"Ѡ҆́бразъ чи́стагѡ:", "9", "ir.irmos.1.9.1"},
+		{"Ѹ҆слы́ша прⷪ҇ро́къ:", "4", "ir.irmos.6.4.9"},
+		{"Бг҃а человѣ́кѡмъ невозмо́жнѡ:", "9", "ir.irmos.6.9.1"},
+	} {
+		got, w := SupplementIrmoi(append([]corpus.Unit{{ID: "tp.test.ode." + tc.ode + ".irmos", Body: tc.cue}}, irm...))
+		if len(w) > 0 || got[0].Meta["completed_from"] != tc.want {
+			t.Errorf("%s: %v %v", tc.cue, got[0].Meta, w)
+		}
+	}
+}

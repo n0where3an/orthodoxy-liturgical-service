@@ -637,6 +637,14 @@ units:
     file: triodion/tst/chas_new.hip
     from: "аще и во гроб снизшел еси, безсмертне"
     to: "падшым подаяй воскрсние."
+  - key: tc.ascension.troparion
+    book: triodion
+    kind: troparion
+    tone: 4
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/voznes.hip
+    from: "вознеслся еси во славе хрсте бже наш, радость"
+    to: "избавитель мира."
   - key: tc.ascension.kontakion
     book: triodion
     kind: kontakion
@@ -645,6 +653,14 @@ units:
     file: triodion/tst/voznes.hip
     from: "еже о нас исполнив смотрение"
     to: "никтоже на вы."
+  - key: tc.pentecost.troparion
+    book: triodion
+    kind: troparion
+    tone: 8
+    source: orthlib.triodion_tsvetnaya
+    file: triodion/tst/pentikost.hip
+    from: "блгословен еси хрсте бже наш, иже премудры ловцы явлей"
+    to: "человеколюбче слава тебе."
   - key: tc.pentecost.kontakion
     book: triodion
     kind: kontakion
@@ -2243,6 +2259,13 @@ units:
     after: "о имени гдсни."
     from: "гдсу помолимся."
     to: "помолимся."
+  - key: sl.lit.koliva
+    book: sluzhebnik
+    kind: prayer
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/11kolivo.hip
+    from: "вся совершивый словом твоим гдси"
+    to: ""
   - key: sl.lit.ambo_prayer
     book: sluzhebnik
     kind: prayer

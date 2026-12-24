@@ -27,6 +27,10 @@ nodes:
 
   - {id: canon_rubric, rubric: compline_canon, audience: kliros}
   - {id: canon, slot: canon, performer: reader}
+  - id: transferred_saint_group
+    if_slot: transferred_saint
+    children:
+      - {id: transferred_saint, slot: transferred_saint, performer: reader}
   - id: truly_meet_group
     unless_slot: truly_meet
     children:

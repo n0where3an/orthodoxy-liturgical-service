@@ -44,9 +44,17 @@ var dayFile = regexp.MustCompile(`^(\d\d)([a-zа-я]*)\.hip$`)
 
 // ImportMenaion parses all monthly Menaion day files under root.
 func ImportMenaion(root string) ([]corpus.Unit, []string, error) {
+	return ImportMenaionWithProgress(root, nil)
+}
+
+// ImportMenaionWithProgress calls onMonth before reading each month (1–12).
+func ImportMenaionWithProgress(root string, onMonth func(int)) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	for m := 1; m <= 12; m++ {
+		if onMonth != nil {
+			onMonth(m)
+		}
 		dir := monthDirIn(root, m)
 		entries, err := os.ReadDir(dir)
 		if err != nil {
@@ -75,6 +83,11 @@ func ImportMenaion(root string) ([]corpus.Unit, []string, error) {
 		}
 	}
 	units = resolveGreatVespersRefs(units)
+	rus, err := ImportRussianSaints(root)
+	if err != nil {
+		return nil, warnings, err
+	}
+	units = append(units, rus...)
 	return units, warnings, nil
 }
 

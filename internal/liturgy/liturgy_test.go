@@ -30,6 +30,9 @@ func dataDir() string {
 type fakeCorpus struct{}
 
 func (fakeCorpus) ListIDs(_ context.Context, prefix string) ([]string, error) {
+	if prefix == paschal+"myrrh." {
+		return []string{prefix + "kontakion"}, nil
+	}
 	return []string{prefix + ".troparion.1", prefix + ".troparion.2", prefix + ".kontakion.1"}, nil
 }
 
@@ -77,7 +80,11 @@ func TestRuleSelection(t *testing.T) {
 		{calendar.Pascha(2027).AddDays(-54), "hours.ordinary", false},     // Tuesday of the cheesefare week
 		{calendar.Pascha(2027).AddDays(-68), "hours.ordinary", false},     // Tuesday after the Publican
 		{calendar.Pascha(2027).AddDays(-5), "hours.lenten.ninth", false},  // Tuesday of Holy Week
-		{calendar.Pascha(2027).AddDays(20), "hours.triodion_day", true},   // Pentecostarion weekday
+		{calendar.Pascha(2027).AddDays(20), "paschal_weekdays.hours", false},
+		{calendar.Pascha(2027).AddDays(40), "ascension.hours", false},
+		{calendar.Pascha(2027).AddDays(48), "trinity.hours", false},
+		{calendar.Pascha(2027).AddDays(56), "all_saints.hours", false},
+		{calendar.Pascha(2027).AddDays(63), "russian_saints.hours", false},
 	}
 	for _, tt := range tests {
 		plan, err := p.Plan(context.Background(), tt.date, "ninth_hour", Params{Priest: true})
@@ -220,8 +227,7 @@ func TestHourVariants(t *testing.T) {
 	}
 }
 
-// TestTemplateRefsInManifest: every fixed text used by a template is cut by
-// the import manifest (so the corpus can serve it).
+// TestTemplateRefsInManifest: every fixed text used by a template has a corpus source.
 func TestTemplateRefsInManifest(t *testing.T) {
 	b, err := os.ReadFile(filepath.Join(dataDir(), "orthlib", "units.yaml"))
 	if err != nil {
@@ -236,6 +242,10 @@ func TestTemplateRefsInManifest(t *testing.T) {
 	keys := map[string]bool{}
 	for _, u := range m.Units {
 		keys[u.Key] = true
+	}
+	// ImportPascha extracts these verses directly (see TestPaschaTexts).
+	for i := 1; i <= 4; i++ {
+		keys[fmt.Sprintf("tc.pascha.verse.%d", i)] = true
 	}
 	// Texts typed in for the project.
 	files, _ := filepath.Glob(filepath.Join(dataDir(), "texts", "*.yaml"))

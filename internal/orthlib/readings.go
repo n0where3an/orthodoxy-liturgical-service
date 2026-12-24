@@ -232,6 +232,14 @@ func ImportZachala(root string) ([]corpus.Unit, []string, error) {
 			return nil, nil, err
 		}
 		emit(code, key, b)
+		// The festal reading ends before «Ye are the salt of the earth».
+		if code == "Mt" {
+			text, err := b.Reading([]VerseRange{{FromChapter: 4, FromVerse: 25, ToChapter: 5, ToVerse: 12}})
+			if err != nil {
+				return nil, nil, err
+			}
+			units = append(units, corpus.Unit{ID: "lect.zach.mt.10.beatitudes", Book: "lectionary", Kind: "reading", Lang: "cu", Body: text, SourceID: "orthlib.lectionary", Meta: map[string]any{"book": "Mt", "zachalo": 10, "ref": "Mt_4:25-5:12"}})
+		}
 	}
 	return units, warnings, nil
 }

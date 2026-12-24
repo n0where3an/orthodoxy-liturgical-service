@@ -22,11 +22,18 @@ nodes:
   - {id: creed, ref: common.creed, performer: reader}
   - {id: trisagion, include: trisagion_to_our_father}
 
-  - {id: bridegroom, ref: ch.midnight.troparion.bridegroom, performer: reader}
-  - {id: glory, ref: common.glory, performer: reader}
-  - {id: that_day, ref: ch.midnight.troparion.that_day, performer: reader}
-  - {id: and_now, ref: common.and_now, performer: reader}
-  - {id: theotokion, ref: ch.midnight.theotokion, performer: reader}
+  - id: festal_troparion
+    if_slot: festal_troparion
+    children:
+      - {id: feast, slot: festal_troparion, performer: reader}
+  - id: ordinary_troparia
+    unless_slot: festal_troparion
+    children:
+      - {id: bridegroom, ref: ch.midnight.troparion.bridegroom, performer: reader}
+      - {id: glory, ref: common.glory, performer: reader}
+      - {id: that_day, ref: ch.midnight.troparion.that_day, performer: reader}
+      - {id: and_now, ref: common.and_now, performer: reader}
+      - {id: theotokion, ref: ch.midnight.theotokion, performer: reader}
   - {id: prayers, include: midnight_prayers}
   - {id: master, ref: ch.midnight.prayer.master, performer: reader}
   - {id: bows, include: three_bows, when: lent_polyeleos}
