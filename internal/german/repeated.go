@@ -10,7 +10,10 @@ import (
 
 // RepeatedUnits fills gaps only when the complete Slavonic wording has
 // one German rendering and one attribution. Keep short words and numbers,
-// unlike the fuzzy matching used to locate partial psalm verses.
+// unlike the fuzzy matching used to locate partial psalm verses. The hours'
+// own translations (GottesdienstSource, StundenSource) stand back: they are
+// copied where no other book has the text, and are no second rendering of
+// what the others have.
 func RepeatedUnits(units, translations []corpus.Unit) []corpus.Unit {
 	known := map[string]corpus.Unit{}
 	for _, t := range translations {
@@ -32,7 +35,7 @@ func RepeatedUnits(units, translations []corpus.Unit) []corpus.Unit {
 		}
 		return strings.Join(words, " ")
 	}
-	byText := map[string]corpus.Unit{}
+	byText, byHours := map[string]corpus.Unit{}, map[string]corpus.Unit{}
 	for _, u := range units {
 		t, ok := known[u.ID]
 		if !ok {
@@ -42,18 +45,27 @@ func RepeatedUnits(units, translations []corpus.Unit) []corpus.Unit {
 		if k == "" {
 			continue
 		}
-		if prev, ok := byText[k]; ok && (prev.Body != t.Body || prev.SourceID != t.SourceID) {
-			byText[k] = corpus.Unit{}
+		m := byText
+		if t.SourceID == GottesdienstSource.ID || t.SourceID == StundenSource.ID {
+			m = byHours
+		}
+		if prev, ok := m[k]; ok && (prev.Body != t.Body || prev.SourceID != t.SourceID) {
+			m[k] = corpus.Unit{}
 			continue
 		}
-		byText[k] = t
+		m[k] = t
 	}
 	var out []corpus.Unit
 	for _, u := range units {
 		if _, ok := known[u.ID]; ok {
 			continue
 		}
-		if t := byText[key(u)]; t.Body != "" {
+		k := key(u)
+		t, ok := byText[k]
+		if !ok {
+			t = byHours[k]
+		}
+		if t.Body != "" {
 			out = append(out, corpus.Unit{ID: u.ID, Lang: "de", SourceID: t.SourceID, Body: t.Body})
 		}
 	}

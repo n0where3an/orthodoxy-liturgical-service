@@ -25,6 +25,13 @@ README, раздел «Книги по языкам».
    копии из Общей Минеи, восполненные ирмосы, повторы немецких переводов.
    Их строит импорт.
 
+**Службы, которых нет в Минее orthlib.ru.** Адреса и источники перечислены
+в `data/menaion/services.yaml`, файлы `.hip` импорт читает из каталога
+`LOCAL_MENAION_DIR` (`internal/orthlib/local_menaion.go`). Ключ такой службы
+имеет суффикс `m`: `me.09.16m.*`. В обычный чин дня она не входит. В день
+памяти она поётся вместо службы рядового святого, если храм посвящён этому
+святому: `-temple me.09.16m`.
+
 ## Модель данных
 
 Схема — `internal/db/migrations/0001_corpus.sql`, код — `internal/corpus`.
@@ -68,7 +75,7 @@ README, раздел «Книги по языкам».
 
 | Префикс | Книга | Пример |
 |---|---|---|
-| `me.ММ.ДД` | Минея (суффикс у дня: `a`, `p` и т. п. — дополнительная служба) | `me.09.25.troparion.1`, `me.08.02a.matins.canon.1.ode.4.irmos`, `me.09.11p.vespers.aposticha.sticheron.1` |
+| `me.ММ.ДД` | Минея (суффикс у дня: `a`, `p` и т. п. — дополнительная служба; `m` — служба местного святого) | `me.09.25.troparion.1`, `me.08.02a.matins.canon.1.ode.4.irmos`, `me.09.11p.vespers.aposticha.sticheron.1` |
 | `oc.<глас>.<день>` | Октоих | `oc.4.sun.matins.canon.3.ode.4.irmos`, `oc.1.sun.gvespers.lic.sticheron.3`, `oc.8.sat.compline.canon.ode.5.glory` |
 | `tp.<день Триоди>` | Триодь Постная | `tp.lent3.gvespers.lic.glory`, `tp.w1_mon.hour6.reading`, `tp.great_sat.matins.stasis.1.verse.9` |
 | `tc.pascha` | Триодь Цветная | `tc.pascha.ode.1.irmos`, `tc.pascha.eve.3.prok.2`, `tc.pascha.thomas.ode.9.troparion.3`, `tc.pascha.myrrh.kontakion`, `tc.pascha.paralytic.prok`, `tc.pascha.samaritan.light`, `tc.pascha.midfeast.troparion`, `tc.pascha.blind.ode.9.katavasia` |

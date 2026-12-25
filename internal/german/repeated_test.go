@@ -35,3 +35,26 @@ func TestRepeatedUnits(t *testing.T) {
 		t.Errorf("ambiguous text reused: %+v", got)
 	}
 }
+
+// The hours' translation is no rival of the other books' one, and is copied
+// where they have none.
+func TestRepeatedUnitsHours(t *testing.T) {
+	units := []corpus.Unit{
+		{ID: "menaion", Body: "Дѣва днесь превѣчное слово"},
+		{ID: "hours", Body: "Дѣва днесь превѣчное слово"},
+		{ID: "copy", Body: "Дѣва днесь превѣчное слово"},
+		{ID: "hours2", Body: "Насъ ради распятаго пріидите"},
+		{ID: "copy2", Body: "Насъ ради распятаго пріидите"},
+	}
+	de := []corpus.Unit{
+		{ID: "menaion", Lang: "de", SourceID: "book", Body: "Die Jungfrau naht heut"},
+		{ID: "hours", Lang: "de", SourceID: GottesdienstSource.ID, Body: "Die Jungfrau kommt heute"},
+		{ID: "hours2", Lang: "de", SourceID: GottesdienstSource.ID, Body: "Den um unseretwillen Gekreuzigten"},
+	}
+	got := RepeatedUnits(units, de)
+	want := []corpus.Unit{de[0], de[2]}
+	want[0].ID, want[1].ID = "copy", "copy2"
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %+v", got)
+	}
+}

@@ -32,14 +32,14 @@ func TestWebsite(t *testing.T) {
 			t.Fatalf("%s: %d %q", path, w.Code, w.Body.String())
 		}
 	}
-	check("/", 200, `src="/app.js?v=6"`)
+	check("/", 200, `src="/app.js?v=7"`)
 	check("/", 200, `action="/render"`)
-	check("/locale.js?v=6", 200, "uiLocale")
+	check("/locale.js?v=7", 200, "uiLocale")
 	check("/temples", 200, "[]")
 	check("/fonts/HirmUcs8.woff", 200, "wOFF")
 	check("/fonts/IrmUcs.woff", 200, "wOFF")
 	check("/fonts/knijitsa.woff", 200, "wOFF")
-	check("/app.js?v=6", 200, "document.cookie")
+	check("/app.js?v=7", 200, "document.cookie")
 	check("/render?service=matins&typikon", 200, "rendered")
 	backend.Close()
 	check("/render", 502, "временно недоступен")

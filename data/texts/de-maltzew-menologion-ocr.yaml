@@ -316,9 +316,6 @@ units:
     source: de.maltzew.nachtwache4
     text: "Die ruhmreiche Enthauptung des Vorläufers geschah gewissermaassen als ein göttlicher Rathschluss, auf dass er den Bewohnern des Hades verkünde die Ankunft des Erlösers. Wehklagen möge nun Herodias, welche den frevelhaften Mord erbeten hatte, denn sie liebte nicht das Gesetz Gottes, nicht die lebendige Weltzeit, sondern die trügerische, vergängliche!"
   # PDF p. 314
-  - key: ch.none.do_not_deliver_us
-    source: de.maltzew.nachtwache4
-    text: "Verstosse uns nicht für immer, um deines heiligen Namens willen, und zerreisse nicht deinen Bund, und wende nicht ab deine Gnade von uns, um des Abraham, des von dir Geliebten, und um des Isaak, deines Knechtes, und um des Israel willen, deines Heiligen!"
   # Teil 2, PDF p. 54
   - key: oc.1.sat.vespers.lic.theotokion
     source: de.maltzew.nachtwache
@@ -568,9 +565,6 @@ units:
     source: de.maltzew.nachtwache
     text: "Lasset uns vollenden unser Morgengebet zu dem Herrn."
   # Teil 2, PDF p. 266
-  - key: ch.prime.psalm.100
-    source: de.maltzew.nachtwache
-    text: "Gnade und Recht will ich singen, dich, o Herr, lobpreisen. Ich will Acht haben auf den unbefleckten Weg, „wann wirst du zu mir kommen“? Ich will in der Unschuld meines Herzens wandeln inmitten meines Hauses. Ich will nicht vor meine Augen stellen eine ungerechte Sache, will die Missethäter hassen. Es soll mir nicht verbunden sein ein verkehrtes Herz; den Bösen, der von mir abweicht, will ich nicht kennen. Wer da heimlich seinen Nächsten verleumdet, den treibe ich hinaus. Mit dem stolzen Auge und dem unersättlichen Herzen, mit dem will ich nicht essen. Meine Augen blicken auf die Treuen im Lande, auf dass sie bei mir sitzen; der da wandelt auf untadligem Wege, der soll mir dienen. In meinem Hause soll nicht wohnen, wer Trug? übt; wer Lügen redet, gedeihet nicht vor meinen Augen. Frühe will tödten alle Frevler im Lande, um auszurotten aus der Stadt des Herrn alle Uebelthäter."
   # Teil 2, PDF p. 270
   - key: me.01.05.matins.aposticha.theotokion
     source: de.maltzew.nachtwache
@@ -1032,9 +1026,6 @@ units:
   - key: me.01.05.matins.aposticha.sticheron.4
     source: de.maltzew.nachtwache
     text: "Gleich einem Menschen kamest du in den Fluss, Christos, König! und verlangst, die Taufe der Knechte zu empfangen, o Guter, von den Händen des Vorläufers, um unserer Sünden willen, Menschenliebender!"
-  - key: rh.theophany.1.hymn.1
-    source: de.maltzew.nachtwache
-    text: "Heut wird die Natur der Gewässer geweiht, und es spaltet sich der Jordan und hält von der eigenen Strömung die Fluthen zurück, schauend den Gebieter."
   - key: wb.troparion.1
     source: de.maltzew.nachtwache
     text: "Die Stimme des Herrn ertönt über den Gewässern, sprechend: Kommt, empfanget Alle den Geist der Weisheit, den Geist der Erkenntniss, den Geist der Furcht Gottes, des erschienenen Christos!"
@@ -1643,23 +1634,8 @@ units:
   - key: me.12.24.troparion.1
     source: de.maltzew.menologion1
     text: "Es ward einst angeordnet, dass mit dem Greise Joseph, als dem Geschlechte Davids angehörig, nach Bethlehem sich begeben solle Maria, welche im Schoosse trug die Frucht ohne Samen. Es nahte aber die Zeit der Geburt, und es war keine Stätte zum Wohnen da; doch als angenehmen Palast erwies sich die Höhle der Königin. Christos wird geboren, wieder aufrichtend das vormals gefallene Bild!"
-  - key: rh.nativity.3.troparion
-    source: de.maltzew.menologion1
-    text: "Es ward einst angeordnet, dass mit dem Greise Joseph, als dem Geschlechte Davids angehörig, nach Bethlehem sich begeben solle Maria, welche im Schoosse trug die Frucht ohne Samen. Es nahte aber die Zeit der Geburt, und es war keine Stätte zum Wohnen da; doch als angenehmen Palast erwies sich die Höhle der Königin. Christos wird geboren, wieder aufrichtend das vormals gefallene Bild!"
   # PDF p. 281
-  - key: rh.nativity.1.hymn.1
-    source: de.maltzew.menologion1
-    text: "Bethlehem, mach dich bereit, schmücke dich, o Krippe; o Höhle, nimm auf! die Wahrheit ist gekommen, der Schatten ging vorüber, und Gott ist den Menschen aus der Jungfrau erschienen, unsere. Gestalt annehmend und das Fleisch vergöttlichend. Desshalb wird Adam erneuert mit der Eva, indem sie rufen: Auf Erden ist das Wohlgefallen erschienen, zu erlösen unser Geschlecht!"
-  - key: rh.nativity.1.hymn.4
-    source: de.maltzew.menologion1
-    text: "Jetzt naht die prophetische Weissagung ihrer Erfüllung, welche geheimnissvoll sagt: Und du, Bethlehem im Lande Juda, bist keineswegs die geringste unter den Fürsten, indem du bereit machst die Höhle; denn aus dir soll mir hervorgehen der Fürst der Völker im Fleische aus der jungfräulichen Maid, Christos, der Gott, welcher weidet sein Volk, das neue Israel! Lasset uns Alle ihm Lobpreisung darbringen!"
   # PDF p. 285
-  - key: rh.nativity.6.hymn.4
-    source: de.maltzew.menologion1
-    text: "Höre, o Himmel, und merke auf, Erde! Erbebet, ihr Grundfesten, und Zittern ergreife die Unterwelt! Denn Gott, der Schöpfer, bekleidet sich mit einem Gebilde von Fleisch, und der mit starker Hand die Schöpfung schuf, wird gesehen als das Innere eines Geschöpfes. O Tiefe des Reichthums und der Weisheit und der Erkenntniss Gottes! Wie unbegreiflich sind seine Gerichte und unerforschlich seine Wege!"
-  - key: rh.nativity.6.hymn.8
-    source: de.maltzew.menologion1
-    text: "Kommet, ihr Christum tragenden Völker, lasset uns schauen das Wunder, welches alle Vernunft in Staunen setzt und gefangen hält, und fromm anbetend, lasset uns gläubig singen! Heut kommt nach Bethlehem die im Schoossetragende Maid, um den Herrn zu gebären; Schaaren der Engel laufen voran. Und dieses sehend, ruft Joseph, der Verlobte, aus: Was für ein seltsames Geheimniss ist in dir, o Jungfrau? Und wie kommst du dazu, zu gebären, die du bist wie eine junge Kuh, die noch kein Joch getragen hat?"
   # PDF p. 286
   - key: me.12.24.troparion.2
     source: de.maltzew.menologion1

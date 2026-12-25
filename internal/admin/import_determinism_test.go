@@ -115,6 +115,7 @@ func TestImportIsDeterministic(t *testing.T) {
 		v := func(p string) string { return filepath.Join(repo, p) }
 		o := importOptions{root: v("var/orthlib"), manifest: v("data/orthlib/units.yaml"), textsDir: v("data/texts"),
 			englishMD: os.Getenv("ENGLISH_MD_DIR"), coverdale: v("var/english/coverdale.txt"), stSergius: v("var/st-sergius"),
+			kjvFixes: v("data/english/kjv.yaml"), kjvIncipits: v("data/english/incipits.yaml"), paremias: v("data/english/paremias.yaml"), coverdaleVerses: v("data/english/coverdale-verses.yaml"),
 			germanDir: v("var/german"), luther: v("var/bible/deu1912_usfm.zip"), lutherFixes: v("data/german/luther.yaml"),
 			lutherIncipits: v("data/german/incipits.yaml"), maltzew: v("data/german/maltzew.yaml"), germanUnits: v("data/german/units.yaml"),
 			ponomar: os.Getenv("PONOMAR_DIR"), incipitTodo: filepath.Join(dir, "todo.yaml"), out: io.Discard}

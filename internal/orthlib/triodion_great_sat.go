@@ -380,7 +380,7 @@ func ImportGreatSaturday(root string) ([]corpus.Unit, []string, error) {
 		}
 	}
 	books := map[string]*Book{}
-	if err := addReading(root, books, &units, &warnings, "lect.great_sat.matins.apostle", "I Cor_5:6-8", "Gal_3:13-14"); err != nil {
+	if err := addReading(root, books, &units, &warnings, "lect.great_sat.matins.apostle", "I Cor_5:6b-5:8", "Gal_3:13-14"); err != nil {
 		return nil, warnings, err
 	}
 	if err := addReading(root, books, &units, &warnings, "lect.great_sat.matins.gospel", "Mt_27:62-66"); err != nil {

@@ -73,3 +73,41 @@ units:
     text: "Kostet und seht, wie gütig der Herr ist. Alleluja, alleluja, alleluja."
   - key: lit.litp.thanksgiving_evening
     text: "Nachdem wir erbeten haben, dass der ganze Abend vollkommen, heilig, friedlich und sündlos sei, lasst uns uns selbst und einander und unser ganzes Leben Christus, unserem Gott, anempfehlen."
+  # Not in Maltzew: he wrote under the tsar, and gives the tone as a rubric.
+  - key: lit.entrance.country
+    text: "Unseres gottgeschützten Landes, seiner Regierung und aller, die es beschützen, gedenke der Herr, unser Gott, in seinem Königtum, allezeit, jetzt und immerdar und in die Ewigkeit der Ewigkeit."
+  # After Maltzew's entrance hymns of the other feasts and his dismissal of this one.
+  - key: lit.entrance.afterfeast.meeting
+    text: "Kommet, lasset uns anbeten und niederfallen vor Christo. Erlöse uns, Sohn Gottes, der du auf den Armen des gerechten Symeon getragen worden bist, die wir dir singen: Alleluja."
+  - key: lit.prokeimenon.tone.1
+    text: "Prokimenon, Ton 1:"
+  - key: lit.alleluia.tone.1
+    text: "Alleluja, Ton 1:"
+  - key: lit.prokeimenon.tone.2
+    text: "Prokimenon, Ton 2:"
+  - key: lit.alleluia.tone.2
+    text: "Alleluja, Ton 2:"
+  - key: lit.prokeimenon.tone.3
+    text: "Prokimenon, Ton 3:"
+  - key: lit.alleluia.tone.3
+    text: "Alleluja, Ton 3:"
+  - key: lit.prokeimenon.tone.4
+    text: "Prokimenon, Ton 4:"
+  - key: lit.alleluia.tone.4
+    text: "Alleluja, Ton 4:"
+  - key: lit.prokeimenon.tone.5
+    text: "Prokimenon, Ton 5:"
+  - key: lit.alleluia.tone.5
+    text: "Alleluja, Ton 5:"
+  - key: lit.prokeimenon.tone.6
+    text: "Prokimenon, Ton 6:"
+  - key: lit.alleluia.tone.6
+    text: "Alleluja, Ton 6:"
+  - key: lit.prokeimenon.tone.7
+    text: "Prokimenon, Ton 7:"
+  - key: lit.alleluia.tone.7
+    text: "Alleluja, Ton 7:"
+  - key: lit.prokeimenon.tone.8
+    text: "Prokimenon, Ton 8:"
+  - key: lit.alleluia.tone.8
+    text: "Alleluja, Ton 8:"

@@ -1,0 +1,34 @@
+# Corrections of the King James Version (internal/english/kjv.go), applied to
+# the verses of Ponomar's copy before the readings are assembled; a correction
+# whose "from" is not in its verse is reported as a warning.
+#
+# verses: one verse, from → to (exact words), or "text" for the whole verse.
+#
+# πρεσβύτεροι of the Church are «presbyters». «Elders» stays for the elders of
+# the Jews (the Gospels; Acts 4, 6, 22–25), the fathers of old (Heb 11:2), the
+# old in age (1 Tim 5:1–2; 1 Pet 5:5) and John's name for himself (2 and 3 John).
+verses:
+  - {ref: "ACT 11:30", from: "elders", to: "presbyters"}
+  - {ref: "ACT 14:23", from: "elders", to: "presbyters"}
+  - {ref: "ACT 15:2", from: "elders", to: "presbyters"}
+  - {ref: "ACT 15:4", from: "elders", to: "presbyters"}
+  - {ref: "ACT 15:6", from: "elders", to: "presbyters"}
+  - {ref: "ACT 15:22", from: "elders", to: "presbyters"}
+  - {ref: "ACT 15:23", from: "elders", to: "presbyters"}
+  - {ref: "ACT 16:4", from: "elders", to: "presbyters"}
+  - {ref: "ACT 20:17", from: "elders", to: "presbyters"}
+  - {ref: "ACT 21:18", from: "elders", to: "presbyters"}
+  - {ref: "JAS 5:14", from: "elders", to: "presbyters"}
+  - {ref: "1PE 5:1", from: "The elders", to: "The presbyters"}
+  - {ref: "1PE 5:1", from: "also an elder", to: "also a presbyter"}
+  - {ref: "1TI 5:17", from: "elders", to: "presbyters"}
+  - {ref: "1TI 5:19", from: "an elder", to: "a presbyter"}
+  - {ref: "TIT 1:5", from: "elders", to: "presbyters"}
+  - {ref: "ACT 10:21", from: 'Then Tuesday of the Fourth Week: "In those days, ..." ** Peter', to: "Then Peter",
+     why: "Ponomar's mark of a reading within the verse, not closed"}
+  - {ref: "ACT 10:44", from: 'While * Friday of the Fourth Week: " Peter', to: "While Peter",
+     why: "the same"}
+  - {ref: "MAT 20:20", from: "Zebedees", to: "Zebedee's"}
+  - {ref: "MAT 27:56", from: "Zebedees", to: "Zebedee's"}
+  - {ref: "MAT 3:11", from: "repentance. but", to: "repentance: but"}
+  - {ref: "GAL 2:20", from: "neverthless", to: "nevertheless"}

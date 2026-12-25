@@ -95,7 +95,8 @@ func ImportMenaionWithProgress(root string, onMonth func(int)) ([]corpus.Unit, [
 
 // resolveGreatVespersRefs copies the readings (and the litiya) of another
 // day of the month to services that refer to them («Чтения три. Писаны
-// сего месяца в а҃ день»).
+// сего месяца в а҃ день»). A litiya left to the superior's choice, on either
+// day, stays such (litiya_optional).
 func resolveGreatVespersRefs(units []corpus.Unit) []corpus.Unit {
 	byID := map[string]bool{}
 	for _, u := range units {
@@ -103,33 +104,62 @@ func resolveGreatVespersRefs(units []corpus.Unit) []corpus.Unit {
 	}
 	var add []corpus.Unit
 	for _, ref := range units {
-		if !strings.HasSuffix(ref.ID, ".gvespers.see") {
-			continue
+		dst, optionalLitiya := strings.CutSuffix(ref.ID, ".gvespers.see_litiya")
+		if !optionalLitiya {
+			var ok bool
+			if dst, ok = strings.CutSuffix(ref.ID, ".gvespers.see"); !ok {
+				continue
+			}
 		}
 		day, _ := ref.Meta["day"].(int)
-		parts := strings.SplitN(ref.ID, ".", 4) // me MM DDs gvespers…
-		src := fmt.Sprintf("me.%s.%02d.gvespers.", parts[1], day)
-		dst := strings.TrimSuffix(ref.ID, "see")
+		srcDay := fmt.Sprintf("me.%s.%02d", strings.SplitN(ref.ID, ".", 4)[1], day)
+		src := srcDay + ".gvespers."
 		withLitiya, _ := ref.Meta["litiya"].(bool)
 		for _, u := range units {
-			if !strings.HasPrefix(u.ID, src) {
+			key, ok := strings.CutPrefix(u.ID, src)
+			if !ok {
 				continue
 			}
-			key := strings.TrimPrefix(u.ID, src)
-			if !strings.HasPrefix(key, "paremia.") && !(withLitiya && strings.HasPrefix(key, "litiya.")) {
+			litiya, isLitiya := strings.CutPrefix(key, "litiya.")
+			if !isLitiya {
+				litiya, isLitiya = strings.CutPrefix(key, "litiya_optional.")
+			}
+			switch {
+			case isLitiya && optionalLitiya:
+				key = "litiya_optional." + litiya
+			case isLitiya && withLitiya, strings.HasPrefix(key, "paremia.") && !optionalLitiya:
+			default:
 				continue
 			}
-			if byID[dst+key] {
+			id := dst + ".gvespers." + key
+			if byID[id] {
 				continue
 			}
 			c := u
-			c.ID = dst + key
+			c.ID = id
 			c.Meta = map[string]any{"copied_from": u.ID}
+			from, to := litiyaApostles[srcDay], litiyaApostles[dst]
+			if isLitiya && from != "" && to != "" && strings.Contains(c.Body, from) {
+				// Not a copy any more: a translation of u names another apostle.
+				c.Body = strings.ReplaceAll(c.Body, from, to)
+				c.Meta = map[string]any{"adapted_from": u.ID}
+			}
 			add = append(add, c)
 			byID[c.ID] = true
 		}
 	}
 	return append(units, add...)
+}
+
+// litiyaApostles: the apostles (in the vocative) whose days share the
+// stichera «Тростию благодати» at the litiya. The Menaion prints them for
+// Thomas and for Philip, each with his name, and refers the others to them.
+var litiyaApostles = map[string]string{
+	"me.10.06": "ѳѡмо̀",
+	"me.11.14": "фїлі́ппе",
+	"me.10.09": "і҆а́кѡве",
+	"me.10.18": "лꙋко̀",
+	"me.11.16": "матѳе́е",
 }
 
 func hasKind(us []corpus.Unit, kind string) bool {

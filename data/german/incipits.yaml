@@ -7,4 +7,341 @@
 #   none: true — the reading starts with Luther's verse as it is.
 # The entries still to write are in var/bible/incipits-todo.yaml, written by
 # `liturgy-admin import`; move them here once written.
+#
+# A reading may begin («b») or end («a») in the middle of a verse, as the
+# rubrics of the Gospel and the Apostol say. cuts: the last words of the
+# verse's first part, in the corrected text (luther.yaml); the reading ends
+# with them («a») or begins after them («b»). "" — the whole verse is the
+# second part; the verse's last words — all of it is the first (Luther has the
+# second part in the next verse). «…a» or «…b» after the number where the two
+# parts are cut at different places (what the Slavonic leaves out between).
+# verses, with «a» or «b»: the part itself, rewritten; no cut is needed.
 verses:
+  # Во время оно, вниде Иисус в весь некую: жена же некая именем Марфа…
+  "LUK 10:38":
+    text: "In jener Zeit kam Jesus in ein Dorf. Da war ein Weib mit Namen Martha, die nahm ihn auf in ihr Haus."
+  "ACT 14:6b":
+    text: "In jenen Tagen entflohen Paulus und Barnabas in die Städte des Landes Lykaonien, gen Lystra und Derbe, und in die Gegend umher"
+  "ACT 14:20b":
+    text: "In jenen Tagen ging Paulus aus mit Barnabas gen Derbe;"
+  "ACT 25:13b":
+    text: "In jenen Tagen kamen der König Agrippa und Bernice gen Cäsarea, Festus zu begrüßen."
+  "1PE 2:21b":
+    text: "Geliebte, Christus hat gelitten für uns und uns ein Vorbild gelassen, daß ihr sollt nachfolgen seinen Fußtapfen;"
+  "ROM 11:2b":
+    text: "Brüder, wisset ihr nicht, was die Schrift sagt von Elia, wie er tritt vor Gott wider Israel und spricht:"
+  "ROM 13:11b":
+    text: "Brüder, unser Heil ist jetzt näher, denn da wir gläubig wurden;"
+  "1CO 2:9b":
+    text: "Brüder, was kein Auge gesehen hat und kein Ohr gehört hat und in keines Menschen Herz gekommen ist, das hat Gott bereitet denen, die ihn lieben."
+  "1CO 5:6b":
+    text: "Brüder, ein wenig Sauerteig versäuert den ganzen Teig."
+  "1CO 6:20b":
+    text: "Brüder, preist Gott an eurem Leibe und in eurem Geiste, welche sind Gottes."
+  "2CO 2:3b":
+    text: "Brüder, meine Freude ist euer aller Freude."
+  "2CO 7:1b":
+    text: "Brüder, lasset uns von aller Befleckung des Fleisches und des Geistes uns reinigen und fortfahren mit der Heiligung in der Furcht Gottes."
+  "GAL 4:22b":
+    text: "Brüder, Abraham hatte zwei Söhne: einen von der Magd, den andern von der Freien."
+  "EPH 1:7b":
+    text: "Brüder, wir haben die Erlösung durch das Blut Christi, die Vergebung der Sünden, nach dem Reichtum seiner Gnade,"
+  "PHP 1:20b":
+    text: "Brüder, in keinerlei Stück werde ich zu Schanden werden, sondern mit aller Freudigkeit, gleichwie sonst allezeit also auch jetzt, wird Christus hoch gepriesen werden an meinem Leibe, es sei durch Leben oder durch Tod."
+  "PHP 2:16b":
+    text: "Brüder, ich bin nicht vergeblich gelaufen, noch habe ich vergeblich gearbeitet."
+  "PHP 3:8b":
+    text: "Brüder, alles habe ich für Schaden gerechnet und achte es für Kot, auf daß ich Christum gewinne"
+  "JHN 16:2b":
+    text: "Der Herr sprach zu seinen Jüngern: Es kommt die Zeit, daß wer euch tötet, wird meinen, er tue Gott einen Dienst daran."
+  "JHN 19:6b":
+    text: "In jener Zeit hielten die Hohenpriester und die Ältesten einen Rat wider Jesum, daß sie ihn töteten, und führten ihn zu Pilatus und sprachen: Weg, weg mit dem! kreuzige ihn! Pilatus spricht zu ihnen: Nehmt ihr ihn hin und kreuzigt ihn; denn ich finde keine Schuld an ihm."
+  "JHN 19:30b":
+    text: "neigte er das Haupt und verschied."
+  "LUK 2:22b":
+    text: "In jener Zeit brachten die Eltern das Kind Jesus gen Jerusalem, auf daß sie es darstellten dem Herrn"
+  "LUK 4:22b":
+    text: "In jener Zeit wunderte sich das Volk der holdseligen Worte, die aus dem Munde Jesu gingen, und sprach: “Ist das nicht Josephs Sohn?”"
+  "LUK 9:12b":
+    text: "In jener Zeit traten zu Jesu die Zwölf und sprachen zu ihm: Laß das Volk von dir, daß sie hingehen in die Märkte umher und in die Dörfer, daß sie Herberge und Speise finden, denn wir sind hier in der Wüste."
+  "LUK 9:18a":
+    text: "Und es begab sich, da er allein war und betete, waren seine Jünger bei ihm."
+  "LUK 22:45b":
+    text: "Und er kam zu seinen Jüngern und fand sie schlafen vor Traurigkeit"
+  "MRK 5:24b":
+    text: "In jener Zeit folgte Jesu viel Volks nach, und sie drängten ihn."
+  "MRK 5:35b":
+    text: "Und es kamen etliche vom Gesinde des Obersten der Schule und sprachen: Deine Tochter ist gestorben; was bemühst du weiter den Meister?"
+  "MRK 10:32b":
+    text: "In jener Zeit nahm Jesus zu sich die Zwölf und sagte ihnen, was ihm widerfahren würde:"
+  "MAT 13:36b":
+    text: "In jener Zeit, als Jesus heimkam, traten seine Jünger zu ihm und sprachen: Deute uns das Geheimnis vom Unkraut auf dem Acker."
+  "MRK 13:31":
+    text: "Der Herr sprach zu seinen Jüngern: Himmel und Erde werden vergehen; meine Worte aber werden nicht vergehen."
+  "MRK 9:17":
+    text: "In jener Zeit kam einer aus dem Volk zu Jesu, fiel vor ihm nieder und sprach: Meister, ich habe meinen Sohn hergebracht zu dir, der hat einen sprachlosen Geist."
+  "LUK 16:19":
+    text: "Der Herr sprach dieses Gleichnis: Es war ein reicher Mann, der kleidete sich mit Purpur und köstlicher Leinwand und lebte alle Tage herrlich und in Freuden."
+  "JHN 12:17":
+    text: "In jener Zeit rühmte das Volk, das mit Jesu war, da er Lazarus aus dem Grabe rief und von den Toten auferweckte, die Tat."
+  "MAT 27:1":
+    text: "In jener Zeit, da es Morgen war, hielten alle Hohenpriester und die Ältesten des Volks einen Rat über Jesus, daß sie ihn töteten."
+  "MRK 15:1":
+    text: "In jener Zeit hielten die Hohenpriester einen Rat mit den Ältesten und Schriftgelehrten, dazu der ganze Rat, und banden Jesum und führten ihn hin und überantworteten ihn dem Pilatus."
+  "MRK 15:43":
+    text: "In jener Zeit kam Joseph von Arimathia, ein ehrbarer Ratsherr, welcher auch auf das Reich Gottes wartete. Der wagte es und ging hinein zu Pilatus und bat um den Leichnam Jesu."
+  "ACT 2:22":
+    text: "In jenen Tagen sprach Petrus zu dem Volk: Ihr Männer von Israel, höret diese Worte: Jesum von Nazareth, den Mann, von Gott unter euch mit Taten und Wundern und Zeichen erwiesen, welche Gott durch ihn tat unter euch (wie denn auch ihr selbst wisset),"
+  "ACT 3:1":
+    text: "In jenen Tagen gingen Petrus und Johannes miteinander hinauf in den Tempel um die neunte Stunde, da man pflegt zu beten."
+  "ACT 3:19":
+    text: "In jenen Tagen sprach Petrus zu dem Volk: Tut Buße und bekehrt euch, daß eure Sünden vertilgt werden;"
+  "JHN 2:1":
+    text: "In jener Zeit ward eine Hochzeit zu Kana in Galiläa; und die Mutter Jesu war da."
+  "ACT 4:13":
+    text: "In jenen Tagen sahen die Juden an die Freudigkeit des Petrus und Johannes und verwunderten sich; denn sie waren gewiß, daß es ungelehrte Leute und Laien waren, kannten sie auch wohl, daß sie mit Jesu gewesen waren."
+  "ACT 5:1":
+    text: "In jenen Tagen verkaufte ein Mann mit Namen Ananias samt seinem Weibe Saphira sein Gut"
+  "ACT 6:1":
+    text: "In jenen Tagen, da der Jünger viele wurden, erhob sich ein Murmeln unter den Griechen wider die Hebräer, darum daß ihre Witwen übersehen wurden in der täglichen Handreichung."
+  "ACT 6:8":
+    text: "In jenen Tagen tat Stephanus, voll Glaubens und Kräfte, Wunder und große Zeichen unter dem Volk."
+  "ACT 8:26":
+    text: "In jenen Tagen redete der Engel des Herrn zu Philippus und sprach: Stehe auf und gehe gegen Mittag auf die Straße, die von Jerusalem geht hinab gen Gaza, die da wüst ist."
+  "ACT 12:1":
+    text: "In jenen Tagen legte der König Herodes die Hände an etliche von der Kirche, sie zu peinigen."
+  "ACT 11:19":
+    text: "In jenen Tagen gingen die Apostel, die zerstreut waren in der Trübsal, so sich über Stephanus erhob, umher bis gen Phönizien und Zypern und Antiochien und redeten das Wort zu niemand denn allein zu den Juden."
+  "ACT 12:25":
+    text: "In jenen Tagen kehrten Barnabas und Saulus wieder von Jerusalem gen Antiochien, nachdem sie überantwortet hatten die Handreichung, und nahmen mit sich Johannes, mit dem Zunamen Markus."
+  "ACT 15:35":
+    text: "In jenen Tagen hatten Paulus und Barnabas ihr Wesen zu Antiochien, lehrten und predigten des Herrn Wort samt vielen andern."
+  "ACT 17:19":
+    text: "In jenen Tagen nahmen sie Paulus und führten ihn auf den Gerichtsplatz und sprachen: Können wir auch erfahren, was das für eine neue Lehre sei, die du lehrst?"
+  "ACT 18:22":
+    text: "In jenen Tagen kam Paulus gen Cäsarea und ging hinauf und grüßte die Kirche und zog hinab gen Antiochien."
+  "ACT 20:7":
+    text: "In jenen Tagen, am ersten Tage der Woche, da die Jünger zusammenkamen, das Brot zu brechen, predigte ihnen Paulus, und wollte des andern Tages weiterreisen und zog die Rede hin bis zu Mitternacht."
+  "ACT 20:16":
+    text: "In jenen Tagen hatte Paulus beschlossen, an Ephesus vorüberzuschiffen, daß er nicht müßte in Asien Zeit zubringen; denn er eilte, auf den Pfingsttag zu Jerusalem zu sein, so es ihm möglich wäre."
+  "JHN 17:1":
+    text: "In jener Zeit hob Jesus seine Augen auf gen Himmel und sprach: Vater, die Stunde ist da, daß du deinen Sohn verklärest, auf daß dich dein Sohn auch verkläre;"
+  "JHN 17:18":
+    text: "In jener Zeit hob Jesus seine Augen auf gen Himmel und sprach: Vater, gleichwie du mich gesandt hast in die Welt, so sende ich sie auch in die Welt."
+  "HEB 11:33":
+    text: "Brüder, alle Heiligen haben durch den Glauben Königreiche bezwungen, Gerechtigkeit gewirkt, Verheißungen erlangt, der Löwen Rachen verstopft,"
+  "MAT 9:14":
+    text: "In jener Zeit kamen die Jünger des Johannes zu Jesu und sprachen: Warum fasten wir und die Pharisäer so viel, und deine Jünger fasten nicht?"
+  "MAT 13:10":
+    text: "In jener Zeit traten die Jünger zu Jesu und sprachen: Warum redest du zu ihnen durch Gleichnisse?"
+  "ROM 12:6":
+    text: "Brüder, wir haben mancherlei Gaben nach der Gnade, die uns gegeben ist."
+  "MAT 17:10":
+    text: "In jener Zeit fragten Jesum seine Jünger und sprachen: Was sagen denn die Schriftgelehrten, Elia müsse zuvor kommen?"
+  "MAT 18:1":
+    text: "In jener Zeit traten die Jünger zu Jesu und sprachen: Wer ist doch der Größte im Himmelreich?"
+  "MAT 14:22":
+    text: "In jener Zeit trieb Jesus seine Jünger, daß sie in das Schiff traten und vor ihm herüberfuhren, bis er das Volk von sich ließe."
+  "MAT 22:23":
+    text: "In jener Zeit traten zu Jesu die Sadduzäer, die da halten, es sei kein Auferstehen, und fragten ihn"
+  "2CO 5:15":
+    text: "Brüder, Christus ist für alle gestorben, auf daß die, so da leben, hinfort nicht sich selbst leben, sondern dem, der für sie gestorben und auferstanden ist."
+  "MRK 1:29":
+    text: "In jener Zeit kam Jesus in das Haus des Simon und Andreas mit Jakobus und Johannes."
+  "MRK 2:18":
+    text: "In jener Zeit fasteten die Jünger des Johannes und der Pharisäer; und es kamen etliche, die sprachen zu Jesu: Warum fasten die Jünger des Johannes und der Pharisäer, und deine Jünger fasten nicht?"
+  "MAT 19:16":
+    text: "In jener Zeit trat ein Jüngling zu Jesu, fiel vor ihm nieder und sprach: Guter Meister, was soll ich Gutes tun, daß ich das ewige Leben möge haben?"
+  "MRK 3:20":
+    text: "In jener Zeit kam Jesus nach Hause, und da kam abermals das Volk zusammen, also daß sie nicht Raum hatten, zu essen."
+  "2CO 13:3":
+    text: "Brüder, ihr suchet, daß ihr einmal gewahr werdet des, der in mir redet, nämlich Christi, welcher unter euch nicht schwach ist, sondern ist mächtig unter euch."
+  "MRK 5:1":
+    text: "In jener Zeit kam Jesus jenseits des Meers in die Gegend der Gadarener."
+  "MRK 6:45":
+    text: "In jener Zeit trieb Jesus seine Jünger, daß sie in das Schiff träten und vor ihm hinüberführen gen Bethsaida, bis daß er das Volk von sich ließe."
+  "MRK 8:1":
+    text: "In jener Zeit, da viel Volks da war, und hatten nichts zu essen, rief Jesus seine Jünger zu sich und sprach zu ihnen:"
+  "EPH 1:22":
+    text: "Brüder, Gott, der Vater unsers Herrn Jesu Christi, hat alle Dinge unter Christi Füße getan und hat ihn gesetzt zum Haupt der Kirche über alles,"
+  "MRK 10:46":
+    text: "In jener Zeit, da Jesus aus Jericho ging, er und seine Jünger und ein großes Volk, da saß ein Blinder, Bartimäus, des Timäus Sohn, am Wege und bettelte."
+  "EPH 3:8":
+    text: "Brüder, mir, dem allergeringsten unter allen Heiligen, ist gegeben diese Gnade, unter den Heiden zu verkündigen den unausforschlichen Reichtum Christi"
+  "EPH 4:14":
+    text: "Brüder, lasset uns nicht mehr Kinder sein und uns nicht bewegen und wiegen lassen von allerlei Wind der Lehre durch Schalkheit der Menschen und Täuscherei, womit sie uns erschleichen, uns zu verführen."
+  "MRK 11:27":
+    text: "In jener Zeit kam Jesus gen Jerusalem. Und da er im Tempel wandelte, kamen zu ihm die Hohenpriester und Schriftgelehrten und die Ältesten"
+  "MRK 12:1":
+    text: "Der Herr sprach dieses Gleichnis: Ein Mensch pflanzte einen Weinberg und führte einen Zaun darum und grub eine Kelter und baute einen Turm und tat ihn aus den Weingärtnern und zog über Land."
+  "LUK 3:19":
+    text: "In jener Zeit, da Herodes, der Vierfürst, von Johannes gestraft ward um der Herodias willen, seines Bruders Weib, und um alles Übels willen, das Herodes tat,"
+  "EPH 5:20":
+    text: "Brüder, saget Dank allezeit für alles Gott und dem Vater in dem Namen unsers Herrn Jesu Christi,"
+  "LUK 4:1":
+    text: "In jener Zeit kam Jesus, voll des heiligen Geistes, wieder von dem Jordan und ward vom Geist in die Wüste geführt"
+  "LUK 5:33":
+    text: "In jener Zeit traten die Pharisäer zu Jesu und sprachen: Warum fasten des Johannes Jünger so oft und beten so viel, desgleichen der Pharisäer Jünger; aber deine Jünger essen und trinken?"
+  "LUK 6:31":
+    text: "Der Herr sprach: Wie ihr wollt, daß euch die Leute tun sollen, also tut ihnen gleich auch ihr."
+  "LUK 7:17":
+    text: "In jener Zeit erscholl die Rede von Jesu in das ganze jüdische Land und in alle umliegenden Länder."
+  "GAL 2:16":
+    text: "Brüder, weil wir wissen, daß der Mensch durch des Gesetzes Werke nicht gerecht wird, sondern durch den Glauben an Jesum Christum, so glauben wir auch an Christum Jesum, auf daß wir gerecht werden durch den Glauben an Christum und nicht durch des Gesetzes Werke; denn durch des Gesetzes Werke wird kein Fleisch gerecht."
+  "LUK 8:5":
+    text: "Der Herr sprach dieses Gleichnis: Es ging ein Säemann aus, zu säen seinen Samen. Und indem er säte, fiel etliches an den Weg und ward zertreten und die Vögel unter dem Himmel fraßen's auf."
+  "LUK 10:22":
+    text: "Der Herr sprach zu seinen Jüngern: Es ist mir alles übergeben von meinem Vater. Und niemand weiß, wer der Sohn sei, denn nur der Vater; noch wer der Vater sei, denn nur der Sohn und welchem es der Sohn will offenbaren."
+  "1TH 1:6":
+    text: "Brüder, ihr seid unsre Nachfolger geworden und des Herrn und habt das Wort aufgenommen unter vielen Trübsalen mit Freuden im heiligen Geist,"
+  "LUK 11:9":
+    text: "Der Herr sprach zu seinen Jüngern: Bittet, so wird euch gegeben; suchet, so werdet ihr finden; klopfet an, so wird euch aufgetan."
+  "LUK 8:26":
+    text: "In jener Zeit kam Jesus in die Gegend der Gadarener, welche ist Galiläa gegenüber."
+  "LUK 12:2":
+    text: "Der Herr sprach: Es ist nichts verborgen, das nicht offenbar werde, noch heimlich, das man nicht wissen werde."
+  "LUK 13:31":
+    text: "In jener Zeit kamen etliche Pharisäer zu Jesu und sprachen zu ihm: Hebe dich hinaus und gehe von hinnen; denn Herodes will dich töten!"
+  "LUK 10:25":
+    text: "In jener Zeit trat ein Schriftgelehrter zu Jesu, versuchte ihn und sprach: Meister, was muß ich tun, daß ich das ewige Leben ererbe?"
+  "LUK 9:57":
+    text: "In jener Zeit, da Jesus auf dem Wege war, sprach einer zu ihm: Ich will dir folgen, wo du hin gehst."
+  "LUK 17:26":
+    text: "Der Herr sprach: Wie es geschah zu den Zeiten Noahs, so wird's auch geschehen in den Tagen des Menschensohnes:"
+  "LUK 18:15":
+    text: "In jener Zeit brachten sie junge Kindlein zu Jesu, daß er sie anrühren sollte. Da es aber die Jünger sahen, bedrohten sie die."
+  "LUK 20:19":
+    text: "In jener Zeit trachteten die Hohenpriester und Ältesten darnach, wie sie die Hände an Jesum legten; und fürchteten sich vor dem Volk, denn sie verstanden, daß er auf sie dies Gleichnis gesagt hatte."
+  "EPH 1:16":
+    text: "Brüder, ich höre nicht auf, zu danken für euch, und gedenke euer in meinem Gebet,"
+  "COL 1:12":
+    text: "Brüder, danksaget dem Vater, der uns tüchtig gemacht hat zu dem Erbteil der Heiligen im Licht;"
+  "MRK 9:10":
+    text: "In jener Zeit behielten die Jünger das Wort Jesu bei sich und befragten sich untereinander: Was ist doch das Auferstehen von den Toten?"
+  "MRK 9:42":
+    text: "Der Herr sprach: Wer der Kleinen einen ärgert, die an mich glauben, dem wäre es besser, daß ihm ein Mühlstein an seinen Hals gehängt und er ins Meer geworfen würde."
+  "MRK 12:13":
+    text: "In jener Zeit sandten die Hohenpriester und Ältesten der Juden zu Jesu etliche von den Pharisäern und des Herodes Dienern, daß sie ihn fingen in Worten."
+  "LUK 18:10":
+    text: "Der Herr sprach dieses Gleichnis: Es gingen zwei Menschen hinauf in den Tempel, zu beten, einer ein Pharisäer, der andere ein Zöllner."
+  "MRK 14:10":
+    text: "In jener Zeit ging Judas Ischariot, einer von den Zwölfen, hin zu den Hohenpriestern, daß er Jesum verriete."
+  "MRK 14:43":
+    text: "In jener Zeit, da Jesus noch mit seinen Jüngern redete, kam herzu Judas, der Zwölf einer, und eine große Schar mit ihm, mit Schwertern und mit Stangen von den Hohenpriestern und Schriftgelehrten und Ältesten."
+  "MRK 15:22":
+    text: "In jener Zeit nahmen die Kriegsknechte Jesum und führten ihn hin, daß sie ihn kreuzigten. Und sie brachten ihn an die Stätte Golgatha, das ist verdolmetscht: Schädelstätte."
+  "LUK 19:29":
+    text: "In jener Zeit, als Jesus nahte gen Bethphage und Bethanien und kam an den Ölberg, sandte er seiner Jünger zwei"
+  "MRK 1:35":
+    text: "In jener Zeit ging Jesus in eine wüste Stätte und betete daselbst."
+  "MRK 2:1":
+    text: "In jener Zeit ging Jesus über etliche Tage gen Kapernaum; und es ward ruchbar, daß er im Hause war."
+  "JHN 3:13":
+    text: "Der Herr sprach: Niemand fährt gen Himmel, denn der vom Himmel herniedergekommen ist, nämlich des Menschen Sohn, der im Himmel ist."
+  "JHN 8:3":
+    text: "In jener Zeit brachten die Schriftgelehrten und Pharisäer ein Weib zu Jesu, im Ehebruch ergriffen, und stellten sie in die Mitte dar"
+  "JHN 12:28":
+    text: "Der Herr sprach: Vater, verkläre deinen Namen! Da kam eine Stimme vom Himmel: Ich habe ihn verklärt und will ihn abermals verklären."
+  "JHN 13:1":
+    text: "In jener Zeit, vor dem Fest der Ostern, da Jesus erkannte, daß seine Zeit gekommen war, daß er aus dieser Welt ginge zum Vater: wie hatte er geliebt die Seinen, die in der Welt waren, so liebte er sie bis ans Ende."
+  "JHN 20:1":
+    text: "In jener Zeit, am ersten Tag der Woche, kam Maria Magdalena früh, da es noch finster war, zum Grabe und sah, daß der Stein vom Grabe hinweg war."
+  "LUK 1:5":
+    text: "In jener Zeit, in den Tagen des Herodes, des Königs von Judäa, war ein Priester von der Ordnung Abia, mit Namen Zacharias, und sein Weib war von den Töchtern Aarons, welche hieß Elisabeth."
+  "LUK 2:25":
+    text: "In jener Zeit war ein Mensch zu Jerusalem, mit Namen Simeon; und derselbe Mensch war fromm und gottesfürchtig und wartete auf den Trost Israels, und der heilige Geist war in ihm."
+  "LUK 24:1":
+    text: "In jener Zeit, am ersten Tage der Woche, kamen die Weiber sehr früh zum Grabe und trugen die Spezerei, die sie bereitet hatten, und etliche mit ihnen."
+  "MRK 9:2":
+    text: "In jener Zeit nahm Jesus zu sich Petrus, Jakobus und Johannes und führte sie auf einen hohen Berg besonders allein und verklärte sich vor ihnen."
+  "MRK 16:9":
+    text: "In jener Zeit, da Jesus auferstanden war früh am ersten Tag der Woche, erschien er am ersten der Maria Magdalena, von welcher er sieben Teufel ausgetrieben hatte."
+  "MAT 12:15":
+    text: "In jener Zeit folgte Jesu viel Volks nach, und er heilte sie alle"
+  "MAT 17:1":
+    text: "In jener Zeit nahm Jesus zu sich Petrus und Jakobus und Johannes, seinen Bruder, und führte sie beiseits auf einen hohen Berg."
+  "MAT 28:16":
+    text: "In jener Zeit gingen die elf Jünger nach Galiläa auf einen Berg, dahin Jesus sie beschieden hatte."
+cuts:
+  "ACT 7:5": "einen Fuß breit,"
+  "ACT 9:19": "stärkte sich."
+  "ACT 17:28": "und sind wir;"
+  "ACT 20:18": "sprach er zu ihnen:"
+  "2PE 1:10": "festzumachen;"
+  "1JN 3:10": "des Teufels sind."
+  "ROM 1:7": "berufenen Heiligen:"
+  "ROM 5:10": "nun versöhnt sind."
+  "ROM 8:2": "und des Todes."
+  "ROM 8:9": "in euch wohnt."
+  "ROM 11:2": "zuvor ersehen hat."
+  "1CO 5:8": "und der Wahrheit."
+  "1CO 7:12": "nicht der Herr:"
+  "1CO 9:2": "euer Apostel;"
+  "1CO 13:8": "höret nimmer auf,"
+  "1CO 15:29": ""
+  "2CO 2:15": "guter Geruch Christi"
+  "2CO 5:10": "Richtstuhl Christi,"
+  "2CO 6:16a": "wie denn Gott spricht:"
+  "2CO 6:16b": "mit den Götzen?"
+  "2CO 7:10": "die niemand gereut;"
+  "2CO 10:7": "nach dem Ansehen?"
+  "2CO 11:21": "schwach geworden."
+  "EPH 1:9": "nach seinem Wohlgefallen,"
+  "EPH 1:17": "und der Offenbarung"
+  "EPH 4:25": "mit seinem Nächsten,"
+  "EPH 5:33": "als sich selbst;"
+  "PHP 1:20": "warte und hoffe,"
+  "PHP 1:27": "dem Evangelium Christi,"
+  "PHP 2:16": "an dem Tage Christi,"
+  "1TH 2:14": "in Christo Jesu,"
+  "1TH 2:19": "zu seiner Zukunft?"
+  "2TH 1:10": "mit allen Gläubigen;"
+  "1TI 6:11": "fliehe solches!"
+  "2TI 1:9": "in Christo Jesu"
+  "HEB 10:38": "des Glaubens leben,"
+  "HEB 12:2": "Vollender des Glaubens;"
+  "JHN 4:46": "zu Wein gemacht."
+  "JHN 5:17": "antwortete Ihnen:"
+  "JHN 5:30": "von mir selber tun."
+  "JHN 6:35": "sprach zu ihnen:"
+  "JHN 8:42": "komme von Gott;"
+  "JHN 10:28": "das ewige Leben;"
+  "JHN 12:36": "des Lichtes Kinder seid."
+  "JHN 13:31": "spricht Jesus:"
+  "JHN 14:10": "der Vater in mir?"
+  "JHN 14:11": "der Vater in mir ist;"
+  "JHN 14:27": "wie die Welt gibt."
+  "JHN 16:13": "in alle Wahrheit leiten."
+  "JHN 16:23": "mich nichts fragen."
+  "JHN 16:33": "in mir Frieden habet."
+  "JHN 19:11": "von obenherab gegeben;"
+  "JHN 19:16": "gekreuzigt würde."
+  "JHN 19:28": "alles vollbracht war,"
+  "JHN 19:35": "sein Zeugnis ist wahr;"
+  "LUK 4:22": "aus seinem Munde gingen,"
+  "LUK 6:23": "groß im Himmel."
+  "LUK 9:43a": "Herrlichkeit Gottes."
+  "LUK 9:43b": "sprach er zu seinen Jüngern:"
+  "LUK 12:22": "sprach aber zu seinen Jüngern:"
+  "LUK 12:42": "Der Herr aber sprach:"
+  "LUK 12:48": "wenig Streiche leiden."
+  "LUK 16:15": "sprach zu ihnen:"
+  "LUK 18:2": "und sprach:"
+  "LUK 18:8": "in einer Kürze."
+  "LUK 19:12": "und sprach:"
+  "LUK 23:34": "was sie tun!"
+  "MRK 7:8": "der Menschen Aufsätze"
+  "MRK 7:24": "von Tyrus und Sidon;"
+  "MRK 8:34": "sprach zu ihnen:"
+  "MRK 10:11": "sprach zu ihnen:"
+  "MRK 10:23": "sprach zu seinen Jüngern:"
+  "MRK 10:32": "und fürchteten sich."
+  "MRK 11:22": "sprach zu ihnen:"
+  "MRK 13:30": "dies alles geschehe."
+  "MRK 15:32": "sehen und glauben."
+  "MAT 5:12": "wohl belohnt werden."
+  "MAT 13:3a": "mancherlei durch Gleichnisse"
+  "MAT 13:3b": "und sprach:"
+  "MAT 13:36": "und kam heim."
+  "MAT 13:54": "in ihrer Schule,"
+  "MAT 17:23": "wird er auferstehen."

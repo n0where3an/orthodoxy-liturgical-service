@@ -1,6 +1,10 @@
 package german
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/lection"
+)
 
 // testWordCase: a small word list instead of the whole Bible.
 func testWordCase() wordCase {
@@ -73,7 +77,11 @@ func TestSlavonicFormula(t *testing.T) {
 		{"Бра́тїе, а҆враа́мꙋ ѡ҆бѣтова́ѧ бг҃ъ", "Brüder,", false},
 		{"Ѿ мѣ́ста ѻ҆́ного", "", false},
 	} {
-		f, jesus := slavonicFormula(c.cu)
+		o, jesus := lection.OpeningOf(c.cu)
+		var f *formula
+		if o != nil {
+			f = formulaOfOpening(o)
+		}
 		if c.german == "" {
 			if f != nil {
 				t.Errorf("%q: %v", c.cu, f)

@@ -138,3 +138,40 @@ func TestGreatVespersRender(t *testing.T) {
 		t.Error("polyeleos: daily beginning, no litiya, dismissal")
 	}
 }
+
+// «Аще изволит настоятель пети литию»: without -litiya the polyeleos, with
+// it the whole service is a vigil.
+func TestOptionalLitiya(t *testing.T) {
+	// Tuesday: the Apostle Thomas.
+	d := calendar.MustJDate(2027, time.October, 6)
+	g := "me.10.06.gvespers."
+	c := greatCorpus(d, false)
+	c.ids = append(c.ids, g+"litiya_optional.sticheron.1", g+"litiya_optional.sticheron.2", g+"litiya_optional.glory", g+"litiya_optional.now")
+	rules, _ := LoadRules(dataDir())
+	feasts, _ := LoadFeasts(dataDir())
+	for _, tc := range []struct {
+		litiya        bool
+		vespers       string
+		litiyaSlot    string
+		firstTroparia string
+	}{
+		{false, "vespers.polyeleos", "", "me.10.06.troparion.1"},
+		{true, "vespers.vigil", g + "litiya_optional.sticheron.1," + g + "litiya_optional.sticheron.2,common.glory," + g +
+			"litiya_optional.glory,common.and_now," + g + "litiya_optional.now", "me.10.06.troparion.1x2"},
+	} {
+		plan, err := (&Planner{Rules: rules, Feasts: feasts, Menaion: c}).Plan(context.Background(), d, "vespers", Params{Priest: true, Litiya: tc.litiya})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if plan.Rule != tc.vespers || refs(plan.Slots["litiya"]) != tc.litiyaSlot || (len(plan.Slots["loaves"]) > 0) != tc.litiya ||
+			!strings.HasPrefix(refs(plan.Slots["troparia"]), tc.firstTroparia+",") {
+			t.Errorf("litiya %v: rule %s, litiya %s, troparia %s", tc.litiya, plan.Rule, refs(plan.Slots["litiya"]), refs(plan.Slots["troparia"]))
+		}
+	}
+	// A day without such a rubric does not change.
+	o := calendar.MustJDate(2026, time.November, 13)
+	plan, err := (&Planner{Rules: rules, Feasts: feasts, Menaion: greatCorpus(o, false)}).Plan(context.Background(), o, "vespers", Params{Priest: true, Litiya: true})
+	if err != nil || plan.Rule != "vespers.polyeleos" {
+		t.Errorf("no rubric: %v %v", plan, err)
+	}
+}

@@ -96,7 +96,7 @@ function refresh() {
 function render() {
   const query = new URLSearchParams();
   for (const key of ["date", "mode", "lang", "lang2", "psalmody"]) query.set(key, fields[key].value);
-  for (const key of ["typikon", "reader", "deacon", "standalone"]) {
+  for (const key of ["typikon", "litiya", "reader", "deacon", "standalone"]) {
     query.set(key, Number(!fields[key].disabled && fields[key].checked));
   }
   query.set("julian", Number(fields.styleDate.value === "julian"));

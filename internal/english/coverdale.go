@@ -5,6 +5,10 @@
 //   - Coverdale Psalter for Orthodox Worship (P. S. Thompson; public domain),
 //     as text extracted from the PDF with `pdftotext` (LXX numbering,
 //     arranged in kathismata);
+//   - King James Version, as Ponomar has it (public domain): the readings of the
+//     Apostle and the Gospel, and those of the New Testament at the Royal Hours;
+//   - Brenton's Septuagint, as Ponomar has it (public domain): the paremias that
+//     the Menaion below does not have (the Triodion);
 //   - Menaion, tr. Isaac Lambertsen, in Markdown (github.com/typiconman/english-md, MIT).
 package english
 
@@ -41,6 +45,13 @@ var ordinals = map[string]int{
 	"Nineteenth": 19, "Twentieth": 20,
 }
 
+// coverdaleMisprints of the edition: psalms 5, 17, 30, 44, 46, 118 (a verse
+// printed twice), 148.
+var coverdaleMisprints = strings.NewReplacer("any devil dwell", "any evil dwell", "thou shalt throw done", "thou shalt throw down",
+	"26.O love", "O love", "for his is thy Lord God", "for he is thy Lord God", "clap your hand together", "clap your hands together",
+	"Hear my voice, O Lord, according unto my loving-kindness: quicken me, according as thou art wont.", "",
+	"the people the serveth", "the people that serveth")
+
 // Psalter is the parsed Coverdale text: psalms by LXX number (verses), and
 // the psalm numbers of each stasis.
 type Psalter struct {
@@ -60,11 +71,14 @@ func ParseCoverdale(path string) (*Psalter, error) {
 	kathisma, stasis, psalm := 0, 0, 0
 	var cur []string   // verses of the current psalm part
 	var verse []string // lines of the current verse
+	titled := false    // the psalm has a superscription
 	inBody := false    // after the superscription
 	flushVerse := func() {
 		if len(verse) > 0 {
-			v := strings.Join(verse, " ")
-			cur = append(cur, v)
+			v := coverdaleMisprints.Replace(strings.Join(verse, " "))
+			if v != "" {
+				cur = append(cur, v)
+			}
 			verse = nil
 		}
 	}
@@ -83,12 +97,12 @@ func ParseCoverdale(path string) (*Psalter, error) {
 		switch {
 		case line == "":
 			// A blank line ends a superscription.
-			if psalm > 0 && !inBody && len(verse) > 0 {
-				verse = nil
+			if psalm > 0 && !inBody && titled {
+				verse, inBody = nil, true
 			}
-			if psalm > 0 {
-				inBody = true
-			}
+			continue
+		case line == "Alleluia":
+			titled = true
 			continue
 		case strings.HasPrefix(line, "Coverdale Psalter for Orthodox Worship"), strings.HasPrefix(line, "This work is hereby released"),
 			strings.HasPrefix(line, "To view a copy"), strings.HasPrefix(line, "http://creativecommons"), strings.HasPrefix(line, "Commons, 559"):
@@ -118,7 +132,7 @@ func ParseCoverdale(path string) (*Psalter, error) {
 			ps.Stases[key] = append(ps.Stases[key], psalm)
 			// A superscription follows unless the next line already begins
 			// the text in capitals ("BLESSED is the man…").
-			inBody = startsWithCapsWord(nextNonEmpty(lines, i+1))
+			titled, inBody = false, startsWithCapsWord(nextNonEmpty(lines, i+1))
 			continue
 		}
 		if psalm == 0 {
@@ -126,9 +140,9 @@ func ParseCoverdale(path string) (*Psalter, error) {
 		}
 		if !inBody {
 			if startsWithCapsWord(line) {
-				inBody = true
+				verse, inBody = nil, true
 			} else {
-				verse = append(verse, line) // superscription, dropped on the blank line
+				verse, titled = append(verse, line), true // superscription, dropped on the blank line
 				continue
 			}
 		}
@@ -163,7 +177,7 @@ func startsWithCapsWord(s string) bool {
 		return false
 	}
 	first := w[0]
-	if len(w) > 1 && first == "O" {
+	if len(w) > 1 && (first == "O" || first == "I") {
 		first = w[1]
 	}
 	return len([]rune(first)) >= 2 && strings.ToUpper(first) == first
@@ -176,7 +190,7 @@ func fixInitialCaps(s string) string {
 	for i, w := range words {
 		letters := strings.TrimFunc(w, func(r rune) bool { return !unicode.IsLetter(r) })
 		if len([]rune(letters)) < 2 || strings.ToUpper(letters) != letters {
-			if i > 1 || (i == 1 && words[0] != "O") {
+			if i > 1 || (i == 1 && words[0] != "O" && words[0] != "I") {
 				break
 			}
 			continue

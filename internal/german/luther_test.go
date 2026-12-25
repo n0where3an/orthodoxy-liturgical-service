@@ -9,6 +9,7 @@ import (
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/bible"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/lection"
 )
 
 // lutherZip: the Lutherbibel 1912 (var/bible/deu1912_usfm.zip, or
@@ -41,7 +42,7 @@ func TestLutherReadings(t *testing.T) {
 		{ID: "lect.ap.1.2", Meta: map[string]any{"ref": "Rom_14:24-26", "book": "Rom"}},
 		{ID: "lect.ap.1.3", Meta: map[string]any{"ref": "Philip_1:12-20a", "book": "Philip"}},
 	}
-	out, warnings, _ := LutherReadings(b, units, nil)
+	out, warnings, _ := LutherReadings(b, units, &lection.Incipits{Cuts: map[string]string{"PHP 1:20": "warte und hoffe,"}})
 	if len(warnings) > 0 {
 		t.Errorf("warnings: %v", warnings)
 	}
@@ -64,7 +65,7 @@ func TestLutherReadings(t *testing.T) {
 	if r := de["lect.ap.1.2"]; !strings.HasPrefix(r, "Dem aber, der euch stärken kann") {
 		t.Errorf("Rom 14:24-26: %q", r)
 	}
-	if r := de["lect.ap.1.3"]; !strings.HasPrefix(r, "Ich lasse euch aber wissen") || !strings.HasSuffix(r, ".") {
+	if r := de["lect.ap.1.3"]; !strings.HasPrefix(r, "Ich lasse euch aber wissen") || !strings.HasSuffix(r, "wie ich sehnlich warte und hoffe.") {
 		t.Errorf("Phil 1:12-20: %q", r)
 	}
 }
@@ -97,6 +98,51 @@ func TestLutherCorrections(t *testing.T) {
 		got := b[x.code][x.ch][x.v]
 		if !strings.Contains(got, x.has) || x.hasn != "" && strings.Contains(got, x.hasn) {
 			t.Errorf("%s %d:%d: %q", x.code, x.ch, x.v, got)
+		}
+	}
+}
+
+// The readings that begin or end in the middle of a verse.
+func TestLutherCuts(t *testing.T) {
+	b := lutherZip(t)
+	corr, err := LoadLutherCorrections("../../data/german/luther.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	corr.Apply(b)
+	inc, err := lection.LoadIncipits("../../data/german/incipits.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Every cut is found in its verse.
+	for key := range inc.Cuts {
+		verse, part := strings.TrimRight(key, "ab"), "b"
+		if strings.HasSuffix(key, "a") {
+			part = "a"
+		}
+		code, ch, n, err := lection.ParseVerseRef(verse)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, ok := inc.Cut(verse, part, b[code][ch][n]); !ok {
+			t.Errorf("%s: %q not in %q", key, inc.Cuts[key], b[code][ch][n])
+		}
+	}
+	for _, c := range []struct{ ref, cu, start, end string }{
+		{"Lk_6:17-6:23a", "Во время оно, ста Иисус", "In jener Zeit", "siehe, euer Lohn ist groß im Himmel."},
+		{"Mk_8:34b-9:1", "Речѐ гдⷭ҇ь: и҆́же хо́щетъ", "Der Herr sprach: Wer mir will nachfolgen", "mit seiner Kraft kommen."},
+		{"Jn_4:46b-4:54", "Во время оно, бе некий царев муж", "In jener Zeit war ein Königischer, des Sohn lag krank", "nach Galiläa kam."},
+		{"I Thess_2:20-2:20", "Братие, вы есте", "Brüder, ihr seid ja unsre Ehre", "Freude."},
+		{"Lk_10:38-10:42, 11:27-11:28", "Во время оно, вниде Иисус", "In jener Zeit kam Jesus in ein Dorf.", "bewahren."},
+		{"Rom_11:2b-11:12", "Братие, не весте ли", "Brüder, wisset ihr nicht, was die Schrift sagt von Elia", "wenn ihre Zahl voll würde?"},
+	} {
+		out, warnings, todo := LutherReadings(b, []corpus.Unit{{ID: "x", Body: c.cu, Meta: map[string]any{"ref": c.ref}}}, inc)
+		if len(out) != 1 || len(warnings) > 0 || len(todo) > 0 {
+			t.Errorf("%s: %d units, %v, %v", c.ref, len(out), warnings, todo)
+			continue
+		}
+		if s := out[0].Body; !strings.HasPrefix(s, c.start) || !strings.HasSuffix(s, c.end) {
+			t.Errorf("%s: %q", c.ref, s)
 		}
 	}
 }

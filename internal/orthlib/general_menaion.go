@@ -295,7 +295,7 @@ func parseCommonLiturgy(d *Doc, path string) ([]corpus.Unit, error) {
 // me.<MM>.<DD>.common: lit, paremias (Meta: category).
 var (
 	reCommonLit      = regexp.MustCompile(`на литургии,?:? (?:прочая )?(?:вся )?служба (?:вся )?([^.,:]+)`)
-	reCommonParemias = regexp.MustCompile(`чтения (?:три|г:?)?,? ?([^.,:\[(]+)`)
+	reCommonParemias = regexp.MustCompile(`(?:чтения|паремии) (?:три|г:?)?,? ?([^.,:\[(]+)`)
 	reCommonGospel   = regexp.MustCompile(`еиглие,? (\S+?ское)[.,:]`)
 )
 

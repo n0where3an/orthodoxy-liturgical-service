@@ -1,0 +1,32 @@
+# Службы местно чтимым и новопрославленным святым, которых нет в Минее
+# orthlib.ru. Здесь только адреса и источники: тексты современные, их лицензия
+# не выяснена, поэтому сами .hip в репозиторий не кладутся (doc/texts.ru.md).
+# Импорт читает их из каталога LOCAL_MENAION_DIR (или -local-menaion).
+# Как подготовить файл: doc/civil-to-hip.ru.md.
+#
+# service: день по юлианскому календарю с суффиксом «m» (местная служба).
+# Такая служба не входит в обычный чин дня; она поётся вместо рядовой в день
+# памяти, если выбрана как престольная: -temple me.09.16m.
+
+sources:
+  - id: local.lavrenty_chernigov
+    title: Служба преподобному Лаврентию Черниговскому
+    edition: "Основной текст — машинописный; дополнения — «Преподобный Лаврентий Черниговский. Житие, поучения и пророчества. Служба и акафист», сост. Т. Гроян. М.: Русская панорама, 1998, с. 211–284"
+    license: unknown
+    note: "Church Slavonic HIP prepared by the project from civil-script texts; the rights of the authors to be verified."
+  - id: local.ludmila_bohemia
+    title: Служба святой мученице Людмиле, княгине Чешской
+    edition: "Машинопись; по помете в ней, служба составлена иеромонахом Александром в Экибастузском лагере"
+    license: unknown
+    note: "Church Slavonic HIP prepared by the project from a civil-script text; the rights of the author to be verified."
+  - id: local.oleg_bryansk
+    title: Служба преподобному и благоверному князю Олегу Брянскому
+    edition: "Утверждена Священным Синодом Русской Православной Церкви 14 июля 2018 года (журнал № 61)"
+    license: unknown
+    note: "Church Slavonic HIP prepared by the project from the civil-script text; terms of use to be verified."
+
+services:
+  # Вторая память, около 6 августа н. ст., не заведена: число не уточнено.
+  - {service: me.12.29m, file: лаврентий-черниговский.hip, source: local.lavrenty_chernigov}
+  - {service: me.09.16m, file: людмила-чешская.hip, source: local.ludmila_bohemia}
+  - {service: me.09.20m, file: олег-брянский.hip, source: local.oleg_bryansk}

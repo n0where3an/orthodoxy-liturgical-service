@@ -17,15 +17,18 @@ import (
 // Manifest lists sources and the fixed text units cut out of orthlib files by
 // anchors.
 type Manifest struct {
-	Sources []struct {
-		ID      string `yaml:"id"`
-		Title   string `yaml:"title"`
-		Edition string `yaml:"edition"`
-		URL     string `yaml:"url"`
-		License string `yaml:"license"`
-		Note    string `yaml:"note"`
-	} `yaml:"sources"`
-	Units []ManifestUnit `yaml:"units"`
+	Sources []ManifestSource `yaml:"sources"`
+	Units   []ManifestUnit   `yaml:"units"`
+}
+
+// ManifestSource is a source of texts with its licence.
+type ManifestSource struct {
+	ID      string `yaml:"id"`
+	Title   string `yaml:"title"`
+	Edition string `yaml:"edition"`
+	URL     string `yaml:"url"`
+	License string `yaml:"license"`
+	Note    string `yaml:"note"`
 }
 
 // ManifestUnit is one text unit cut from a file.

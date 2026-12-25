@@ -2,10 +2,12 @@ package orthlib
 
 import (
 	"bufio"
+	"cmp"
 	"fmt"
 	"maps"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -48,7 +50,7 @@ var announcements = map[string]string{
 	"I Jn":     "Собо'рнагw посла'нiя i=wа'ннова чте'нiе.",
 	"II Jn":    "Собо'рнагw посла'нiя i=wа'ннова чте'нiе.",
 	"III Jn":   "Собо'рнагw посла'нiя i=wа'ннова чте'нiе.",
-	"Jude":     "Собо'рнагw посла'нiя i=у'динa чте'нiе.",
+	"Jude":     "Собо'рнагw посла'нiя i=у'дина чте'нiе.",
 	"Rom":      "Къ ри'мляномъ посла'нiя ст~а'гw а=п\\сла па'vла чте'нiе.",
 	"I Cor":    "Къ корi'нfяномъ посла'нiя ст~а'гw а=п\\сла па'vла чте'нiе.",
 	"II Cor":   "Къ корi'нfяномъ посла'нiя ст~а'гw а=п\\сла па'vла чте'нiе.",
@@ -113,13 +115,24 @@ func ImportReadings(root, lectionaryTSV string) ([]corpus.Unit, []string, error)
 			warnings = append(warnings, err.Error())
 			return
 		}
-		text, err := b.Reading(ranges)
+		zach := strings.Fields(pericope)
+		var text string
+		if d, err := strconv.Atoi(dow); err == nil && len(zach) > 0 {
+			n, _ := strconv.Atoi(zach[0])
+			if z, spans := b.dayPericope(cmp.Or(gospelKeys[code], "ap"), n, (d+6)%7, ranges); spans != nil {
+				if text, err = b.PericopeText(z, spans); err == nil {
+					ref = formatRef(code, b.spanRanges(spans))
+				}
+			}
+		}
+		if text == "" {
+			text, err = b.Reading(ranges)
+		}
 		if err != nil {
 			warnings = append(warnings, fmt.Sprintf("%s.%s.%s (%s): %v", prefix, week, dow, ref, err))
 			return
 		}
 		key := fmt.Sprintf("%s.%s.%s", prefix, week, dow)
-		zach := strings.Fields(pericope)
 		meta := map[string]any{"ref": ref, "book": code}
 		if len(zach) > 0 {
 			if n, err := strconv.Atoi(zach[0]); err == nil {
@@ -169,6 +182,22 @@ func ImportReadings(root, lectionaryTSV string) ([]corpus.Unit, []string, error)
 	return units, warnings, sc.Err()
 }
 
+// formatRef writes the ranges in the form ParseRef reads.
+func formatRef(code string, ranges []VerseRange) string {
+	var parts []string
+	for _, r := range ranges {
+		from, to := "", ""
+		if r.Mid {
+			from = "b"
+		}
+		if r.EndMid {
+			to = "a"
+		}
+		parts = append(parts, fmt.Sprintf("%d:%d%s-%d:%d%s", r.FromChapter, r.FromVerse, from, r.ToChapter, r.ToVerse, to))
+	}
+	return code + "_" + strings.Join(parts, ", ")
+}
+
 func hipAnnouncement(code string) string {
 	return hipToUnicode(announcements[code])
 }
@@ -183,62 +212,53 @@ var gospelKeys = map[string]string{"Mt": "mt", "Mk": "mk", "Lk": "lk", "Jn": "jn
 // ImportZachala makes every pericope of the Apostol and the Gospels a
 // reading: lect.zach.ap.<N> (one numbering for the whole Apostol),
 // lect.zach.<mt|mk|lk|jn>.<N>; «от полу» — <key>.half; with announcements
-// (<key>.announce). The Menaion and the feasts cite readings this way.
+// (<key>.announce). The Menaion and the feasts cite readings this way. The
+// bounds are those of the rubrics (Pericope).
 func ImportZachala(root string) ([]corpus.Unit, []string, error) {
 	var units []corpus.Unit
 	var warnings []string
 	seen := map[string]bool{}
-	emit := func(code, key string, b *Book) {
-		for _, z := range b.Zachala {
-			id := fmt.Sprintf("lect.zach.%s.%d", key, z.N)
+	emit := func(code, key string, b *Book, z Zachalo, spans []Span, err error) {
+		id := "lect.zach." + key
+		var text string
+		if err == nil {
+			text, err = b.PericopeText(z, spans)
+		}
+		if err != nil {
+			warnings = append(warnings, fmt.Sprintf("%s: %v", id, err))
+			return
+		}
+		seen[id] = true
+		units = append(units,
+			corpus.Unit{ID: id, Book: "lectionary", Kind: "reading", Lang: "cu", Body: text, SourceID: "orthlib.lectionary",
+				Meta: map[string]any{"book": code, "zachalo": z.N, "half": z.Half, "ref": formatRef(code, b.spanRanges(spans))}},
+			corpus.Unit{ID: id + ".announce", Book: "lectionary", Kind: "announcement", Lang: "cu",
+				Body: hipAnnouncement(code), SourceID: "orthlib.lectionary"})
+	}
+	for _, code := range append(slices.Clone(apostolOrder), slices.Sorted(maps.Keys(gospelKeys))...) {
+		b, err := ParseBook(filepath.Join(root, bookFiles[code]))
+		if err != nil {
+			return nil, nil, err
+		}
+		prefix := gospelKeys[code]
+		if prefix == "" {
+			prefix = "ap"
+		}
+		for i, z := range b.Zachala {
+			key := fmt.Sprintf("%s.%d", prefix, z.N)
 			if z.Half {
-				id += ".half"
+				key += ".half"
 			}
-			if seen[id] {
-				continue
-			}
-			ranges, err := b.ZachaloRanges(z.N, z.Half)
-			// The Gospel of the feasts of the Theotokos: Lk 10:38-42 and 11:27-28.
-			if err == nil && code == "Lk" && z.N == 54 && !z.Half {
-				ranges = append(ranges, VerseRange{FromChapter: 11, FromVerse: 27, ToChapter: 11, ToVerse: 28})
-			}
-			if err == nil {
-				var text string
-				if text, err = b.Reading(ranges); err == nil {
-					seen[id] = true
-					units = append(units,
-						corpus.Unit{ID: id, Book: "lectionary", Kind: "reading", Lang: "cu", Body: text, SourceID: "orthlib.lectionary",
-							Meta: map[string]any{"book": code, "zachalo": z.N, "half": z.Half,
-								"ref": fmt.Sprintf("%s_%d:%d-%d:%d", code, ranges[0].FromChapter, ranges[0].FromVerse, ranges[0].ToChapter, ranges[0].ToVerse)}},
-						corpus.Unit{ID: id + ".announce", Book: "lectionary", Kind: "announcement", Lang: "cu",
-							Body: hipAnnouncement(code), SourceID: "orthlib.lectionary"})
-					continue
+			for _, x := range pericopeExtra {
+				if x.of == key && !seen["lect.zach."+x.key] && z.labelled(x.label) {
+					spans, err := b.pericopeBy(i, regexp.MustCompile(x.rubric))
+					emit(code, x.key, b, z, spans, err)
 				}
 			}
-			warnings = append(warnings, fmt.Sprintf("%s: %v", id, err))
-		}
-	}
-	for _, code := range apostolOrder {
-		b, err := ParseBook(filepath.Join(root, bookFiles[code]))
-		if err != nil {
-			return nil, nil, err
-		}
-		emit(code, "ap", b)
-	}
-	for _, code := range slices.Sorted(maps.Keys(gospelKeys)) {
-		key := gospelKeys[code]
-		b, err := ParseBook(filepath.Join(root, bookFiles[code]))
-		if err != nil {
-			return nil, nil, err
-		}
-		emit(code, key, b)
-		// The festal reading ends before «Ye are the salt of the earth».
-		if code == "Mt" {
-			text, err := b.Reading([]VerseRange{{FromChapter: 4, FromVerse: 25, ToChapter: 5, ToVerse: 12}})
-			if err != nil {
-				return nil, nil, err
+			if !seen["lect.zach."+key] && z.labelled(pericopeLabel[key]) {
+				spans, err := b.Pericope(i, key)
+				emit(code, key, b, z, spans, err)
 			}
-			units = append(units, corpus.Unit{ID: "lect.zach.mt.10.beatitudes", Book: "lectionary", Kind: "reading", Lang: "cu", Body: text, SourceID: "orthlib.lectionary", Meta: map[string]any{"book": "Mt", "zachalo": 10, "ref": "Mt_4:25-5:12"}})
 		}
 	}
 	return units, warnings, nil

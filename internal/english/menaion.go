@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/psalmverse"
 )
 
 const lambertsenSource = "en.lambertsen"
@@ -54,6 +55,9 @@ var (
 	reMarkup     = regexp.MustCompile(`\*([^*]+)\*`)
 	reTwice      = regexp.MustCompile(`\s*\*(Twice|Thrice)\*\s*$`)
 	reSameMelody = regexp.MustCompile(`^\*?(In the same melody|Same melody):\*?\s*`)
+	// «The composition of Anatolius—When…», «The composition of Andrew of
+	// Jerusalem, in Tone II:» before its hymn, «In Tone III: Luminous…».
+	reAuthorEn   = regexp.MustCompile(`^(?:The composition of [^—:]{1,60}(?:—|:)|In Tone [IVX]+:)\s*`)
 	roman        = map[string]int{"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8}
 	monthsByName = map[string]time.Month{}
 )
@@ -115,8 +119,9 @@ func parseService(path string) []hymn {
 			}
 			inVespers, section = false, ""
 		}
-		if m := reStichosEn.FindStringIndex(p); m != nil && section == "aposticha" {
-			hymns = append(hymns, hymn{part: "vespers.aposticha.verse", text: cleanMd(p[m[1]:])})
+		if reStichosEn.MatchString(p) && section == "aposticha" {
+			// Not taken: the order of the verses is not always that of the
+			// Slavonic (PsalmVerses finds them by their words).
 			continue
 		}
 		if isHeading(p) {
@@ -169,7 +174,16 @@ func parseService(path string) []hymn {
 		if expect == "" {
 			continue
 		}
-		hymns = append(hymns, hymn{part: expect, tone: tone, text: cleanMd(p)})
+		text := cleanMd(p)
+		if m := reAuthorEn.FindString(text); m != "" {
+			if t := toneEn(m); t > 0 {
+				tone = t
+			}
+			if text = text[len(m):]; text == "" {
+				continue
+			}
+		}
+		hymns = append(hymns, hymn{part: expect, tone: tone, text: text})
 		if !strings.HasSuffix(expect, ".sticheron") {
 			expect = ""
 		}
@@ -230,10 +244,17 @@ type cuItem struct {
 // tone and order) and returns English translations under the Slavonic keys.
 func Align(services []enService, cu []corpus.Unit) ([]corpus.Unit, map[string]int) {
 	stats := map[string]int{}
+	// The verses that a service has among its stichera are no hymns.
+	verses := map[string]bool{}
+	for _, u := range cu {
+		if u.Book == "menaion" && strings.Contains(u.ID, ".aposticha.verse.") {
+			verses[psalmverse.Key(u.Body)] = true
+		}
+	}
 	// Slavonic items by month-day.
 	byDay := map[[2]int][]cuItem{}
 	for _, u := range cu {
-		if u.Book != "menaion" || u.Kind == "marker" {
+		if u.Book != "menaion" || u.Kind == "marker" || strings.Contains(u.ID, ".sticheron.") && verses[psalmverse.Key(u.Body)] {
 			continue
 		}
 		parts := strings.Split(u.ID, ".") // me.MM.DD[sfx].<part…>[.N]

@@ -1,0 +1,1256 @@
+# The English of the paremias: the readings at vespers and at the sixth hour in
+# Lent, and those of the Royal Hours (internal/english/paremias.go).
+#
+# An entry gives a reading for every unit with the Slavonic words of one of its
+# units. ref is the place in the Slavonic Bible (of a composite reading roughly);
+# the text is one of:
+#
+#   lambertsen  a file of the Menaion of I. Lambertsen (english-md), and begins, the
+#               first words of the reading in it; replace corrects its misprints;
+#   brenton     a book of L. Brenton's Septuagint, and its verses in Brenton's own
+#               numbering: a range, or a verse with the words of it that are read
+#               (103, 203, 116, 131: the second and third run of verses in the chapters 3 of
+#               Daniel, 16 and 31 of Proverbs);
+#   kjv         a reference of the lectionary: the King James Version, as the
+#               Apostle and the Gospel (data/english/kjv.yaml, incipits.yaml).
+#
+# «Thus saith the Lord:», «In those days,», «Brethren:», «Beloved:» at the beginning
+# are as the Slavonic has them, and need not be written.
+#
+# corrections: misprints of Ponomar's copy of Brenton (as in kjv.yaml).
+corrections:
+  - {ref: "Job 1:1", from: "than man was", to: "that man was"}
+  - {ref: "Prov 12:22", from: "are a abomination", to: "are an abomination"}
+  - {ref: "Jona 3:7", from: "the king an by", to: "the king and by"}
+  - {ref: "Gen 31:16", from: "our's", to: "ours"}
+
+readings:
+  # --- The Menaion of I. Lambertsen
+
+  - ref: Acts 1:15-26
+    units: [me.08.09.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenAugust/chapters/0809308.md
+    begins: "In those days, Peter stood up"
+  - ref: Baruch 3:36-4:4
+    units: [ev.nativity.reading.17, rh.nativity.3.reading.1]
+    lambertsen: MenaionLambertsenDecember/chapters/1224499.md
+    begins: "This is our God, and there"
+  - ref: Dan 2:31-36, 2:44-45
+    units: [ev.nativity.reading.18]
+    lambertsen: MenaionLambertsenDecember/chapters/1225500.md
+    begins: "Daniel said to Nebuchadnezzar: Thou, O"
+  - ref: Deut 10:13-21
+    units: [me.01.30.gvespers.paremia.2, me.07.16pn.gvespers.paremia.3, me.10.11pn.gvespers.paremia.3, tc.pascha.fathers.reading.3]
+    lambertsen: MenaionLambertsenJuly/chapters/07136.md
+    begins: "In those days, Moses said to the children of Israel: “Behold, the"
+  - ref: Deut 1:7-11, 1:15-17
+    units: [me.01.30.gvespers.paremia.1, me.10.11pn.gvespers.paremia.2, me.07.16pn.gvespers.paremia.2, tc.pascha.fathers.reading.2]
+    lambertsen: MenaionLambertsenDecember/chapters/1218.md
+    begins: "In those days, Moses said to the children of Israel: “Behold, God"
+  - ref: Deut 5:1-3, 5:4-7, 5:6, 5:10, 5:23, 5:24-26, 5:28, 5:1, 5:16, 6:4-6, 6:13, 15:17-18
+    units: [me.08.16.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenAugust/chapters/0816071.md
+    begins: "Moses called all Israel, and said"
+    replace: {"The did not make": "He did not make", "maybe greatly": "may be greatly"}
+  - ref: Deut 5:1, 26:18, 4:6, 4:7, 4:9-13, 4:14, 10:4
+    units: [me.08.16.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenAugust/chapters/0816071.md
+    begins: "Moses said to the people: “Israel,"
+  - ref: Ex 13:18-22
+    units: [me.10.13p.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenMarch/chapters/0331789.md
+    begins: "God led the people round by"
+  - ref: Ex 14:15-18, 14:21-23, 14:27-29
+    units: [ev.theophany.reading.2]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "The Lord said unto Moses: “Why"
+  - ref: Ex 15:22-16:1
+    units: [me.09.14.gvespers.paremia.1, ev.theophany.reading.3]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "Moses brought up the children of"
+  - ref: Ex 24:12-18
+    units: [me.08.06.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenAugust/chapters/0806485.md
+    begins: "The Lord said to Moses: “Come"
+  - ref: Ex 2:5-10
+    units: [ev.theophany.reading.27]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "The daughter of Pharaoh came down"
+  - ref: Ex 33:11-23, 34:4, 34:5-6, 34:8
+    units: [me.08.06.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenAugust/chapters/0806485.md
+    begins: "In those days, the Lord spake"
+  - ref: Ex 3:1-8
+    units: [me.03.25.lent.paremia.1, me.07.23p.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenFebruary/chapters/0221524.md
+    begins: "Moses came to Horeb, the mountain"
+  - ref: Ex 3:7, 12:51, 13:2, 10:8, 13:3, 13:11, 13:12, 13:14-16, 13:9, 22:29, 30:33, 10:22-23, 29:41-42, 36:8, 9:7, 12:12, 6:26
+    units: [me.02.02.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenFebruary/chapters/0202519.md
+    begins: "And the Lord spake to Moses"
+  - ref: Ex 40:1-4, 40:5, 40:9, 29:37, 40:16, 40:34-35
+    units: [me.11.21.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenNovember/chapters/1121516.md
+    begins: "The Lord spake to Moses, saying:"
+  - ref: Ezek 43:27-44:4
+    units: [me.01.25p.gvespers.paremia.2, me.02.05p.gvespers.paremia.2, me.10.24p.gvespers.paremia.2, me.10.01.gvespers.paremia.2, me.07.12p.gvespers.paremia.2, me.08.15.gvespers.paremia.2, me.09.08.gvespers.paremia.2, me.11.27.gvespers.paremia.2, me.03.25.vigil.paremia.2, me.08.19p.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenDecember/chapters/1209456.md
+    begins: "Thus saith the Lord: It shall"
+  - ref: Gen 14:14-20
+    units: [me.10.11pn.gvespers.paremia.1, me.07.16pn.gvespers.paremia.1, tc.pascha.fathers.reading.1]
+    lambertsen: MenaionLambertsenJuly/chapters/07136.md
+    begins: "Abram, having heard that Lot, his"
+  - ref: Gen 17:15-17, 17:19, 18:11, 18:12-14, 21:1-2, 21:4-8
+    units: [me.06.24.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenJune/chapters/0624.md
+    begins: "God said to Abraham: “Sarai thy"
+  - ref: Gen 17:1-2, 17:4-7, 17:8, 17:3, 17:9-10, 17:11, 17:7, 17:12, 17:14
+    units: [me.01.01.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenJanuary/chapters/0101501.md
+    begins: "God appeared unto Abram and said"
+  - ref: Gen 1:1-13
+    units: [ev.theophany.reading.1, ev.nativity.reading.1]
+    lambertsen: MenaionLambertsenDecember/chapters/1225500.md
+    begins: "In the beginning God made the"
+  - ref: Gen 28:10-17
+    units: [me.07.12p.gvespers.paremia.1, me.03.25.vigil.paremia.1, me.10.13p.gvespers.paremia.1, me.08.15.gvespers.paremia.1, me.02.05p.gvespers.paremia.1, me.01.25p.gvespers.paremia.1, me.11.09p.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenMarch/chapters/0325442.md
+    begins: "Jacob went forth from the well"
+  - ref: Gen 32:1-10
+    units: [ev.theophany.reading.26]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "And looking up, Jacob saw the"
+  - ref: III_Kings 13:20, 13:21, 17:1-22, 17:21-23
+    units: [om.elijah.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenJuly/chapters/0720.md
+    begins: "The word of the Lord came"
+  - ref: III_Kings 18:1, 18:17-36, 18:37-41, 18:44-45, 18:42, 18:45-19:16
+    units: [om.elijah.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenJuly/chapters/0720.md
+    begins: "The word of God came to"
+  - ref: III_Kings 18:30-36, 18:37-39
+    units: [ev.theophany.reading.29]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "Elijah said to the people: “Come"
+  - ref: III_Kings 19:3-4, 19:5-9, 19:11-13, 19:15, 19:16
+    units: [me.08.06.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenAugust/chapters/0806485.md
+    begins: "In those days, Elijah came to"
+  - ref: III_Kings 5:3, 8:63-64, 8:1, 8:3, 8:4, 8:5, 8:6-8, 8:9, 8:10-11, 5:3
+    units: [me.11.21.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenNovember/chapters/1121516.md
+    begins: "It came to pass that Solomon"
+  - ref: III_Kings 8:22-23, 8:27-30
+    units: [me.05.21.gvespers.paremia.1, me.09.13.renewal.paremia.1, me.07.15.gvespers.paremia.1, me.08.16.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenAugust/chapters/0816071.md
+    begins: "Solomon stood up in front of"
+  - ref: IV_Kings 2:19-20, 2:21-22
+    units: [ev.theophany.reading.30]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "The men of the city said"
+  - ref: IV_Kings 2:6-14
+    units: [ev.theophany.reading.14]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "And Elijah said to Elisha: “Stay"
+  - ref: IV_Kings 3:6-7, 1:12, 2:8, 2:1-2, 2:6-14
+    units: [om.elijah.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenJuly/chapters/0720.md
+    begins: "It came to pass in those days that Elijah found Elisha"
+  - ref: IV_Kings 5:9-14
+    units: [ev.theophany.reading.15]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "There came Naaman, prince of the"
+  - ref: I_Jn 1:1-7
+    units: [me.10.06.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenOctober/chapters/1006.md
+    begins: "That which was from the beginning,"
+  - ref: I_Jn 3:21-4:6
+    units: [om.apostle.gvespers.paremia.1, me.09.26.gvespers.paremia.1, me.01.14p.gvespers.paremia.1, me.08.09.gvespers.paremia.2, me.05.08.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenJanuary/chapters/0114344.md
+    begins: "Beloved: If our heart condemn us"
+  - ref: I_Jn 4:11-16
+    units: [me.09.26.gvespers.paremia.2, om.apostle.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenMay/chapters/0508462.md
+    begins: "Beloved: if God so loved us,"
+  - ref: I_Jn 4:20-5:5
+    units: [om.apostle.gvespers.paremia.3, me.09.26.gvespers.paremia.3, me.01.14p.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenDecember/chapters/1220.md
+    begins: "Beloved, if a man say, I"
+  - ref: I_Pet 1:1-2:6
+    units: [me.11.30.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenNovember/chapters/1130114.md
+    begins: "Peter, an apostle of Jesus Christ,"
+  - ref: I_Pet 1:13-19
+    units: [om.apostles.gvespers.paremia.2, me.06.11.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenJune/chapters/0611300.md
+    begins: "Beloved: Gird up the loins of"
+  - ref: I_Pet 1:3-9
+    units: [om.apostles.gvespers.paremia.1, me.06.11.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenJune/chapters/0611300.md
+    begins: "Brethren: Blessed be the God and"
+  - ref: I_Pet 2:11-24
+    units: [me.06.11.gvespers.paremia.3, om.apostles.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenJune/chapters/0629481.md
+    begins: "Beloved, I beseech you as strangers"
+  - ref: I_Pet 2:21-3:9
+    units: [me.11.30.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenNovember/chapters/1114.md
+    begins: "Beloved, Christ also suffered for us,"
+  - ref: I_Pet 4:1-11
+    units: [me.11.30.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenNovember/chapters/1130114.md
+    begins: "Beloved, forasmuch as Christ hath suffered"
+  - ref: Isa 11:1-5, 11:6-10
+    units: [ev.nativity.reading.16]
+    lambertsen: MenaionLambertsenDecember/chapters/1225500.md
+    begins: "Thus saith the Lord: There shall"
+  - ref: Isa 12:3-6
+    units: [wb.reading.3, rh.theophany.6.reading.1]
+    lambertsen: MenaionLambertsenJanuary/chapters/0105504.md
+    begins: "Thus saith the Lord: Draw ye"
+  - ref: Isa 14:7-20
+    units: [me.11.08.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenNovember/chapters/1108.md
+    begins: "Thus saith the Lord: All the"
+    replace:
+      "Thou also been taken, even as we. and thou art numbered amongst us.": "Thou also hast been taken, even as we, and thou art numbered amongst us.”"
+      "shall Lucifer, who rose in the morning, fallen": "hath Lucifer, who rose in the morning, fallen"
+      "defiled with blood shalt not be pure": "defiled with blood shall not be pure"
+      "who were in captivity.": "who were in captivity.”"
+  - ref: Isa 19:1, 19:3-5, 19:12, 19:16-17, 19:19-21
+    units: [me.02.02.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenFebruary/chapters/0202519.md
+    begins: "Behold, the Lord sitteth on a"
+  - ref: Isa 1:16-20
+    units: [rh.theophany.3.reading.1, ev.theophany.reading.25]
+    lambertsen: MenaionLambertsenJanuary/chapters/0105504.md
+    begins: "Thus saith the Lord: Wash ye,"
+  - ref: Isa 35:1-10
+    units: [me.09.12p.gvespers.paremia.1, rh.theophany.1.reading.1, wb.reading.1]
+    lambertsen: MenaionLambertsenNovember/chapters/112623.md
+    begins: "Be glad, thou thirsty desert. Let"
+  - ref: Isa 40:1-3, 40:9, 41:17-18, 45:8, 48:20-21, 54:1
+    units: [me.08.29.gvespers.paremia.1, me.06.24.gvespers.paremia.3, me.02.24.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenAugust/chapters/0829237.md
+    begins: "Thus saith the Lord: Comfort ye,"
+  - ref: Isa 43:9-14
+    units: [me.06.02.gvespers.paremia.1, me.04.23.gvespers.paremia.1, om.hieromartyr.gvespers.paremia.1, me.03.09.gvespers.paremia.1, me.02.04.gvespers.paremia.1, me.01.25pn.gvespers.paremia.1, tc.pascha.all_saints.reading.1]
+    lambertsen: MenaionLambertsenJanuary/chapters/01223.md
+    begins: "Thus saith the Lord: All the"
+  - ref: Isa 49:8-15
+    units: [ev.theophany.reading.31, rh.theophany.9.reading.1, me.russian_saints.reading.1]
+    lambertsen: MenaionLambertsenJanuary/chapters/0105504.md
+    begins: "Thus saith the Lord: “In an"
+  - ref: Isa 60:1-16
+    units: [me.07.15.gvespers.paremia.3, me.05.21.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenAugust/chapters/0830404.md
+    begins: "Be enlightened, be enlightened, O Jerusalem,"
+  - ref: Isa 60:11-16
+    units: [me.09.14.gvespers.paremia.3, me.08.01.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenSeptember/chapters/0914406.md
+    begins: "Thus saith the Lord: Thy gates"
+  - ref: Isa 61:10-62:5
+    units: [me.05.21.gvespers.paremia.2, me.07.15.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenAugust/chapters/0830404.md
+    begins: "Let my soul rejoice in the"
+  - ref: Isa 63:15-64:5, 64:8-9
+    units: [me.10.26.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenOctober/chapters/1026.md
+    begins: "Turn from heaven, and look from"
+  - ref: Isa 6:1-12
+    units: [me.02.02.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenFebruary/chapters/0202519.md
+    begins: "And it came to pass in"
+  - ref: Isa 7:10-16, 8:1-4, 8:8-10
+    units: [ev.nativity.reading.31]
+    lambertsen: MenaionLambertsenDecember/chapters/1224499.md
+    begins: "The Lord again spake to Ahaz,"
+  - ref: Isa 9:6-7
+    units: [ev.nativity.reading.30, rh.nativity.9.reading.1]
+    lambertsen: MenaionLambertsenDecember/chapters/1224499.md
+    begins: "A Child is born to us,"
+  - ref: Jas 1:1-12
+    units: [me.10.06.gvespers.paremia.2, me.04.30.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenOctober/chapters/1006.md
+    begins: "James, a servant of God and"
+  - ref: Jas 1:13-27
+    units: [me.04.30.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenApril/chapters/0425.md
+    begins: "Let no man say when he"
+  - ref: Jas 2:1-13
+    units: [me.04.30.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenApril/chapters/0425.md
+    begins: "My brethren, have not the faith"
+  - ref: Jerem 2:2-12
+    units: [me.10.26.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenOctober/chapters/1026.md
+    begins: "Thus saith the Lord: “I remember"
+  - ref: Josh 3:7-8, 3:15-17
+    units: [ev.theophany.reading.13]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "The Lord said unto Joshua: “This"
+  - ref: Josh 5:13-15
+    units: [me.11.08.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenNovember/chapters/1108.md
+    begins: "And it came to pass, when"
+    replace: {"standest is holy”": "standest is holy.” And Joshua did so."}
+  - ref: Jude 1:1-10
+    units: [me.06.19.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenJune/chapters/0619302.md
+    begins: "Jude, the servant of Jesus Christ,"
+  - ref: Jude 1:1-7, 1:17-25, 1:23-25, 1:4
+    units: [me.10.06.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenOctober/chapters/1006.md
+    begins: "Jude, the servant of Jesus Christ,"
+  - ref: Jude 1:11-16
+    units: [me.06.19.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenJune/chapters/0619302.md
+    begins: "Woe unto them! for they have"
+  - ref: Jude 1:17-25
+    units: [me.06.19.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenJune/chapters/0619302.md
+    begins: "Beloved, remember ye the words which"
+  - ref: Judg 20:27, 10:9-10, 6:11-24
+    units: [me.11.08.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenNovember/chapters/1108.md
+    begins: "And it came to pass in"
+  - ref: Judg 20:27, 13:2-5, 13:6, 13:7-8, 13:13, 13:14, 13:17-18, 13:21
+    units: [me.06.24.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenJune/chapters/0624.md
+    begins: "In those days, there was a"
+  - ref: Judg 6:36-40
+    units: [ev.theophany.reading.28]
+    lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
+    begins: "Gideon said unto God: “If Thou"
+  - ref: Mal 3:1, 3:2-3, 3:5-6, 3:7, 3:12, 2:4, 4:3-6, 2:16
+    units: [me.08.29.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenAugust/chapters/0829237.md
+    begins: "Thus saith the Lord Almighty: Behold,"
+  - ref: Mal 3:1, 3:2-3, 3:5-6, 3:7, 3:12, 2:4, 4:3-6, 2:16
+    units: [me.02.24.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenFebruary/chapters/022412.md
+    begins: "Thus saith the Lord Almighty: Behold,"
+  - ref: Mica 4:6-7, 5:2-4
+    units: [ev.nativity.reading.3]
+    lambertsen: MenaionLambertsenDecember/chapters/1225500.md
+    begins: "In those days, the Lord said:"
+  - ref: Mica 5:2-4
+    units: [rh.nativity.1.reading.1]
+    lambertsen: MenaionLambertsenDecember/chapters/1224499.md
+    begins: "Thus saith the Lord: And thou,"
+  - ref: Num 23:6-7, 24:5-7, 24:8-9, 24:17-18
+    units: [ev.nativity.reading.2]
+    lambertsen: MenaionLambertsenDecember/chapters/1225500.md
+    begins: "The Spirit of God came upon"
+  - ref: Prov 10:31-11:2, 11:4, 11:3, 11:5-12
+    units: [me.03.04p.gvespers.paremia.2, me.12.06.gvespers.paremia.2, me.07.28p.gvespers.paremia.2, om.hierarchs.gvespers.paremia.2, me.01.01.gvespers.paremia.3, me.05.20.gvespers.paremia.2, me.02.12.gvespers.paremia.2, me.09.25.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenApril/chapters/0426455.md
+    begins: "The mouth of the righteous droppeth"
+  - ref: Prov 10:7, 10:6, 3:13-16, 8:6, 8:34, 8:35, 8:4, 8:12, 8:14, 8:17, 8:5-7, 8:8-9, 22:20
+    units: [me.09.12p.gvespers.paremia.2, om.hierarch.gvespers.paremia.1, me.01.27.gvespers.paremia.1, me.05.20.gvespers.paremia.1, me.01.09.gvespers.paremia.1, me.09.25.gvespers.paremia.1, me.10.04.gvespers.paremia.1, me.09.04p.gvespers.paremia.1, me.01.25.gvespers.paremia.1, me.12.21.gvespers.paremia.1, me.03.04p.gvespers.paremia.1, me.07.28p.gvespers.paremia.1, me.02.12.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenApril/chapters/0410286.md
+    begins: "The memory of the just is"
+  - ref: Prov 3:11-18
+    units: [me.09.14.gvespers.paremia.2, me.08.01.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenSeptember/chapters/0914406.md
+    begins: "My son, despise not the chastening"
+  - ref: Prov 3:19-34
+    units: [me.09.13.renewal.paremia.2]
+    lambertsen: MenaionLambertsenSeptember/chapters/0913405.md
+    begins: "God by wisdom founded the earth,"
+  - ref: Prov 8:22-30
+    units: [me.03.25.lent.paremia.2, me.01.01.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenJanuary/chapters/0101501.md
+    begins: "The Lord made me the beginning"
+  - ref: Prov 9:1-11
+    units: [me.08.17p.gvespers.paremia.3, me.08.01.gvespers.paremia.3, me.07.12p.gvespers.paremia.3, tc.pascha.midfeast.reading.3, me.10.24p.gvespers.paremia.3, me.03.25.vigil.paremia.3, me.01.25p.gvespers.paremia.3, me.02.05p.gvespers.paremia.3, me.09.13.renewal.paremia.3]
+    lambertsen: MenaionLambertsenAugust/chapters/0801.md
+    begins: "Wisdom hath built a house for"
+  - ref: Wisd 1:11-12, 3:14, 1:1-2, 6:12, 6:14, 6:15-16, 8:2, 8:3-4, 8:7-8, 7:6-7, 8:21-9:3, 9:4-5, 9:10, 9:11, 9:14
+    units: [me.07.03.gvespers.paremia.3, me.09.21p.gvespers.paremia.2, om.hierarch.gvespers.paremia.2, me.09.04p.gvespers.paremia.2, me.01.09.gvespers.paremia.3, me.10.04.gvespers.paremia.2, me.01.27.gvespers.paremia.2, me.06.15.gvespers.paremia.2, me.11.13.gvespers.paremia.2, me.12.21.gvespers.paremia.3, me.01.25.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenJanuary/chapters/0109508.md
+    begins: "The mouth of the righteous droppeth"
+  - ref: Wisd 3:1-9
+    units: [om.confessor.gvespers.paremia.1, me.02.20p.gvespers.paremia.1, me.08.08p.gvespers.paremia.2, me.russian_saints.reading.3, me.03.09.gvespers.paremia.2, me.07.05.gvespers.paremia.1, om.hieromartyr.gvespers.paremia.2, me.04.01.gvespers.paremia.1, tc.pascha.all_saints.reading.2, me.01.25pn.gvespers.paremia.2, me.12.05.gvespers.paremia.1, me.03.04p.gvespers.paremia.3, me.02.04.gvespers.paremia.2, me.06.02.gvespers.paremia.2, me.07.30p.gvespers.paremia.2, me.06.28p.gvespers.paremia.1, me.05.23p.gvespers.paremia.1, me.10.02p.gvespers.paremia.1, me.01.30.gvespers.paremia.3, me.02.11.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenJuly/chapters/0704.md
+    begins: "But the souls of the righteous"
+  - ref: Wisd 4:1-2, 6:21, 6:23, 7:15, 7:21-22, 7:26, 7:27, 7:29, 10:9, 10:10, 10:12, 1:16-2:1, 2:10-11, 2:12-16, 2:17, 2:19-22, 15:2, 16:13, 16:8-9
+    units: [me.11.13.gvespers.paremia.3, om.hierarch.gvespers.paremia.3, me.06.15.gvespers.paremia.3, me.10.04.gvespers.paremia.3, me.01.27.gvespers.paremia.3, me.09.04p.gvespers.paremia.3, me.09.21p.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenApril/chapters/0426455.md
+    begins: "When the righteous man is praised,"
+  - ref: Wisd 4:7, 4:16, 4:17, 4:19-5:7
+    units: [om.confessor.gvespers.paremia.3, me.01.09.gvespers.paremia.2, me.07.03.gvespers.paremia.2, me.02.24.gvespers.paremia.3, me.08.29.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenJanuary/chapters/0109508.md
+    begins: "Though the righteous be prevented with"
+  - ref: Wisd 4:7-15
+    units: [om.hierarchs.gvespers.paremia.3, me.09.09p.gvespers.paremia.3, me.02.20p.gvespers.paremia.2, me.06.28p.gvespers.paremia.3, me.04.01.gvespers.paremia.2, me.11.06.gvespers.paremia.3, me.02.11.gvespers.paremia.2, me.01.25pn.gvespers.paremia.3, me.05.23p.gvespers.paremia.3, me.07.30p.gvespers.paremia.3, me.02.12.gvespers.paremia.3, me.07.28p.gvespers.paremia.3, me.08.03.gvespers.paremia.3, me.01.25.gvespers.paremia.3, me.06.02.gvespers.paremia.3, me.02.04.gvespers.paremia.3]
+    lambertsen: MenaionLambertsenAugust/chapters/0803.md
+    begins: "Though the righteous be prevented with"
+  - ref: Wisd 5:15-6:3
+    units: [me.03.09.gvespers.paremia.3, om.confessor.gvespers.paremia.2, me.08.03.gvespers.paremia.1, om.hieromartyr.gvespers.paremia.3, me.10.10p.gvespers.paremia.1, me.02.11.gvespers.paremia.3, me.05.03.gvespers.paremia.1, me.10.02p.gvespers.paremia.3, me.02.20p.gvespers.paremia.3, me.05.23p.gvespers.paremia.2, tc.pascha.all_saints.reading.3, me.06.28p.gvespers.paremia.2, me.04.01.gvespers.paremia.3, me.08.08p.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenDecember/chapters/1205.md
+    begins: "The righteous live for evermore; their"
+
+  # --- The Septuagint of L. Brenton
+
+  - ref: Dan 3:1-56
+    units: [tp.great_sat.vespers.paremia.15]
+    brenton: Dan
+    verses:
+    - "3:1-23"
+    - "103:1-33"
+  - ref: Ex 12:1-11
+    units: [tp.great_sat.vespers.paremia.3]
+    brenton: Ex
+    verses:
+    - "12:1-11"
+  - ref: Ex 13:20-14:32
+    units: [tp.great_sat.vespers.paremia.6]
+    brenton: Ex
+    verses:
+    - "13:20-14:31"
+    - "15:1": "Then sang Moses and the children of Israel this song to God, and spoke, saying:"
+  - ref: Ex 19:10-19
+    units: [tp.great_thu.vespers.paremia.1]
+    brenton: Ex
+    verses:
+    - "19:10-19"
+  - ref: Ex 1:1-20
+    units: [tp.great_mon.vespers.reading.1]
+    brenton: Ex
+    verses:
+    - "1:1-20"
+  - ref: Ex 2:11-22
+    units: [tp.great_wed.vespers.reading.1]
+    brenton: Ex
+    verses:
+    - "2:11-22"
+  - ref: Ex 2:5-10
+    units: [tp.great_tue.vespers.reading.1]
+    brenton: Ex
+    verses:
+    - "2:5-10"
+  - ref: Ex 33:11-23
+    units: [tp.great_fri.vespers.paremia.1]
+    brenton: Ex
+    verses:
+    - "33:11-23"
+  - ref: Ex 3:1-5
+    units: [me.10.13p.gvespers.paremia.2]
+    brenton: Ex
+    verses:
+    - "3:1-5"
+  - ref: Ezek 1:1-20
+    units: [tp.great_mon.hour6.reading]
+    brenton: Ezek
+    verses:
+    - "1:1-20"
+  - ref: Ezek 1:21-2:1
+    units: [tp.great_tue.hour6.reading]
+    brenton: Ezek
+    verses:
+    - "1:21-28"
+    - "2:1": "This was the appearance of the likeness of the glory of the Lord."
+  - ref: Ezek 22:20, 36:24-28
+    units: [tc.pascha.pentecost.reading.3]
+    brenton: Ezek
+    verses:
+    - "36:24-28"
+  - ref: Ezek 2:3-3:3
+    units: [tp.great_wed.hour6.reading]
+    brenton: Ezek
+    verses:
+    - "2:3": "The Lord said to me, Son of Man, I send thee forth to the house of Israel, them that provoke me; who have provoked me, they and their fathers to this day."
+    - "2:4-3:3"
+  - ref: Ezek 37:1-14
+    units: [tp.great_sat.matins.paremia]
+    brenton: Ezek
+    verses:
+    - "37:1-14"
+  - ref: Gen 10:32-11:9
+    units: [tp.w4_thu.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "10:32-11:9"
+  - ref: Gen 12:1-7
+    units: [tp.w4_fri.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "12:1-7"
+  - ref: Gen 13:12-18
+    units: [tp.w5_mon.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "13:11": "Abram dwelt in the land of Chanaan."
+    - "13:12-18"
+  - ref: Gen 15:1-15
+    units: [tp.w5_tue.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "15:1": "The word of the Lord came to Abram in a vision, saying, Fear not, Abram, I shield thee, thy reward shall be very great."
+    - "15:2-15"
+  - ref: Gen 17:1-9
+    units: [tp.w5_wed.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "17:1-9"
+  - ref: Gen 18:20-33
+    units: [tp.w5_thu.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "18:20-33"
+  - ref: Gen 1:1-13
+    units: [tp.great_sat.vespers.paremia.1, tp.w1_mon.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "1:1-13"
+  - ref: Gen 1:14-23
+    units: [tp.w1_tue.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "1:14-23"
+  - ref: Gen 1:24-2:3
+    units: [tp.w1_wed.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "1:24-2:3"
+  - ref: Gen 22:1-18
+    units: [tp.w5_fri.vespers.reading.1, tp.great_sat.vespers.paremia.10]
+    brenton: Gen
+    verses:
+    - "22:1-18"
+  - ref: Gen 27:1-41
+    units: [tp.w6_mon.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "27:1-40"
+    - "27:41": "And Esau was angry with Jacob because of the blessing, with which his father blessed him."
+  - ref: Gen 2:20-3:20
+    units: [tp.w1_fri.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "2:20-3:21"
+  - ref: Gen 2:4-19
+    units: [tp.w1_thu.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "2:4-19"
+  - ref: Gen 31:3-16
+    units: [tp.w6_tue.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "31:3-16"
+  - ref: Gen 3:21-4:7
+    units: [tp.w2_mon.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "3:22-4:7"
+  - ref: Gen 43:26-31, 45:1-16
+    units: [tp.w6_wed.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "43:26": "The brethren of Joseph brought him the gifts which they had in their hands, into the house; and they did him reverence with their face to the ground."
+    - "43:27-30"
+    - "43:31": "And he washed his face and came out, and refrained himself."
+    - "45:1-16"
+  - ref: Gen 46:1-7
+    units: [tp.w6_thu.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "46:1-7"
+  - ref: Gen 49:1-2, 49:8-12
+    units: [tp.palm.vespers.paremia.1]
+    brenton: Gen
+    verses:
+    - "49:1-2"
+    - "49:8-12"
+  - ref: Gen 49:33-50:26
+    units: [tp.w6_fri.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "49:33-50:26"
+  - ref: Gen 4:16-26
+    units: [tp.w2_wed.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "4:16-26"
+  - ref: Gen 4:8-15
+    units: [tp.w2_tue.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "4:8-15"
+  - ref: Gen 5:1-24
+    units: [tp.w2_thu.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "5:1-24"
+  - ref: Gen 5:32-6:8
+    units: [tp.w2_fri.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "6:1-9"
+  - ref: Gen 6:9-22
+    units: [tp.w3_mon.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "6:10": "Noe was a just man; being perfect in his generation, Noe was well-pleasing to God."
+    - "6:11-23"
+  - ref: Gen 7:1-5
+    units: [tp.w3_tue.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "7:1-5"
+  - ref: Gen 7:10, 7:11-8:3
+    units: [tp.w3_thu.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "7:11-8:2"
+    - "8:3": "And the water subsided, and went off the earth, and after an hundred and fifty days the water was diminished."
+  - ref: Gen 7:6-9
+    units: [tp.w3_wed.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "7:6-9"
+  - ref: Gen 8:21-9:7
+    units: [tp.w4_mon.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "8:21": "The Lord God having considered, said, I will not any more curse the earth, because of the works of men, because the imagination of man is intently bent upon evil things from his youth, I will not therefore any more smite all living flesh as I have done."
+    - "8:22-9:7"
+  - ref: Gen 8:4-21
+    units: [tp.w3_fri.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "8:3": "The ark rested in the seventh month, on the twenty-seventh day of the month, on the mountains of Ararat."
+    - "8:4-20"
+    - "8:21": "And the Lord God smelled a smell of sweetness."
+  - ref: Gen 9:18-10:1
+    units: [tp.w4_wed.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "9:18-10:1"
+  - ref: Gen 9:8-17
+    units: [tp.w4_tue.vespers.reading.1]
+    brenton: Gen
+    verses:
+    - "9:8-17"
+  - ref: III_Kings 17:8-23
+    units: [tp.great_sat.vespers.paremia.8]
+    brenton: III_Kings
+    verses:
+    - "17:8-24"
+  - ref: IV_Kings 4:8-37
+    units: [tp.great_sat.vespers.paremia.12]
+    brenton: IV_Kings
+    verses:
+    - "4:8-37"
+  - ref: Isa 10:12-20
+    units: [tp.w3_wed.hour6.reading]
+    brenton: Isa
+    verses:
+    - "10:12-20"
+  - ref: Isa 11:10-12:2
+    units: [tp.w3_thu.hour6.reading]
+    brenton: Isa
+    verses:
+    - "11:10-12:2"
+  - ref: Isa 13:2-13
+    units: [tp.w3_fri.hour6.reading]
+    brenton: Isa
+    verses:
+    - "13:2-13"
+  - ref: Isa 14:24-32
+    units: [tp.w4_mon.hour6.reading]
+    brenton: Isa
+    verses:
+    - "14:24-32"
+  - ref: Isa 1:1-20
+    units: [tp.w1_mon.hour6.reading]
+    brenton: Isa
+    verses:
+    - "1:1-20"
+  - ref: Isa 1:19-2:3
+    units: [tp.w1_tue.hour6.reading]
+    brenton: Isa
+    verses:
+    - "1:19-2:2"
+    - "2:3": "And many nations shall go and say, Come, and let us go up to the mountain of the Lord, and to the house of the God of Jacob; and he will tell us his way, and we will walk in it."
+  - ref: Isa 25:1-9
+    units: [tp.w4_tue.hour6.reading]
+    brenton: Isa
+    verses:
+    - "25:1-9"
+  - ref: Isa 26:21-27:9
+    units: [tp.w4_wed.hour6.reading]
+    brenton: Isa
+    verses:
+    - "26:21-27:9"
+  - ref: Isa 28:14-22
+    units: [tp.w4_thu.hour6.reading]
+    brenton: Isa
+    verses:
+    - "28:14-22"
+  - ref: Isa 29:13-23
+    units: [tp.w4_fri.hour6.reading]
+    brenton: Isa
+    verses:
+    - "29:13": "This people draw nigh to me with their mouth, and they honour me with their lips, but their heart is far from me: but in vain do they worship me, teaching the commandments and doctrines of men."
+    - "29:14-23"
+  - ref: Isa 2:11-21
+    units: [tp.w1_thu.hour6.reading]
+    brenton: Isa
+    verses:
+    - "2:11": "The Lord alone shall be exalted in that day."
+    - "2:12-21"
+  - ref: Isa 2:2-3
+    units: [tc.pascha.ascension.reading.1]
+    brenton: Isa
+    verses:
+    - "2:2"
+    - "2:3": "And many nations shall go and say, Come, and let us go up to the mountain of the Lord, and to the house of the God of Jacob; and he will tell us his way, and we will walk in it."
+  - ref: Isa 2:3-11
+    units: [tp.w1_wed.hour6.reading]
+    brenton: Isa
+    verses:
+    - "2:3": "Out of Sion shall go forth the law, and the word of the Lord out of Jerusalem."
+    - "2:4-11"
+  - ref: Isa 37:33-38:6
+    units: [tp.w5_mon.hour6.reading]
+    brenton: Isa
+    verses:
+    - "37:33-38:6"
+  - ref: Isa 3:1-14
+    units: [tp.w1_fri.hour6.reading]
+    brenton: Isa
+    verses:
+    - "3:1-13"
+    - "3:14": "The Lord himself shall enter into judgment with the elders of the people, and with their rulers."
+  - ref: Isa 40:18-31
+    units: [tp.w5_tue.hour6.reading]
+    brenton: Isa
+    verses:
+    - "40:18-30"
+    - "40:31": "but they that wait on God shall renew their strength."
+  - ref: Isa 41:4-14
+    units: [tp.w5_wed.hour6.reading]
+    brenton: Isa
+    verses:
+    - "41:4": "I God, the first and to all futurity, I AM."
+    - "41:5-14"
+  - ref: Isa 42:5-16
+    units: [tp.w5_thu.hour6.reading]
+    brenton: Isa
+    verses:
+    - "42:5-16"
+  - ref: Isa 45:11-17
+    units: [tp.w5_fri.hour6.reading]
+    brenton: Isa
+    verses:
+    - "45:11-17"
+  - ref: Isa 48:17-49:4
+    units: [tp.w6_mon.hour6.reading]
+    brenton: Isa
+    verses:
+    - "48:17-49:4"
+  - ref: Isa 49:6-10
+    units: [tp.w6_tue.hour6.reading]
+    brenton: Isa
+    verses:
+    - "49:6": "Behold, I have given thee for the covenant of a race, for a light of the Gentiles, that thou shouldest be for salvation to the end of the earth."
+    - "49:7-9"
+    - "49:10": "They shall not hunger, neither shall they thirst; neither shall the heat nor the sun smite them; but he that has mercy on them shall comfort them."
+  - ref: Isa 4:2-5:7
+    units: [tp.w2_mon.hour6.reading]
+    brenton: Isa
+    verses:
+    - "4:2-5:6"
+    - "5:7": "For the vineyard of the Lord of hosts is the house of Israel, and the men of Juda his beloved plant."
+  - ref: Isa 50:4-11
+    units: [rh.great_fri.3.reading.1, tp.great_thu.vespers.paremia.3]
+    brenton: Isa
+    verses:
+    - "50:4-11"
+  - ref: Isa 52:13-54:1
+    units: [rh.great_fri.6.reading.1]
+    brenton: Isa
+    verses:
+    - "52:13-53:12"
+    - "54:1": "Rejoice, thou barren that bearest not; break forth and cry, thou that dost not travail: for more are the children of the desolate than of her that has a husband."
+  - ref: Isa 52:13-54:1
+    units: [tp.great_fri.vespers.paremia.3]
+    brenton: Isa
+    verses:
+    - "52:13-53:12"
+    - "54:1": "Rejoice, thou barren that bearest not; break forth and cry, thou that dost not travail: for more are the children of the desolate than of her that has a husband."
+  - ref: Isa 55:1, 52:4, 12:3-4, 55:2-3, 55:6-13, 45:11
+    units: [tc.pascha.midfeast.reading.2]
+    brenton: Isa
+    verses:
+    - "55:1"
+    - "12:3": "For thus saith the Lord Almighty to you: My people, draw ye water with joy out of the wells of salvation."
+    - "12:4": "And in that day thou shalt say, sing to the Lord, call aloud upon his name, proclaim his glorious deeds among the Gentiles; make mention that his name is exalted."
+    - "55:2": "My people, hearken to me, and ye shall eat that which is good, and your soul shall feast itself on good things."
+    - "55:3": "Give heed with your ears, and follow my ways: hearken to me, and your soul shall live in prosperity; and I will make with you an everlasting covenant."
+    - "55:6": "And call upon me; and when ye shall draw nigh to me,"
+    - "55:7": "let the ungodly leave his ways, and the transgressor his counsels: and return ye to me, and I will have mercy upon you, and will pardon your sins."
+    - "55:8-12"
+    - "55:13": "And instead of the bramble shall come up the cypress, and instead of the nettle shall come up the myrtle: and the Lord shall be for a name, and for an everlasting sign, and shall not fail, saith the Lord God, the Holy One of Israel."
+  - ref: Isa 55:1-13
+    units: [wb.reading.2]
+    brenton: Isa
+    verses:
+    - "55:1-13"
+  - ref: Isa 58:1-11
+    units: [tp.w6_wed.hour6.reading]
+    brenton: Isa
+    verses:
+    - "58:1-10"
+    - "58:11": "and thy God shall be with thee continually."
+  - ref: Isa 5:16-25
+    units: [tp.w2_wed.hour6.reading]
+    brenton: Isa
+    verses:
+    - "5:16-25"
+  - ref: Isa 5:7-16
+    units: [tp.w2_tue.hour6.reading]
+    brenton: Isa
+    verses:
+    - "5:7-16"
+  - ref: Isa 60:1-16
+    units: [tp.great_sat.vespers.paremia.2]
+    brenton: Isa
+    verses:
+    - "60:1-16"
+  - ref: Isa 61:1-9
+    units: [tp.great_sat.vespers.paremia.11]
+    brenton: Isa
+    verses:
+    - "61:1-9"
+  - ref: Isa 61:10-62:5
+    units: [tp.great_sat.vespers.paremia.9]
+    brenton: Isa
+    verses:
+    - "61:10": "Let my soul rejoice in the Lord; for he has clothed me with the robe of salvation, and the garment of joy: he has put a mitre on me as on a bridegroom, and adorned me with ornaments as a bride."
+    - "61:11-62:5"
+  - ref: Isa 61:11, 62:10-63:3, 63:7-9
+    units: [tc.pascha.ascension.reading.2]
+    brenton: Isa
+    verses:
+    - "62:10": "Go ye, and enter in through my gates; prepare my way, and make a way for my people; and cast the stones out of the way; lift up a standard for the Gentiles."
+    - "62:11-63:2"
+    - "63:3": "I have trodden the winepress alone, and of the nations there is not a man with me."
+    - "63:7-9"
+  - ref: Isa 62:6-12
+    units: [me.05.24.gvespers.paremia.2]
+    brenton: Isa
+    verses:
+    - "62:6-12"
+  - ref: Isa 63:11-64:5
+    units: [tp.great_sat.vespers.paremia.13]
+    brenton: Isa
+    verses:
+    - "63:11": "Where is he that brought up from the sea the shepherd of the sheep? where is he that put his Holy Spirit in them?"
+    - "63:12-64:4"
+    - "64:5": "For these blessings shall happen to them that work righteousness, and they shall remember thy ways."
+  - ref: Isa 65:8-16
+    units: [tp.w6_thu.hour6.reading]
+    brenton: Isa
+    verses:
+    - "65:8-15"
+    - "65:16": "which shall be blessed on the earth; for they shall bless the true God."
+  - ref: Isa 66:10-24
+    units: [tp.w6_fri.hour6.reading]
+    brenton: Isa
+    verses:
+    - "66:10-24"
+  - ref: Isa 6:1-12
+    units: [tp.w2_thu.hour6.reading]
+    brenton: Isa
+    verses:
+    - "6:1-12"
+  - ref: Isa 7:1-14
+    units: [tp.w2_fri.hour6.reading]
+    brenton: Isa
+    verses:
+    - "7:1-13"
+    - "7:14": "Therefore the Lord himself shall give you a sign."
+  - ref: Isa 8:13-9:7
+    units: [tp.w3_mon.hour6.reading]
+    brenton: Isa
+    verses:
+    - "8:13-9:7"
+  - ref: Isa 9:9-10:4
+    units: [tp.w3_tue.hour6.reading]
+    brenton: Isa
+    verses:
+    - "9:9-10:4"
+  - ref: Jerem 11:18-12:5, 12:9-11, 12:14-15
+    units: [rh.great_fri.9.reading.1]
+    brenton: Jerem
+    verses:
+    - "11:18-12:4"
+    - "12:5": "Thy feet run, and they cause thee to faint."
+    - "12:9": "Go ye, gather together all the wild beasts of the field, and let them come to devour her."
+    - "12:10"
+    - "12:11": "It is made a complete ruin."
+    - "12:14": "For thus saith the Lord, concerning all the evil neighbours that touch mine inheritance, which I have divided to my people Israel; Behold, I will draw them away from their land, and I will cast out Juda from the midst of them."
+    - "12:15"
+  - ref: Jerem 31:31-34
+    units: [tp.great_sat.vespers.paremia.14]
+    brenton: Jerem
+    verses:
+    - "38:31-34"
+  - ref: Job 1:1-12
+    units: [tp.great_mon.vespers.reading.2]
+    brenton: Job
+    verses:
+    - "1:1-12"
+  - ref: Job 1:13-22
+    units: [tp.great_tue.vespers.reading.2]
+    brenton: Job
+    verses:
+    - "1:13-22"
+  - ref: Job 2:1-10
+    units: [tp.great_wed.vespers.reading.2]
+    brenton: Job
+    verses:
+    - "2:1-10"
+  - ref: Job 38:1-23, 42:1-5
+    units: [tp.great_thu.vespers.paremia.2]
+    brenton: Job
+    verses:
+    - "38:1": "The Lord spoke to Job through the whirlwind and clouds, saying,"
+    - "38:2-23"
+    - "42:1-5"
+  - ref: Job 42:12-17
+    units: [tp.great_fri.vespers.paremia.2]
+    brenton: Job
+    verses:
+    - "42:12-16"
+    - "42:17": "And Job died, an old man and full of days: and it is written that he will rise again with those whom the Lord raises up. This man is described in the Syriac book as living in the land of Ausis, on the borders of Idumea and Arabia: and his name before was Jobab; and having taken an Arabian wife, he begot a son whose name was Ennon. And he himself was the son of his father Zare, one of the sons of Esau, and of his mother Bosorrha, so that he was the fifth from Abraam."
+  - ref: Joel 2:12-26
+    units: [tp.cheesefare_wed.hour6.reading]
+    brenton: Joel
+    verses:
+    - "2:12": "Turn to me with all your heart, and with fasting, and with weeping, and with lamentation:"
+    - "2:13-26"
+  - ref: Joel 2:23-32
+    units: [tc.pascha.pentecost.reading.2]
+    brenton: Joel
+    verses:
+    - "2:23": "Ye children of Sion, rejoice and be glad in the Lord your God: for he has given you food fully, and he will rain on you the early and the latter rain, as before."
+    - "2:24-31"
+    - "2:32": "And it shall come to pass that whosoever shall call on the name of the Lord shall be saved."
+  - ref: Jona 1:1-2:3
+    units: [tp.great_sat.vespers.paremia.4]
+    brenton: Jona
+    verses:
+    - "1:1-2:2"
+    - "2:3": "and said:"
+  - ref: Jona 2:3-4:11
+    units: [tp.great_sat.vespers.paremia.4.cont]
+    brenton: Jona
+    verses:
+    - "2:3": "I cried in my affliction to the Lord my God, and he hearkened to me, even to my cry out of the belly of hell: thou heardest my voice."
+    - "2:4-4:11"
+  - ref: Josh 5:10-15
+    units: [tp.great_sat.vespers.paremia.5]
+    brenton: Josh
+    verses:
+    - "5:10-15"
+    - "5:16": "And the captain of the Lord’s host said to Joshua, Loose thy shoe off thy feet, for the place whereon thou now standest is holy. And Joshua did so."
+  - ref: Mica 4:2-3, 4:5, 6:2-5, 6:8, 5:4
+    units: [tc.pascha.midfeast.reading.1]
+    brenton: Mica
+    verses:
+    - "4:2": "Out of Sion shall go forth a law, and the word of the Lord from Jerusalem."
+    - "4:3": "And he shall judge among many peoples, and shall rebuke strong nations afar off."
+    - "4:5"
+    - "6:2": "Thus saith the Lord Almighty: Hear ye, O mountains, the controversy of the Lord, and ye valleys even the foundations of the earth: for the Lord has a controversy with his people, and will plead with Israel, saying:"
+    - "6:3": "O my people, what have I done to thee? or wherein have I grieved thee? or wherein have I troubled thee? answer me."
+    - "6:4": "For I brought thee up out of the land of Egypt, and redeemed thee out of the house of bondage, and sent before thee Moses, and Aaron, and Mariam."
+    - "6:5": "O my people, remember now, what counsel the adversaries took against thee."
+    - "6:8"
+    - "5:4": "For the Lord shall be magnified with power, and shall feed his flock in peace, even to the ends of the earth."
+  - ref: Num 11:16-17, 11:24-29
+    units: [tc.pascha.pentecost.reading.1]
+    brenton: Num
+    verses:
+    - "11:16-17"
+    - "11:24": "And Moses gathered seventy men of the elders of the people, and he set them round about the tabernacle."
+    - "11:25-29"
+  - ref: Prov 10:1-22
+    units: [tp.w3_thu.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "10:1-22"
+  - ref: Prov 10:31-11:12
+    units: [tp.w3_fri.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "10:31-11:12"
+  - ref: Prov 11:19-12:6
+    units: [tp.w4_mon.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "11:19-12:6"
+  - ref: Prov 12:23-13:9
+    units: [tp.w4_wed.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "12:23-13:9"
+  - ref: Prov 12:8-22
+    units: [tp.w4_tue.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "12:8-22"
+  - ref: Prov 13:20-14:6
+    units: [tp.w4_thu.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "13:19-14:6"
+  - ref: Prov 14:15-26
+    units: [tp.w4_fri.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "14:15-26"
+  - ref: Prov 14:27-15:4
+    units: [tp.w5_mon.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "14:27-15:4"
+  - ref: Prov 15:20-16:9
+    units: [tp.w5_wed.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "15:20-29"
+    - "16:1"
+    - "16:31-33"
+    - "116:5"
+  - ref: Prov 15:7-19
+    units: [tp.w5_tue.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "15:7-19"
+  - ref: Prov 16:17-17:17
+    units: [tp.w5_thu.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "116:17": "He that receives instruction shall be in prosperity; and he that regards reproofs shall be made wise. He that keeps his ways, preserves his own soul; and he that loves his life will spare his mouth."
+    - "116:18-33"
+    - "17:1-16"
+    - "17:17": "Have thou a friend for every time, and let brethren be useful in distress."
+  - ref: Prov 17:17-18:5
+    units: [tp.w5_fri.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "17:17": "Let brethren be useful in distress; for on this account are they born."
+    - "17:18-18:5"
+  - ref: Prov 19:16-25
+    units: [tp.w6_mon.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "19:16-25"
+  - ref: Prov 1:1-20
+    units: [tp.w1_mon.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "1:1-20"
+  - ref: Prov 1:20-33
+    units: [tp.w1_tue.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "1:20-33"
+  - ref: Prov 21:23-22:4
+    units: [tp.w6_wed.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "21:23-22:4"
+  - ref: Prov 21:3-21
+    units: [tp.w6_tue.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "21:3": "My son, to do justly and to speak truth, are more pleasing to God than the blood of sacrifices."
+    - "21:4-21"
+  - ref: Prov 23:15-24:5
+    units: [tp.w6_thu.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "23:15-24:5"
+  - ref: Prov 2:1-22
+    units: [tp.w1_wed.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "2:1-22"
+  - ref: Prov 31:8-32
+    units: [tp.w6_fri.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "26:8": "My son, open thy mouth with the word of God, and judge all fairly."
+    - "26:9"
+    - "131:10-31"
+  - ref: Prov 3:1-18
+    units: [tp.w1_thu.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "3:1-18"
+  - ref: Prov 3:19-34
+    units: [tp.w1_fri.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "3:19-34"
+  - ref: Prov 3:34-4:22
+    units: [tp.w2_mon.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "3:34-4:22"
+  - ref: Prov 5:1-15
+    units: [tp.w2_tue.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "5:1-15"
+  - ref: Prov 5:15-6:3
+    units: [tp.w2_wed.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "5:15": "My son, drink waters out of thine own vessels, and out of thine own springing wells."
+    - "5:16-6:2"
+    - "6:3": "My son, do what I command thee, and deliver thyself."
+  - ref: Prov 6:20-7:1
+    units: [tp.w2_fri.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "6:20-7:1"
+  - ref: Prov 6:3-20
+    units: [tp.w2_thu.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "6:3-20"
+  - ref: Prov 8:1-21
+    units: [tp.w3_mon.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "8:1": "My son, thou shalt proclaim wisdom, that understanding may be obedient to thee."
+    - "8:2-20"
+    - "8:21": "that I may divide substance to them that love me, and may fill their treasures with good things."
+  - ref: Prov 8:32-9:11
+    units: [tp.w3_tue.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "8:32": "My son, hear me: blessed is the man who shall hearken to me, and the mortal who shall keep my ways;"
+    - "8:33-9:11"
+  - ref: Prov 9:12-18
+    units: [tp.w3_wed.vespers.reading.2]
+    brenton: Prov
+    verses:
+    - "9:12-18"
+  - ref: Sirach 44:1-14
+    units: [me.russian_saints.reading.2]
+    brenton: Sirach
+    verses:
+    - "44:1-14"
+  - ref: Zech 11:10-13
+    units: [rh.great_fri.1.reading.1]
+    brenton: Zech
+    verses:
+    - "11:10-13"
+  - ref: Zech 14:3-4, 14:8-11
+    units: [tc.pascha.ascension.reading.3]
+    brenton: Zech
+    verses:
+    - "14:1": "Behold, the day of the Lord comes,"
+    - "14:4": "and his feet shall stand in that day on the mount of Olives, which is before Jerusalem on the east."
+    - "14:8-11"
+  - ref: Zech 8:7-17
+    units: [tp.cheesefare_fri.hour6.reading]
+    brenton: Zech
+    verses:
+    - "8:7-17"
+  - ref: Zech 9:9-15
+    units: [tp.palm.vespers.paremia.3]
+    brenton: Zech
+    verses:
+    - "9:9-14"
+    - "9:15": "The Lord Almighty shall protect them."
+  - ref: Zeph 3:14-19
+    units: [tp.palm.vespers.paremia.2]
+    brenton: Zeph
+    verses:
+    - "3:14-19"
+  - ref: Zeph 3:8-15
+    units: [tp.great_sat.vespers.paremia.7]
+    brenton: Zeph
+    verses:
+    - "3:8-15"
+
+  # --- The King James Version (the Royal Hours)
+
+  - ref: Acts 2:18, 13:25-32
+    units: [rh.theophany.1.reading.2]
+    kjv: Acts_13:25-32
+  - ref: Acts 2:18, 19:1-8
+    units: [rh.theophany.3.reading.2]
+    kjv: Acts_19:1-8
+  - ref: Gal 3:23-29
+    units: [rh.nativity.3.reading.2]
+    kjv: Gal_3:23-29
+  - ref: Gal 6:14-18
+    units: [rh.great_fri.1.reading.2]
+    kjv: Gal_6:14-18
+  - ref: Heb 10:19-31
+    units: [rh.great_fri.9.reading.2]
+    kjv: Heb_10:19-31
+  - ref: Heb 1:1-12
+    units: [rh.nativity.1.reading.2]
+    kjv: Heb_1:1-12
+  - ref: Heb 1:10-2:3
+    units: [rh.nativity.6.reading.2]
+    kjv: Heb_1:10-2:3
+  - ref: Heb 2:11-18
+    units: [rh.great_fri.6.reading.2, rh.nativity.9.reading.2]
+    kjv: Heb_2:11-18
+  - ref: Jn 18:28-19:37
+    units: [rh.great_fri.9.reading.3]
+    kjv: Jn_18:28-19:37
+  - ref: Lk 23:32-49
+    units: [rh.great_fri.6.reading.3]
+    kjv: Lk_23:32-49
+  - ref: Lk 2:1-20
+    units: [rh.nativity.3.reading.3]
+    kjv: Lk_2:1-20
+  - ref: Mk 15:1-41
+    units: [rh.great_fri.3.reading.3]
+    kjv: Mk_15:1-41
+  - ref: Mk 1:1-8
+    units: [rh.theophany.3.reading.3]
+    kjv: Mk_1:1-8
+  - ref: Mk 1:9-15
+    units: [rh.theophany.6.reading.3]
+    kjv: Mk_1:9-15
+  - ref: Mt 1:18-25
+    units: [rh.nativity.1.reading.3]
+    kjv: Mt_1:18-25
+  - ref: Mt 27:1-56
+    units: [rh.great_fri.1.reading.3]
+    kjv: Mt_27:1-56
+  - ref: Mt 2:1-12
+    units: [rh.nativity.6.reading.3]
+    kjv: Mt_2:1-12
+  - ref: Mt 2:13-23
+    units: [rh.nativity.9.reading.3]
+    kjv: Mt_2:13-23
+  - ref: Mt 3:1-11
+    units: [rh.theophany.1.reading.3]
+    kjv: Mt_3:1-11
+  - ref: Mt 3:13-17
+    units: [rh.theophany.9.reading.3]
+    kjv: Mt_3:13-17
+  - ref: Rom 5:6-10
+    units: [rh.great_fri.3.reading.2]
+    kjv: Rom_5:6-10
+  - ref: Rom 6:3-11
+    units: [rh.theophany.6.reading.2]
+    kjv: Rom_6:3-11
+  - ref: Tit 2:11-14, 3:4-7
+    units: [rh.theophany.9.reading.2]
+    kjv: Tit_2:11-14,3:4-7

@@ -432,10 +432,13 @@ type metaLister interface {
 // MenaionFacts collects the Menaion troparia/kontakia of the day. Services of
 // a day are files "DD" and "DDp" etc.; the main one comes first. The service
 // of a Sunday near the day ("25pn", the New Martyrs of Russia; "16pn",
-// "11pn", the fathers of the councils) is not the day's: sundayService.
+// "11pn", the fathers of the councils) is not the day's: sundayService; nor
+// is a local one ("16m"): localService.
 func MenaionFacts(ctx context.Context, l MenaionLister, md calendar.MonthDay) (map[string][]string, error) {
 	return menaionFacts(ctx, l, fmt.Sprintf("me.%02d.%02d", int(md.Month), md.Day),
-		func(service string) bool { return !strings.HasSuffix(service, "pn") })
+		func(service string) bool {
+			return !strings.HasSuffix(service, "pn") && !strings.HasSuffix(service, "m")
+		})
 }
 
 // menaionFacts: the units under prefix of the services (file stems) kept.
@@ -472,6 +475,18 @@ func menaionFacts(ctx context.Context, l MenaionLister, prefix string, keep func
 		out[it.kind] = append(out[it.kind], it.id)
 	}
 	return out, nil
+}
+
+// singOptionalLitiya makes the litiya left to the superior's choice
+// (litiya_optional.*) the litiya of the service. A service has only one of
+// the two; units of the day's other services may stand beside it.
+func singOptionalLitiya(menaion map[string][]string) {
+	for _, part := range []string{"sticheron", "glory", "now", "glory_now"} {
+		if ids := menaion["gvespers.litiya_optional."+part]; len(ids) > 0 {
+			k := "gvespers.litiya." + part
+			menaion[k] = append(menaion[k], ids...)
+		}
+	}
 }
 
 // FillSlotRules fills the slots of service not set yet from slot rules.

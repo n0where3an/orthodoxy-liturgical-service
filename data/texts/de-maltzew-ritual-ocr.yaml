@@ -510,9 +510,6 @@ units:
     source: de.maltzew.begraebnis
     text: "Traurige Vernichtung erlitt der bittere Hades, indem du, o Menschenliebender, ihn vernichtetest und die von der Urzeit her dort Sitzenden auferwecktest; doch auch jetzt, o Gütiger, würdige die zu dir, dem Barmherzigen, Hinübergegangenen, deines abendlosen Lichtes!"
   # Teil 1, PDF p. 577
-  - key: rh.nativity.3.psalm.1
-    source: de.maltzew.begraebnis
-    text: "Gott sei uns gnädig und segne uns; er lasse leuchten sein Angesicht über uns und erbarme sich unser! Dass man erkenne auf Erden deinen Weg, unter allen Völkern dein Heil. Preisen mögen dich die Völker, o Gott, preisen dich alle Völker! Es mögen sich freuen und jubeln die Völkergeschlechter; denn du richtest die Völker in Gerechtigkeit, und lenkest die Heiden auf Erden! Preisen mögen dich die Völker, o Gott, preisen dich alle Völker! Die Erde wird geben ihre Frucht. Es segne uns Gott, unser Gott, es segne uns Gott; und fürchten mögen ihn alle Enden der Erde!"
   # Teil 2, PDF p. 3
   - key: ch.gcompline.with_us_god.verse.1
     source: de.maltzew.begraebnis
@@ -549,9 +546,6 @@ units:
     source: de.maltzew.begraebnis
     text: "Die Weisheit Gottes, welche die unhaltbaren und hoch in der Luft befindlichen Gewässer hält, die den Abgrund bändigt und dem Meere seine Grenzen setzt, giesst Wasser in das Waschbecken, die Füsse seiner Knechte wäscht der Gebieter!"
   # Teil 2, PDF p. 92
-  - key: ch.terce.kontakion.lenten.1
-    source: de.maltzew.begraebnis
-    text: "Troparion: Gelobt bist du, o Christos, unser Gott, der du als allweise die Fischer erwiesen hast, indem du ihnen sandtest den heiligen Geist, und durch dieselben die Welt gefangen hast. Menschenliebender, Ehre sei dir!"
   - key: tc.pentecost.troparion
     source: de.maltzew.begraebnis
     text: "Troparion: Gelobt bist du, o Christos, unser Gott, der du als allweise die Fischer erwiesen hast, indem du ihnen sandtest den heiligen Geist, und durch dieselben die Welt gefangen hast. Menschenliebender, Ehre sei dir!"

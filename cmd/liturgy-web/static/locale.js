@@ -41,6 +41,7 @@ const messages = new Map([
   ["С диаконом", "With a deacon", "Mit Diakon"],
   ["Мирским чином", "Reader’s service", "Laiendienst"],
   ["По Типикону", "Follow the Typikon", "Nach dem Typikon"],
+  ["Лития по выбору настоятеля", "Litiya where optional", "Litija, wo freigestellt"],
   ["Отдельно", "Standalone", "Einzeln"],
   ["Текст", "Text", "Text"],
   ["Язык", "Language", "Sprache"],

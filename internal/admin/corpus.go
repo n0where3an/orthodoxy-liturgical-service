@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"time"
 
 	biblepkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/bible"
 	civilpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/civil"
@@ -18,7 +19,9 @@ import (
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/db"
 	englishpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/english"
 	germanpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/german"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/lection"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/orthlib"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/psalmverse"
 )
 
 func Migrate(ctx context.Context, args []string) error {
@@ -41,11 +44,19 @@ func Import(ctx context.Context, args []string) error {
 	fs := flag.NewFlagSet("import", flag.ExitOnError)
 	root := fs.String("orthlib", "var/orthlib", "extracted orthlib tree (scripts/extract-orthlib.sh)")
 	manifest := fs.String("manifest", cli.DataPath("data/orthlib/units.yaml"), "manifest of fixed units")
+	localMenaion := fs.String("local-menaion", os.Getenv("LOCAL_MENAION_DIR"), "directory with the HIP files of data/menaion/services.yaml (saints the orthlib Menaion lacks); empty to skip")
+	localManifest := fs.String("local-menaion-manifest", cli.DataPath("data/menaion/services.yaml"), "the services of -local-menaion and their sources")
 	textsDir := fs.String("texts", cli.DataPath("data/texts"), "texts typed in for the project (HIP)")
 	englishMD := fs.String("english-md", os.Getenv("ENGLISH_MD_DIR"), "english-md checkout (Lambertsen Menaion); empty to skip")
 	coverdale := fs.String("coverdale", "var/english/coverdale.txt", "Coverdale Psalter as text (scripts/extract-english.sh); missing file is skipped")
 	stSergius := fs.String("st-sergius", "var/st-sergius", "st-sergius.org books as text (scripts/extract-st-sergius.sh): civil-script editions; missing directory is skipped")
 	germanDir := fs.String("german", "var/german", "German service books as XML (scripts/extract-german.sh); missing directory is skipped")
+	kjv := fs.String("kjv", "", "the King James Version of Ponomar: the English readings (default: languages/en/bible/kjv of -ponomar); missing directory is skipped")
+	kjvFixes := fs.String("kjv-corrections", cli.DataPath("data/english/kjv.yaml"), "corrections of the King James Version")
+	kjvIncipits := fs.String("english-incipits", cli.DataPath("data/english/incipits.yaml"), "the English beginnings of the readings written by hand")
+	brenton := fs.String("brenton", "", "Brenton's Septuagint of Ponomar: the English paremias (default: languages/en/bible/brenton of -ponomar); missing directory is skipped")
+	paremias := fs.String("english-paremias", cli.DataPath("data/english/paremias.yaml"), "what the English paremias and the readings of the Royal Hours are")
+	coverdaleVerses := fs.String("coverdale-verses", cli.DataPath("data/english/coverdale-verses.yaml"), "where the verses of the Coverdale Psalter begin")
 	luther := fs.String("luther", "var/bible/deu1912_usfm.zip", "Lutherbibel 1912, USFM zip from eBible.org (deu1912_usfm.zip): the German readings; missing file is skipped")
 	lutherFixes := fs.String("luther-corrections", cli.DataPath("data/german/luther.yaml"), "where Luther is brought to the Orthodox reading of the New Testament")
 	lutherIncipits := fs.String("german-incipits", cli.DataPath("data/german/incipits.yaml"), "the German beginnings of the readings written by hand")
@@ -54,14 +65,21 @@ func Import(ctx context.Context, args []string) error {
 	ponomar := fs.String("ponomar", os.Getenv("PONOMAR_DIR"), "Ponomar checkout (lectionary table); empty to skip the readings")
 	verbose := fs.Bool("v", false, "print preparation stages, batch progress and warnings")
 	fs.Parse(args)
-	o := importOptions{root: *root, manifest: *manifest, textsDir: *textsDir, englishMD: *englishMD, coverdale: *coverdale,
-		stSergius: *stSergius, germanDir: *germanDir, luther: *luther, lutherFixes: *lutherFixes, lutherIncipits: *lutherIncipits,
+	o := importOptions{localMenaion: *localMenaion, localManifest: *localManifest, root: *root, manifest: *manifest, textsDir: *textsDir, englishMD: *englishMD, coverdale: *coverdale,
+		stSergius: *stSergius, kjv: *kjv, kjvFixes: *kjvFixes, kjvIncipits: *kjvIncipits,
+		brenton: *brenton, paremias: *paremias, coverdaleVerses: *coverdaleVerses, germanDir: *germanDir, luther: *luther, lutherFixes: *lutherFixes, lutherIncipits: *lutherIncipits,
 		maltzew: *maltzew, germanUnits: *germanUnits, ponomar: *ponomar, verbose: *verbose, out: os.Stdout}
 	if *verbose {
 		o.progress = os.Stderr
 		if info, err := os.Stderr.Stat(); err == nil && info.Mode()&os.ModeCharDevice != 0 && os.Getenv("TERM") != "dumb" {
 			o.progress = terminalProgress{os.Stderr}
 		}
+	}
+	if *verbose {
+		fmt.Fprintln(os.Stderr, "Checking the database...")
+	}
+	if err := checkDatabase(ctx); err != nil {
+		return err
 	}
 	return importCorpus(ctx, o, func() (corpusStore, func(), error) {
 		pool, err := db.Open(ctx)
@@ -76,9 +94,26 @@ func Import(ctx context.Context, args []string) error {
 	})
 }
 
+// checkDatabase connects and hangs up, so that a server that is down is
+// reported before the sources are read. It changes nothing: the migrations
+// wait until the corpus is ready to be written.
+func checkDatabase(ctx context.Context) error {
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	pool, err := db.Open(ctx)
+	if err != nil {
+		return fmt.Errorf("database is not available, nothing imported: %w", err)
+	}
+	pool.Close()
+	return nil
+}
+
 // importOptions are the sources of the corpus (the flags of Import).
 type importOptions struct {
 	root, manifest, textsDir, englishMD, coverdale, stSergius, germanDir string
+	localMenaion, localManifest                                          string
+	kjv, kjvFixes, kjvIncipits                                           string
+	brenton, paremias, coverdaleVerses                                   string
 	luther, lutherFixes, lutherIncipits, maltzew, germanUnits, ponomar   string
 	incipitTodo                                                          string // default: incipits-todo.yaml beside luther
 	verbose                                                              bool
@@ -88,7 +123,8 @@ type importOptions struct {
 // Shells do not expand ~ in paths read from .env or quoted flags.
 func (o *importOptions) expandHome() error {
 	for _, path := range []*string{
-		&o.root, &o.manifest, &o.textsDir, &o.englishMD, &o.coverdale, &o.stSergius,
+		&o.root, &o.localMenaion, &o.localManifest, &o.manifest, &o.textsDir, &o.englishMD, &o.coverdale, &o.stSergius,
+		&o.kjv, &o.kjvFixes, &o.kjvIncipits, &o.brenton, &o.paremias, &o.coverdaleVerses,
 		&o.germanDir, &o.luther, &o.lutherFixes, &o.lutherIncipits, &o.maltzew,
 		&o.germanUnits, &o.ponomar, &o.incipitTodo,
 	} {
@@ -155,6 +191,15 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	if err != nil {
 		return err
 	}
+	var localSrc []corpus.Source
+	if o.localMenaion != "" {
+		stage("Reading local services...")
+		src, local, w, err := orthlib.ImportLocalMenaion(o.localManifest, o.localMenaion)
+		if err != nil {
+			return err
+		}
+		localSrc, men, warnings = src, append(men, local...), append(warnings, w...)
+	}
 	var oct, psalter, theot []corpus.Unit
 	w, err := runImporters(o.root, orthlibImporters(&men, &oct, &psalter, &theot), progress)
 	warnings = append(warnings, w...)
@@ -183,7 +228,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		return err
 	}
 	defer closeStore()
-	for _, s := range append(m.SourceRecords(), manualSrc...) {
+	for _, s := range slices.Concat(m.SourceRecords(), localSrc, manualSrc) {
 		if err := st.UpsertSource(ctx, s); err != nil {
 			return err
 		}
@@ -313,8 +358,10 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return err
 		}
 		warnings = append(warnings, w...)
-		if err := st.UpsertSource(ctx, germanpkg.Source); err != nil {
-			return err
+		for _, src := range germanpkg.Sources {
+			if err := st.UpsertSource(ctx, src); err != nil {
+				return err
+			}
 		}
 		skipped, err := st.UpsertTranslations(ctx, de)
 		if err != nil {
@@ -327,11 +374,15 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	// The variable parts of the Liturgy in Maltzew's translation, where the
 	// OBKD books have none.
 	if mt, err := germanpkg.LoadMaltzew(o.maltzew); err == nil {
-		obkd, err := st.SourceIDs(ctx, "de", germanpkg.Source.ID)
-		if err != nil {
-			return err
+		books := map[string]bool{}
+		for _, src := range germanpkg.Sources {
+			ids, err := st.SourceIDs(ctx, "de", src.ID)
+			if err != nil {
+				return err
+			}
+			maps.Copy(books, ids)
 		}
-		de, w := germanpkg.MaltzewUnits(mt, all, obkd)
+		de, w := germanpkg.MaltzewUnits(mt, all, books)
 		warnings = append(warnings, w...)
 		if err := st.UpsertSource(ctx, germanpkg.MaltzewSource); err != nil {
 			return err
@@ -345,6 +396,13 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		return err
 	}
 
+	// The English readings, paremias and verses of the psalms.
+	w, err = importEnglishBible(ctx, st, o, all, english)
+	if err != nil {
+		return err
+	}
+	warnings = append(warnings, w...)
+
 	// The German readings of the Apostle and the Gospel (Luther 1912).
 	if _, err := os.Stat(o.luther); err == nil {
 		b, err := biblepkg.LoadZip(o.luther)
@@ -356,7 +414,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return err
 		}
 		warnings = append(warnings, corr.Apply(b)...)
-		inc, err := germanpkg.LoadIncipits(o.lutherIncipits)
+		inc, err := lection.LoadIncipits(o.lutherIncipits)
 		if err != nil {
 			return err
 		}
@@ -366,7 +424,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		if todoPath == "" {
 			todoPath = filepath.Join(filepath.Dir(o.luther), "incipits-todo.yaml")
 		}
-		if err := germanpkg.WriteIncipitTodo(todoPath, todo); err != nil {
+		if err := lection.WriteIncipitTodo(todoPath, "Lutherbibel 1912", "data/german/incipits.yaml", todo); err != nil {
 			return err
 		}
 		fmt.Fprintf(o.out, "German incipits: %d first verses to be written by hand (%s)\n", len(todo), todoPath)
@@ -388,13 +446,13 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		}
 		have := map[string]bool{}
 		sourceOf := map[string]string{}
-		for _, src := range []string{germanpkg.Source.ID, germanpkg.MaltzewSource.ID} {
-			ids, err := st.SourceIDs(ctx, "de", src)
+		for _, src := range append(slices.Clone(germanpkg.Sources), germanpkg.MaltzewSource) {
+			ids, err := st.SourceIDs(ctx, "de", src.ID)
 			if err != nil {
 				return err
 			}
 			for id := range ids {
-				have[id], sourceOf[id] = true, src
+				have[id], sourceOf[id] = true, src.ID
 			}
 		}
 		ids := make([]string, 0, len(have))
@@ -409,7 +467,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		for id, t := range texts {
 			known[id] = t.Body
 		}
-		same := germanpkg.SameSlavonicUnits(all, known, sourceOf)
+		same := psalmverse.SameSlavonic(all, "de", known, sourceOf)
 		for _, u := range same {
 			have[u.ID] = true
 		}

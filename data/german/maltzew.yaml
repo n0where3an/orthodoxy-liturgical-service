@@ -371,3 +371,9 @@ units:
   - {key: tp.sat_akathist.lit.prokeimenon, page: 147, text: "Hochpreiset meine Seele den Herrn, und mein Geist frohlockt in Gott, meinem Heilande."}
   - {key: tp.sat_akathist.lit.kinonik, page: 147, text: "Den Kelch des Heiles will ich nehmen und den Namen des Herrn anrufen."}
   - {key: tp.lent5.lit.kinonik, page: 148, text: "Lobet den Herrn von den Himmeln her, lobet ihn in den Höhen."}
+
+  # The dismissals of Holy Week
+  - {key: sl.dismissal.prefix.holy_week, page: 137, text: "Der zu dem freiwilligen Leiden kommende Herr, um unserer Erlösung willen,"}
+  - {key: sl.dismissal.prefix.great_thursday, page: 137, text: "Der aus überschwänglicher Güte als besten Weg die Demuth gezeigt hat, indem er die Füsse der Jünger wusch, und bis zum Kreuze und Grabe hin sich zu uns herabgelassen hat,"}
+  - {key: sl.dismissal.prefix.passion, page: 137, text: "Der Anspeiungen und Geisselhiebe und Backenstreiche und das Kreuz und den Tod erduldet hat zur Erlösung der Welt,"}
+  - {key: sl.dismissal.prefix.great_friday, page: 137, text: "Der um uns Menschen und unserer Erlösung willen die furchtbaren Leiden und das lebendigmachende Kreuz und das freiwillige Begräbniss dem Fleische nach auf sich genommen hat,"}

@@ -24,17 +24,17 @@ func TestServeDefaultsAndOverrides(t *testing.T) {
 	var c renderFlags
 	fs := flag.NewFlagSet("serve", flag.ContinueOnError)
 	c.register(fs)
-	if err := fs.Parse(strings.Fields("-date 2026-11-12 -julian -service matins -reader -standalone -typikon -deacon -temple nicholas -psalmody sung -lang en -lang2 de -mode kliros")); err != nil {
+	if err := fs.Parse(strings.Fields("-date 2026-11-12 -julian -service matins -reader -standalone -typikon -litiya -deacon -temple nicholas -psalmody sung -lang en -lang2 de -mode kliros")); err != nil {
 		t.Fatal(err)
 	}
-	q, _ := url.ParseQuery("reader=false&julian=0&lang=cu&lang2=&service=vespers&typikon=false")
+	q, _ := url.ParseQuery("reader=false&julian=0&lang=cu&lang2=&service=vespers&typikon=false&litiya=0")
 	r, err := c.webRequest(q)
-	if err != nil || !r.Params.Priest || r.Params.Typikon || r.Service != "vespers" || r.Lang != "cu" || r.Lang2 != "" {
+	if err != nil || !r.Params.Priest || r.Params.Typikon || r.Params.Litiya || r.Service != "vespers" || r.Lang != "cu" || r.Lang2 != "" {
 		t.Fatalf("%+v %v", r, err)
 	}
 	original, err := c.webRequest(nil)
 	p := original.Params
-	if err != nil || original.Date == r.Date || original.Service != "matins" || original.Lang != "en" || original.Lang2 != "de" || original.Mode != "kliros" || p.Priest || !p.Standalone || !p.Typikon || !p.Deacon || p.Temple != "nicholas" || p.Psalmody != "sung" {
+	if err != nil || original.Date == r.Date || original.Service != "matins" || original.Lang != "en" || original.Lang2 != "de" || original.Mode != "kliros" || p.Priest || !p.Standalone || !p.Typikon || !p.Litiya || !p.Deacon || p.Temple != "nicholas" || p.Psalmody != "sung" {
 		t.Fatalf("%+v %v", original, err)
 	}
 	c.reader = false
@@ -68,7 +68,7 @@ func TestGenerationURLMatchesRender(t *testing.T) {
 	fs := flag.NewFlagSet("render", flag.ContinueOnError)
 	cli.register(fs)
 	defaults.register(flag.NewFlagSet("serve", flag.ContinueOnError))
-	if err := fs.Parse(strings.Fields("-date 2026-11-12 -julian -service matins -mode kliros -lang en -lang2 de -temple nicholas -psalmody sung -reader -standalone -typikon -deacon")); err != nil {
+	if err := fs.Parse(strings.Fields("-date 2026-11-12 -julian -service matins -mode kliros -lang en -lang2 de -temple nicholas -psalmody sung -reader -standalone -typikon -litiya -deacon")); err != nil {
 		t.Fatal(err)
 	}
 	want, err := cli.request()
@@ -77,7 +77,7 @@ func TestGenerationURLMatchesRender(t *testing.T) {
 	}
 	var got liturgy.Request
 	handler := serviceHandler(defaults, nil, fakeRenderer{generate: func(r liturgy.Request) { got = r }})
-	req := httptest.NewRequest("GET", "/?date=2026-11-12&julian&service=matins&mode=kliros&lang=en&lang2=de&temple=nicholas&psalmody=sung&reader=1&standalone=true&typikon&deacon=1", nil)
+	req := httptest.NewRequest("GET", "/?date=2026-11-12&julian&service=matins&mode=kliros&lang=en&lang2=de&temple=nicholas&psalmody=sung&reader=1&standalone=true&typikon&litiya&deacon=1", nil)
 	w := httptest.NewRecorder()
 	handler.ServeHTTP(w, req)
 	if w.Code != 200 || !reflect.DeepEqual(got, want) {

@@ -1,17 +1,13 @@
 package german
 
 import (
-	"fmt"
-	"os"
 	"regexp"
 	"strings"
 	"unicode"
 	"unicode/utf8"
 
-	"gopkg.in/yaml.v3"
-
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/bible"
-	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/lection"
 )
 
 // The liturgical beginnings (incipits) of the readings in German. Which one
@@ -22,22 +18,10 @@ import (
 // «Zu jener Zeit, da Jesus…»), or by hand (data/german/incipits.yaml) where
 // the rules are not sure. Without either the reading starts with the verse.
 
-// incipitKind: how a formula joins the verse.
-type incipitKind int
-
-const (
-	// inverted: «In jener Zeit» + the verb first («ging Jesus…»).
-	inverted incipitKind = iota
-	// speech: «Der Herr sprach zu seinen Jüngern:» + the Lord's words.
-	speech
-	// vocative: «Brüder,» + the verse without its own address.
-	vocative
-)
-
 type formula struct {
 	slavonic string // the plain Slavonic beginning (hip.PlainString, lower case)
 	german   string
-	kind     incipitKind
+	kind     lection.Kind
 	// address: the verse's own address, removed after a vocative.
 	address *regexp.Regexp
 }
@@ -51,48 +35,27 @@ var (
 
 // formulas, the longest Slavonic beginning first.
 var formulas = []formula{
-	{"рече гдсь ко пришедшым к нему иудеом", "Der Herr sprach zu den Juden, die zu ihm gekommen waren:", speech, nil},
-	{"рече гдсь своим учеником", "Der Herr sprach zu seinen Jüngern:", speech, nil},
-	{"рече гдсь притчу сию", "Der Herr sprach dieses Gleichnis:", speech, nil},
-	{"рече гдсь", "Der Herr sprach:", speech, nil},
-	{"во время оно", "In jener Zeit", inverted, nil},
-	{"во дни оны", "In jenen Tagen", inverted, nil},
-	{"братие", "Brüder,", vocative, reBrueder},
-	{"чадо тимофее", "Mein Sohn Timotheus,", vocative, reSohn},
-	{"сыне тимофее", "Mein Sohn Timotheus,", vocative, reSohn},
-	{"чадо тите", "Mein Sohn Titus,", vocative, reSohn},
-	{"возлюбленнии", "Geliebte,", vocative, reLieben},
+	{lection.ToJews, "Der Herr sprach zu den Juden, die zu ihm gekommen waren:", lection.Speech, nil},
+	{lection.ToDisciples, "Der Herr sprach zu seinen Jüngern:", lection.Speech, nil},
+	{lection.Parable, "Der Herr sprach dieses Gleichnis:", lection.Speech, nil},
+	{lection.Lord, "Der Herr sprach:", lection.Speech, nil},
+	{lection.ThatTime, "In jener Zeit", lection.Narrative, nil},
+	{lection.ThoseDays, "In jenen Tagen", lection.Narrative, nil},
+	{lection.Brethren, "Brüder,", lection.Vocative, reBrueder},
+	{lection.Timothy, "Mein Sohn Timotheus,", lection.Vocative, reSohn},
+	{lection.SonTimothy, "Mein Sohn Timotheus,", lection.Vocative, reSohn},
+	{lection.Titus, "Mein Sohn Titus,", lection.Vocative, reSohn},
+	{lection.Beloved, "Geliebte,", lection.Vocative, reLieben},
 }
 
-// slavonicFormula: the formula a reading begins with, and whether its
-// Slavonic beginning names Jesus (for «er» in Luther's verse).
-func slavonicFormula(cu string) (*formula, bool) {
-	plain := strings.ToLower(hip.PlainString(cu))
-	// The grave and acute on е/и, precomposed or not.
-	plain = strings.Map(func(r rune) rune {
-		switch r {
-		case '\u0300', '\u0301':
-			return -1
-		case 'ѐ':
-			return 'е'
-		case 'ѝ':
-			return 'и'
-		}
-		return r
-	}, plain)
-	plain = strings.Join(strings.Fields(plain), " ")
+// formulaOfOpening: the German formula of a Slavonic beginning.
+func formulaOfOpening(o *lection.Opening) *formula {
 	for i := range formulas {
-		f := &formulas[i]
-		if strings.HasPrefix(plain, f.slavonic) {
-			rest := strings.Fields(strings.TrimLeft(plain[len(f.slavonic):], " ,:"))
-			jesus := false
-			for k := 0; k < len(rest) && k < 4; k++ {
-				jesus = jesus || strings.HasPrefix(rest[k], "иис")
-			}
-			return f, jesus
+		if formulas[i].slavonic == o.Slavonic {
+			return &formulas[i]
 		}
 	}
-	return nil, false
+	return nil
 }
 
 // wordCase: which words of the Bible stand in lower case inside a sentence
@@ -173,7 +136,7 @@ var (
 // the rules are not sure.
 func joinIncipit(f *formula, jesus bool, t string, wc wordCase) (string, bool) {
 	s, ok := joinIncipitRaw(f, jesus, t, wc)
-	if !ok || f.kind != inverted {
+	if !ok || f.kind != lection.Narrative {
 		return s, ok
 	}
 	// «In jener Zeit forderte Jesus aber…»: the link to what went before goes;
@@ -203,7 +166,7 @@ func joinIncipitRaw(f *formula, jesus bool, t string, wc wordCase) (string, bool
 		return "", false // the verse goes on with a sentence begun before it
 	}
 	switch f.kind {
-	case vocative:
+	case lection.Vocative:
 		s := t
 		if loc := f.address.FindStringSubmatchIndex(t); loc != nil {
 			p, m := t[loc[2]:loc[3]], t[loc[0]:loc[1]]
@@ -229,7 +192,7 @@ func joinIncipitRaw(f *formula, jesus bool, t string, wc wordCase) (string, bool
 			return "", false
 		}
 		return f.german + " " + dropParticle(wc.lowerStart(s), 4), true
-	case speech:
+	case lection.Speech:
 		head := t
 		if len(head) > 160 {
 			head = head[:160]
@@ -239,15 +202,15 @@ func joinIncipitRaw(f *formula, jesus bool, t string, wc wordCase) (string, bool
 			if words == "" {
 				return f.german, true // the words begin with the next verse
 			}
-			return f.german + " " + upperFirst(strings.TrimPrefix(words, "Denn ")), true
+			return f.german + " " + lection.UpperFirst(strings.TrimPrefix(words, "Denn ")), true
 		}
 		first := bare(strings.Fields(t)[0])
 		if first == "Und" || first == "Da" || first == "Es" || first == "Jesus" || wc.nounLike(first) && first != "Gott" {
 			return "", false // narrative, not the Lord's words
 		}
-		return f.german + " " + upperFirst(strings.TrimPrefix(t, "Denn ")), true
+		return f.german + " " + lection.UpperFirst(strings.TrimPrefix(t, "Denn ")), true
 	}
-	// inverted
+	// lection.Narrative
 	ws := strings.Fields(t)
 	if bare(ws[0]) == "Und" {
 		ws = ws[1:]
@@ -274,10 +237,10 @@ func joinIncipitRaw(f *formula, jesus bool, t string, wc wordCase) (string, bool
 			return join(f.german, dropTime(dropParticle(join(ws[1], "es", rest(2)), 4))), true
 		}
 		return join(f.german, dropParticle(rest(1), 3)), true
-	case adverbs[upperFirst(w0)] && ws[0] == bare(ws[0]) && wc.verbLike(ws[1]):
+	case adverbs[lection.UpperFirst(w0)] && ws[0] == bare(ws[0]) && wc.verbLike(ws[1]):
 		// «Da ging Jesus…» → «In jener Zeit ging Jesus…»
 		return join(f.german, dropParticle(rest(1), 4)), true
-	case subordinate[upperFirst(w0)] && ws[0] == bare(ws[0]):
+	case subordinate[lection.UpperFirst(w0)] && ws[0] == bare(ws[0]):
 		// «Als Jesus… sah, …» → «In jener Zeit, als Jesus… sah, …»
 		clause := rest(1)
 		if jesus && pronouns[bare(ws[1])] && bare(ws[1]) == "er" {
@@ -329,64 +292,6 @@ func joinIncipitRaw(f *formula, jesus bool, t string, wc wordCase) (string, bool
 		return join(f.german, bare(verb), subject+mark, rest(v+1)), true
 	}
 	return join(f.german, verb, subject, rest(v+1)), true
-}
-
-// Incipits is data/german/incipits.yaml: the beginnings written by hand,
-// by the reading's first verse («LUK 8:26»): text replaces the first verse
-// with the formula; none keeps the verse as it is.
-type Incipits struct {
-	Verses map[string]struct {
-		Text string `yaml:"text"`
-		None bool   `yaml:"none"`
-	} `yaml:"verses"`
-}
-
-// LoadIncipits reads data/german/incipits.yaml (a missing file: none).
-func LoadIncipits(path string) (*Incipits, error) {
-	data, err := os.ReadFile(path)
-	if os.IsNotExist(err) {
-		return &Incipits{}, nil
-	}
-	if err != nil {
-		return nil, err
-	}
-	var in Incipits
-	if err := yaml.Unmarshal(data, &in); err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
-	}
-	return &in, nil
-}
-
-// IncipitTodo: a reading whose beginning is to be written by hand.
-type IncipitTodo struct {
-	Verse    string // «LUK 8:26»
-	Formula  string
-	Slavonic string // the Slavonic beginning
-	Luther   string // Luther's first verse
-	Readings []string
-}
-
-func upperFirst(s string) string {
-	r, n := utf8.DecodeRuneInString(s)
-	return string(unicode.ToUpper(r)) + s[n:]
-}
-
-// WriteIncipitTodo writes the worklist in the form of
-// data/german/incipits.yaml: each entry's text is to be written (with the
-// formula), or none: true set.
-func WriteIncipitTodo(path string, todos []IncipitTodo) error {
-	var b strings.Builder
-	b.WriteString("# The readings whose German beginning the rules could not join to Luther's\n")
-	b.WriteString("# first verse (internal/german/incipit.go). Write text (the formula and the\n")
-	b.WriteString("# verse, joined) or set none: true, and move the entry to\n")
-	b.WriteString("# data/german/incipits.yaml. Written by `liturgy-admin import`.\n")
-	fmt.Fprintf(&b, "# %d entries.\nverses:\n", len(todos))
-	q := func(s string) string { out, _ := yaml.Marshal(s); return strings.TrimSpace(string(out)) }
-	for _, t := range todos {
-		fmt.Fprintf(&b, "  # %s | %s\n  # Luther: %s\n  # %s\n", t.Formula, t.Slavonic, t.Luther, strings.Join(t.Readings, ", "))
-		fmt.Fprintf(&b, "  %s:\n    text: \"\"\n", q(t.Verse))
-	}
-	return os.WriteFile(path, []byte(b.String()), 0o644)
 }
 
 // clauseStart: the words that begin a subordinate clause (a comma before

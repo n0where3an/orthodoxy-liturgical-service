@@ -28,14 +28,35 @@ type Book struct {
 	Chapters map[int]map[int]*Verse
 	// Zachala: the pericopes marked in the text, in order.
 	Zachala []Zachalo
+	events  []bookEvent
 }
 
 // Zachalo is the start of a pericope (зачало) of the liturgical books.
 type Zachalo struct {
 	N    int
 	Half bool // «от полу»: the second half, marked without a number
-	// Start: the first verse.
-	Chapter, Verse int
+	// Start: the first verse; Off: where in it (runes), when the pericope
+	// begins in its middle.
+	Chapter, Verse, Off int
+	// Incipit: the liturgical beginning, and the runes of the verse it
+	// replaces.
+	Incipit string
+	Replace int
+	// Labels: what the pericope is read on («суббота е поста», «сие же и
+	// преподобным»), plain.
+	Labels []string
+	event  int // its place among Book.events
+}
+
+// Pos is a place in the text of a book: Off runes into a verse.
+type Pos struct{ Chapter, Verse, Off int }
+
+// bookEvent is a rubric that bounds a reading: «Конец пятку», «Преступи
+// пятку» (leave out from here), «Чти пятку» (go on from here).
+type bookEvent struct {
+	kind  string // "end", "skip", "resume", "zach"
+	label string // plain
+	at    Pos
 }
 
 // slavonic numeral letters and their values
@@ -82,10 +103,15 @@ var (
 //     ("@дрꙋ́же, творѝ на не́же є҆сѝ прише́лъ@{@дрꙋ́же, на сїе́ ли…@}");
 //     when the main reading holds markup of its own (Mt 28:1: «@Въ ве́черъ
 //     же*{…}*… сꙋббѡ́тный@{@По ве́чери же сꙋббѡ́тнѣмъ@}»), reBookVariantTail
-//     drops the variant alone.
+//     drops the variant alone;
+//   - reBookSourced: a variant with its source in brackets, closed otherwise
+//     (1 Cor 16:22 «@мара́н а҆ѳа̀@{@гдⷭ҇ь на́шъ прїи́де@ [сѵ́рскїй гла́съ].}.»);
+//     where there is no main reading it is a supplement and stays
+//     (Mt 3:11 «ст҃ы́мъ@@{@и҆ ѻ҆гне́мъ@[лꙋкѝ г҃, ст. ѕ҃і].}.»).
 var (
 	reBookCue         = regexp.MustCompile(`%>(\s*)\[[^\]]*:\]`)
 	reBookVariant     = regexp.MustCompile(`([@*])([^@*{}%]*)[@*]\{[@*][^{}%]*[@*]\}`)
+	reBookSourced     = regexp.MustCompile(`@([^@{}%]*)@\{@([^@{}%]*)@\s*\[[^\]]*\]\.\}`)
 	reBookVariantTail = regexp.MustCompile(`@\{@[^{}%@]*@\}`)
 )
 
@@ -99,6 +125,13 @@ func ParseBook(path string) (*Book, error) {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	src = reBookCue.ReplaceAllString(src, "%>$1")
+	src = reBookSourced.ReplaceAllStringFunc(src, func(m string) string {
+		if g := reBookSourced.FindStringSubmatch(m); g[1] != "" {
+			return g[1]
+		} else {
+			return " " + g[2]
+		}
+	})
 	src = reBookVariant.ReplaceAllString(src, "$2")
 	src = reBookVariantTail.ReplaceAllString(src, "")
 	d := newDoc(path, hip.Parse(src))
@@ -116,15 +149,53 @@ func ParseBook(path string) (*Book, error) {
 		}
 		text.Reset()
 	}
-	var pendingZach *Zachalo
+	here := func() Pos {
+		return Pos{chapter, verse, len([]rune(CleanText(strings.ReplaceAll(text.String(), "*", ""))))}
+	}
+	// A pericope and «Чти…» begin with the text that comes after them: at a
+	// verse's number, or in the middle of the verse.
+	var pending []int // of b.events
+	repeated := 0     // the verse numbered on because its number was a repeat
+	settle := func() {
+		for _, i := range pending {
+			e := &b.events[i]
+			e.at = here()
+			if e.kind == "zach" {
+				z := &b.Zachala[len(b.Zachala)-1]
+				z.Chapter, z.Verse, z.Off = e.at.Chapter, e.at.Verse, e.at.Off
+			}
+		}
+		pending = nil
+	}
+	write := func(s string) {
+		if strings.TrimSpace(s) != "" {
+			settle()
+		}
+		text.WriteString(s)
+	}
+	// setIncipit: the liturgical beginning just read is of the current verse
+	// and of the pericope that begins in it.
+	setIncipit := func(incipit string, replace int) {
+		inc := CleanText(incipit)
+		if len(b.Zachala) > 0 {
+			z := &b.Zachala[len(b.Zachala)-1]
+			if z.Incipit == "" && (z.Verse == 0 || z.Chapter == chapter && z.Verse == verse) {
+				z.Incipit, z.Replace = inc, replace
+			}
+		}
+		if cur != nil && cur.Incipit == "" {
+			cur.Incipit, cur.Replace = inc, replace
+		}
+	}
+	addLabel := func(label string) {
+		if n := len(b.Zachala); n > 0 && strings.TrimSpace(label) != "" {
+			b.Zachala[n-1].Labels = append(b.Zachala[n-1].Labels, strings.TrimSpace(label))
+		}
+	}
 	newVerse := func(n int) {
 		flush()
 		verse = n
-		if pendingZach != nil {
-			pendingZach.Chapter, pendingZach.Verse = chapter, n
-			b.Zachala = append(b.Zachala, *pendingZach)
-			pendingZach = nil
-		}
+		settle()
 		if b.Chapters[chapter] == nil {
 			b.Chapters[chapter] = map[int]*Verse{}
 		}
@@ -153,7 +224,10 @@ func ParseBook(path string) (*Book, error) {
 						z.N, z.Half = b.Zachala[len(b.Zachala)-1].N, true
 					}
 					if z.N > 0 {
-						pendingZach = &z
+						z.event = len(b.events)
+						b.Zachala = append(b.Zachala, z)
+						pending = append(pending, len(b.events))
+						b.events = append(b.events, bookEvent{kind: "zach"})
 					}
 					continue
 				case strings.HasPrefix(trimmed, "*"):
@@ -181,14 +255,14 @@ func ParseBook(path string) (*Book, error) {
 						incipit.Reset()
 						incipit.WriteString(strings.TrimLeft(label[strings.LastIndex(label, ":")+1:], " "))
 						state = 2
+						addLabel(hip.PlainString(label[:strings.LastIndex(label, ":")]))
 					case state == 2:
-						if cur != nil && cur.Incipit == "" {
-							cur.Incipit = CleanText(incipit.String())
-							cur.Replace = replace
-						}
+						setIncipit(incipit.String(), replace)
 						state = 0
 						if r := strings.TrimSpace(rest); r != "" && len([]rune(hip.PlainString(r))) <= 2 {
-							text.WriteString(" " + r) // drop cap of the following text
+							write(" " + r) // drop cap of the following text
+						} else {
+							addLabel(hip.PlainString(r))
 						}
 					}
 					continue
@@ -202,10 +276,22 @@ func ParseBook(path string) (*Book, error) {
 					if state == 2 {
 						incipit.WriteString(seg.Text)
 					} else if started {
-						text.WriteString(seg.Text)
+						write(seg.Text)
 					}
 					continue
 				default:
+					if started {
+						for _, e := range rubricEvents(plain) {
+							e.at = here()
+							if e.kind == "resume" {
+								pending = append(pending, len(b.events))
+							}
+							b.events = append(b.events, e)
+						}
+						if m := reAlso.FindString(plain); m != "" {
+							addLabel(m)
+						}
+					}
 					continue // rubrics: "Конец среде.", "Преступи вторнику.", …
 				}
 			}
@@ -220,10 +306,7 @@ func ParseBook(path string) (*Book, error) {
 					continue
 				}
 				incipit.WriteString(seg.Text[:k])
-				if cur != nil && cur.Incipit == "" {
-					cur.Incipit = CleanText(incipit.String())
-					cur.Replace = replace
-				}
+				setIncipit(incipit.String(), replace)
 				state = 0
 				seg.Text = strings.TrimLeft(seg.Text[k:], "*")
 			}
@@ -248,6 +331,7 @@ func ParseBook(path string) (*Book, error) {
 					// Verse numbering restarting at 1 begins a new chapter.
 					if n == 1 && verse > 1 && (next == "" || unicode.IsUpper([]rune(next)[0])) {
 						chapter++
+						repeated = 0
 						newVerse(1)
 						continue
 					}
@@ -259,8 +343,18 @@ func ParseBook(path string) (*Book, error) {
 					// Misprints: a skipped verse number (its text stays with
 					// the previous verse) or a repeated one ("м҃а" for "м҃в").
 					if verse > 0 && upper && (n > verse+1 && n <= verse+3 || n == verse) {
-						if n == verse {
+						switch {
+						case n == verse && repeated == verse:
+							// «24, 26, 26, 27»: the number after the repeated
+							// one is taken already, so the first was the
+							// misprint, and the count is one too far.
+							flush()
+							cur = nil // its text is written
+							b.stepBack(chapter, verse)
+							repeated = 0
+						case n == verse:
 							n = verse + 1
+							repeated = n
 						}
 						newVerse(n)
 						continue
@@ -272,7 +366,7 @@ func ParseBook(path string) (*Book, error) {
 				if text.Len() > 0 && (i > 0 || lead) {
 					text.WriteByte(' ')
 				}
-				text.WriteString(tok)
+				write(tok)
 			}
 			if strings.HasSuffix(seg.Text, " ") {
 				text.WriteByte(' ')
@@ -284,16 +378,77 @@ func ParseBook(path string) (*Book, error) {
 	if len(b.Chapters) == 0 {
 		return b, fmt.Errorf("%s: no verses parsed", filepath.Base(path))
 	}
+	b.dropCatchwords()
 	return b, nil
+}
+
+// dropCatchwords removes from a verse the first words of another pericope that
+// a rubric at its end leads to («Преступѝ вели́цѣй сꙋббѡ́тѣ, въ зача́ло с҃ѕ:
+// Хрⷭ҇то́съ ны̀ и҆скꙋпѝ:» after 1 Cor 5:8).
+func (b *Book) dropCatchwords() {
+	for _, e := range b.events {
+		if e.kind != "skip" || !strings.Contains(e.label, "зачал") {
+			continue
+		}
+		v := b.Chapters[e.at.Chapter][e.at.Verse]
+		if v == nil {
+			continue
+		}
+		if rs := []rune(v.Text); e.at.Off < len(rs) && strings.HasSuffix(v.Text, ":") {
+			v.Text = strings.TrimSpace(string(rs[:e.at.Off]))
+		}
+	}
+}
+
+// stepBack renumbers the verses of a chapter up to last one down, to the
+// nearest number missing before them («24, 26, 26» → 24, 25, 26). With none
+// missing a verse was printed as two («7, 8, 8, 9»): the first number of the
+// pair goes, its text to the verse before.
+func (b *Book) stepBack(chapter, last int) {
+	ch := b.Chapters[chapter]
+	hole := last - 1
+	for hole > 0 && ch[hole] != nil {
+		hole--
+	}
+	shift := 0 // the runes put before the text of a verse moved
+	if hole == 0 {
+		hole = last - 2
+		prev, two := ch[hole], ch[hole+1]
+		shift = len([]rune(prev.Text)) + 1
+		two.Text = prev.Text + " " + two.Text
+		two.Incipit, two.Replace = prev.Incipit, prev.Replace
+	}
+	for v := hole; v < last; v++ {
+		ch[v] = ch[v+1]
+	}
+	delete(ch, last)
+	move := func(p Pos) Pos {
+		if p.Chapter == chapter && p.Verse > hole {
+			if p.Verse == hole+1 {
+				p.Off += shift
+			}
+			p.Verse--
+		}
+		return p
+	}
+	for i := range b.events {
+		b.events[i].at = move(b.events[i].at)
+	}
+	for i := range b.Zachala {
+		z := &b.Zachala[i]
+		p := move(Pos{z.Chapter, z.Verse, z.Off})
+		z.Chapter, z.Verse, z.Off = p.Chapter, p.Verse, p.Off
+	}
 }
 
 // VerseRange is a span of verses, possibly across chapters.
 type VerseRange struct {
 	FromChapter, FromVerse, ToChapter, ToVerse int
 	Mid                                        bool // starts in the middle of the first verse ("8b")
+	EndMid                                     bool // ends in the middle of the last verse ("23a")
 }
 
-var reRefPart = regexp.MustCompile(`^(?:(\d+):)?(\d+)([ab]?)(?:-(?:(\d+):)?(\d+)[ab]?)?$`)
+var reRefPart = regexp.MustCompile(`^(?:(\d+):)?(\d+)([ab]?)(?:-(?:(\d+):)?(\d+)([ab]?))?$`)
 
 // ParseRef parses "Mt_18:18-22, 19:1-2, 13-15" into the book code and ranges.
 func ParseRef(ref string) (string, []VerseRange, error) {
@@ -318,7 +473,7 @@ func ParseRef(ref string) (string, []VerseRange, error) {
 		}
 		r := VerseRange{FromChapter: chapter, Mid: m[3] == "b"}
 		r.FromVerse, _ = strconv.Atoi(m[2])
-		r.ToChapter, r.ToVerse = chapter, r.FromVerse
+		r.ToChapter, r.ToVerse, r.EndMid = chapter, r.FromVerse, m[3] == "a" || m[6] == "a"
 		if m[5] != "" {
 			if m[4] != "" {
 				r.ToChapter, _ = strconv.Atoi(m[4])
@@ -402,9 +557,8 @@ func (b *Book) reading(ranges []VerseRange, incipit bool) (string, error) {
 }
 
 // alignStart moves a reading whose first verse has no liturgical beginning
-// marked to the neighbouring verse that has one: the verse numbering of the
-// Slavonic text sometimes differs by one from the references (a misprinted
-// number, a different division). The end moves with it.
+// marked to the neighbouring verse that has one: the verse division of the
+// Slavonic text sometimes differs by one from the references. The end stays.
 func (b *Book) alignStart(ranges []VerseRange) []VerseRange {
 	if len(ranges) == 0 || ranges[0].Mid {
 		return ranges
@@ -421,12 +575,6 @@ func (b *Book) alignStart(ranges []VerseRange) []VerseRange {
 		}
 		out := append([]VerseRange(nil), ranges...)
 		out[0].FromVerse += d
-		if r.ToChapter == r.FromChapter && len(ranges) == 1 {
-			out[0].ToVerse += d
-			if ch[out[0].ToVerse] == nil {
-				out[0].ToVerse -= d
-			}
-		}
 		return out
 	}
 	return ranges
@@ -466,30 +614,22 @@ func splitStars(p hip.Paragraph) hip.Paragraph {
 	return out
 }
 
-// ZachaloRanges returns the verses of pericope n (its second half if half).
-func (b *Book) ZachaloRanges(n int, half bool) ([]VerseRange, error) {
-	for i, z := range b.Zachala {
-		if z.N != n || z.Half != half {
-			continue
+var (
+	reAlso        = regexp.MustCompile(`сие же и .*`)
+	reRubricEvent = regexp.MustCompile(`(конец|преступи|прейди|чти)\s`)
+	eventKinds    = map[string]string{"конец": "end", "преступи": "skip", "прейди": "skip", "чти": "resume"}
+)
+
+// rubricEvents: «Конец субботе. Чти вторнику:» → end, resume.
+func rubricEvents(plain string) []bookEvent {
+	var out []bookEvent
+	locs := reRubricEvent.FindAllStringSubmatchIndex(plain, -1)
+	for i, l := range locs {
+		end := len(plain)
+		if i+1 < len(locs) {
+			end = locs[i+1][0]
 		}
-		// It ends where the next numbered pericope begins (a half marker
-		// lies within its own pericope).
-		end := VerseRange{}
-		for _, nx := range b.Zachala[i+1:] {
-			if nx.N != n {
-				end = VerseRange{ToChapter: nx.Chapter, ToVerse: nx.Verse - 1}
-				break
-			}
-		}
-		if end.ToChapter == 0 { // the last pericope: to the end of the book
-			end.ToChapter = len(b.Chapters)
-			end.ToVerse = len(b.Chapters[end.ToChapter])
-		}
-		if end.ToVerse == 0 { // the next one starts a chapter
-			end.ToChapter--
-			end.ToVerse = len(b.Chapters[end.ToChapter])
-		}
-		return []VerseRange{{FromChapter: z.Chapter, FromVerse: z.Verse, ToChapter: end.ToChapter, ToVerse: end.ToVerse}}, nil
+		out = append(out, bookEvent{kind: eventKinds[plain[l[2]:l[3]]], label: strings.Trim(plain[l[1]:end], " .:,")})
 	}
-	return nil, fmt.Errorf("%s: no pericope %d (half %v)", b.Name, n, half)
+	return out
 }

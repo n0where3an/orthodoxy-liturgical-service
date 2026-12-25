@@ -9,7 +9,10 @@ import (
 func coverdalePath(t *testing.T) string {
 	p := os.Getenv("COVERDALE_TXT")
 	if p == "" {
-		t.Skip("COVERDALE_TXT not set")
+		p = "../../var/english/coverdale.txt"
+	}
+	if _, err := os.Stat(p); err != nil {
+		t.Skip("no Coverdale Psalter (scripts/extract-english.sh)")
 	}
 	return p
 }
@@ -35,16 +38,19 @@ func TestCoverdale(t *testing.T) {
 			}
 		}
 	}
-	for _, v := range ps.Psalms[3] {
-		if strings.Contains(v, "A psalm of David") {
-			t.Errorf("superscription kept: %q", v)
+	for n, want := range map[int]string{
+		3: "Lord, how are they increased", 42: "Give sentence with me", 51: "Why boastest thou", 90: "Whoso dwelleth under",
+		115: "I believed, and therefore", 135: "O give thanks unto the God of all gods",
+	} {
+		if got := ps.Psalms[n][0]; !strings.HasPrefix(got, want) { // no superscription
+			t.Errorf("Ps %d:1 = %q", n, got)
 		}
 	}
 	units, warnings := coverdaleUnits(ps)
 	for _, w := range warnings {
 		t.Error(w)
 	}
-	if len(units) != 60+14 {
+	if len(units) != 60+16 {
 		t.Errorf("%d units", len(units))
 	}
 }

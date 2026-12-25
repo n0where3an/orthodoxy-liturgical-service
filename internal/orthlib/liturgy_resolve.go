@@ -251,6 +251,7 @@ func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string, 
 			if h, _ := m["apostle_half"].(bool); h {
 				src += ".half"
 			}
+			src = citedPericope(base, src)
 			if !copyUnit(base+"apostle", src) || !copyUnit(base+"apostle.announce", src+".announce") {
 				warnings = append(warnings, fmt.Sprintf("%s: %s %s", u.ID, warnNoApostle, strings.TrimPrefix(src, "lect.zach.ap.")))
 			}
@@ -260,6 +261,7 @@ func ResolveLiturgy(root string, units []corpus.Unit) ([]corpus.Unit, []string, 
 			if h, _ := m["gospel_half"].(bool); h {
 				src += ".half"
 			}
+			src = citedPericope(base, src)
 			if !copyUnit(base+"gospel", src) || !copyUnit(base+"gospel.announce", src+".announce") {
 				warnings = append(warnings, fmt.Sprintf("%s: %s %s", u.ID, warnNoGospel, strings.TrimPrefix(src, "lect.zach.")))
 			}

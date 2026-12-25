@@ -23,6 +23,10 @@ sources:
     title: "A. Maltzew, Fasten- und Blumen-Triodion, Sonntagslieder des Oktoichos"
     license: "public domain (A. P. Maltzew, † 1915)"
     note: "orthodoxe-bibliothek.de, Triodion_ocr_Teil5_Anhang.pdf"
+  - id: de.maltzew.bittgottesdienste
+    title: "A. Maltzew, Bitt-, Dank- und Weihe-Gottesdienste"
+    license: "public domain (A. P. Maltzew, † 1915)"
+    note: "orthodoxe-bibliothek.de, BittDankWeih/Maltzew_Bitt-Dank-undWeihgottesdienste_ocr_web_Teil1–6.pdf"
 units:
   # Nachtwache, pp. 459–460. The kontakion on p. 461 refers to p. 280.
   - key: me.03.25.vespers.aposticha.sticheron.1
@@ -533,29 +537,14 @@ units:
   - key: ch.prime.troparion.lenten
     source: de.maltzew.nachtwache
     text: "In der Frühe höre auf meine Stimme, mein König und mein Gott!"
-  - key: ch.prime.theotokion
-    source: de.maltzew.nachtwache
-    text: "Wie sollen wir dich nennen, o Gnadenerfüllte? Himmel, weil du hast aufgehen lassen die Sonne der Gerechtigkeit? Paradies, weil du hast aufspriessen lassen die Blume der Unvergänglichkeit? Jungfrau, weil du unversehrt geblieben bist? Hehre Mutter, weil du in deinen heiligen Armen hieltest als Sohn den Gott des Alls? Ihn flehe an, zu erlösen unsere Seelen!"
-  - key: ch.prime.verse.order_my_steps
-    source: de.maltzew.nachtwache
-    text: "Meine Schritte leite nach deinem Worte, und kein Unrecht möge über mich herrschen! Befreie mich von der Menschen Druck, dass ich halte deine Gebote! Dein Angesicht lass leuchten über deinen Knecht, und lehre mich deine Satzungen!"
   - key: ch.prime.kontakion.lenten.1
     source: de.maltzew.nachtwache
     text: "Die ruhmreiche Mutter Gottes, die da heiliger ist denn die heiligen Engel, wollen wir unaufhörlich besingen mit Herz und Mund, als Gottesgebärerin sie bekennend, als die, welche in Wahrheit geboren hat den fleischgewordenen Gott, und fleht ohne Unterlass für unsere Seelen."
   - key: ch.prime.kontakion.lenten.2
     source: de.maltzew.nachtwache
     text: "Komm eilends zuvor, ehe denn dass wir geknechtet werden durch die Feinde, welche dich lästern und uns bedrohen, o Christos, unser Gott! Vertilge mit deinem Kreuze, die gegen uns kämpfen! Sie mögen erfahren, von welcher Kraft der Glaube der Rechtgläubigen ist: durch die Fürbitten der Gottesgebärerin, einzig Menschenliebender!"
-  - key: ch.prime.prayer
-    source: de.maltzew.nachtwache
-    text: "Christos, du wahres Licht, welches erleuchtet und heiligt jeden Menschen, der in die Welt kommt, lass sich über uns zeichnen das Licht deines Angesichtes, auf dass wir in demselben schauen mögen das unnahbare Licht, und lenke unsere Schritte zur Erfüllung deiner Gebote, durch die Fürbitten deiner allerreinsten Mutter und aller deiner Heiligen. Amen."
 
   # Fasten-Triodion, pp. 49–50
-  - key: ch.terce.troparion.lenten
-    source: de.maltzew.fasten
-    text: "Herr, der du deinen allheiligen Geist in der dritten Stunde deinen Aposteln herabgesandt hast, nimm ihn nicht weg von uns, du Gütiger, sondern erneuere ihn uns, die wir dich bitten!"
-  - key: ch.sext.troparion.lenten
-    source: de.maltzew.fasten
-    text: "Der du am sechsten Tage und zur sechsten Stunde an das Kreuz geheftet hast die freche Sünde des Adam im Paradiese, zerreisse auch den Schuldschein unserer Vergehungen, Christos, o Gott, und erlöse uns!"
   - key: ch.none.troparion.lenten
     source: de.maltzew.fasten
     text: "Der du in der neunten Stunde für uns dem Fleische nach den Tod gekostet hast, ertödte das Sinnen unseres Fleisches, Christos, o Gott, und erlöse uns!"
@@ -585,3 +574,38 @@ units:
   - key: me.09.08.gvespers.aposticha.now
     source: de.maltzew.nachtwache
     text: "Kommet, alle Gläubigen, zur Jungfrau hin lasset uns eilen. Denn siehe, geboren wird sie, die vor dem Mutterschoosse auserkoren ward zur Mutter unsers Gottes, das Kleinod der Jungfräulichkeit, der blühende Stab des Aaron aus der Wurzel des Jessai, die Verkündigung der Propheten und der Gerechten Joakim und Anna Spross. Geboren wird sie — und die Welt mit ihr erneuert; geboren — und die Kirche ziert sich mit ihrer Pracht, der heilige Tempel, der Gottheit Hütte, das jungfräuliche Gefäss, der königliche Palast, in welchem das unfassbare Geheimniss der unaussprechlichen Vereinigung der in Christos zusammenkommenden Naturen vollendet ward. Ihn anbetend, lasset uns besingen die allfleckenlose Geburt der Jungfrau."
+  # p. 2
+  - key: lit.vigil.arise
+    source: de.maltzew.nachtwache
+    text: "Stehet auf! Herr, segne!"
+  # p. 86–91
+  # The Russian hierarchs as in the Slavonic of the corpus: Maltzew has five more.
+  - key: lit.litiya.save_o_god
+    source: de.maltzew.nachtwache
+    text: "Rette, o Gott, dein Volk und segne dein Erbe; suche heim deine Welt in Gnade und Barmherzigkeit; erhöhe das Horn der rechtgläubigen Christen und sende herab auf uns deine reichen Erbarmungen: durch die Fürbitten der Allreinen, unserer Gebieterin, der Gottesgebärerin und immerwährenden Jungfrau Maria; durch die Kraft des theuren und lebendigmachenden Kreuzes; durch die Vertretung der hochverehrten himmlischen, unkörperlichen Kräfte; des hochverehrten und ruhmreichen Propheten, Vorläufers und Täufers Joannes; der heiligen, ruhmreichen und allgepriesenen Apostel; unserer Väter unter den Heiligen, der grossen Hierarchen und ikumenischen Lehrer, Basilios des Grossen, Grigorios des Theologen und Joannes Chrysostomos; unsers Vaters unter den Heiligen Nikolaos, Erzbischofs von Myra in Lykien, des Wunderthäters; der heiligen und apostelgleichen Erleuchter der Slawen, Methodios und Kyrillos; des heiligen und apostelgleichen Fürsten Wladimir; unserer Väter unter den Heiligen, der Wunderthäter von Ganzrussland, Petros, Alexios, Jonas und Philippos; der heiligen, ruhmreichen und herrlich siegenden Martyrer; unserer ehrwürdigen und gotttragenden Väter; der heiligen und gerechten Gottesahnen Joakim und Anna; des Heiligen N. N. und aller deiner Heiligen: flehen wir dich an, o erbarmungsvoller Herr, erhöre uns Sünder, die wir zu dir beten, und erbarme dich unser!"
+  # p. 93–95
+  # Adapted to the Slavonic of the corpus: the patriarch for the Synod, the city for "dieses heilige Haus".
+  - key: lit.litiya.hierarchy
+    source: de.maltzew.nachtwache
+    text: "Noch beten wir für unsern grossen Herrn und Vater, den heiligsten Patriarchen N. N., und für unsern Herrn, den hochgeweihten Mitropoliten, Erzbischof oder Bischof N. N., und für alle unsere Brüder in Christo und für jede christliche Seele, die in Trübsal und Mühseligkeit nach Gottes Gnade und Hilfe verlangt; um Schutz für diese Stadt und die darin Wohnenden; um den Frieden und die Sicherheit der ganzen Welt; um die Wohlfahrt der heiligen Kirchen Gottes; um Heil und Beistand für unsere Väter und Brüder, die mit Fleiss und Gottesfurcht arbeiten und dienen; für die Zurückgebliebenen und in Abwesenheit Befindlichen; um Genesung für die in Krankheiten Darniederliegenden; um die Ruhe, die Erlassung, das selige Andenken und die Vergebung der Sünden aller unserer vorher dahingeschiedenen Väter und Brüder, der hier und allerorts ruhenden Rechtgläubigen; um die Befreiung der Gefangenen, und für unsere in Dienst stehenden Brüder, und für Alle, die da dienen und gedient haben in diesem heiligen Tempel: Lasset uns sagen:"
+  # p. 95–96
+  - key: lit.litiya.city
+    source: de.maltzew.nachtwache
+    text: "Noch beten wir um die Bewahrung dieser Stadt, dieses heiligen Tempels und aller Städte und Länder vor Hungersnoth, Seuchen, Erdbeben, Ueberschwemmung, Feuer, Schwert, Ansturm fremder Völkerschaften und innerem Aufruhr; auf dass unser gütiger und menschenliebender Gott uns gnädig und wohlwollend sei, abzuwehren von uns jeden Zorn, der sich gegen uns erhebt, und uns zu erlösen von seiner auf uns liegenden gerechten Drohung und sich unserer zu erbarmen."
+  # p. 97
+  - key: sl.litiya.exclamation
+    source: de.maltzew.nachtwache
+    text: "Erhöre uns, Gott, unser Heiland, du Hoffnung aller Enden der Erde und derer, die weit auf dem Meere sind, und sei gnädig, sei gnädig uns, o Gebieter, ob unserer Sünden, und erbarme dich unser; denn ein barmherziger und menschenliebender Gott bist du, und dir senden wir die Lobpreisung empor, dem Vater und dem Sohne und dem heiligen Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten."
+  # p. 98–100
+  # The saints as in the Slavonic of the corpus; Methodios, Kyrillos and Wladimir after p. 88.
+  - key: sl.litiya.prayer
+    source: de.maltzew.nachtwache
+    text: "Gebieter, erbarmungsvoller Herr, Jesus Christos, unser Gott, durch die Fürbitten der Allreinen, unserer Gebieterin, der Gottesgebärerin und immerwährenden Jungfrau Maria, durch die Kraft des theuren und lebendigmachenden Kreuzes, durch die Vertretung der hochverehrten, himmlischen, unkörperlichen Kräfte, des hochverehrten und ruhmreichen Propheten, Vorläufers und Täufers Joannes, der heiligen, ruhmreichen und allgepriesenen Apostel, der ruhmreichen und herrlich siegenden Martyrer, unserer ehrwürdigen und gotttragenden Väter, unserer Väter unter den Heiligen, der grossen Hierarchen und ikumenischen Lehrer Basilios des Grossen, Grigorios des Theologen und Joannes Chrysostomos, unseres Vaters unter den Heiligen Nikolaos, Erzbischofs von Myra in Lykien, des Wunderthäters, unserer Väter unter den Heiligen, Methodios und Kyrillos, der Lehrer der Slawen, des heiligen und apostelgleichen Fürsten Wladimir, unserer Väter unter den Heiligen, der Wunderthäter von Ganzrussland Petros, Alexios, Jonas und Philippos, der heiligen und gerechten Gottesahnen Joakim und Anna, des Heiligen N. N. und aller deiner Heiligen, lass wohl aufgenommen sein unsere Bitte, schenke uns die Vergebung unserer Uebertretungen, bedecke uns mit dem Schirm deiner Flügel, treibe hinweg von uns jeden Feind und Widersacher, mache unser Leben friedlich; o Herr, erbarme dich unser und deiner Welt, und erlöse unsere Seelen, als der Gütige und Menschenliebende."
+  # p. 256–257
+  - key: sl.matins.head_bowing_prayer
+    source: de.maltzew.nachtwache
+    text: "Heiliger Herr, der du in den Höhen wohnest und auf das Niedrige herabsiehst und mit deinem allsehenden Auge herabblickst auf alle Schöpfung, dir haben wir gebeugt den Nacken der Seele und des Leibes und bitten dich: Heiliger der Heiligen, strecke aus deine unsichtbare Hand aus deiner heiligen Wohnung und segne uns Alle. Und wenn wir in Etwas gesündigt haben, absichtlich oder unabsichtlich, als der gute und menschenliebende Gott vergieb es, uns schenkend deine zeitlichen und ewigen Güter."
+  # p. 586–588
+  - key: sl.lit.koliva
+    source: de.maltzew.bittgottesdienste
+    text: "Der du Alles durch dein Wort, o Herr, vollendet, und befohlen hast, dass die Erde allerlei Früchte hervorbringe zu unserer Erquickung und Nahrung, der du die allein mit Gemüse ernährten drei Knaben und Daniel hast herrlicher erscheinen lassen als die zu Babylon in Weichlichkeit Gepflegten, du selbst, allgütiger König, segne auch diese Gemüse nebst den verschiedenen Früchten, und heilige die von denselben Geniessenden. Denn zu deiner Verherrlichung und zur Ehre des Heiligen N. N. sind dieselben von deinen Knechten vorgelegt worden und zum Gedächtniss der in frommen Glauben Vollendeten. So verleihe dann, Gütiger, denen, welche dies zubereitet haben und das Gedächtniss feiern, alles zum Heile Erbetene, und den Genuss deiner ewigen Güter. Durch die Fürbitten unserer allreinen Gebieterin, der Gottesgebärerin und Immerjungfrau Maria, des Heiligen N. N., dessen Gedächtniss wir feiern, und all deiner Heiligen. Denn du bist es, der da segnet und heiliget Alles, unser Gott, und dir senden wir die Lobpreisung empor, dem anfanglosen Vater, sammt deinem einzig gezeugten Sohne, und deinem allheiligen und guten und lebendig machenden Geiste, jetzt und immerdar und in die Ewigkeiten der Ewigkeiten."

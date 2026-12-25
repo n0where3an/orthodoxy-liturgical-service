@@ -45,6 +45,9 @@ verses:
   - {ref: "ACT 20:17", from: "die Ältesten von der Gemeinde", to: "die Presbyter der Gemeinde", why: "τοὺς πρεσβυτέρους τῆς ἐκκλησίας"}
   - {ref: "1PE 5:1", from: "Die Ältesten, so unter euch sind, ermahne ich, der Mitälteste", to: "Die Presbyter, so unter euch sind, ermahne ich, der Mitpresbyter",
      why: "πρεσβυτέρους… ὁ συμπρεσβύτερος, «пастыри… сопастырь»"}
+  # The parenthesis opens before the beginning of a reading (pericope 112).
+  - {ref: "ROM 13:11", from: "vom Schlaf (sintemal", to: "vom Schlaf; sintemal", why: "the reading of Cheesefare Sunday begins inside the parenthesis"}
+  - {ref: "ROM 13:12", from: "herbeigekommen): so", to: "herbeigekommen: so", why: "the same"}
   # The Psalter (the verses of the antiphons, prokeimena, alleluias:
   # internal/german/psalms.go).
   - {ref: "PSA 110:4", from: "Du ist ein Priester", to: "Du bist ein Priester", why: "a misprint of the 1912 edition"}

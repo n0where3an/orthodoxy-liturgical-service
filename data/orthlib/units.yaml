@@ -5501,8 +5501,9 @@ units:
     kind: verse
     source: orthlib.chasoslov
     file: chasoslov/ch/03chas1.hip
+    # printed «Яко к тебе помолюся,»; the whole verse stands in the psalm
     from: "яко к тебе помолюся"
-    to: "яко к тебе помолюся,"
+    to: "помолюся гдси."
   - key: ch.prime.kontakion.lenten.1
     book: chasoslov
     kind: troparion

@@ -79,10 +79,10 @@ func (t *Temple) check() error {
 	return nil
 }
 
-var reMenaionTemple = regexp.MustCompile(`^me\.(\d\d)\.(\d\d)(p?)$`)
+var reMenaionTemple = regexp.MustCompile(`^me\.(\d\d)\.(\d\d)([pm]?)$`)
 
 // Find resolves a -temple value: an id of the list, or a Menaion day
-// me.MM.DD[p] (a saint's church: the day's first troparion and kontakion).
+// me.MM.DD[p|m] (a saint's church: the day's first troparion and kontakion).
 // "" means no dedication given.
 func (ts *Temples) Find(id string) (*Temple, error) {
 	if id == "" {

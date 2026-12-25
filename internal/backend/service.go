@@ -31,6 +31,7 @@ type commonFlags struct {
 	date, service, data string
 	julian, reader      bool
 	standalone, typikon bool
+	litiya              bool
 	deacon              bool
 	temple              string
 	psalmody            string
@@ -44,13 +45,14 @@ func (c *commonFlags) register(fs *flag.FlagSet) {
 	fs.BoolVar(&c.reader, "reader", false, "reader's order, without a priest")
 	fs.BoolVar(&c.standalone, "standalone", false, "serve the hour on its own: usual beginning and dismissal")
 	fs.BoolVar(&c.typikon, "typikon", false, "follow the Typikon where parish practice differs")
+	fs.BoolVar(&c.litiya, "litiya", false, "sing the litiya where the Menaion leaves it to the superior's choice (the service becomes a vigil)")
 	fs.BoolVar(&c.deacon, "deacon", false, "served with a deacon")
 	fs.StringVar(&c.temple, "temple", "", "dedication of the church: an id from 'liturgy-admin temples', or me.MM.DD")
 	fs.StringVar(&c.psalmody, "psalmody", "short", "psalm verses before the stichera where the beginning is sung: short, sung, read")
 }
 
 func (c *commonFlags) params() liturgy.Params {
-	return liturgy.Params{Priest: !c.reader, Standalone: c.standalone, Typikon: c.typikon, Deacon: c.deacon, Temple: c.temple,
+	return liturgy.Params{Priest: !c.reader, Standalone: c.standalone, Typikon: c.typikon, Litiya: c.litiya, Deacon: c.deacon, Temple: c.temple,
 		Psalmody: c.psalmody}
 }
 
@@ -190,7 +192,7 @@ func (c renderFlags) webRequest(q url.Values) (liturgy.Request, error) {
 		c.lang = "cu"
 	}
 	for name, target := range map[string]*bool{
-		"julian": &c.julian, "reader": &c.reader, "standalone": &c.standalone, "typikon": &c.typikon, "deacon": &c.deacon,
+		"julian": &c.julian, "reader": &c.reader, "standalone": &c.standalone, "typikon": &c.typikon, "litiya": &c.litiya, "deacon": &c.deacon,
 	} {
 		if !q.Has(name) {
 			continue

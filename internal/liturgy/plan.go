@@ -24,6 +24,9 @@ type Params struct {
 	// Typikon: follow the Typikon instead of parish practice (as in the
 	// «Богослужебные указания»), where the two differ.
 	Typikon bool `json:"typikon"`
+	// Litiya: the superior wishes the litiya where the Menaion leaves it to
+	// him («аще изволит настоятель пети литию»): the service becomes a vigil.
+	Litiya bool `json:"litiya,omitempty"`
 	// Deacon: served with a deacon (litanies and some exclamations are his).
 	Deacon bool `json:"deacon"`
 	// Temple: the dedication of the church (an id of data/calendar/temples.yaml
@@ -135,12 +138,31 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if own != nil {
 		men = own
 	}
-	f := Facts{Day: day, Menaion: men, NewMartyrs: own != nil && council == "", Council: council, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly, rules: p.Rules}
+	temple, err := p.Temples.Find(params.Temple)
+	if err != nil {
+		return nil, err
+	}
+	local, localPrefix := map[string][]string(nil), ""
+	if own == nil && md == day.Menaion {
+		if local, localPrefix, err = localService(ctx, p.Menaion, temple, md); err != nil {
+			return nil, err
+		}
+		if local != nil {
+			men = local
+		}
+	}
+	if params.Litiya {
+		singOptionalLitiya(men)
+	}
+	f := Facts{Day: day, Menaion: men, Temple: temple, NewMartyrs: own != nil && council == "", Council: council, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly, rules: p.Rules}
 	if md != day.Menaion {
 		f.MainPrefix = fmt.Sprintf("me.%02d.%02d.", md.Month, md.Day)
 	}
 	if own != nil {
 		f.MainPrefix = ownPrefix
+	}
+	if local != nil {
+		f.MainPrefix = localPrefix
 	}
 	toneIDs := append([]string{}, men["troparion"]...)
 	for _, k := range toneKinds {
@@ -357,9 +379,6 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err := p.lentVespers(ctx, &f, d, service); err != nil {
 		return nil, err
 	}
-	if f.Temple, err = p.Temples.Find(params.Temple); err != nil {
-		return nil, err
-	}
 	// On the Saturdays of the Pentecostarion the temple canon is
 	// inserted between the feast and the day's saint. A temple may
 	// designate a particular service within the Menaion (me.MM.DDp).
@@ -381,6 +400,9 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if own != nil {
 		f.Sign = "saint_vigil"
 	}
+	if local != nil {
+		f.Sign = localSign(local)
+	}
 	if f.Day.Departed, err = p.departed(ctx, d); err != nil {
 		return nil, err
 	}
@@ -399,6 +421,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			return nil, err
 		} else if own != nil {
 			evm, prefix = own, ownPrefix
+		} else if local, localPrefix, err := localService(ctx, p.Menaion, temple, eve.Menaion); err != nil {
+			return nil, err
+		} else if local != nil {
+			evm, prefix = local, localPrefix
 		}
 		for _, kind := range []string{"vespers.great", "gvespers.paremia"} {
 			for _, id := range evm[kind] {
@@ -621,6 +647,9 @@ func (p *Planner) greatFeast(ctx context.Context, d calendar.JDate) (bool, error
 		return false, err
 	}
 	for _, id := range ids {
+		if parts := strings.Split(id, "."); strings.HasSuffix(parts[2], "m") {
+			continue // a local service (localService)
+		}
 		if strings.HasSuffix(id, ".vespers.great") || strings.HasSuffix(id, ".gvespers.paremia.1") {
 			return true, nil
 		}

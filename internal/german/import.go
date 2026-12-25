@@ -2,6 +2,7 @@ package german
 
 import (
 	"fmt"
+	"io"
 	"maps"
 	"os"
 	"path/filepath"
@@ -22,6 +23,37 @@ var Source = corpus.Source{
 	URL:     "https://liturgie.obkd.de",
 	License: "© OBKD; read from a local copy at import, not distributed with the project",
 	Note:    "Cut out of the PDF books by the first and last words in data/german/units.yaml.",
+}
+
+// GottesdienstSource: the services of orthodoxer-gottesdienst.de.
+var GottesdienstSource = corpus.Source{
+	ID:      "de.orthodoxer-gottesdienst",
+	Title:   "Orthodoxe Gottesdienste (feste Texte: Übersetzungskommission der OBKD; Wechseltexte: P. Plank, K. Kirchhoff u. a.)",
+	URL:     "https://www.orthodoxer-gottesdienst.de",
+	License: "not for commercial use; read from a local copy at import, not distributed with the project",
+	Note:    "Cut out of the pages by the first and last words in data/german/units.yaml.",
+}
+
+// StundenSource: the booklet of the Third and the Sixth Hour.
+var StundenSource = corpus.Source{
+	ID:      "de.stunden-3-6",
+	Title:   "Das Gebet zur Dritten Stunde (Terz), Das Gebet zur Sechsten Stunde (Sext)",
+	License: "translator not named; read from a local copy at import, not distributed with the project",
+	Note:    "3u6-Stunde.pdf, 2020; cut out by the first and last words in data/german/units.yaml.",
+}
+
+// Sources are the sources of the local books, OBKD's first.
+var Sources = []corpus.Source{Source, GottesdienstSource, StundenSource}
+
+// bookSource: the source of a book by its name (scripts/extract-german.sh).
+func bookSource(book string) string {
+	switch {
+	case strings.HasPrefix(book, "orthodoxer-gottesdienst "):
+		return GottesdienstSource.ID
+	case book == "3u6-Stunde":
+		return StundenSource.ID
+	}
+	return Source.ID
 }
 
 // Anchor locates the German text of a unit in a book: from its first words
@@ -68,29 +100,31 @@ func LoadAnchors(path string) (*AnchorFile, error) {
 	return &f, nil
 }
 
-// LoadBooks reads the books (*.xml, scripts/extract-german.sh) of dir by
-// their names without the extension.
+// LoadBooks reads the books (*.xml, *.html; scripts/extract-german.sh) of
+// dir by their names without the extension.
 func LoadBooks(dir string) (map[string]*Book, error) {
-	files, err := filepath.Glob(filepath.Join(dir, "*.xml"))
-	if err != nil {
-		return nil, err
-	}
-	if len(files) == 0 {
-		return nil, fmt.Errorf("%s: no books (run scripts/extract-german.sh)", dir)
-	}
 	books := map[string]*Book{}
-	for _, f := range files {
-		r, err := os.Open(f)
+	for ext, parse := range map[string]func(string, io.Reader) (*Book, error){".xml": ParseBook, ".html": ParseHTML} {
+		files, err := filepath.Glob(filepath.Join(dir, "*"+ext))
 		if err != nil {
 			return nil, err
 		}
-		name := strings.TrimSuffix(filepath.Base(f), ".xml")
-		b, err := ParseBook(name, r)
-		r.Close()
-		if err != nil {
-			return nil, err
+		for _, f := range files {
+			r, err := os.Open(f)
+			if err != nil {
+				return nil, err
+			}
+			name := strings.TrimSuffix(filepath.Base(f), ext)
+			b, err := parse(name, r)
+			r.Close()
+			if err != nil {
+				return nil, err
+			}
+			books[name] = b
 		}
-		books[name] = b
+	}
+	if len(books) == 0 {
+		return nil, fmt.Errorf("%s: no books (run scripts/extract-german.sh)", dir)
 	}
 	return books, nil
 }
@@ -170,10 +204,11 @@ func Import(dir, anchorsPath string) ([]corpus.Unit, []string, error) {
 	}
 	var units []corpus.Unit
 	var warnings []string
+	missing := map[string]int{}
 	for _, a := range f.Units {
 		b, ok := books[a.Book]
 		if !ok {
-			warnings = append(warnings, fmt.Sprintf("german: %s: no book %q", a.Key, a.Book))
+			missing[a.Book]++
 			continue
 		}
 		body, err := Extract(b, a)
@@ -181,7 +216,10 @@ func Import(dir, anchorsPath string) ([]corpus.Unit, []string, error) {
 			warnings = append(warnings, "german: "+err.Error())
 			continue
 		}
-		units = append(units, corpus.Unit{ID: a.Key, Lang: "de", Body: body, SourceID: Source.ID})
+		units = append(units, corpus.Unit{ID: a.Key, Lang: "de", Body: body, SourceID: bookSource(a.Book)})
+	}
+	for book, n := range missing {
+		warnings = append(warnings, fmt.Sprintf("german: no book %q in %s: %d texts left out (scripts/extract-german.sh)", book, dir, n))
 	}
 	sort.Strings(warnings)
 	return units, warnings, nil

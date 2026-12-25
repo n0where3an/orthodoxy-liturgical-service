@@ -525,27 +525,27 @@ units:
     text: "Ich bete an deine Leiden, ich verherrliche auch deine Auferstehung; mit dem Adam und dem Räuber rufe ich zu dir mit heller Stimme: Gedenke meiner, o Herr, wenn du kommst in dein Reich!"
   - key: oc.1.sun.lit.beatitudes.3
     source: de.maltzew.oktoichos1
-    text: "Du wurdest gekreuzigt, o Sündloser, und im Grabe mit deiner Einwilligung beigesetzt; doch du bist mitauferweekend mit dir den Adam, der da rief: Gedenke meiner, wenn du kommst in dein Reich!"
+    text: "Du wurdest gekreuzigt, o Sündloser, und im Grabe mit deiner Einwilligung beigesetzt; doch du bist mitauferweckend mit dir den Adam, der da rief: Gedenke meiner, wenn du kommst in dein Reich!"
   - key: tp.w5_thu.great.beatitudes.15
     source: de.maltzew.oktoichos1
     text: "Selig sind die Friedfertigen, denn sie werden Gottes Kinder heissen!"
   # PDF p. 106
   - key: oc.1.sun.lit.beatitudes.4
     source: de.maltzew.oktoichos1
-    text: "Den Tempel deines leibes hast du nach dreitägiger Grabesruhe wieder aufgerichtet, mit dem Adam hast du die Nachkommen Adams auferweckt, Christos, o Gott, die da riefen: Gedenke meiner, o Herr, wenn du kommst in dein Reich!"
+    text: "Den Tempel deines Leibes hast du nach dreitägiger Grabesruhe wieder aufgerichtet, mit dem Adam hast du die Nachkommen Adams auferweckt, Christos, o Gott, die da riefen: Gedenke meiner, o Herr, wenn du kommst in dein Reich!"
   - key: oc.1.sun.lit.beatitudes.5
     source: de.maltzew.oktoichos1
-    text: "Die Myronträgerinnen kamen weinend zu deinem Grabe. Christos, o Gott, sehr früh, und fanden den In weissen Kleidern dasitzenden Engel, welcher rief: Was suchet ihr, auferstanden ist Christos, weinet nicht mehr!"
+    text: "Die Myronträgerinnen kamen weinend zu deinem Grabe, Christos, o Gott, sehr früh, und fanden den in weissen Kleidern dasitzenden Engel, welcher rief: Was suchet ihr, auferstanden ist Christos, weinet nicht mehr!"
   - key: oc.1.sun.lit.beatitudes.6
     source: de.maltzew.oktoichos1
-    text: "Als deine Apostel o Herr, zu dem Berge gekommen waren, wohin du sie bestellt hattest, o Erlöser, und dich sahen, beteten sie dich an: diese sandtest du aus zu den Völkern, um dieselben zu lehren und zu taufen."
+    text: "Als deine Apostel, o Herr, zu dem Berge gekommen waren, wohin du sie bestellt hattest, o Erlöser, und dich sahen, beteten sie dich an: diese sandtest du aus zu den Völkern, um dieselben zu lehren und zu taufen."
   # PDF p. 107
   - key: oc.1.sun.lit.beatitudes.glory
     source: de.maltzew.oktoichos1
     text: "Den Vater wollen wir anbeten und den Sohn verherrlichen und den allheiligen Geist gleichfalls Alle preisen, rufend und sprechend: Allheilige Dreifaltigkeit, erlöse uns Alle!"
   - key: oc.1.sun.lit.beatitudes.now
     source: de.maltzew.oktoichos1
-    text: "Dein Volk. O Christos, bringt deine Mutter herbei zur Fürbitte; auf ihre Gebete gieb uns. O Gütiger, deine Erbarmungen, auf dass wir dich verherrlichen, der du aus dem Grabe uns aufgestrahlt bist!"
+    text: "Dein Volk, o Christos, bringt deine Mutter herbei zur Fürbitte; auf ihre Gebete gieb uns, o Gütiger, deine Erbarmungen, auf dass wir dich verherrlichen, der du aus dem Grabe uns aufgestrahlt bist!"
   # PDF p. 108
   - key: oc.1.mon.vespers.lic.sticheron.1
     source: de.maltzew.oktoichos1
@@ -1402,7 +1402,7 @@ units:
   # PDF p. 247
   - key: oc.1.sun.lit.beatitudes.1
     source: de.maltzew.oktoichos1
-    text: "Makarismen: Durch eine Speise führte zum Paradiese hinaus der Feind den Adam, durch das Kreuz aber führte Christos wieder in dasselbe ein den Räuber, der da rief: Gedenke meiner, wann du kommst in dein Reich!"
+    text: "Durch eine Speise entfernte aus dem Paradiese der Feind den Adam; durch das Kreuz führte dagegen Christos in dasselbe den Räuber ein, der da rief: Gedenke meiner in deinem Reiche!"
   - key: oc.1.wed.matins.aposticha.theotokion
     source: de.maltzew.oktoichos1
     text: "An deinem Kreuze stehend, o Wort Gottes, rief das Lamm, deine unbefleckte Mutter, weinend: Wie stirbst du, o mein Sohn, am Kreuze? Weh mir, mein süssestes Licht! Wie ist jetzt dahingeschwunden die Schönheit deiner Gestalt, die herrlich war vor allen Sterblichen?"
@@ -2177,7 +2177,7 @@ units:
   # PDF p. 380
   - key: oc.1.sat.lit.beatitudes.now
     source: de.maltzew.oktoichos1
-    text: "Als geräumigen Palast und Thron der Herrlichkeit und Wolke des Lichtes besingen wir dich. O Unschuldvolle, und bitten: Zerstreue, o Maid, die schrecklichen Wolken und Leidenschaften unserer Seelen!"
+    text: "Als geräumigen Palast und Thron der Herrlichkeit und Wolke des Lichtes besingen wir dich, o Unschuldvolle, und bitten: Zerstreue, o Maid, die schrecklichen Wolken und Leidenschaften unserer Seelen!"
   # PDF p. 384
   - key: me.03.14.vespers.lic.theotokion
     source: de.maltzew.oktoichos1
@@ -2201,9 +2201,6 @@ units:
     source: de.maltzew.oktoichos1
     text: "Freue dich, Schutz, der nimmer zu Schanden werden lässt, freue dich, allgütige Gottesgebärerin, freue dich, Reinigung der Welt, Freude der Betrübten und Hafen der Verstürmten, freue dich, die du allen in Nöthen Befindlichen hilfst! Desshalb bewahre auch mich, o Jungfrau, aller Betrübten unbefleckte Gebieterin!"
   # PDF p. 399
-  - key: ch.sext.kontakion.lenten.cross
-    source: de.maltzew.oktoichos1
-    text: "Hochverherrlicht bist du, Gottesgebärerin, Jungfrau, wir besingen dich! Denn durch das Kreuz deines Sohnes ward der Hades niedergeschlagen, und der Tod getödte. Wir Getödteten sind auferstanden und des Lebens gewürdigt worden. Das Paradies haben wir empfangen, die uralte Wonne! Desshalb verherrlichen wir dankbar Christum, unsern Gott, als Mächtigen und einzig Erbarmungsvollen!"
   - key: oc.2.sun.matins.sedalen.1.theotokion
     source: de.maltzew.oktoichos1
     text: "Hochverherrlicht bist du, Gottesgebärerin, Jungfrau, wir besingen dich! Denn durch das Kreuz deines Sohnes ward der Hades niedergeschlagen, und der Tod getödte. Wir Getödteten sind auferstanden und des Lebens gewürdigt worden. Das Paradies haben wir empfangen, die uralte Wonne! Desshalb verherrlichen wir dankbar Christum, unsern Gott, als Mächtigen und einzig Erbarmungsvollen!"
@@ -2506,7 +2503,7 @@ units:
     text: "Als die im Dunkel Sitzenden, in den Tiefen des Hades, dich, o Christos, das Licht, sahen, erstaunten sie!"
   - key: oc.2.sun.lit.beatitudes.now
     source: de.maltzew.oktoichos1
-    text: "Freue dich, feuergestaltiger Thron! Freue dich, nie vermählte Braut! Freue dich, o Jungfrau, die du Gott den Menschen, geboren hast!"
+    text: "Freue dich, feuergestaltiger Thron! Freue dich, nie vermählte Braut! Freue dich, o Jungfrau, die du Gott den Menschen geboren hast!"
   # PDF p. 438
   - key: oc.2.mon.vespers.lic.sticheron.1
     source: de.maltzew.oktoichos1
@@ -2531,9 +2528,6 @@ units:
     source: de.maltzew.oktoichos1
     text: "Die ihr die irdische Lust nicht geliebt hattet, ihr seid, o Leidendulder, der himmlischen Güter gewürdigt und Mitbürger der Engel geworden! Herr, durch ihre Gebete erbarme dich und erlöse uns!"
   # PDF p. 447
-  - key: ch.sext.kontakion.lenten.3
-    source: de.maltzew.oktoichos1
-    text: "Die du bist des Erbarmens Quelle, würdige uns deines Mitleids, o Gottesgebärerin! Blick auf das Volk, das gesündigt hat; offenbare, wie immer, deine Macht: denn auf dich hoffend, rufen wir das: „Freue dich,“ dir zu, „wie einst Gabriel, der Heerführer der Unkörperlichen!“"
   - key: me.08.28p.matins.sedalen.theotokion
     source: de.maltzew.oktoichos1
     text: "Die du bist des Erbarmens Quelle, würdige uns deines Mitleids, o Gottesgebärerin! Blick auf das Volk, das gesündigt hat; offenbare, wie immer, deine Macht: denn auf dich hoffend, rufen wir das: „Freue dich,“ dir zu, „wie einst Gabriel, der Heerführer der Unkörperlichen!“"
@@ -3537,9 +3531,6 @@ units:
     source: de.maltzew.oktoichos1
     text: "Die Leidendulder, welche den irdischen Genuss nicht liebten, wurden der himmlischen Güter gewürdigt und sind Mitbürger der Engel geworden. O Herr, durch ihre Fürbitten erbarme dich und erlöse uns!"
   # PDF p. 602
-  - key: ch.sext.kontakion.lenten.1
-    source: de.maltzew.oktoichos1
-    text: "Heil hast du gewirkt inmitten der Erde, Christos, o Gott! Auf dem Kreuze hast du deine allreinen Hände ausgespannt, mit einführend alle Völker, die da rufen: Herr, Ehre sei dir!"
   - key: oc.2.fri.matins.sedalen.1.1
     source: de.maltzew.oktoichos1
     text: "Heil hast du gewirkt inmitten der Erde, Christos, o Gott! Auf dem Kreuze hast du deine allreinen Hände ausgespannt, mit einführend alle Völker, die da rufen: Herr, Ehre sei dir!"
@@ -4040,10 +4031,10 @@ units:
     text: "Nachdem ihr die Leiden Christi immer nachahmtet, heilt ihr, o Martyrer, immer die mannigfachen Leiden der Menschen!"
   - key: oc.2.sat.lit.beatitudes.3
     source: de.maltzew.oktoichos1
-    text: "Mit den Propheten, Aposteln, Ehrwürdigen habt ihr, o Lehrer, dem Schöpfer Aller, wohlgefallen!"
+    text: "Mit den Propheten, Aposteln, Ehrwürdigen habt ihr, o Lehrer, dem Schöpfer Aller wohlgefallen!"
   - key: oc.2.sat.lit.beatitudes.4
     source: de.maltzew.oktoichos1
-    text: "Mit allen deinen Heiligen lass als menschenliebender Herr, bitte, alle deine in: lauben dahingeschiedenen Knechte wohnen!"
+    text: "Mit allen deinen Heiligen lass als menschenliebender Herr, bitte, alle deine in Glauben dahingeschiedenen Knechte wohnen!"
   - key: oc.2.sat.lit.beatitudes.glory
     source: de.maltzew.oktoichos1
     text: "O ewige Dreifaltigkeit, sei gnädig denen, die dich verehren, vor dem Frohlocken und den Netzen des Feindes Alle erlösend immer!"
@@ -4298,7 +4289,7 @@ units:
   # PDF p. 728
   - key: oc.3.sun.lit.beatitudes.2
     source: de.maltzew.oktoichos1
-    text: "Weil wir gesündigt hatten, verurtheiltest du uns durch den Fluch des Todes, o Lebensspender und Herr! Indem du jedoch. O Gebieter, an deinem Leibe sündlos littest, belebtest du die Gestorbenen, welche riefen: „Gedenke auch unser in deinem Reiche!“"
+    text: "Weil wir gesündigt hatten, verurtheiltest du uns durch den Fluch des Todes, o Lebensspender und Herr! Indem du jedoch, o Gebieter, an deinem Leibe sündlos littest, belebtest du die Gestorbenen, welche riefen: „Gedenke auch unser in deinem Reiche!“"
   - key: oc.3.sun.lit.beatitudes.3
     source: de.maltzew.oktoichos1
     text: "Auferstanden von den Todten, erwecktest du uns mit auf von den Leidenschaften durch deine Auferstehung, o Herr, und tilgtest alle Gewalt des Todes, o Erlöser. Desshalb rufen wir gläubig zu dir: „Gedenke auch unser in deinem Reiche!“"
@@ -4315,7 +4306,7 @@ units:
     text: "Auf dem Berge bildete Mose, die Hände ausbreitend, das Kreuz vor, indem er den Amalek zur Flucht wandte: wir aber, gläubig dieses als mächtige Waffe gegen die Dämonen ergreifend, rufen Alle: „Gedenke auch unser in deinem Reiche!“"
   - key: oc.3.sun.lit.beatitudes.now
     source: de.maltzew.oktoichos1
-    text: "Freue dich, du Pforte Gottes, durch welche hindurchging der Fleisch gewordene Schöpfer, indem er dich versiegelt bewahrte: treue dich, du zarte Wolke, die du als göttlichen Regen bringst Christum: freue dich. Himmelsleiter und himmlischer Thron; freue dich, ehrwürdiger, fruchtbarer, unbehauener Berg!"
+    text: "Freue dich, du Pforte Gottes, durch welche hindurchging der Fleisch gewordene Schöpfer, indem er dich versiegelt bewahrte; freue dich, du zarte Wolke, die du als göttlichen Regen bringst Christum; freue dich, Himmelsleiter und himmlischer Thron; freue dich, ehrwürdiger, fruchtbarer, unbehauener Berg!"
   # PDF p. 732
   - key: oc.3.mon.vespers.lic.sticheron.1
     source: de.maltzew.oktoichos1
@@ -6377,11 +6368,11 @@ units:
   # PDF p. 1025
   - key: oc.4.sun.lit.beatitudes.4
     source: de.maltzew.oktoichos1
-    text: "Der du gekreuzigt worden und auferstan-Am Somntag zur, den bist als Mächtiger nach drei Tagen aus dem Grabe und den erstgeschaffenen Adam auferweckt hast, o einzig Unsterblicher, geruhe, auch mich zur Busse zu bekehren, o Herr, von meinem ganzen Herzen, damit ich in heissem Glauben immerdar zu dir rufen möge: Gedenke meiner. O Erlöser, in deinem Reiche!"
+    text: "Der du gekreuzigt worden und auferstanden bist als Mächtiger nach drei Tagen aus dem Grabe und den erstgeschaffenen Adam auferweckt hast, o einzig Unsterblicher, geruhe, auch mich zur Busse zu bekehren, o Herr, von meinem ganzen Herzen, damit ich in heissem Glauben immerdar zu dir rufen möge: Gedenke meiner, o Erlöser, in deinem Reiche!"
   # PDF p. 1026
   - key: oc.4.sun.lit.beatitudes.5
     source: de.maltzew.oktoichos1
-    text: "Um uns ward der Leidensunfähige ein leidender Mensch und, nachdem er freiwillig an das Kreuz geheftet worden war, erweckte er uns mit auf; desshalb verherrlichen wir auch mit dem Kreuze das Leiden und die Auferstehung, durch welche wir wiedergeschaffen, durch welche wir erlöst wurden, die wir rufen: Gedenke auch unser In deinem Reiche!"
+    text: "Um uns ward der Leidensunfähige ein leidender Mensch und, nachdem er freiwillig an das Kreuz geheftet worden war, erweckte er uns mit auf; desshalb verherrlichen wir auch mit dem Kreuze das Leiden und die Auferstehung, durch welche wir wiedergeschaffen, durch welche wir erlöst wurden, die wir rufen: Gedenke auch unser in deinem Reiche!"
   # PDF p. 1029
   - key: oc.4.mon.vespers.lic.sticheron.1
     source: de.maltzew.oktoichos1
@@ -7933,7 +7924,7 @@ units:
     text: "Die geweihten Hierarchen, die gottbegeisterte Schaar der Propheten, und die Chöre der Ehrwürdigen und der heiligen Frauen Festversammlung, Gott dienend durch tugendhafte Handlungen, wurden verherrlicht! Sie lasset uns selig preisen, flehend, dass wir auf ihre Fürbitten erlangen mögen die ewige Herrlichkeit und Pracht!"
   - key: oc.4.sat.lit.beatitudes.4
     source: de.maltzew.oktoichos1
-    text: "Allwo leuchtet dein Licht, wo die Schaaren der Heiligen weilen, von wo hinwegflieht Seufzen: und Gram, dorthin bringe deine vorentschlafenen Knechte, welche das schmerzvolle Leben verlassen haben, damit sie besingen, o Erlöser, deine unaussprechliche Güte, indem du übersiehst die uebertretungen, welche sie begingen!"
+    text: "Allwo leuchtet dein Licht, wo die Schaaren der Heiligen weilen, von wo hinwegflieht Seufzen und Gram, dorthin bringe deine vorentschlafenen Knechte, welche das schmerzvolle Leben verlassen haben, damit sie besingen, o Erlöser, deine unaussprechliche Güte, indem du übersiehst die Uebertretungen, welche sie begingen!"
   # PDF p. 1264
   - key: oc.4.sat.lit.beatitudes.glory
     source: de.maltzew.oktoichos1
@@ -10104,7 +10095,7 @@ units:
   # PDF p. 451
   - key: oc.6.sun.lit.beatitudes.2
     source: de.maltzew.oktoichos2
-    text: "Den durch einen Baum verlockten Adam hast du durch den Baum des Kreuzes wieder erlöst, und den Räuber, welcher rief: Gedenke meiner, O Herr, in deinem Reiche!"
+    text: "Den durch einen Baum verlockten Adam hast du durch den Baum des Kreuzes wieder erlöst, und den Räuber, welcher rief: Gedenke meiner, o Herr, in deinem Reiche!"
   - key: tc.pascha.fathers.blessed.2
     source: de.maltzew.oktoichos2
     text: "Den durch einen Baum verlockten Adam hast du durch den Baum des Kreuzes wieder erlöst, und den Räuber, welcher rief: Gedenke meiner, O Herr, in deinem Reiche!"
@@ -13114,7 +13105,7 @@ units:
   # PDF p. 932
   - key: oc.7.sat.lit.beatitudes.3
     source: de.maltzew.oktoichos2
-    text: "Verehrt mögen werden der Hierurgen und Ehrwürdigen Schaaren, der Propheten und ehrwürdigen Frauen geweihte Versammlung, welche jetzt wohnen in Freude in den Gezeiten der Erstgebornen und jauchzen mit den Herren der Unkörperlichen!"
+    text: "Verehrt mögen werden der Hierurgen und Ehrwürdigen Schaaren, der Propheten und ehrwürdigen Frauen geweihte Versammlung, welche jetzt wohnen in Freude in den Gezelten der Erstgebornen und jauchzen mit den Herren der Unkörperlichen!"
   - key: oc.7.sat.lit.beatitudes.glory
     source: de.maltzew.oktoichos2
     text: "Deine verstorbenen Diener, o heilige Dreifaltigkeit, kommen zu dir, bittend, dass sie befreiet werden von jener furchtbaren Flammengluth, und erlangen mögen die Güter deiner heiligen Herrlichkeit am Tage des Gerichtes!"
@@ -13527,7 +13518,7 @@ units:
   # PDF p. 991
   - key: oc.8.sun.lit.beatitudes.now
     source: de.maltzew.oktoichos2
-    text: "Freue dich, Gottes weitumfassendes Gefäss! Freue dich, du Lade des neuen. Bundes! Freue dich, du goldenes Gefäss, aus welchem das himmlische Manna Allen gespendet ward!"
+    text: "Freue dich, Gottes weitumfassendes Gefäss! Freue dich, du Lade des neuen Bundes! Freue dich, du goldenes Gefäss, aus welchem das himmlische Manna Allen gespendet ward!"
   # PDF p. 992
   - key: oc.8.mon.vespers.lic.sticheron.1
     source: de.maltzew.oktoichos2
@@ -13810,7 +13801,7 @@ units:
   # PDF p. 1026
   - key: oc.8.sun.lit.beatitudes.1
     source: de.maltzew.oktoichos2
-    text: "Gedenke unser, o-Christos, Erlöser der Welt, wie du des Räubers gedachtest auf dem Holze, und würdige Alle, einzig Barmherziger, deines himmlischen Reiches!"
+    text: "Gedenke unser, o Christos, Erlöser der Welt, wie du des Räubers gedachtest auf dem Holze, und würdige uns Alle, o einzig Barmherziger, deines himmlischen Reiches!"
   # PDF p. 1028
   - key: oc.8.tue.vespers.lic.sticheron.1
     source: de.maltzew.oktoichos2
@@ -14188,13 +14179,7 @@ units:
     source: de.maltzew.oktoichos2
     text: "O Herr, als dich, die Sonne der Gerechtigkeit, die Sonne auf dem Holz hangen sah, verbarg sie die Strahlen, und der Mond verwandelte sein Licht in Finsterniss Deine allunbefleckte Mutter aber wurde im Innersten verwundet!"
   # PDF p. 1072
-  - key: ch.none.kontakion.lenten.1
-    source: de.maltzew.oktoichos2
-    text: "Als der Missethäter den Urheber des Lebens am Kreuze hangen sah, da sprach er: Wenn es nicht der fleischgewordene Gott wäre, der mit uns gekreuzigt worden ist, dann hätte die Sonne ihre Strahlen nicht verborgen, auch die bebende Erde nicht gezittert; du aber, der du Alles erduldet hast, gedenke meiner, o Herr, in deinem Reiche!"
   - key: oc.8.wed.matins.sedalen.1.1
-    source: de.maltzew.oktoichos2
-    text: "Als der Missethäter den Urheber des Lebens am Kreuze hangen sah, da sprach er: Wenn es nicht der fleischgewordene Gott wäre, der mit uns gekreuzigt worden ist, dann hätte die Sonne ihre Strahlen nicht verborgen, auch die bebende Erde nicht gezittert; du aber, der du Alles erduldet hast, gedenke meiner, o Herr, in deinem Reiche!"
-  - key: rh.great_fri.9.troparion
     source: de.maltzew.oktoichos2
     text: "Als der Missethäter den Urheber des Lebens am Kreuze hangen sah, da sprach er: Wenn es nicht der fleischgewordene Gott wäre, der mit uns gekreuzigt worden ist, dann hätte die Sonne ihre Strahlen nicht verborgen, auch die bebende Erde nicht gezittert; du aber, der du Alles erduldet hast, gedenke meiner, o Herr, in deinem Reiche!"
   # PDF p. 1073
@@ -15498,3 +15483,100 @@ units:
   - key: oc.3.sat.matins.canon.2.ode.5.glory
     source: de.maltzew.oktoichos
     text: "Reinstes Wort, leite die Seelen der Dahingeschiedenen zu der ewigen Stätte der Wonne und würdige sie des über die Vernunft hinausgehenden göttlichen Glanzes der Heiligen!"
+  # Makarismen (beatitudes) read from the scans by eye.
+  # Teil 1, PDF p. 378
+  - key: oc.1.sat.lit.beatitudes.2
+    source: de.maltzew.oktoichos1
+    text: "Der Dulder unermessliche Menge, der Hierarchen und weisen Weiber und allberühmten Propheten, fleht zu dir, Jesu, o Gott! Schenke Allen Vergebung der Sünden als einzig Menschenliebender!"
+  # Teil 1, PDF p. 435
+  - key: oc.2.sun.lit.beatitudes.1
+    source: de.maltzew.oktoichos1
+    text: "Die Stimme des Räubers bringen wir vor dich und rufen zu dir: Gedenke unser, o Erlöser, in deinem Reiche!"
+  # Teil 1, PDF p. 676
+  - key: oc.2.sat.lit.beatitudes.1
+    source: de.maltzew.oktoichos1
+    text: "Die Stimme des Räubers bringen wir vor dich und rufen zu dir: Gedenke unser, o Herr, in deinem Reiche!"
+  # Teil 1, PDF p. 676
+  - key: oc.2.sat.lit.beatitudes.now
+    source: de.maltzew.oktoichos1
+    text: "Das Flehen deiner Knechte verachte nicht, Allunbefleckte, rettend uns aus allen Trübsalen und Nöthen!"
+  # Teil 1, PDF p. 730
+  - key: oc.3.sun.lit.beatitudes.glory
+    source: de.maltzew.oktoichos1
+    text: "Den Vater und den Sohn und den heiligen Geist wollen wir Gläubigen besingen, den Einen Gott, Einen Herrn, als aus Einer Sonne; denn dreifachstrahlend ist die Dreifaltigkeit und erleuchtet Alle, die da rufen: „Gedenke auch unser in deinem Reiche!“"
+  # Teil 1, PDF p. 1264
+  - key: oc.4.sat.lit.beatitudes.now
+    source: de.maltzew.oktoichos1
+    text: "Den der Vater geboren hat vor dem Morgensterne, den Logos empfingest du, und gebarest ihn im Fleische, der vollkommener Mensch ward, erkannt in zwei Wirkungskräften und Willen, o Allreine! Zu ihm also flehe, als zum Schöpfer und Herren, sich unser zu erbarmen, die wir dich besingen, o Mägdlein, Gottesbraut!"
+  # Teil 1, PDF p. 1027
+  - key: oc.4.sun.lit.beatitudes.6
+    source: de.maltzew.oktoichos1
+    text: "Ihn, der auferstanden ist von den Todten, des Hades Herrschaft beraubt hat und den Myron tragenden Weibern erschienen ist, sprechend: „Freuet euch“, mögen wir Gläubigen anflehen, aus dem Verderben zu erlösen unsere Seelen, die wir allezeit rufen mit der Stimme des wohlgesinnten Räubers zu ihm: Gedenke auch unser in deinem Reiche!"
+  # Teil 1, PDF p. 1028
+  - key: oc.4.sun.lit.beatitudes.now
+    source: de.maltzew.oktoichos1
+    text: "Deine Mutter, o Christos, die im Fleische ohne Samen dich geboren hat und, in Wahrheit Jungfrau, auch nach dem Gebären unversehrte Jungfrau geblieben ist, bringen wir vor dich zur Fürbitte, o erbarmungsvoller Gebieter, damit du schenkest Vergebung der Sünden Allen, welche zu dir rufen: Gedenke auch unser in deinem Reiche!"
+  # Teil 2, PDF p. 389
+  - key: oc.5.sat.lit.beatitudes.2
+    source: de.maltzew.oktoichos2
+    text: "Den urbösen Feind habt ihr sterbend, o Martyrer, vernichtet, und ihr seid hindurchgegangen zu den Höhen, bekränzt mit göttlichen Siegen, vor den Allkönig, Gott, tretend!"
+  # Teil 2, PDF p. 390
+  - key: oc.5.sat.lit.beatitudes.3
+    source: de.maltzew.oktoichos2
+    text: "In des Priesterthums Licht strahlend, wurden die Hierarchen verherrlicht, und die Mengen der Ehrwürdigen erlangten das ewige Leben. Desshalb werden sie verherrlicht!"
+  # Teil 2, PDF p. 390
+  - key: oc.5.sat.lit.beatitudes.glory
+    source: de.maltzew.oktoichos2
+    text: "O ehrwürdige Dreifaltigkeit! Durch der Hierarchen und Martyrer hehre Kämpfe lass dich erflehen, und den in Glauben Verstorbenen schenke Erlösung der Seele und grosse Gnade!"
+  # Teil 2, PDF p. 391
+  - key: oc.5.sat.lit.beatitudes.now
+    source: de.maltzew.oktoichos2
+    text: "Die du den von dem All Unumfassbaren, o Gottbegnadete, umfasst und über Natur und Wort geboren hast, zu ihm flehe, dass er uns Allen gnädig sei!"
+  # Teil 2, PDF p. 161
+  - key: oc.5.sun.lit.beatitudes.5
+    source: de.maltzew.oktoichos2
+    text: "Als du gekreuzigt worden warst, o Christos, mitten zwischen zwei verurtheilten Räubern, ward der Eine, welcher dich lästerte, mit Recht verurtheilt, der Andere aber, welcher dich bekannte, wurde in das Paradies aufgenommen!"
+  # Teil 2, PDF p. 665
+  - key: oc.6.sat.lit.beatitudes.3
+    source: de.maltzew.oktoichos2
+    text: "Der du die Propheten, Lehrer und Ehrwürdigen und Gerechten verherrlicht hast, o Menschenliebender, auf ihre Fürbitten erlöse uns, o Herr!"
+  # Teil 2, PDF p. 666
+  - key: oc.6.sat.lit.beatitudes.glory
+    source: de.maltzew.oktoichos2
+    text: "Den Vater und den Sohn verherrlichen wir und den heiligen Geist, sprechend: Heilige Dreifaltigkeit, erlöse unsere Seelen!"
+  # Teil 2, PDF p. 451
+  - key: oc.6.sun.lit.beatitudes.4
+    source: de.maltzew.oktoichos2
+    text: "Gedenke meiner, der du den Tod beraubt hast durch deine Grablegung und Auferstehung, indem du das All mit Freude erfülltest, o Barmherziger!"
+  # Teil 2, PDF p. 452
+  - key: oc.6.sun.lit.beatitudes.6
+    source: de.maltzew.oktoichos2
+    text: "Den, der an das Holz des Kreuzes geheftet ward und die Welt vom Truge erlöst hat, Christum, lasset uns Alle im Einklange besingen!"
+  # Teil 2, PDF p. 931
+  - key: oc.7.sat.lit.beatitudes.2
+    source: de.maltzew.oktoichos2
+    text: "Nachdem ihr den schönen Kampf vollendet und den Glauben bewahrt hattet, empfinget ihr von Gott die Kronen der Unsterblichkeit und wurdet seiner Herrlichkeit gewürdigt, allruhmreiche Martyrer, Zeltgenossen der Engel!"
+  # Teil 2, PDF p. 722
+  - key: oc.7.sun.lit.beatitudes.3
+    source: de.maltzew.oktoichos2
+    text: "Du heftetest an das Kreuz, o Barmherziger, unsere Sünden, o Christos, und tödtetest den Tod durch deinen Tod, auferweckend die Gestorbenen von den Todten. Desshalb beten wir deine ehrwürdige Auferstehung an!"
+  # Teil 2, PDF p. 724
+  - key: oc.7.sun.lit.beatitudes.now
+    source: de.maltzew.oktoichos2
+    text: "Du hast geboren den Sohn und das Wort des Vaters im Fleische auf Erden, wie er selbst, o Gottesgebärerin, weiss; desshalb, o jungfräuliche Mutter, rufen wir, die durch dich Vergöttlichten, dir zu: Freue dich, du Hoffnung der Christen!"
+  # Teil 2, PDF p. 1227
+  - key: oc.8.sat.lit.beatitudes.1
+    source: de.maltzew.oktoichos2
+    text: "Gedenke unser, o Christos, Erlöser der Welt, wie du des Räubers gedachtest auf dem Holze, und würdige uns Alle, o einzig Barmherziger, deines himmlischen Reiches!"
+  # Teil 2, PDF p. 1227
+  - key: oc.8.sat.lit.beatitudes.2
+    source: de.maltzew.oktoichos2
+    text: "Allen euren schmerzvollen Wunden standhaft euch hingebend, o heilige Leidendulder, verwundetet ihr alle zahllosen Schaaren der Dämonen durch göttliche Gnade!"
+  # Teil 2, PDF p. 1228
+  - key: oc.8.sat.lit.beatitudes.now
+    source: de.maltzew.oktoichos2
+    text: "Die du geboren hast die Erfüllung aller Güter, erfülle, o Jungfrau, unser Flehen, erbittend uns Nachlassung der Sünden und Erleuchtung und grosse Gnade!"
+  # Teil 2, PDF p. 991
+  - key: oc.8.sun.lit.beatitudes.glory
+    source: de.maltzew.oktoichos2
+    text: "Anfanglose Dreifaltigkeit, unzertrennliches Wesen, zusammen thronende Einheit, die du gleich geehrt bist in Herrlichkeit, voranfängliche Natur und Königsherrschaft, erlöse die, welche in Glauben dich besingen!"

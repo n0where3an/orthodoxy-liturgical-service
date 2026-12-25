@@ -688,15 +688,6 @@ units:
     source: de.maltzew.karwoche
     text: "Als die, welche da ist die Pforte des Teiles und liebliches Paradies und des ewigen Lichtes Wolke, laser uns Alle die heilige Jungfrau besingen, sprechend zu ihr: Freue dich!"
   # PDF p. 111
-  - key: ch.sext.theotokion
-    source: de.maltzew.karwoche
-    text: "Weil wir keine freie Zuversicht haben wegen unserer vielen Sünden, so flehe du zu dem aus dir Geborenen, Gottesgebärerin, Jungfrau! Denn viel vermag die Bitte der Mutter zum Wohlwollen des Gebieters. Verachte nicht das Flehen der Sünder, o Allehrwürdige; denn barmherzig ist und mächtig zu helfen, der auch zu leiden für uns auf sich nahm!"
-  - key: rh.nativity.6.theotokion
-    source: de.maltzew.karwoche
-    text: "Weil wir keine freie Zuversicht haben wegen unserer vielen Sünden, so flehe du zu dem aus dir Geborenen, Gottesgebärerin, Jungfrau! Denn viel vermag die Bitte der Mutter zum Wohlwollen des Gebieters. Verachte nicht das Flehen der Sünder, o Allehrwürdige; denn barmherzig ist und mächtig zu helfen, der auch zu leiden für uns auf sich nahm!"
-  - key: rh.theophany.6.theotokion
-    source: de.maltzew.karwoche
-    text: "Weil wir keine freie Zuversicht haben wegen unserer vielen Sünden, so flehe du zu dem aus dir Geborenen, Gottesgebärerin, Jungfrau! Denn viel vermag die Bitte der Mutter zum Wohlwollen des Gebieters. Verachte nicht das Flehen der Sünder, o Allehrwürdige; denn barmherzig ist und mächtig zu helfen, der auch zu leiden für uns auf sich nahm!"
   - key: tp.great_fri.antiphon.9.troparion.1
     source: de.maltzew.karwoche
     text: "Sie erlegten dreissig Silberlinge, fdie Schätzung des Abgeschätzten, den sie abschätzten von den Söhnen Israel. Wachet und betet damit ihr nicht in Versuchung kommt denn der Geist ist willig, aber das Fleisch ist schwach! Desshalb wachet!"
@@ -785,16 +776,7 @@ units:
     source: de.maltzew.karwoche
     text: "Meinen Rücken bot ich dar zur Geisselung, mein Angesicht wandte ich nicht weg von den Anspeiungen; vor den Richterstuhl des Pilatos stellte ich mich, und erduldete das Kreuz zur Erlösung der Welt!"
   # PDF p. 146
-  - key: rh.great_fri.1.hymn.4
-    source: de.maltzew.karwoche
-    text: "Wie ein Schaf zum Schlachten kamst du, Christos, o König, sind wie ein unschuldiges Lamm wurdest du an das Kreuz geheftet von den frevelhaften Männern, um unserer Sünde willen, so Menschenliebender!"
-  - key: rh.great_fri.1.verse.3
-    source: de.maltzew.karwoche
-    text: "Wesshalb toben die Heiden, und sinnen die Völker Eitles?"
   # PDF p. 158
-  - key: rh.great_fri.9.hymn.4
-    source: de.maltzew.karwoche
-    text: "Als dich an das Kreuz hefteten die Frevler, den Herrn der Herrlichkeit, riefst du ihnen zu: Womit habe ich euch betrübt? Oder womit habe ich euch erzürnt? Vor mir, wer hat euch befreit aus Trübsal? Und jetzt, was vergeltet ihr mir? Böses für Gutes! Für die Feuersäule habt ihr mich an das Kreuz geheftet; für die Wolke habt ihr mir das Grab bereitet, für das Manna, mir Galle gebracht, für das Wasser mich mit Essig getränkt! Nun rufe ich die Völker, und sie werden mich verherrlichen, mit dem Vater und dem heiligen Geiste!"
   # PDF p. 164
   - key: tp.great_fri.vespers.lic.glory
     source: de.maltzew.karwoche
@@ -1677,9 +1659,6 @@ units:
     source: de.maltzew.triodion
     text: "Nun hast du von deinem Geiste, wie du gesagt, über alles Fleisch reichlich ausgegossen, und erfüllt ist das All von deiner Erkenntniss, dass du aus dem Vater als Sohn ohne Samen geboren bist und der Geist ungetrennt ausgeht!"
   # PDF p. 213
-  - key: ch.terce.kontakion.lenten.2
-    source: de.maltzew.triodion
-    text: "Schnellen und starken Trost verleihe, o Jesu, deinen Dienern, da in Kummer zusammenbrachen unsere Geister. Nicht weiche von unsern Seelen in den Trübsalen, entferne dieh nicht von unserm Gemüthe im Unglück, sondern eile stets zu uns, nahe uns, nahe, der du bist überall. So, wie du bei deinen Aposteln immer warst, so auch denen, die nach dir sich sehnen, eine dich, o Barmherziger, auf dass wir, vereinigt mit dir, preisen und verherrlichen den allheiligen Geist!"
   - key: tc.pascha.pentecost.ikos
     source: de.maltzew.triodion
     text: "Schnellen und starken Trost verleihe, o Jesu, deinen Dienern, da in Kummer zusammenbrachen unsere Geister. Nicht weiche von unsern Seelen in den Trübsalen, entferne dieh nicht von unserm Gemüthe im Unglück, sondern eile stets zu uns, nahe uns, nahe, der du bist überall. So, wie du bei deinen Aposteln immer warst, so auch denen, die nach dir sich sehnen, eine dich, o Barmherziger, auf dass wir, vereinigt mit dir, preisen und verherrlichen den allheiligen Geist!"
@@ -1884,14 +1863,14 @@ units:
   # PDF p. 189
   - key: oc.6.sun.lit.beatitudes.3
     source: de.maltzew.anhang
-    text: "Des Hades Pforten und Riegel hast du zertrümmert. O Lebensspender, alle Todten auferweckend, o Erlöser, welche riefen: Ehre sei deiner Auferstehung!"
+    text: "Des Hades Pforten und Riegel hast du zertrümmert, o Lebensspender, alle Todten auferweckend, o Erlöser, welche riefen: Ehre sei deiner Auferstehung!"
   - key: tc.pascha.fathers.blessed.3
     source: de.maltzew.anhang
     text: "Des Hades Pforten und Riegel hast du zertrümmert. O Lebensspender, alle Todten auferweckend, o Erlöser, welche riefen: Ehre sei deiner Auferstehung!"
   # PDF p. 190
   - key: oc.6.sun.lit.beatitudes.glory
     source: de.maltzew.anhang
-    text: "Den Vater und den Sohn und den heiligen Geist verherrlichen wir, indem wir sprechen heilige Dreifaltigkeit, erlöse unsere Seelen!"
+    text: "Den Vater und den Sohn und den heiligen Geist verherrlichen wir, indem wir sprechen: Heilige Dreifaltigkeit, erlöse unsere Seelen!"
   # PDF p. 199
   - key: oc.7.sun.matins.stepenna.3.glory
     source: de.maltzew.anhang
@@ -1907,7 +1886,7 @@ units:
   # PDF p. 214
   - key: oc.7.sun.lit.beatitudes.glory
     source: de.maltzew.anhang
-    text: "Licht ist der Vater, Licht der Sohn und das Wort, Licht der heilige Geist, aber Ein Lieht sind die Drei. Denn ces ist Ein Gott in drei Personen, aber in Einer Natur und von Einem Ursprung, unzertrennlich, unvermischt, lebend als der Urewige!"
+    text: "Licht ist der Vater, Licht der Sohn und das Wort, Licht der heilige Geist, aber Ein Licht sind die Drei. Denn es ist Ein Gott in drei Personen, aber in Einer Natur und von Einem Ursprung, unzertrennlich, unvermischt, lebend als der Urewige!"
   # PDF p. 238
   - key: oc.8.sun.lit.beatitudes.6
     source: de.maltzew.anhang

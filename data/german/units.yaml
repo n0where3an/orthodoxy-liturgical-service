@@ -1613,3 +1613,1454 @@ units:
     book: Gebetbuch fuer Kinder
     from: "Unter deine Barmherzigkeit flüchten wir uns, Gottesgebärerin"
     to: "einzig Gesegnete."
+
+  # --- The hours: www.orthodoxer-gottesdienst.de (the OBKD translation), the
+  # Lenten troparia and kontakia from 3u6-Stunde.pdf ---
+  - key: ch.prime.psalm.5
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "Nimm zu Ohren, Herr,"
+    to: "Du uns umkränzt."
+  - key: ch.prime.psalm.89
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "Herr, zur Zuflucht bist"
+    to: "Werk unserer Hände."
+  - key: ch.prime.psalm.100
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "Von Erbarmen und Gericht"
+    to: "die Gesetzlosigkeit wirken."
+  - key: ch.prime.theotokion
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "Wie sollen wir dich"
+    to: "werden unsere Seelen."
+  - key: ch.prime.verse.order_my_steps
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "Meine Schritte richte aus"
+    to: "mich Deine Ordnungen."
+  - key: ch.prime.verse.let_my_mouth
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "Erfüllt sei mein Mund"
+    to: "Tag Deine Erhabenheit."
+  - key: ch.prime.prayer
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "O Christus, wahres Licht,"
+    to: "Deiner Heiligen. Amen."
+  - key: ch.terce.psalm.16
+    book: orthodoxer-gottesdienst Stunden
+    after: "DRITTE STUNDE"
+    from: "Erhöre, Herr, meine Gerechtigkeit,"
+    to: "erscheint Deine Herrlichkeit."
+  - key: ch.terce.psalm.24
+    book: orthodoxer-gottesdienst Stunden
+    after: "DRITTE STUNDE"
+    from: "Zu Dir, Herr, habe"
+    to: "all seinen Bedrängnissen."
+  - key: ch.terce.theotokion
+    book: orthodoxer-gottesdienst Stunden
+    after: "DRITTE STUNDE"
+    from: "Gottesgebärerin, du bist der"
+    to: "finden unsere Seelen."
+  - key: ch.terce.verse.blessed_is_the_lord
+    book: orthodoxer-gottesdienst Stunden
+    after: "DRITTE STUNDE"
+    from: "Gesegnet der Herr, unser"
+    to: "Gott des Errettens."
+  - key: ch.terce.prayer_of_mardarius
+    book: orthodoxer-gottesdienst Stunden
+    after: "DRITTE STUNDE"
+    from: "Gebieter, Gott Vater, Allherrscher,"
+    to: "der Ewigkeit. Amen."
+  - key: ch.sext.psalm.53
+    book: orthodoxer-gottesdienst Stunden
+    after: "SECHSTE STUNDE"
+    from: "O Gott, in Deinem"
+    to: "es mein Auge."
+  - key: ch.sext.psalm.54
+    book: orthodoxer-gottesdienst Stunden
+    after: "SECHSTE STUNDE"
+    from: "Nimm zu Ohren, o"
+    to: "hoffen auf Dich."
+  - key: ch.sext.theotokion
+    book: orthodoxer-gottesdienst Stunden
+    after: "SECHSTE STUNDE"
+    from: "Da wir keinen Freimut"
+    to: "auf sich nahm."
+  - key: ch.sext.verse.let_thy_mercies
+    book: orthodoxer-gottesdienst Stunden
+    after: "SECHSTE STUNDE"
+    from: "Eilends komme uns Dein"
+    to: "um Deines Namens willen."
+  - key: ch.sext.prayer_of_basil
+    book: orthodoxer-gottesdienst Stunden
+    after: "SECHSTE STUNDE"
+    from: "Gott und Herr der"
+    to: "der Ewigkeit. Amen."
+  - key: ch.none.psalm.83
+    book: orthodoxer-gottesdienst Stunden
+    after: "NEUNTE STUNDE"
+    from: "Wie geliebt sind Deine"
+    to: "hofft auf Dich."
+  - key: ch.none.psalm.84
+    book: orthodoxer-gottesdienst Stunden
+    after: "NEUNTE STUNDE"
+    from: "Du hast Wohlgefallen gefunden,"
+    to: "machen zum Weg."
+  - key: ch.none.psalm.85
+    book: orthodoxer-gottesdienst Stunden
+    after: "NEUNTE STUNDE"
+    from: "Neige, Herr, Dein Ohr,"
+    to: "und mich getröstet."
+  - key: ch.none.psalm.85.repeat
+    book: orthodoxer-gottesdienst Stunden
+    after: "NEUNTE STUNDE"
+    from: "Tue an mir ein"
+    to: "und mich getröstet."
+  - key: ch.none.theotokion
+    book: orthodoxer-gottesdienst Stunden
+    after: "NEUNTE STUNDE"
+    from: "Der Du um unseretwillen"
+    to: "ein verzweifeltes Volk."
+  - key: ch.none.do_not_deliver_us
+    book: orthodoxer-gottesdienst Stunden
+    after: "NEUNTE STUNDE"
+    from: "Gib uns doch nicht"
+    to: "Israëls, Deines Heiligen."
+  - key: ch.none.prayer_of_basil
+    book: orthodoxer-gottesdienst Stunden
+    after: "NEUNTE STUNDE"
+    from: "Gebieter, Herr Jesus Christus,"
+    to: "der Ewigkeit. Amen."
+  - key: ch.prime.troparion.lenten.verse.1
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "Nimm zu Ohren, Herr, meine Worte"
+    to: "Schreien."
+  - key: ch.prime.troparion.lenten.verse.2
+    book: orthodoxer-gottesdienst Stunden
+    after: "ERSTE STUNDE"
+    from: "denn zu Dir will ich beten"
+    to: "Herr."
+    replace: {"denn zu Dir": "Denn zu Dir"}
+  - key: ch.terce.troparion.lenten
+    book: 3u6-Stunde
+    from: "Herr, der Du zur dritten Stunde Deinen"
+    to: "darum bitten."
+  - key: ch.terce.troparion.lenten.verse.1
+    book: 3u6-Stunde
+    after: "darum bitten."
+    from: "Schaffe in mir, o Gott ein reines Herz und den rechten"
+    to: "Innersten."
+    replace: {"o Gott ein": "o Gott, ein"}
+  - key: ch.terce.troparion.lenten.verse.2
+    book: 3u6-Stunde
+    after: "darum bitten."
+    from: "Verwirf mich nicht vor Deinem"
+    to: "nicht von mir."
+  - key: ch.terce.kontakion.lenten.1
+    book: 3u6-Stunde
+    from: "Gesegnet bist Du, Christus unser Gott"
+    to: "Ehre Dir."
+  - key: ch.terce.kontakion.lenten.2
+    book: 3u6-Stunde
+    from: "Gewähre raschen und"
+    to: "Allheiligen Geist."
+  - key: ch.terce.kontakion.lenten.3
+    book: 3u6-Stunde
+    from: "Hoffnung, Schutz und Zuflucht"
+    to: "würdige Jungfrau."
+    replace: {"führst, Gedenke": "führst, gedenke"}
+  - key: ch.sext.troparion.lenten
+    book: 3u6-Stunde
+    from: "Der Du am sechsten Tag und zur"
+    to: "errette uns."
+  - key: ch.sext.troparion.lenten.verse.1
+    book: 3u6-Stunde
+    from: "Erhöre, o Gott, mein Gebet und übersieh"
+    to: "Flehen."
+  - key: ch.sext.troparion.lenten.verse.2
+    book: 3u6-Stunde
+    after: "errette uns."
+    from: "Ich aber rief zu Gott, und der Herr hat mich erhört"
+    to: "erhört"
+    replace: {"mich erhört": "mich erhört."}
+  - key: ch.sext.kontakion.lenten.1
+    book: 3u6-Stunde
+    from: "Die Erlösung hast Du vollbracht"
+    to: "Ehre Dir."
+  - key: ch.sext.kontakion.lenten.2
+    book: 3u6-Stunde
+    from: "Dein allreines Bild"
+    to: "zu erretten die Welt"
+    replace: {"zu erretten die Welt": "zu erretten die Welt."}
+  - key: ch.sext.kontakion.lenten.cross
+    book: 3u6-Stunde
+    from: "Hoch verherrlicht bist du"
+    to: "Vielerbarmenden."
+  - key: ch.sext.kontakion.lenten.3
+    book: 3u6-Stunde
+    from: "Du, des Erbarmens"
+    to: "zu: ›Freue dich!‹"
+  - key: ch.none.kontakion.lenten.2
+    book: orthodoxer-gottesdienst Oktoich 56
+    from: "Inmitten zweier Räuber ward"
+    to: "Ehre sei dir."
+  - key: ch.none.kontakion.lenten.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Als der Räuber den"
+    to: "in deinem Königtum."
+
+  # --- The Royal Hours: www.orthodoxer-gottesdienst.de. Left out: the Apostle
+  # (the pages give the reference only) and the Gospel (Luther's); at the 9th
+  # hour of the Theophany the page repeats the Nativity's sticheron and verse. ---
+  - key: rh.great_fri.1.psalm.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Nimm zu Ohren, Herr,"
+    to: "Du uns umkränzt."
+  - key: rh.great_fri.1.psalm.2
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Wozu tobten die Nationen"
+    to: "auf ihn vertrauen."
+  - key: rh.great_fri.1.psalm.3
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "O Gott, mein Gott,"
+    to: "hat der Herr."
+  - key: rh.great_fri.1.troparion
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Als du gekreuzigt wurdest,"
+    to: "errettet. Ehre dir."
+  - key: rh.great_fri.1.hymn.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Heute zerreißt des Tempels"
+    to: "schauet den Herrn."
+  - key: rh.great_fri.1.hymn.2
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Heute zerreißt des Tempels"
+    to: "schauet den Herrn."
+  - key: rh.great_fri.1.verse.3
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Wozu tobten die Nationen"
+    to: "die Völker Nichtiges?"
+  - key: rh.great_fri.1.hymn.4
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Wie ein Schaf wardst"
+    to: "unserer Sünden, Menschenfreund."
+  - key: rh.great_fri.1.verse.5
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Es stellten sich ein"
+    to: "wider seinen Gesalbten."
+  - key: rh.great_fri.1.verse.6
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Es stellten sich ein"
+    to: "wider seinen Gesalbten."
+  - key: rh.great_fri.1.hymn.7
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Wie ein Schaf wardst"
+    to: "unserer Sünden, Menschenfreund."
+  - key: rh.great_fri.1.hymn.8
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.great_fri.1.hymn.9
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Den Gesetzlosen, die dich"
+    to: "kundtat. Ehre dir!"
+  - key: rh.great_fri.1.hymn.10
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.great_fri.1.hymn.11
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Den Gesetzlosen, die dich"
+    to: "kundtat. Ehre dir!"
+  - key: rh.great_fri.1.prokeimenon
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Sein Herz sammelte sich"
+    to: "sammelte sich Gesetzlosigkeit."
+  - key: rh.great_fri.1.prokeimenon.verse
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Selig, wer auf den"
+    to: "und Bedürftigen achtet."
+  - key: rh.great_fri.1.reading.1.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Sacharja."
+  - key: rh.great_fri.1.reading.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "So spricht der Herr:"
+    to: "dem Töpfer zu."
+    replace: {"ihnen:21 Scheint": "ihnen: Scheint", "mir:25 Wirf": "mir: Wirf", "Wohlfallen": "Wohlgefallen"}
+  - key: rh.great_fri.1.reading.2.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Galater."
+  - key: rh.great_fri.1.reading.3.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Matthäus."
+  - key: rh.great_fri.kontakion
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "ERSTE STUNDE"
+    from: "Den um unseretwillen Gekreuzigten,"
+    to: "und mein Gott."
+  - key: rh.great_fri.3.psalm.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Richte, Herr, die mir"
+    to: "lang deines Lobes."
+  - key: rh.great_fri.3.psalm.2
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "O Gott, zu meinem"
+    to: "die mich verfolgen."
+  - key: rh.great_fri.3.psalm.3
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Erbarme Dich meiner, o"
+    to: "auf Deinen Altar."
+  - key: rh.great_fri.3.troparion
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Herr, die Frevler verurteilten"
+    to: "Gott, Ehre dir."
+  - key: rh.great_fri.3.hymn.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Aus Furcht vor den"
+    to: "erbarme dich unser."
+  - key: rh.great_fri.3.hymn.2
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Aus Furcht vor den"
+    to: "erbarme dich unser."
+  - key: rh.great_fri.3.verse.3
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Nimm zu Ohren, Herr,"
+    to: "auf mein Schreien."
+  - key: rh.great_fri.3.hymn.4
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Als vor deinem heiligen"
+    to: "dein großes Erbarmen."
+  - key: rh.great_fri.3.verse.5
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Merke auf die Stimme"
+    to: "Stimme meines Flehens."
+  - key: rh.great_fri.3.hymn.6
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Als vor deinem heiligen"
+    to: "dein großes Erbarmen."
+  - key: rh.great_fri.3.hymn.7
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.great_fri.3.hymn.8
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Als man dich zum"
+    to: "den ihr durchbohret."
+  - key: rh.great_fri.3.hymn.9
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.great_fri.3.hymn.10
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Als man dich zum"
+    to: "den ihr durchbohret."
+  - key: rh.great_fri.3.prokeimenon
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Denn ich bin für"
+    to: "stets vor Augen."
+  - key: rh.great_fri.3.prokeimenon.verse
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Herr, strafe mich nicht"
+    to: "in deinem Zorn."
+  - key: rh.great_fri.3.reading.1.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jesaias."
+  - key: rh.great_fri.3.reading.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Der Herr gab mir"
+    to: "ihr gebettet sein."
+  - key: rh.great_fri.3.reading.2.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Römer."
+  - key: rh.great_fri.3.reading.3.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "DRITTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Markus."
+  - key: rh.great_fri.6.psalm.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "O Gott, in deinem"
+    to: "es mein Auge."
+  - key: rh.great_fri.6.psalm.2
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Entreiße mich, Herr, vom"
+    to: "nebst deinem Angesicht."
+  - key: rh.great_fri.6.psalm.3
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Wer in des Höchsten"
+    to: "zeigen Mein Heil.“"
+  - key: rh.great_fri.6.troparion
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Errettung hast du gewirkt"
+    to: "Herr, Ehre dir."
+  - key: rh.great_fri.6.hymn.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "So spricht zu den"
+    to: "das ewige Leben."
+    replace: {"Blin-den": "Blinden"}
+  - key: rh.great_fri.6.hymn.2
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "So spricht zu den"
+    to: "das ewige Leben."
+    replace: {"Blin-den": "Blinden"}
+  - key: rh.great_fri.6.verse.3
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Sie gaben Galle zu"
+    to: "mich mit Essig."
+  - key: rh.great_fri.6.hymn.4
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Ihr Gesetzgeber Israels, ihr"
+    to: "Friede der Welt."
+  - key: rh.great_fri.6.verse.5
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Errette mich, o Gott;"
+    to: "zu meiner Seele."
+  - key: rh.great_fri.6.hymn.6
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Ihr Gesetzgeber Israels, ihr"
+    to: "Friede der Welt."
+  - key: rh.great_fri.6.hymn.7
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.great_fri.6.hymn.8
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Wohlan, ihr Christus tragenden"
+    to: "den Toten erkennen."
+  - key: rh.great_fri.6.hymn.9
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.great_fri.6.hymn.10
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Wohlan, ihr Christus tragenden"
+    to: "den Toten erkennen."
+  - key: rh.great_fri.6.prokeimenon
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Herr, unser Herr, wie"
+    to: "der ganzen Erde."
+  - key: rh.great_fri.6.prokeimenon.verse
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Denn deine Erhabenheit hob"
+    to: "die Himmel hinaus."
+  - key: rh.great_fri.6.reading.1.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jesaias."
+  - key: rh.great_fri.6.reading.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "So spricht der Herr:"
+    to: "spricht der Herr."
+  - key: rh.great_fri.6.reading.2.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Habräer."
+    replace: {"Habräer": "Hebräer"}
+  - key: rh.great_fri.6.reading.3.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Lukas."
+  - key: rh.great_fri.9.psalm.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Errette mich, o Gott;"
+    to: "werden darin wohnen."
+  - key: rh.great_fri.9.psalm.2
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "O Gott, merke auf"
+    to: "Herr, säume nicht."
+  - key: rh.great_fri.9.psalm.3
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Neige, Herr, Dein Ohr,"
+    to: "und mich getröstet."
+  - key: rh.great_fri.9.troparion
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Als der Räuber den"
+    to: "in deinem Königtum."
+  - key: rh.great_fri.9.hymn.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Entsetzlich war es, zu"
+    to: "Sei unser Retter."
+  - key: rh.great_fri.9.hymn.2
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Entsetzlich war es, zu"
+    to: "Sei unser Retter."
+  - key: rh.great_fri.9.verse.3
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Sie verteilten unter sich"
+    to: "sie das Los."
+  - key: rh.great_fri.9.hymn.4
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Als die Gesetzlosen den"
+    to: "Geiste mich preisen."
+    replace: {"heftetet": "hefteten"}
+  - key: rh.great_fri.9.verse.5
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Sie gaben Galle zu"
+    to: "mich mit Essig."
+  - key: rh.great_fri.9.hymn.6
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Als die Gesetzlosen den"
+    to: "Geiste mich preisen."
+    replace: {"heftetet": "hefteten"}
+  - key: rh.great_fri.9.hymn.7
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.great_fri.9.hymn.8
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Heute hängt am Kreuz,"
+    to: "deine herrliche Auferstehung."
+  - key: rh.great_fri.9.hymn.9
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.great_fri.9.hymn.10
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Heute hängt am Kreuz,"
+    to: "deine herrliche Auferstehung."
+  - key: rh.great_fri.9.prokeimenon
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Der Tor sprach in"
+    to: "gibt keinen Gott.“"
+  - key: rh.great_fri.9.prokeimenon.verse
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Da ist keiner, der"
+    to: "ist kein einziger."
+  - key: rh.great_fri.9.reading.1.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jeremias."
+  - key: rh.great_fri.9.reading.1
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Du aber, o Herr!"
+    to: "in sein Land."
+  - key: rh.great_fri.9.reading.2.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Habräer."
+    replace: {"Habräer": "Hebräer"}
+  - key: rh.great_fri.9.reading.3.title
+    book: orthodoxer-gottesdienst Karfreitag
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Johannes."
+  - key: rh.nativity.1.psalm.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Nimm zu Ohren, Herr,"
+    to: "Du uns umkränzt."
+  - key: rh.nativity.1.psalm.2
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Sprudeln ließ mein Herz"
+    to: "immer und ewig."
+  - key: rh.nativity.1.psalm.3
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Unser Gott ist Zuflucht"
+    to: "Erde.“ Der Herr der Mächte ist mit uns, unser Beistand ist der Gott Jakobs."
+  - key: rh.nativity.1.troparion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Maria, die schwanger war"
+    to: "gefallene Abbild aufzurichten."
+  - key: rh.nativity.1.theotokion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Wie sollen wir dich"
+    to: "werden unsere Seelen."
+  - key: rh.nativity.1.hymn.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Bethlehem, rüste dich, bereite"
+    to: "erretten unser Geschlecht."
+  - key: rh.nativity.1.hymn.2
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Bethlehem, rüste dich, bereite"
+    to: "erretten unser Geschlecht."
+  - key: rh.nativity.1.verse.3
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Gott kommt vom Thermon"
+    to: "Wald beschattet sind."
+  - key: rh.nativity.1.hymn.4
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Jetzt vollzieht sich geheimnisvoll"
+    to: "lasst uns verherrlichen."
+  - key: rh.nativity.1.verse.5
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Herr, ich habe vernommen"
+    to: "bin außer mir."
+  - key: rh.nativity.1.hymn.6
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Jetzt vollzieht sich geheimnisvoll"
+    to: "lasst uns verherrlichen."
+  - key: rh.nativity.1.hymn.7
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.nativity.1.hymn.8
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "So sprach Josef zur"
+    to: "sehe ich nun?“"
+  - key: rh.nativity.1.hymn.9
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.nativity.1.hymn.10
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "So sprach Josef zur"
+    to: "sehe ich nun?“"
+  - key: rh.nativity.1.prokeimenon
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Der Herr sprach zu"
+    to: "dich heute gezeugt.“"
+  - key: rh.nativity.1.prokeimenon.verse
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Erbitte von mir, und"
+    to: "Enden der Erde."
+  - key: rh.nativity.1.reading.1.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Micha."
+  - key: rh.nativity.1.reading.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "So spricht der Herr:"
+    to: "Enden der Erde."
+  - key: rh.nativity.1.reading.2.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Habräer."
+    replace: {"Habräer": "Hebräer"}
+  - key: rh.nativity.1.reading.3.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Matthäus."
+  - key: rh.nativity.kontakion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "ERSTE STUNDE"
+    from: "Heut‘ erscheint die Jungfrau,"
+    to: "vor den Äonen."
+  - key: rh.nativity.3.psalm.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Gott übe Mitleid mit"
+    to: "Enden der Erde."
+  - key: rh.nativity.3.psalm.2
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Seine Grundfesten sind auf"
+    to: "ist in dir."
+  - key: rh.nativity.3.psalm.3
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Erbarme Dich meiner, o"
+    to: "auf Deinen Altar."
+  - key: rh.nativity.3.troparion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Maria, die schwanger war"
+    to: "gefallene Abbild aufzurichten."
+  - key: rh.nativity.3.theotokion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Gottesgebärerin, du bist der"
+    to: "finden unsere Seelen."
+  - key: rh.nativity.3.hymn.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Er ist unser Gott"
+    to: "errette unsere Seelen."
+  - key: rh.nativity.3.hymn.2
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Er ist unser Gott"
+    to: "errette unsere Seelen."
+  - key: rh.nativity.3.verse.3
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Gott kommt vom Thermon"
+    to: "Wald beschattet sind."
+  - key: rh.nativity.3.hymn.4
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Vor deiner Geburt, o"
+    to: "Erbarmen. Ehre Dir."
+  - key: rh.nativity.3.verse.5
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Herr, ich habe vernommen"
+    to: "bin außer mir."
+  - key: rh.nativity.3.hymn.6
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Sage uns, Josef, wie"
+    to: "mit herrlichen Geschenken."
+  - key: rh.nativity.3.hymn.7
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.nativity.3.hymn.8
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Sage uns, Josef, wie"
+    to: "mit herrlichen Geschenken."
+  - key: rh.nativity.3.prokeimenon
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Denn ein Kind ist"
+    to: "ist uns geschenkt."
+  - key: rh.nativity.3.prokeimenon.verse
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Und die Herrschaft ruht"
+    to: "auf seiner Schulter."
+  - key: rh.nativity.3.reading.1.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Baruch."
+  - key: rh.nativity.3.reading.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Das ist unser Gott,"
+    to: "Seinen Willen offenbart."
+  - key: rh.nativity.3.reading.2.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Galater."
+  - key: rh.nativity.3.reading.3.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "DRITTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Lukas."
+  - key: rh.nativity.6.psalm.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "O Gott, gib dein"
+    to: "so sei es."
+  - key: rh.nativity.6.psalm.2
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Gedenke, Herr, Davids und"
+    to: "aufblühen meine Heiligung.“"
+  - key: rh.nativity.6.psalm.3
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Wer in des Höchsten"
+    to: "zeigen Mein Heil.“"
+  - key: rh.nativity.6.troparion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Maria, die schwanger war"
+    to: "gefallene Abbild aufzurichten."
+  - key: rh.nativity.6.theotokion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Da wir keinen Freimut"
+    to: "auf sich nahm."
+  - key: rh.nativity.6.hymn.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Kommet, ihr Gläubigen, lasset"
+    to: "vom Erbfluch los."
+  - key: rh.nativity.6.hymn.2
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Kommet, ihr Gläubigen, lasset"
+    to: "vom Erbfluch los."
+  - key: rh.nativity.6.verse.3
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Gott kommt vom Thermon"
+    to: "Wald beschattet sind."
+  - key: rh.nativity.6.hymn.4
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Höre, o Himmel und"
+    to: "unerforschlich seine Wege."
+  - key: rh.nativity.6.verse.5
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Herr, ich habe vernommen"
+    to: "bin außer mir."
+  - key: rh.nativity.6.hymn.6
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Höre, o Himmel und"
+    to: "unerforschlich seine Wege."
+  - key: rh.nativity.6.hymn.7
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.nativity.6.hymn.8
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Kommet, ihr Christus tragenden"
+    to: "Joch getragen hat?"
+  - key: rh.nativity.6.hymn.9
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.nativity.6.hymn.10
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Kommet, ihr Christus tragenden"
+    to: "Joch getragen hat?"
+  - key: rh.nativity.6.prokeimenon
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Aus dem Schoß habe"
+    to: "wird nicht bereuen."
+  - key: rh.nativity.6.prokeimenon.verse
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Es sprach der Herr"
+    to: "zu meiner Rechten."
+  - key: rh.nativity.6.reading.1.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jesaias."
+  - key: rh.nativity.6.reading.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Der Herr sprach noch"
+    to: "ist mit uns»."
+  - key: rh.nativity.6.reading.2.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Habräer."
+    replace: {"Habräer": "Hebräer"}
+  - key: rh.nativity.6.reading.3.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Matthäus."
+  - key: rh.nativity.9.psalm.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Es sprach der Herr"
+    to: "erheben das Haupt."
+  - key: rh.nativity.9.psalm.2
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Ich will dich bekennen,"
+    to: "Lob währet auf immer und ewig."
+  - key: rh.nativity.9.psalm.3
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Neige, Herr, Dein Ohr,"
+    to: "und mich getröstet."
+  - key: rh.nativity.9.troparion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Maria, die schwanger war"
+    to: "gefallene Abbild aufzurichten."
+  - key: rh.nativity.9.theotokion
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Der Du um unseretwillen"
+    to: "ein verzweifeltes Volk."
+  - key: rh.nativity.9.hymn.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Als Herodes die Frömmigkeit"
+    to: "Geburt Christi preisen."
+  - key: rh.nativity.9.hymn.2
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Als Herodes die Frömmigkeit"
+    to: "Geburt Christi preisen."
+  - key: rh.nativity.9.verse.3
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Gott kommt vom Thermon"
+    to: "Wald beschattet sind."
+  - key: rh.nativity.9.hymn.4
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Als Joseph auf dem"
+    to: "dem Heiligen Geiste."
+  - key: rh.nativity.9.verse.5
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Herr, ich habe vernommen"
+    to: "bin außer mir."
+  - key: rh.nativity.9.hymn.6
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Als Joseph auf dem"
+    to: "dem Heiligen Geiste."
+  - key: rh.nativity.9.canonarch.7
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Heute wird aus der"
+    to: "dein göttliches Erscheinen."
+  - key: rh.nativity.9.hymn.8
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Heute wird aus der"
+    to: "dein göttliches Erscheinen."
+  - key: rh.nativity.9.hymn.9
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Ehre dem Vater und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.nativity.9.hymn.10
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Heute wird aus der"
+    to: "dein göttliches Erscheinen."
+  - key: rh.nativity.9.prokeimenon
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "„Mutter Sion” wird der"
+    to: "in ihr geboren”."
+  - key: rh.nativity.9.prokeimenon.verse
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Seine Grundfesten sind auf"
+    to: "den heiligen Bergen."
+  - key: rh.nativity.9.reading.1.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jesaias."
+  - key: rh.nativity.9.reading.1
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Denn ein Kind ist"
+    to: "Zebaoth solches tun."
+  - key: rh.nativity.9.reading.2.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Habräer."
+    replace: {"Habräer": "Hebräer"}
+  - key: rh.nativity.9.reading.3.title
+    book: orthodoxer-gottesdienst Weihnachten
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Matthäus."
+  - key: rh.theophany.1.psalm.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Nimm zu Ohren, Herr,"
+    to: "Du uns umkränzt."
+  - key: rh.theophany.1.psalm.2
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Der Herr weidet mich,"
+    to: "Länge der Tage."
+  - key: rh.theophany.1.psalm.3
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Der Herr ist meine"
+    to: "harre des Herrn."
+  - key: rh.theophany.1.troparion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Einst wandte sich um"
+    to: "Wasser zu heiligen."
+  - key: rh.theophany.1.theotokion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Wie sollen wir dich"
+    to: "werden unsere Seelen."
+  - key: rh.theophany.1.hymn.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Heute wird die Natur"
+    to: "Er getauft wird!"
+  - key: rh.theophany.1.hymn.2
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Heute wird die Natur"
+    to: "Er getauft wird!"
+  - key: rh.theophany.1.verse.3
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Deshalb will ich deiner"
+    to: "Jordan und Hermon."
+  - key: rh.theophany.1.hymn.4
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Gleich einem Menschen kamest"
+    to: "Sünden willen, Menschenliebender!"
+  - key: rh.theophany.1.verse.5
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Es sahen dich die"
+    to: "gerieten in Furcht."
+  - key: rh.theophany.1.hymn.6
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Gleich einem Menschen kamest"
+    to: "Sünden willen, Menschenliebender!"
+  - key: rh.theophany.1.hymn.7
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.theophany.1.hymn.8
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Auf die Stimme des"
+    to: "Sünden der Welt!"
+  - key: rh.theophany.1.hymn.9
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.theophany.1.hymn.10
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Auf die Stimme des"
+    to: "Sünden der Welt!"
+  - key: rh.theophany.1.prokeimenon
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Es donnerte aus dem"
+    to: "gab seine Stimme."
+  - key: rh.theophany.1.prokeimenon.verse
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Ich will dich lieben,"
+    to: "ist meine Feste."
+  - key: rh.theophany.1.reading.1.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jesaias."
+  - key: rh.theophany.1.reading.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Darum spricht der Herr:"
+    to: "Schmach und Seufzen."
+  - key: rh.theophany.1.reading.2.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Lesung aus der Apostelgeschichte."
+    to: "aus der Apostelgeschichte."
+  - key: rh.theophany.1.reading.3.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Matthäus."
+  - key: rh.theophany.kontakion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "ERSTE STUNDE"
+    from: "In des Jordans Fluten"
+    to: "Adam, den Erstgebildeten."
+  - key: rh.theophany.3.psalm.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Bringet dem Herrn, ihr"
+    to: "Volk mit Frieden."
+  - key: rh.theophany.3.psalm.2
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Wie sich der Hirsch"
+    to: "Gott? Wozu bist du so sehr betrübt, meine Seele? Und wozu wühlst du mich auf? Hoffe auf Gott; denn bekennen will ich ihn: „Heil meines Angesichts und mein Gott.“"
+  - key: rh.theophany.3.psalm.3
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Erbarme Dich meiner, o"
+    to: "auf Deinen Altar."
+  - key: rh.theophany.3.troparion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Einst wandte sich um"
+    to: "Wasser zu heiligen."
+  - key: rh.theophany.3.theotokion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Gottesgebärerin, du bist der"
+    to: "finden unsere Seelen."
+  - key: rh.theophany.3.hymn.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Die rechte Hand des"
+    to: "Friede der Welt."
+  - key: rh.theophany.3.hymn.2
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Die rechte Hand des"
+    to: "Friede der Welt."
+  - key: rh.theophany.3.verse.3
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Deshalb will ich deiner gedenken aus dem Land des Jordan und Hermon."
+    to: "Jordan und Hermon."
+  - key: rh.theophany.3.hymn.4
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "An diesem Tage, unser"
+    to: "er ist menschenfreundlich."
+  - key: rh.theophany.3.verse.5
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Es sahen dich die"
+    to: "gerieten in Furcht."
+  - key: rh.theophany.3.hymn.6
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "An diesem Tage, unser"
+    to: "er ist menschenfreundlich."
+  - key: rh.theophany.3.hymn.7
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.theophany.3.hymn.8
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Als du im Fleische"
+    to: "unseren Seelen, Menschenfreund."
+  - key: rh.theophany.3.hymn.9
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.theophany.3.hymn.10
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Als du im Fleische"
+    to: "unseren Seelen, Menschenfreund."
+  - key: rh.theophany.3.prokeimenon
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Es sahen dich die"
+    to: "gerieten in Furcht."
+  - key: rh.theophany.3.prokeimenon.verse
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Mit meiner Stimme schrie"
+    to: "acht auf mich."
+  - key: rh.theophany.3.reading.1.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jesaias."
+  - key: rh.theophany.3.reading.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Darum spricht der Herr:"
+    to: "des Herrn gesprochen."
+  - key: rh.theophany.3.reading.2.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Lesung aus der Apostelgeschichte."
+    to: "aus der Apostelgeschichte."
+  - key: rh.theophany.3.reading.3.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "DRITTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Markus."
+  - key: rh.theophany.6.psalm.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Wozu, o Gott, hast"
+    to: "ja stets emporgestiegen."
+  - key: rh.theophany.6.psalm.2
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Mit meiner Stimme schrie"
+    to: "Moses und Aaron."
+  - key: rh.theophany.6.psalm.3
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Wer in des Höchsten"
+    to: "zeigen Mein Heil.“"
+  - key: rh.theophany.6.troparion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Einst wandte sich um"
+    to: "Wasser zu heiligen."
+  - key: rh.theophany.6.theotokion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Da wir keinen Freimut"
+    to: "auf sich nahm."
+  - key: rh.theophany.6.hymn.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "So spricht der Herr"
+    to: "Leben zu geben.“"
+  - key: rh.theophany.6.hymn.2
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "So spricht der Herr"
+    to: "Leben zu geben.“"
+  - key: rh.theophany.6.verse.3
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Deshalb will ich deiner"
+    to: "Jordan und Hermon."
+  - key: rh.theophany.6.hymn.4
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Heute eilt die Prophetie"
+    to: "seinetwillen erleuchtet werden."
+  - key: rh.theophany.6.verse.5
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Es sahen dich die"
+    to: "gerieten in Furcht."
+  - key: rh.theophany.6.hymn.6
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Heute eilt die Prophetie"
+    to: "seinetwillen erleuchtet werden."
+  - key: rh.theophany.6.hymn.7
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Ehre dem Vater und dem Sohn und dem Heiligen Geiste."
+    to: "dem Heiligen Geiste."
+  - key: rh.theophany.6.hymn.8
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Was wendest du deine"
+    to: "Gott, Ehre dir."
+  - key: rh.theophany.6.hymn.9
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Jetzt und immerdar und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.theophany.6.hymn.10
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Was wendest du deine"
+    to: "Gott, Ehre dir."
+  - key: rh.theophany.6.prokeimenon
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Im Meer sind deine Wege und deine Pfade in vielen Wassern."
+    to: "in vielen Wassern."
+  - key: rh.theophany.6.prokeimenon.verse
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Die Stimme deines Donners ertönt im Rad."
+    to: "ertönt im Rad."
+  - key: rh.theophany.6.reading.1.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jesaias."
+  - key: rh.theophany.6.reading.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Darum spricht der Herr:"
+    to: "der Heilige Israels."
+  - key: rh.theophany.6.reading.2.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "an die Römer."
+  - key: rh.theophany.6.reading.3.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "SECHSTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Markus."
+  - key: rh.theophany.9.psalm.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Der Herr ward König,"
+    to: "Länge der Tage."
+  - key: rh.theophany.9.psalm.2
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Beim Auszug Israëls aus"
+    to: "bis in Ewigkeit."
+  - key: rh.theophany.9.psalm.3
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Neige, Herr, Dein Ohr,"
+    to: "und mich getröstet."
+  - key: rh.theophany.9.troparion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Einst wandte sich um"
+    to: "Wasser zu heiligen."
+  - key: rh.theophany.9.theotokion
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Der Du um unseretwillen"
+    to: "ein verzweifeltes Volk."
+  - key: rh.theophany.9.hymn.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Schrecken ergriff die Welt,"
+    to: "uns, o Herr."
+  - key: rh.theophany.9.hymn.2
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Schrecken ergriff die Welt,"
+    to: "uns, o Herr."
+  - key: rh.theophany.9.verse.3
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Deshalb will ich deiner"
+    to: "Jordan und Hermon."
+  - key: rh.theophany.9.verse.5
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Es sahen dich die"
+    to: "gerieten in Furcht."
+  - key: rh.theophany.9.canonarch.7
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Deine Hand berührte das"
+    to: "uns die Feier."
+  - key: rh.theophany.9.hymn.8
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Deine Hand berührte das"
+    to: "uns die Feier."
+  - key: rh.theophany.9.hymn.9
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Ehre dem Vater und"
+    to: "der Ewigkeit. Amen."
+  - key: rh.theophany.9.hymn.10
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Deine Hand berührte das"
+    to: "uns die Feier."
+  - key: rh.theophany.9.prokeimenon
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Der Herr ist meine"
+    to: "sollte ich fürchten?"
+  - key: rh.theophany.9.reading.1.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus der Prophetie"
+    to: "Prophetie von Jesaias."
+  - key: rh.theophany.9.reading.1
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "So spricht der Herr:"
+    to: "Herr, der Allmächtige."
+  - key: rh.theophany.9.reading.2.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus dem Brief"
+    to: "Paulus an Titus."
+  - key: rh.theophany.9.reading.3.title
+    book: orthodoxer-gottesdienst Theophanie
+    after: "NEUNTE STUNDE"
+    from: "Lesung aus dem heiligen"
+    to: "Evangelium nach Matthäus."
