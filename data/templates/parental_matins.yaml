@@ -1,5 +1,5 @@
 # Утреня родительских суббот: мясопустной и 2-й, 3-й, 4-й седмиц Великого
-# поста (Триодь постная; Типикон, гл. 49: «сице убо бывает служба за упокой,
+# поста, Димитриевской и суббот с «Аллилуиа» (гл. 13; Триодь постная; Типикон, гл. 49: «сице убо бывает служба за упокой,
 # в три субботы стаго и великаго поста»). Слоты — internal/liturgy/
 # parental_matins.go.
 #
@@ -101,6 +101,12 @@ nodes:
   - {id: k16_doxology_3, include: stasis_doxology}
   # В Троицкую субботу поминовение усопших на ектениях стихословия и канона.
   - {id: k16_memorial, include: departed_litany, when: priest && pascha_offset == 48}
+  # Гл. 13: «таже кафисма 16. ектения обычная, по нейже глаголем седальны».
+  - id: small_litany_k16
+    when: priest && ordinary
+    children:
+      - {id: sl16, include: small_litany}
+  - {id: sl16_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest && ordinary"}
   - {id: sedalny_rubric, rubric: sedalny, audience: kliros}
   - {id: sedalny_1, slot: sedalny_1, performer: choir}
 
@@ -119,7 +125,8 @@ nodes:
 
   # --- Псалом 50; канон ---
   - {id: psalm_50, ref: ch.psalm.50, performer: reader}
-  - {id: canon_rubric, rubric: canon_parental, audience: kliros}
+  - {id: canon_rubric, rubric: canon_parental, audience: kliros, when: "!ordinary"}
+  - {id: canon_alleluia_rubric, rubric: canon_alleluia, audience: kliros, when: ordinary}
   - {id: canon_1_3, slot: canon_1_3, performer: choir}
   - {id: memorial_3, include: departed_litany, when: priest && pascha_offset == 48}
   - id: small_litany_3
@@ -134,9 +141,9 @@ nodes:
     children:
       - {id: sedalen, slot: sedalen, performer: choir}
   - {id: canon_4_6, slot: canon_4_6, performer: choir}
-  - {id: memorial_6, include: departed_litany, when: priest && pascha_offset == 48}
+  - {id: memorial_6, include: departed_litany, when: priest && (pascha_offset == 48 || ordinary)}
   - id: small_litany_6
-    when: priest && pascha_offset != 48
+    when: priest && pascha_offset != 48 && !ordinary
     children:
       - {id: sl6, include: small_litany_open}
       - {id: sl6_exclamation, ref: sl.matins.exclamation.ode6, performer: priest, voice: aloud}

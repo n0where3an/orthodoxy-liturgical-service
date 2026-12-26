@@ -109,7 +109,7 @@ units:
     source: de.maltzew.bittgottesdienste
     text: "Nicht wende ab dein Angesicht von deinem Knechte, denn ich bin betrübt, eilend erhöre mich; habe Acht auf meine Seele und errette sie!"
   # Teil 4, PDF p. 1
-  - key: me.07.28.matins.canon.1.ode.9.troparion.7
+  - key: me.07.28m.gvespers.lic.glory
     source: de.maltzew.bittgottesdienste
     text: "Die du vom Engel das: „Freue dich“ empfangen und den eigenen Schöpfer geboren hast, o Jungfrau, rette, die dich hochpreisen!"
   # Teil 4, PDF p. 46
@@ -212,7 +212,7 @@ units:
   - key: ir.irmos.3.3.2
     source: de.maltzew.bittgottesdienste
     text: "Du Feste derer, die auf dich hoffen, festige, o Herr, die Kirche, welche Du durch dein reines Blut erworben hast!"
-  - key: me.01.17.matins.canon.3.ode.3.troparion.1
+  - key: me.02.02.matins.canon.1.ode.3.irmos
     source: de.maltzew.bittgottesdienste
     text: "Du Feste derer, die auf dich hoffen, festige, o Herr, die Kirche, welche Du durch dein reines Blut erworben hast!"
   # Teil 6, PDF p. 2

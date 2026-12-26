@@ -5,7 +5,7 @@
 # 26 марта), 4-я песнь «Седяй в славе» — по первому канону Благовещения.
 # Если какого-то ирмоса нет в корпусе, поётся соответствующий из default.
 #
-# Сроки — по приходской практике; проверить и при необходимости поправить.
+# Сроки — по Типикону, гл. 19 («О катавасии»).
 
 default:
   1: me.03.26.matins.canon.2.ode.1.irmos
@@ -18,10 +18,10 @@ default:
   9: me.03.26.matins.canon.2.ode.9.irmos
 
 periods:
-  - {from: "08-01", to: "08-05", canon: me.09.14.matins.canon.1, title: "Крест начертав"}
-  - {from: "08-06", to: "08-14", canon: me.08.06.matins.canon.1, title: "Лицы израилстии"}
-  - {from: "08-15", to: "08-23", canon: me.08.15.matins.canon.1, title: "Преукрашенная"}
-  - {from: "09-14", to: "09-21", canon: me.09.14.matins.canon.1, title: "Крест начертав"}
+  - {from: "08-01", to: "08-06", canon: me.09.14.matins.canon.1, title: "Крест начертав"}
+  - {from: "08-07", to: "08-13", canon: me.08.06.matins.canon.1, title: "Лицы израилстии"}
+  - {from: "08-14", to: "08-23", canon: me.08.15.matins.canon.1, title: "Преукрашенная"}
+  - {from: "08-24", to: "09-21", canon: me.09.14.matins.canon.1, title: "Крест начертав"}
   - {from: "11-21", to: "12-31", canon: me.12.25.matins.canon.1, title: "Христос раждается"}
   - {from: "01-01", to: "01-14", canon: me.01.06.matins.canon.1, title: "Глубины открыл"}
-  - {from: "02-02", to: "02-09", canon: me.02.02.matins.canon.1, title: "Сушу глубородную"}
+  - {from: "01-15", to: "02-09", canon: me.02.02.matins.canon.1, title: "Сушу глубородную"}

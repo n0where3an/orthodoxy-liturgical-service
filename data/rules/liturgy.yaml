@@ -565,11 +565,11 @@
 - id: liturgy.meeting.moved_apodosis
   service: liturgy
   priority: 252
-  # The apodosis of the Meeting moved by the Triodion to a weekday (Tuesday
-  # or Thursday of cheesefare, Friday of meatfare): the feast alone, the
+  # The apodosis of the Meeting on a weekday or Saturday: 9 February, or moved
+  # by the Triodion (Tuesday or Thursday of cheesefare, Friday of meatfare): the feast alone, the
   # day's readings. The other weekdays of the shortened afterfeast:
   # liturgy.afterfeast.weekday.
-  when: feast == "meeting" && apodosis && period != "ordinary" && weekday >= 1 && weekday <= 5 && !(month == 2 && day == 9)
+  when: feast == "meeting" && feast_alone
   slots: *meeting_afterfeast_slots
 
 - id: liturgy.lord_feast_on_sunday
@@ -620,6 +620,40 @@
     alleluia: {from: lit_alleluia, part: circumcision}
     gospels: {from: lit_gospels, part: circumcision}
     kinonik: {from: lit_kinonik, part: circumcision}
+
+# 1 September: the hymns and the readings of the new year, then St Symeon's
+# (internal/liturgy/indiction.go).
+- id: liturgy.sunday.indiction
+  service: liturgy
+  priority: 316
+  when: weekday == 0 && month == 9 && day == 1
+  slots:
+    <<: *sunday_slots
+    antiphon_3: &indiction_antiphon_3 {from: indiction, part: beatitudes}
+    troparia: &indiction_lit_troparia {from: indiction, part: lit_troparia}
+    prokeimena: &indiction_prokeimena {from: indiction, part: prokeimena}
+    apostles: &indiction_apostles {from: indiction, part: apostle}
+    alleluia: &indiction_alleluia {from: indiction, part: alleluia}
+    gospels: &indiction_gospels {from: indiction, part: gospel}
+    kinonik: &indiction_kinonik {from: indiction, part: kinonik}
+
+- id: liturgy.indiction
+  service: liturgy
+  priority: 316
+  when: weekday != 0 && month == 9 && day == 1
+  slots:
+    antiphon_1: {from: lit_antiphon, section: "1", part: saint}
+    antiphon_2: {from: lit_antiphon, section: "2", part: saint}
+    antiphon_3: *indiction_antiphon_3
+    entrance: {from: lit_entrance}
+    troparia: *indiction_lit_troparia
+    trisagion: {from: lit_trisagion}
+    prokeimena: *indiction_prokeimena
+    apostles: *indiction_apostles
+    alleluia: *indiction_alleluia
+    gospels: *indiction_gospels
+    truly_meet: {from: lit_truly_meet}
+    kinonik: *indiction_kinonik
 
 - id: liturgy.sunday.special
   service: liturgy

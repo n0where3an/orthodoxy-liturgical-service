@@ -56,9 +56,9 @@ by the day they belong to: they are served the evening before. What is covered i
 | `-deacon` | litanies by a deacon |
 | `-standalone` | the hour on its own (usual beginning, dismissal); by default hours are joined as in parish practice |
 | `-typikon` | the Typikon instead of parish practice where they differ: the canon of matins sung with the verses of the biblical odes; on summer Sundays the 17th kathisma instead of the polyeleos |
-| `-litiya` | sing the litiya where the Menaion leaves it to the superior («аще изволит настоятель пети литию»: 6, 9 and 18 October, 16 November O.S.). The service becomes a vigil: the litiya and the blessing of loaves at vespers, matins straight after it. Other days do not change |
+| `-litiya` | sing the litiya where the Menaion leaves it to the superior («аще изволит настоятель пети литию»: 6, 9 and 18 October, 16 November, 20 July O.S.). The service becomes a vigil: the litiya and the blessing of loaves at vespers, matins straight after it. Other days do not change |
 | `-psalmody short\|sung\|read` | the psalm verses before the stichera where the beginning is sung: at «Господи, воззвах» from «Положи, Господи, хранение», at the praises when the doxology is sung — `short` (default: straight to the verse of the first sticheron), `sung` or `read`. With the doxology read the praises are read |
-| `-temple <id>` | dedication of the church: an id from `liturgy-admin temples` (`data/calendar/temples.yaml`) or a Menaion day `me.MM.DD`; the temple's troparion and kontakion at the liturgy |
+| `-temple <id>` | dedication of the church: an id from `liturgy-admin temples` (`data/calendar/temples.yaml`) or a Menaion day `me.MM.DD`; the temple's troparion and kontakion at the liturgy, its canon at Saturday matins ⁹ |
 | `-lang cu\|cu-civil\|en\|de`, `-lang2 cu\|cu-civil\|en\|de` | language, parallel second language (untranslated texts fall back to Slavonic) |
 | `-mode laity\|kliros\|seminarian` | laity, choir or seminarian (study notes in Russian) (`render`, `serve`) |
 
@@ -171,7 +171,8 @@ come from is told in "Sources and rules".
 | Feast of the Lord on Sunday (Exaltation, Meeting, Transfiguration) | ✅ vigil | — | — | ✅ festal | ✅ | ❌ | ✅ |
 | Feast of the Theotokos on Sunday | ✅ vigil | — | — | ✅ ³ | ✅ the resurrectional troparion, «Слава» the feast's; the resurrectional and the feast's kontakia alternately (the resurrectional at the 1st hour) | ❌ | ✅ |
 | Nativity of Christ, Theophany and their eves (Royal Hours) | ✅ the eve: on a weekday with the liturgy, on Saturday and Sunday apart ¹³ | ✅ great, with the litiya ¹⁴ | — on the feast | ✅ ¹⁵ | ✅ Royal ¹³ | ✅ after the Royal Hours ¹³ | ✅ the feast ¹², the eve ¹³ |
-| Saint with a sign whose readings the Menaion does not give (≈10 days) | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
+| 25 May, 13 September and 20 November (a sign, but no readings in the Menaion) | ❌ | ✅ | ✅ | ⚠️ not 25 May nor Sunday 20 November | ✅ | ❌ | ❌ |
+| Vespers of the second day of a feast on weekdays (26 December, 7 January, 7 August, 15 September) | ❌ | — | — | — | — | — | — |
 
 ¹ Readings missing in the Menaion are taken from the General Menaion by the
 saint's rank.
@@ -229,7 +230,10 @@ the feast's canons, the katavasia by the Menaion (the first canon's irmoi;
 on 12 September and 13 August «Крест начертав»), the sessional hymn (ipakoi)
 after the 3rd ode, the feast's kontakion and ikos after the 6th, the 9th ode
 with the feast's refrains, the exapostilarion twice, the feast's praises, the
-great doxology, the troparion; the saint of the day is not sung. A Saturday of the afterfeast
+great doxology, the troparion; the saint of the day is not sung. So too at
+vespers (no entrance or readings, the feast's stichera on 6, the prokeimenon of
+the day, the feast's aposticha and troparion; on Friday evening «И ныне» the
+dogmatikon of the tone), compline and the hours. A Saturday of the afterfeast
 and the apodosis on Saturday are the same, with kathismata 16 and 17 (the
 Octoechos is not sung, no sessional hymn after the 3rd kathisma). The
 apodosis of the Entry (25 November), whose Menaion gives its own matins with
@@ -250,9 +254,6 @@ Theotokos's), the feast's katavasia (9 September «Крест начертав»
 the 6th the saint's kontakion and ikos; the saint's exapostilarion, «Слава,
 и ныне» the feast's; the saint's praises, «И ныне» the feast's; the great
 doxology. With a vigil matins follows vespers directly.
-A few days still fail: 16 January (the source gives the service as one run
-of text), days whose Menaion canon lacks the troparia of an ode, and vigils
-without a matins Gospel (the corpus has no matins Gospels by rank).
 
 ⁸ Weekdays and Saturday of the afterfeast and the apodosis: the beatitudes from
 the feast's canon (3rd ode) and the saint's (6th), or by the Menaion; at a
@@ -299,11 +300,127 @@ or the Menaion's own canon of the Theotokos where it gives one («прилага
 же и канон бцды», ch. 47); the saint's exapostilarion twice, «Слава, и ныне»
 the theotokion.
 
-Not ready: the canon of a church of the Lord or the Theotokos
-before the Theotokos's, Saturdays with «Аллилуиа» (a saint without a
-troparion, ch. 13), parental Saturdays, Saturdays of a forefeast or
-afterfeast; days whose Menaion lacks the matins Gospel (the vigils of 08.01,
-08.02, 08.29, 11.14) or the sessional hymn after the 3rd ode (08.30) fail.
+The church's canon on a Saturday is sung when the church is given with `-temple`
+(ch. 11–13 and 49). A saint without a sign: the saint's canon, the church's, the
+Octoechos's of the martyrs; for a six-fold saint, or a church of the Lord or of
+the Theotokos, the church's canon goes before the saint's; with two saints the canon of a saint's
+church is left out. The great doxology and higher: the canon of a church of the
+Lord or of the Theotokos instead of «канон бцды»; that of a saint's church is
+left out. «Аллилуиа»: the saint's, the church's, the Octoechos's. Saturdays of
+the Triodion (Meatfare, Cheesefare, the 1st to the 4th of the Fast): the
+church's canon first, and without `-temple` the canon of the Theotokos of the
+past Sunday in its place. On the patronal feast itself nothing is added.
+
+Saturday with «Аллилуиа» (ch. 13: a saint to whom the Menaion gives no
+troparion; St Demetrius' Saturday too): instead of «Бог Господь» «Аллилуиа»,
+tone 2, with the verses for the departed and the troparion «Глубиною
+мудрости»; the Blameless with its troparia, the saint's canon and the
+Octoechos's of the martyrs, after the 3rd ode the saint's sessional hymn,
+after the 6th «Со святыми упокой» with the ikos; the Octoechos's praises and
+aposticha. The order of ch. 13 exists for matins only: vespers, the hours and the liturgy of such a
+Saturday are the ordinary ones.
+
+Weekdays and Saturdays of a forefeast (5 and 14 August, 7 and 13 September, 20
+November, 20 and 22–24 December, 2–5 January, 1 February): the forefeast's
+troparion twice, «Слава» the saint's, «И ныне» the forefeast's, or thrice when
+the saint has no troparion (5 and 14 August, 24 December, 5 January); the day's
+kathismata with the Menaion's sessional hymns after the first two; its canons
+without the Octoechos, the kontakia in the Menaion's order; the doxology is
+read, on 13 September (the Renewal of the church) the great one is sung.
+Saturdays of an afterfeast and its leave-taking: ⁵.
+
+Days whose service the Menaion prints out of the usual order: 1 August is the
+service of the Cross and the Maccabees with the great doxology; the vigil of
+the All-merciful Saviour printed after it is sung with `-temple me.08.01m` (the
+veneration of the Cross and the blessing of water are not in the template).
+19 October is the prophet Joel and the martyr Varus; the polyeleos service of
+St John of Rila is sung with `-temple me.10.19m`. On 2 August, 28 and 29
+October and 21 December the vigil or polyeleos follows the service appended to
+the day's (21 December with the forefeast of the Nativity).
+
+On 27 June, 28 July and 24 August the Menaion prints two services: by default
+the first, the ordinary saint's, is sung; the second (the thanksgiving for the
+victory at Poltava, the Smolensk icon of the Theotokos, St Peter of Moscow) with `-temple me.06.27m`, `me.07.28m`,
+`me.08.24m`. 20 July (the prophet Elijah) has the polyeleos, and a vigil with
+`-litiya` or `-temple elijah`. 13 December, 30 May, 10 October and 29 February
+follow the usual order; texts missing in the Menaion are taken from the General
+and the Festal Menaion.
+
+1 September (the beginning of the indiction, St Symeon, the forty women; ch. 48):
+on a weekday the canons of the indiction, the women and the saint, the katavasia
+«Крест начертав», matins without the polyeleos; on Sunday the women's service is
+left out and the canons are the Sunday's, the Theotokos's, the indiction's and
+the saint's. The polyeleos for a church of St Symeon is not implemented.
+
+The Sunday after the Nativity (26–31 December), the kinsmen of the Lord: «Слава»
+their troparion, «И ныне» the feast's; the canons: the Sunday's on 4, the
+Theotokos's on 2, the feast's and the kinsmen's on 4 (on 26 and 31 December
+without the Theotokos's, both canons of the feast on 6), the katavasia «Христос
+раждается»; their kontakion, ikos, sessional hymns, exapostilarion and the
+«Слава» of the praises. When the Nativity is a Sunday, their service is not
+moved to Monday 26 December.
+
+The Sunday apodosis of the Nativity (31 December): at «Господи, воззвах» 3
+resurrectional stichera, 4 of the feast and 3 of the kinsmen of the Lord
+(Joseph, David, James), the feast's litiya; of the Theophany (14 January): 3
+resurrectional, 1 of Anatolius and 6 of the feast.
+
+The weekdays after the Sundays of the Publican and of the Prodigal Son, and the
+Saturday before the latter, are sung from the Octoechos and the Menaion as in
+the ordinary period. Until that Saturday the kathismata are the winter ones:
+three at matins, the 18th at vespers. The Meatfare week (after the Prodigal
+Sunday) is lighter (Typikon, ch. 17): two kathismata at matins and the third at
+vespers, no verses of the biblical odes even with `-typikon`, no canon of the
+Theotokos at compline.
+
+The Cheesefare week, Monday to Friday (the Triodion; the Typikon, 30 January, 1
+and 2 February). Monday, Tuesday and Thursday: the service of the Octoechos and
+the Menaion with the Triodion's sessional hymn after the 2nd kathisma, triodes
+and aposticha; on Wednesday evening the prophecy of Joel, three bows and Psalm
+33; no canon of the Theotokos at compline, on Wednesday evening the canon of the
+saint of the Cheesefare Saturday. Wednesday and Friday: «Аллилуиа», the whole
+canon of the Triodion, the Lenten end of vespers and matins, great compline. In
+the days of the Meeting, on Wednesday and Friday: «Бог Господь», three bows, the
+first triode of matins at compline; on the feast itself the triodes go to
+compline of another day.
+
+Transfers. The Meeting on the Meatfare Saturday: the feast alone, the service of
+the departed on the Saturday before (before the Prodigal Sunday). 1 February on
+that Saturday: the forefeast goes to Friday with Ss. Cyrus and John (31
+January). 30 January, 24 February and the other saints with a polyeleos or a
+vigil (27 January, 4, 11, 12 February) go from the Meatfare Saturday to Friday
+and from Wednesday and Friday of the Cheesefare week to the day before; the
+saint of that day takes their place. The Typikon says so only of 30 January and
+24 February. It is silent on the apodosis of the Meeting on Tuesday or Thursday
+of the week: here the feast's canon on 6 with the triodes, the Triodion's
+aposticha and the doxology read.
+
+The Meatfare Saturday (and the Saturday before the Prodigal Sunday, when the
+service of the departed moves to it): at vespers the 18th kathisma, the martyrs'
+stichera of the Octoechos and those of the Triodion, «Аллилуиа» in tone 8 with
+its verses instead of the prokeimenon, the troparion «Глубиною мудрости»; at
+compline «Со святыми упокой» and no canon — the canon of the departed is sung at
+the panikhida after vespers, which is not printed; the Saturday midnight office.
+
+The Cheesefare Saturday (the holy ascetics): at vespers on Friday a prokeimenon,
+the reading of Zechariah and a second prokeimenon, at the end «Буди имя
+Господне» and Psalm 33; at matins the canon of the fathers with the 2nd ode and
+its own katavasia, and the great doxology; at compline the canon of the departed
+of the tone. With a polyeleos saint (12 and 24 February): great vespers and the
+polyeleos; in the afterfeast of the Meeting: the feast's canon and katavasia.
+
+The Sundays of the Publican and the Pharisee, of the Prodigal Son, of Meatfare
+and of Cheesefare: the Octoechos and the Triodion, with the saint, the forefeast,
+the Meeting, the afterfeast or the apodosis; with a vigil saint and on the
+Meeting the litiya and the blessing of loaves, with `-typikon` and `-temple` the
+church's stichera at the litiya. From the Prodigal Sunday the polyeleos has a
+third psalm, «На реках Вавилонских». Compline has the Triodion's kontakion. The
+Typikon sets out these combinations for the Three Hierarchs, 24 February and the
+Meeting; the other great saints follow their pattern, and so do 1 February on
+the Cheesefare Sunday and the afterfeast of the Theophany on the Publican Sunday.
+Missing: a great saint together with the afterfeast (11 January) on the Publican
+Sunday, and the canon of the saint whom the Triodion moves from these Sundays to
+Friday's compline.
 
 ¹⁰ Typikon, ch. 52: the resurrectional troparion, «Слава» the saint's
 (without one «Слава, и ныне»), «И ныне» the theotokion of the hour; the
@@ -987,7 +1104,7 @@ Sunday) is given by its first words only, as in the Horologion.
 
 | Period | Vespers | Compline | Midnight<br>Office | Matins | Hours | Typika | Liturgy |
 |---|---|---|---|---|---|---|---|
-| Preparatory weeks (Publican and Pharisee … Cheesefare) | ❌ | ❌ | ❌ | ⚠️ the meatfare Saturday ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
+| Preparatory weeks (Publican and Pharisee … Cheesefare) | ✅ ⁹ | ✅ ⁹ | ✅ ⁹ | ⚠️ ⁹ ¹⁷ | ✅ ¹⁷ ¹⁹ | ✅ ²⁰ | ⚠️ ¹⁶ |
 | Great Lent, weekdays | ⚠️ ²⁷ | ⚠️ great ¹⁴ | ❌ | ⚠️ ¹⁸ | ✅ ¹⁹ | ✅ ²⁰ | ⚠️ Presanctified ²⁷ (Wed, Fri; Thu of the 5th week) |
 | Great Lent, Saturdays and Sundays (St Basil's liturgy on Sundays) | ✅ ¹⁷ | ❌ | ❌ | ⚠️ Sundays, Saturdays ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | First and Second Finding of the Head of St John the Baptist and the Forty Martyrs of Sebaste in Lent | ⚠️ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ✅ ³¹ | ⚠️ ³¹ |
@@ -1105,7 +1222,7 @@ including the Great Canon, are partially implemented.
 |---|---|
 | A Menaion canon at compline (forefeasts, a saint's service moved to compline) | ❌ |
 | Irmologion: the irmoi by tone (to complete the irmoi cited by their first words); the 9th-ode refrains in the afterfeast and on the apodosis | ✅ |
-| Psalter in the Triodion: Meatfare and Cheesefare weeks, Great Lent, its 5th week, Holy Week («Устав о Псалтири») | ⚠️ the kathismata of matins on the weekdays of Great Lent (the 5th week too) ¹⁸; hours ¹⁹ and vespers ²⁷, including Holy Monday through Wednesday ²⁰ |
+| Psalter in the Triodion: Meatfare and Cheesefare weeks, Great Lent, its 5th week, Holy Week («Устав о Псалтири») | ⚠️ the Meatfare and Cheesefare weeks ⁹; the kathismata of matins on the weekdays of Great Lent (the 5th week too) ¹⁸; hours ¹⁹ and vespers ²⁷, including Holy Monday through Wednesday ²⁰ |
 | Liturgy of St Basil | ⚠️ by the Hieratikon: its own secret prayers (of the catechumens, the faithful, the offertory, the anaphora, before the Lord's Prayer, of the bowing of heads, of thanksgiving, of the consumption), the words of institution «Даде святым Своим учеником…», the consecration «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (a feast's zadostoinik on the feast), St Basil's dismissal (typed in: the orthlib Hieratikon lacks it). Served on 1 January, on the Nativity and the Theophany on Sunday and Monday, and on their weekday eves (with vespers). Holy Thursday: ²⁴; Holy Saturday: ²⁶. |
 | Presanctified Liturgy | ⚠️ Great Lent ²⁷ and Holy Monday through Wednesday ²⁰ |
 | Patronal feast (`temple_feast`): vigil «аще храм» | ❌ (the flag is available to the rules) |

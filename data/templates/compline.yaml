@@ -25,8 +25,24 @@ nodes:
   - {id: doxology_6, ref: ch.compline.doxology.6, performer: reader}
   - {id: creed, ref: common.creed, performer: reader}
 
-  - {id: canon_rubric, rubric: compline_canon, audience: kliros}
-  - {id: canon, slot: canon, performer: reader}
+  # В мясопустную седмицу канон Богородице не поётся.
+  - id: canon_group
+    if_slot: canon
+    children:
+      - {id: canon_rubric, rubric: compline_canon, audience: kliros}
+      - {id: canon, slot: canon, performer: reader}
+  # Сырная седмица: трипеснец утренний (в дни Сретения) и канон святого,
+  # чья служба приходится на сырную субботу.
+  - id: compline_triode_group
+    if_slot: compline_triode
+    children:
+      - {id: compline_triode_rubric, rubric: compline_triode, audience: kliros}
+      - {id: compline_triode, slot: compline_triode, performer: reader}
+  - id: saturday_saint_group
+    if_slot: saturday_saint
+    children:
+      - {id: saturday_saint_rubric, rubric: compline_saturday_saint, audience: kliros}
+      - {id: saturday_saint, slot: saturday_saint, performer: reader}
   - id: transferred_saint_group
     if_slot: transferred_saint
     children:

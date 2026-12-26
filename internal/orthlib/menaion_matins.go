@@ -27,14 +27,17 @@ import (
 //
 // The kontakia are imported with the troparia (me.….kontakion.N).
 var (
-	reMCanon       = regexp.MustCompile(`^(иный |ин |другий )?канон`)
-	reMTheotCanon  = regexp.MustCompile(`^канон (бцды|бгородицы|престей бцде|пресвятей бгородице)([,.:]|$| кир| глас| егоже)`)
-	reMOde         = regexp.MustCompile(`песнь\s`)
-	reMOther       = regexp.MustCompile(`^(ин|иный)\.?\s*ирмос`)
-	reMTheot       = regexp.MustCompile(`^(слава,?\s*)?(и ныне,?\s*)?(крсто?)?бгородичен`)
-	reMCross       = regexp.MustCompile(`крстобгородичен`)
-	reMTrinity     = regexp.MustCompile(`^(слава,?\s*)?тр(о|ои)?и?чен`)
-	reMSedalen     = regexp.MustCompile(`^(слава,? и ныне,? |таже,? (прпдбнаго |стаго |стителя |мученика )?|ин )?(седален|ипакои)`)
+	reMCanon      = regexp.MustCompile(`^(иный |ин |другий )?канон`)
+	reMTheotCanon = regexp.MustCompile(`^канон (бцды|бгородицы|престей бцде|пресвятей бгородице)([,.:]|$| кир| глас| егоже)`)
+	reMOde        = regexp.MustCompile(`песнь\s`)
+	reMOther      = regexp.MustCompile(`^(ин|иный)\.?\s*ирмос`)
+	reMTheot      = regexp.MustCompile(`^(слава,?\s*)?(и ныне,?\s*)?(крсто?)?бгородичен`)
+	reMCross      = regexp.MustCompile(`крстобгородичен`)
+	reMTrinity    = regexp.MustCompile(`^(слава,?\s*)?тр(о|ои)?и?чен`)
+	reMSedalen    = regexp.MustCompile(`^(слава,? и ныне,? |и |таже,? (прпдбнаго |стаго |стителя |мученика )?|ин )?(седал(?:ен|ьн)|ипакои)`)
+	// «Седален, глас и:» with only its initial in red.
+	reMSedalenText = regexp.MustCompile(`^седален,? (глас|стаго|стых|прпдбн|пророка)[^*]{0,80}[:.]$`)
+	reMForerunner  = regexp.MustCompile(`^и седален прдтечи\. слава, стых`)
 	reMKontakion   = regexp.MustCompile(`^(таже,? |ин )?кондак`)
 	reMIkos        = regexp.MustCompile(`^икос`)
 	reMSvetilen    = regexp.MustCompile(`^(таже,? |ин )?(светилен|ексапостиларий)`)
@@ -49,13 +52,22 @@ var (
 	reMOtherOnly   = regexp.MustCompile(`^ин\.?$`)
 	reMIrmosOnly   = regexp.MustCompile(`^(глас \S+ )?ирмос:?$`)
 	reMCompline    = regexp.MustCompile(`^на повечерии|поется на повечерии`) // «…поется на повечерии»: the canon of compline
-	reMMatinsNote  = regexp.MustCompile(`^на утрени`)
-	reM9Refrains   = regexp.MustCompile(`^на ф-?й песни`)
-	reM9Refrain    = regexp.MustCompile(`^(величай, душе моя|днесь влдка)`)
-	reM9Rubric     = regexp.MustCompile(`^(таже|посем|вместо|и поклон|и вторый|и прочии|прочии)`)
-	reMOtherSaint  = regexp.MustCompile(`^\S+( \S+)?:$`)
-	reMPraises     = regexp.MustCompile(`^на хвалитех`)
-	reMStop        = regexp.MustCompile(`^(на литургии|на велицем славословии|на 1-м часе|конец|на утрени|на вечерни|на малей вечерни|на велицей вечерни|месяца|в тойже день)`)
+	// 29 February: compline in a common year; «аще же есть висект…» heads the
+	// service of the leap year (its canon is that of matins).
+	reMLeapYear = regexp.MustCompile(`^аще же \S+ висект`)
+	// The Royal Hours printed after matins (24 December, 5 January).
+	reMRoyalHours = regexp.MustCompile(`о часех в навечерии|^последование час`)
+	// The Typikon's list of the canons of matins, after a canon of compline.
+	reMOctoechosCanon = regexp.MustCompile(`^канон октоиха`)
+	reMMatinsNote     = regexp.MustCompile(`^на утрени`)
+	reM9Refrains      = regexp.MustCompile(`^на ф-?й песни`)
+	reM9Refrain       = regexp.MustCompile(`^(величай, душе моя|днесь влдка)`)
+	reM9Rubric        = regexp.MustCompile(`^(таже|посем|вместо|и поклон|и вторый|и прочии|прочии)`)
+	reMOtherSaint     = regexp.MustCompile(`^\S+( \S+)?:$`)
+	reMKatavasia      = regexp.MustCompile(`^катавасиа:?$`)
+	reMToneOnly       = regexp.MustCompile(`^глас \S+[:.]$`)
+	reMPraises        = regexp.MustCompile(`^на хвалитех`)
+	reMStop           = regexp.MustCompile(`^(на литургии|на велицем славословии|на 1-м часе|конец|на утрени|на вечерни|на малей вечерни|на велицей вечерни|месяца|в тойже день)`)
 )
 
 func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
@@ -170,12 +182,17 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 				inline = true
 			}
 		}
-		if !inline && (len([]rune(strings.TrimSpace(red))) > 3 || reMHeadText.MatchString(plain)) { // a heading
+		if !inline && (len([]rune(strings.TrimSpace(red))) > 3 || reMHeadText.MatchString(plain) || reMSedalenText.MatchString(plain)) { // a heading
 			// "Канон Октоиха един, на 6: и святых два канона на 8" is the
 			// Typikon's instruction, not a canon of this service.
 			isCanon := reMCanon.MatchString(plain) && !strings.Contains(plain, "октоиха") &&
 				!strings.Contains(plain, "со ирмосом") && strings.Count(plain, "канон") == 1 &&
+				!strings.Contains(plain, "писан выше") && // «Канон предпразднства, писан выше» (12.21)
 				!strings.HasPrefix(plain, "канона ")
+			if compline && !started && reMOctoechosCanon.MatchString(plain) {
+				compline = false // «Канон Октоиха един, и святых два»: matins begin (09.11)
+				isCanon = false
+			}
 			if isCanon && compline && !started {
 				isCanon = false // the canon of compline, before matins
 			}
@@ -200,6 +217,9 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 				}
 			}
 			switch {
+			case reMLeapYear.MatchString(plain):
+				compline = false
+				continue
 			case reMCompline.MatchString(plain):
 				compline = true // the canon of compline (forefeasts) is not matins
 				continue
@@ -214,7 +234,7 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 					compline = false
 				}
 				continue
-			case reMStop.MatchString(plain):
+			case reMStop.MatchString(plain) || section == "aposticha" && reMRoyalHours.MatchString(plain):
 				return units
 			case started && reMPraises.MatchString(plain):
 				// The praises (imported with the festal matins); the aposticha
@@ -238,6 +258,9 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 				n := odeNumber(text)
 				if n == 0 || canons <= 1 && n > 1 && n < ode && ode < 9 {
 					n = nextOde(ode) // no number, or a misprint («песнь д.» after the 6th)
+				}
+				if n == 8 && ode == 8 && canons <= 1 && irmos[8] != "" && strings.Contains(plain, "ирмос") {
+					n = 9 // the 9th printed as another «песнь и.» (02.13)
 				}
 				if n != ode {
 					ode = n
@@ -276,6 +299,15 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 				continue
 			case reMSedalen.MatchString(plain):
 				section, expect, heading = "sedalen", "sedalen", text
+				if reMForerunner.MatchString(plain) {
+					// 30 August: the Forerunner's hymn of the day before, then
+					// the saints' at «Слава».
+					units = append(units, corpus.Unit{ID: prefix + ".matins.sedalen.1", Book: "menaion", Kind: "sedalen", Lang: "cu",
+						SourceID: "orthlib.mineya", Meta: map[string]any{"heading": CleanText(text), "file": filepath.Base(path),
+							"copy": "me.08.29.matins.sedalen.1"}})
+					seen["sedalen.1"] = true
+					nSed, expect = 1, "glory"
+				}
 				continue
 			case reMKontakion.MatchString(plain):
 				section, expect = "kontakion", ""
@@ -296,6 +328,9 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 					expect = "sticheron" // «на стиховне стихиры, глас в. подобен: …»
 				}
 				continue
+			case (section == "aposticha" && expect == "sticheron" || section == "sedalen" && expect != "") && strings.HasPrefix(plain, "под"):
+				heading += " " + text // «Подобен: …» in a paragraph of its own
+				continue
 			case section == "aposticha" && strings.HasPrefix(plain, "стих"):
 				// «Стих: Твоя суть небеса…» — the verse before the next sticheron.
 				if k := strings.Index(text, ":"); k >= 0 && nApost > 0 {
@@ -310,6 +345,10 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 				// «И ныне, праздника:» — the feast's sticheron, not a theotokion.
 				expect, heading = "now", text
 				continue
+			case (section == "sedalen" || section == "svetilen") && reMAndNow.MatchString(plain) && !strings.Contains(plain, "бгородичен"):
+				// «И ныне, глас тойже» — the feast's hymn in the theotokion's place.
+				expect, heading = "theotokion", text
+				continue
 			case reMTheot.MatchString(plain) || reMAndNow.MatchString(plain) && strings.Contains(plain, "бгородичен"):
 				expect, heading = "theotokion", text
 				if reMCross.MatchString(plain) && !strings.Contains(plain, "или") {
@@ -322,10 +361,22 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 			case section == "canon" && expect == "irmos" && reMOtherSaint.MatchString(plain):
 				// A short cue can be entirely red («Неизреченною мудростию:»).
 				// Fall through to the body parser below.
+			case section == "canon" && ode > 0 && (reMKatavasia.MatchString(plain) || expect == "katavasia" && plain == "другий:" ||
+				strings.HasPrefix(plain, "на девятой песни")):
+				// The katavasia printed with the canon (09.01): the Irmologion
+				// has it. A refrain of the 9th ode after the 8th (21 November).
+				expect = "katavasia"
+				continue
+			case section == "canon" && ode == 1 && canon > 1 && reMToneOnly.MatchString(plain) &&
+				!seen[fmt.Sprintf("canon.%d.ode.1.irmos", canon)]:
+				continue // «Глас и:» under the title of a canon (09.01)
 			case section == "canon" && ode > 0 && reMOtherSaint.MatchString(plain):
 				// "Преподобнаго:" — the troparia of the second saint's canon,
-				// printed under the same irmos.
-				canon++
+				// printed under the same irmos. Right after the irmos it is the
+				// author's name («Иосифово:», 07.28).
+				if nTrop[fmt.Sprintf("canon.%d.ode.%d", canon, ode)] > 0 {
+					canon++
+				}
 				expect = ""
 				continue
 			default:
@@ -350,6 +401,8 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 				add(base+".irmos", "irmos", heading, text, nil)
 			case "theotokion", "cross_theotokion":
 				add(base+"."+expect, "theotokion", heading, text, nil)
+			case "katavasia":
+				continue // «Другий:» may follow
 			default:
 				nTrop[base]++
 				var meta map[string]any

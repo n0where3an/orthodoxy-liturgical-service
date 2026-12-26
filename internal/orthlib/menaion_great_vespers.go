@@ -26,24 +26,31 @@ import (
 //
 // A "now" hymn is the theotokion or, at feasts, a hymn of the feast.
 var (
-	reGVStart    = regexp.MustCompile(`на велицей вечерни`)
-	reGVSmall    = regexp.MustCompile(`на малей вечерни`)
-	reGVEntrance = regexp.MustCompile(`^(вход|и вход)`)
+	reGVStart = regexp.MustCompile(`на велицей вечерни`)
+	reGVSmall = regexp.MustCompile(`на малей вечерни`)
+	// Without «Вход» in some services: «Прокимен дне, и чтения г.» (12.13).
+	reGVEntrance = regexp.MustCompile(`^(вход|и вход|прокимен дне,? и чт)`)
 	// «Бытия чтение.», «Собрнаго послания иоаннова чтение, главы г и д.»
 	reGVReading = regexp.MustCompile(`чтение[.:]?(?:,?\s*\(?глав[аы]\s[^.]*[.)]*)?$`)
 	reGVLitiya  = regexp.MustCompile(`^на литии`)
 	// «Аще изволит настоятель пети литию, на оной стихиры:»
 	reGVOptionalLitiya = regexp.MustCompile(`^аще (настоятель изволит|изволит настоятель) пети литию.*стихир`)
 	// «Аще изволит настоятель пети литию, зри сего месяца в ди день.»
-	reGVOptionalLitiyaSee = regexp.MustCompile(`^аще (настоятель изволит|изволит настоятель) пети литию,? (зри|ищи) сего (месяца|мцса|мсца) в `)
-	reGVAposti            = regexp.MustCompile(`^на стиховне`)
-	reGVLoaves            = regexp.MustCompile(`^на благословении хлебов`)
-	reGVStop              = regexp.MustCompile(`^(на утрени|на повечерии|на полунощнице|(?:слава, )?тропарь|канон|на литургии|по а-м стихословии)`)
+	reGVOptionalLitiyaSee = regexp.MustCompile(`^аще (настоятель изволит|изволит настоятель) пети литию,? (зри|ищи) сего (месяца|мцса|мсца) во? `)
+	// «Аще же храм пророка илии, или изволит настоятель, творим бдение»
+	// before the service (20 July): its litiya is that of the vigil.
+	reGVOptionalVigil = regexp.MustCompile(`^аще же храм.* или изволит настоятель,? творим бдение`)
+	reGVAposti        = regexp.MustCompile(`^на стиховне`)
+	reGVLoaves        = regexp.MustCompile(`^на благословении хлебов`)
+	reGVStop          = regexp.MustCompile(`^(на утрени|на повечерии|на полунощнице|(?:слава, )?тропарь|канон|на литургии|по а-м стихословии)`)
 	// "На велицей вечерни, на Господи, воззвах, стихиры…", "И поем стихиры…"
-	reGVLIC   = regexp.MustCompile(`на гдси,? воззвах|^(и )?поем стихиры`)
-	reGVTwice = regexp.MustCompile(`^(дважды|трижды)\.?$`)
+	reGVLIC = regexp.MustCompile(`на гдси,? воззвах|^(и )?поем стихиры`)
+	// «Стихиры, глас г. Подобен…» at the head of a service without «на
+	// Господи, воззвах» anywhere (15 June has both: the prophet's first).
+	reGVBareLIC = regexp.MustCompile(`^стихиры,? глас`)
+	reGVTwice   = regexp.MustCompile(`^(дважды|трижды)\.?$`)
 	// «Чтения три. Писаны (ищи) сего месяца в а҃ день»
-	reGVSee = regexp.MustCompile(`(писаны|ищи) сего (месяца|мцса|мсца) в `)
+	reGVSee = regexp.MustCompile(`(писаны|ищи) сего (месяца|мцса|мсца) во? `)
 	// «Вход. Прокимен дне: и чтения г҃. Исхода чтение.»
 	reGVTitleTail = regexp.MustCompile(`([^.:]+ чте́нїе)[.:]?\s*$`)
 	reGVChapter   = regexp.MustCompile(`^\s*\[[^\]]*\]\s*`)
@@ -69,6 +76,14 @@ func parseMenaionGreatVespersOf(d, whole *Doc, prefix, path string) []corpus.Uni
 		}
 	}
 	started := !(hasSmall && hasGreat)
+	bare, litiya := true, "litiya"
+	for _, p := range d.Paras {
+		plain := hip.PlainString(p.Text())
+		if reGVOptionalVigil.MatchString(plain) {
+			litiya = "litiya_optional"
+		}
+		bare = bare && !reLIC.MatchString(plain) && !reGVLIC.MatchString(plain)
+	}
 	var units []corpus.Unit
 	seen := map[string]bool{}
 	lastTone := 0
@@ -136,7 +151,7 @@ func parseMenaionGreatVespersOf(d, whole *Doc, prefix, path string) []corpus.Uni
 				}
 				flushParemia()
 				goto done
-			case section == "" && (reLIC.MatchString(plain) || reGVLIC.MatchString(plain)):
+			case section == "" && (reLIC.MatchString(plain) || reGVLIC.MatchString(plain) || bare && reGVBareLIC.MatchString(plain)):
 				section, part, heading = "lic", "sticheron", text
 				if m := reSingOn.FindStringSubmatch(text); m != nil && !seen["lic.on"] {
 					seen["lic.on"] = true
@@ -158,7 +173,10 @@ func parseMenaionGreatVespersOf(d, whole *Doc, prefix, path string) []corpus.Uni
 					add(fmt.Sprintf("paremia.%d.title", paremia), "reading_title", "", strings.TrimSpace(m[1])+".", nil)
 					inReading = true
 				}
-			case section == "paremia" && reGVReading.MatchString(plain):
+			case (section == "paremia" || section == "lic") && reGVReading.MatchString(plain):
+				// (Straight after the stichera, with no heading of the
+				// entrance: 20 July, 27 June.)
+				section, part = "paremia", ""
 				flushParemia()
 				paremia++
 				add(fmt.Sprintf("paremia.%d.title", paremia), "reading_title", "", titleWithoutChapter(text), nil)
@@ -173,7 +191,7 @@ func parseMenaionGreatVespersOf(d, whole *Doc, prefix, path string) []corpus.Uni
 				continue
 			case reGVLitiya.MatchString(plain):
 				flushParemia()
-				section, part, heading = "litiya", "sticheron", text
+				section, part, heading = litiya, "sticheron", text
 			case reGVAposti.MatchString(plain):
 				flushParemia()
 				section, part, heading = "aposticha", "sticheron", text
@@ -300,7 +318,7 @@ done:
 func dayAfterIn(text string) int {
 	w := strings.Fields(text)
 	for i := range w {
-		if hip.PlainString(w[i]) == "в" && i+1 < len(w) {
+		if in := hip.PlainString(w[i]); (in == "в" || in == "во") && i+1 < len(w) {
 			if day := numeralOfWord(w[i+1]); day > 0 {
 				return day
 			}

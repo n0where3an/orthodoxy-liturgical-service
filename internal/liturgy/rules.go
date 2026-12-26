@@ -90,6 +90,7 @@ func dayEnv() (*cel.Env, error) {
 		cel.Variable("departed", cel.StringType),       // the parental Saturday: meatfare, trinity, demetrius; ""
 		cel.Variable("feast_period", cel.BoolType),     // in a forefeast, afterfeast or apodosis of a twelve feast
 		cel.Variable("triodion_day", cel.StringType),   // publican, prodigal, sat_meatfare, meatfare, sat_cheesefare, cheesefare; ""
+		cel.Variable("prep_kind", cel.StringType),      // what is sung with the Triodion on a preparatory Sunday and the Cheesefare Saturday (prepKind), ""
 		cel.Variable("special_sunday", cel.StringType), // a Sunday or Saturday with readings of its own (specialSunday, specialSaturday), ""
 		cel.Variable("council", cel.StringType),        // the Sunday of the fathers of the six councils / the seventh (councilSundayOf): six, seventh; ""
 		cel.Variable("royal_hours", cel.StringType),    // the Royal Hours of nativity / theophany / great_fri are sung (royalHours), ""
@@ -121,8 +122,21 @@ func dayEnv() (*cel.Env, error) {
 		cel.Variable("menaion_litiya", cel.BoolType),
 		// A polyeleos (vigil) service printed after the day's (the service "<DD>a").
 		cel.Variable("menaion_appended", cel.BoolType),
+		cel.Variable("appended_vigil", cel.BoolType),        // the day's vigil is that service, out of an afterfeast
+		cel.Variable("procession_of_cross", cel.BoolType),   // 1 August, not the vigil of a church of the All-merciful Saviour
+		cel.Variable("kinsmen_sunday", cel.BoolType),        // the Sunday after the Nativity (kinsmenSunday)
+		cel.Variable("menaion_own_troparion", cel.BoolType), // a troparion of the day's own, not of the General Menaion
+		cel.Variable("forefeast_day", cel.BoolType),         // a weekday or Saturday of a forefeast (forefeastDays)
 		cel.Variable("menaion_exapostilaria", cel.BoolType), // the day's Menaion has its own exapostilaria (its own matins)
 		cel.Variable("menaion_praises", cel.BoolType),       // the day's Menaion has stichera at the praises (the great doxology)
+		// The Octoechos and the Menaion: the ordinary period and the weekdays before the Cheesefare Saturday (octoechosDay).
+		cel.Variable("octoechos_day", cel.BoolType),
+		// A weekday apodosis with nothing but the feast's service (apodosis_vespers.go).
+		cel.Variable("feast_alone", cel.BoolType),
+		// Monday to Friday after the Sunday of the Prodigal Son.
+		cel.Variable("meatfare_week", cel.BoolType),
+		cel.Variable("cheesefare", cel.StringType), // Monday to Friday of the cheesefare week: mon … fri; ""
+		cel.Variable("three_bows", cel.BoolType),   // its Wednesday or Friday with the Meeting, its forefeast or afterfeast
 		// The weekday of Great Lent whose Triodion vespers are sung (Facts.LentVespersDay), "".
 		cel.Variable("lent_vespers", cel.StringType),
 		// The next day is a twelve feast, of a polyeleos or higher, or has great vespers (the Presanctified).
@@ -253,6 +267,9 @@ type Facts struct {
 	// Council: the Sunday of the fathers of the councils, "six" or
 	// "seventh"; Menaion is their service (council.go).
 	Council string
+	// TempleCanon: the canon of the church's patron at Saturday matins
+	// («ode.<O>.troparion»…, temple_canon.go).
+	TempleCanon map[string][]string
 	// ForceTheotokosCanon: the canon of the Theotokos on 6 and the day's on 8
 	// (a Saturday of Great Lent: «канон храма… на з, и стаго… на и»);
 	// KatavasiaFixed: the katavasia is Katavasia's, not the last irmos.
@@ -273,6 +290,9 @@ type Facts struct {
 	// Of: whose a Menaion troparion or kontakion is, from its heading
 	// («праздника», «апсла», …); only when the corpus provides it.
 	Of map[string]string
+	// CopiedFrom: the unit a troparion or kontakion of the Menaion is copied
+	// from (Meta «copied_from»: om.* — the General Menaion).
+	CopiedFrom map[string]string
 	// EveFestal: the day before has a polyeleos or vigil, or is a twelve
 	// feast (vespers: the third kathisma of its matins is read at them).
 	EveFestal bool
@@ -301,6 +321,8 @@ type Facts struct {
 	RefrainSet, RefrainThird string
 	// Katavasia: the irmos sung as katavasia after each ode (Sunday matins).
 	Katavasia map[int]string
+	// KatavasiaDefault: «Отверзу уста моя» (Sunday matins).
+	KatavasiaDefault map[int]string
 	// KatavasiaSeasonal: Katavasia is of a season (data/calendar/katavasia.yaml periods).
 	KatavasiaSeasonal bool
 	// Eothinon: the number of the Sunday matins Gospel (1..11), 0 if none.
@@ -320,13 +342,36 @@ type Facts struct {
 	// next day (the vespers of the Presanctified belong to it); NextFestal:
 	// the next day is a great feast (twelve, polyeleos, great vespers).
 	NextMenaion, NextOctoechos map[string][]string
-	NextFestal                 bool
+	// Cheesefare: Monday to Friday of the cheesefare week: mon … fri; its
+	// Triodion is Triodion, TriodionDay stays "" (cheesefare.go).
+	Cheesefare string
+	// MovedTriode: the triodes of the day of the Meeting, SaturdaySaint: the
+	// canon of the saint of the Cheesefare Saturday, both read at compline.
+	MovedTriode, SaturdaySaint []SlotItem
+	// Joined: the Menaion of 31 January sung with the forefeast of the Meeting
+	// moved from the Meatfare Saturday (joinedForefeast).
+	Joined     map[string][]string
+	NextFestal bool
 }
 
 // ofFeast: a hymn of the (fore-, after-) feast, not of the saint.
 func (f Facts) ofFeast(id string) bool {
 	of := f.Of[id]
 	return strings.HasPrefix(of, "праздн") || strings.HasPrefix(of, "предпразднств") || strings.HasPrefix(of, "попразднств")
+}
+
+// fromGeneralMenaion: a hymn taken from the General Menaion, the day's having none.
+func (f Facts) fromGeneralMenaion(id string) bool { return strings.HasPrefix(f.CopiedFrom[id], "om.") }
+
+// ownTroparion: the day's main service has a troparion of its own, not one of
+// the General Menaion.
+func (f Facts) ownTroparion() bool {
+	for _, id := range mainMenaion(f, "troparion") {
+		if !f.fromGeneralMenaion(id) {
+			return true
+		}
+	}
+	return false
 }
 
 func (f Facts) vars() map[string]any {
@@ -357,15 +402,26 @@ func (f Facts) vars() map[string]any {
 		"menaion_paremias":       len(mainMenaion(f, "gvespers.paremia")) >= 3,
 		"menaion_litiya":         len(mainMenaion(f, "gvespers.litiya.sticheron")) > 0,
 		"menaion_appended":       hasAppendedService(f),
+		"appended_vigil":         f.appendedVigil(),
+		"kinsmen_sunday":         kinsmenSunday(f),
+		"procession_of_cross":    menaionKey(f) == "08.01" && f.MainPrefix == "",
+		"menaion_own_troparion":  f.ownTroparion(),
+		"forefeast_day":          f.forefeastDay(),
 		"menaion_exapostilaria":  len(mainMenaion(f, "matins.exapostilarion")) > 0,
 		"menaion_praises":        len(mainMenaion(f, "matins.praises.sticheron")) > 0,
 		"weekday":                int64(f.Day.Weekday),
 		"period":                 f.Day.Period.String(),
+		"octoechos_day":          octoechosDay(f.Day),
+		"feast_alone":            feastAlone(f),
+		"meatfare_week":          meatfareWeek(f.Day),
+		"cheesefare":             cheesefareDay(f.Day),
+		"three_bows":             f.threeBows(),
 		"lent_saint":             f.LentSaint,
 		"next_lent_saint":        f.NextLentSaint,
 		"pascha_offset":          int64(f.Day.PaschaOffset),
 		"departed":               f.Day.Departed,
 		"feast_period":           f.inFeastPeriod(),
+		"prep_kind":              f.prepKind(),
 		"special_sunday":         f.Special,
 		"triodion_day":           f.TriodionDay,
 		"council":                f.Council,
@@ -478,8 +534,10 @@ func menaionFacts(ctx context.Context, l MenaionLister, prefix string, keep func
 }
 
 // singOptionalLitiya makes the litiya left to the superior's choice
-// (litiya_optional.*) the litiya of the service. A service has only one of
-// the two; units of the day's other services may stand beside it.
+// (litiya_optional.*) the litiya of the service; it is sung also on the
+// church's own feast («аще же храм… или изволит настоятель», 20 July). A
+// service has only one of the two; units of the day's other services may
+// stand beside it.
 func singOptionalLitiya(menaion map[string][]string) {
 	for _, part := range []string{"sticheron", "glory", "now", "glory_now"} {
 		if ids := menaion["gvespers.litiya_optional."+part]; len(ids) > 0 {
@@ -779,6 +837,14 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, as...)
+		case "prep_sunday", "prep_saturday", "prep_departed", "prep_kontakion":
+			slot := map[string]func(SlotSelector, Facts) ([]SlotItem, error){"prep_sunday": prepSundaySlot,
+				"prep_saturday": prepSaturdaySlot, "prep_departed": departedVespersSlot, "prep_kontakion": prepComplineKontakion}[sel.From]
+			ps, err := slot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, ps...)
 		case "tv_lic", "tv_glory_now", "tv_aposticha", "tv_troparia":
 			vs, err := triodionVespersSlot(sel, f)
 			if err != nil {
@@ -817,6 +883,13 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, ls...)
+		case "cf_alleluia", "cf_troparia", "cf_sedalen", "cf_canon", "cf_kontakion", "cf_exapostilaria",
+			"cf_matins_aposticha", "cf_lic", "cf_prokeimenon", "cf_vespers_aposticha", "cf_hours":
+			cs, err := cheesefareSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, cs...)
 		case "triodion_hours":
 			hs, err := triodionHours(f, sel.Part, HourPosition(service))
 			if err != nil {
@@ -846,6 +919,12 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				ref = strings.NewReplacer("{day}", WeekdayKey(f.Day.Weekday), "{tone}", fmt.Sprint(f.Day.Tone)).Replace(ref)
 				items = append(items, SlotItem{Ref: ref, Repeat: sel.Repeat})
 			}
+		case "ap_vespers":
+			vs, err := apodosisVespersSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, vs...)
 		case "vespers_lic", "vespers_glory_now", "vespers_aposticha", "vespers_troparia":
 			vs, err := vespersSlot(sel, f)
 			if err != nil {
@@ -895,6 +974,32 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, cs...)
+		case "ff_troparia", "ff_sedalny", "ff_canon", "ff_sedalen", "ff_kontakion", "ff_exapostilaria", "ff_praises",
+			"ff_aposticha", "ff_end_troparia":
+			fs, err := forefeastMatinsSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, fs...)
+		case "av_troparia", "av_sedalny", "av_magnification", "av_prokeimenon", "av_gospel", "av_ps50", "av_canon",
+			"av_sedalen", "av_kontakion", "av_exapostilaria", "av_praises", "av_end_troparia":
+			as, err := appendedVigilSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, as...)
+		case "indiction":
+			is, err := indictionSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, is...)
+		case "pc_troparia", "pc_sedalny_1", "pc_canon", "pc_sedalen", "pc_kontakion", "pc_end_troparia":
+			ps, err := processionOfCrossSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, ps...)
 		case "afp_troparia", "afp_sedalny", "afp_magnification", "afp_prokeimenon", "afp_gospel", "afp_ps50",
 			"afp_canon", "afp_sedalen", "afp_kontakion", "afp_exapostilaria", "afp_praises", "afp_end_troparia":
 			as, err := afterfeastPolyeleosSlot(sel, f)
@@ -997,7 +1102,7 @@ func lection(f Facts, part string) (calendar.Lection, error) {
 // after every ode; with the black sign (six-fold: the doxology read) and
 // without a sign after the 3rd, 6th, 8th, 9th.
 func (f Facts) festalOdes() bool {
-	if f.Day.Weekday == time.Sunday || f.Feast != nil {
+	if f.Day.Weekday == time.Sunday || f.Feast != nil || f.forefeastDay() {
 		return true
 	}
 	for _, of := range f.Of {

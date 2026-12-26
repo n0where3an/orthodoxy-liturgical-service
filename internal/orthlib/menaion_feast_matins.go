@@ -21,8 +21,11 @@ import (
 //	ps50.sticheron  the sticheron after Psalm 50
 //	praises.on.<N>, praises.sticheron.<N>, praises.glory, praises.now
 var (
-	reFMStart     = regexp.MustCompile(`^на утрени`)
-	reFMSedalen   = regexp.MustCompile(`^по (\S+?)-?[ймя]?,? (стихословии|кафисме|стихологии),? седал`)
+	reFMStart   = regexp.MustCompile(`^на утрени`)
+	reFMSedalen = regexp.MustCompile(`^по (\S+?)-?[ймя]?,? (стихословии|кафисме|стихологии),? седал`)
+	// «Слава, мученика: И ныне, предпразднства. По а-й стихологии седален,
+	// глас а» — after the order of «Бог Господь» in one paragraph (07.09).
+	reFMSedalenIn = regexp.MustCompile(`^слава,.*\. по а-?й стихологии,? седал`)
 	reFMPolySed   = regexp.MustCompile(`^по полиеле[ие]+,? седал`)
 	reFMMagnif    = regexp.MustCompile(`^величание`)
 	reFMPs50      = regexp.MustCompile(`^по (н-м|н) псалме`)
@@ -57,7 +60,9 @@ func parseMenaionFeastMatins(d *Doc, prefix, path string) []corpus.Unit {
 		text := CleanText(pageRef.ReplaceAllString(p.Text(), ""))
 		plain := strings.ToLower(hip.PlainString(text))
 		red := hip.PlainString(p.RedPrefix())
-		isHead := len([]rune(strings.TrimSpace(red))) > 3
+		// (12.20 prints the first line of a sticheron in red, to its asterisk:
+		// «Приближается Христос: *».)
+		isHead := len([]rune(strings.TrimSpace(red))) > 3 && !strings.HasSuffix(strings.TrimSpace(red), "*")
 		// The rubric with the prokeimenon and the Gospel is black text.
 		// It may continue over the next paragraphs («прокимен, глас д:» / the
 		// text / the verse / «всякое дыхание…, евангелие…»).
@@ -160,6 +165,12 @@ func parseMenaionFeastMatins(d *Doc, prefix, path string) []corpus.Unit {
 				}
 				section, expect, heading = fmt.Sprintf("k_sedalen.%d", k), "sedalen", text
 				continue
+			case phase == "pre" && section == "" && reFMSedalenIn.MatchString(plain):
+				section, expect, heading = "k_sedalen.1", "sedalen", text
+				if i := strings.LastIndex(text, "По "); i >= 0 {
+					heading = text[i:]
+				}
+				continue
 			case phase == "pre" && reFMMagnif.MatchString(plain):
 				section, expect, heading = "magnification", "magnification", text
 				if _, inline := splitHeading(p, text, true); inline != "" {
@@ -258,7 +269,10 @@ func parseMatinsRubric(text, plain string, add func(key, kind, heading, body str
 	if m := reLitProk.FindStringSubmatchIndex(plain); m != nil {
 		meta["prok_tone"] = 4 // the prokeimena of matins are in tone 4 unless stated
 		if m[2] >= 0 {
-			meta["prok_tone"] = uniNumeral(text, pos, plain, m[2], m[3])
+			// «Глас тойже» is that of the antiphon, the 4th.
+			if tone := uniNumeral(text, pos, plain, m[2], m[3]); tone > 0 {
+				meta["prok_tone"] = tone
+			}
 		}
 		meta["prok"] = uni(text, pos, plain, m[4], m[5])
 		meta["prok_verse"] = uni(text, pos, plain, m[6], m[7])

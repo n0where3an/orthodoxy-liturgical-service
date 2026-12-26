@@ -95,7 +95,7 @@ nodes:
   - {id: peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud, when: priest}
   - {id: and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: reader, when: priest}
   - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud, when: priest}
-  - {id: readings_rubric, rubric: lenten_readings, audience: kliros}
+  - {id: readings_rubric, rubric: lenten_readings, audience: kliros, when: cheesefare == ""}
   - {id: prokeimenon_1, slot: prokeimenon_1, performer: choir}
   - {id: readings, slot: readings, performer: reader}
   - {id: paremias, slot: paremias, performer: reader, when: lent_polyeleos}
@@ -153,10 +153,20 @@ nodes:
       - {id: ephrem_again_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
   - {id: trisagion_2, include: trisagion_to_our_father}
   - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
-  - {id: all_holy_trinity, ref: ch.typika.all_holy_trinity, performer: reader}
-  - {id: blessed_be_the_name, ref: ch.typika.blessed_be_the_name, performer: choir, repeat: 3}
-  - {id: psalms_glory_now, ref: common.glory_now, performer: reader}
-  - {id: psalm_33, ref: ch.typika.psalm_33, performer: reader}
-  - {id: psalm_144, ref: ps.psalm.144, performer: reader}
-  - {id: it_is_truly_meet, ref: ch.lit.it_is_truly_meet, performer: choir}
+  # Вторник и четверг сырной седмицы вечера: «Слава, и ныне», «Господи,
+  # помилуй» трижды, отпуст.
+  - id: cheesefare_end
+    when: cheesefare != ""
+    children:
+      - {id: cheesefare_glory_now, ref: common.glory_now, performer: reader}
+      - {id: cheesefare_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
+  - id: lent_psalms
+    when: cheesefare == ""
+    children:
+      - {id: all_holy_trinity, ref: ch.typika.all_holy_trinity, performer: reader}
+      - {id: blessed_be_the_name, ref: ch.typika.blessed_be_the_name, performer: choir, repeat: 3}
+      - {id: psalms_glory_now, ref: common.glory_now, performer: reader}
+      - {id: psalm_33, ref: ch.typika.psalm_33, performer: reader}
+      - {id: psalm_144, ref: ps.psalm.144, performer: reader}
+      - {id: it_is_truly_meet, ref: ch.lit.it_is_truly_meet, performer: choir}
   - {id: dismissal, include: dismissal}

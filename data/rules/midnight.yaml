@@ -30,13 +30,19 @@
 - id: midnight.triodion
   service: midnight_office
   priority: 300
-  when: period != "ordinary"
+  when: "!octoechos_day && !(triodion_day in ['publican', 'prodigal', 'meatfare', 'cheesefare', 'sat_meatfare', 'sat_cheesefare'])"
   unsupported: "Полунощница в дни Триоди ещё не реализована"
 
 - id: midnight.vigil
   service: midnight_office
   priority: 280
-  when: feast_day || menaion_litiya
+  # On a preparatory Sunday also after the Meeting's vigil: «полунощницу же
+  # поем по обычаю с каноном троичным» (Menaion, 2 February).
+  # Nor is there a vigil of the day's saint on the Saturdays of the departed
+  # and of the venerable fathers.
+  when: >-
+    (feast_day || menaion_litiya) && !(triodion_day in ["publican", "prodigal", "meatfare", "cheesefare", "sat_meatfare"]) &&
+    (triodion_day != "sat_cheesefare" || feast_day)
   unsupported: "После всенощного бдения полунощница не совершается"
 
 - id: midnight.sunday

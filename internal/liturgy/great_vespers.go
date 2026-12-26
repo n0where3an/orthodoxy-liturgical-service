@@ -23,6 +23,7 @@ import (
 const greatLICDefault = 8
 
 func greatVespersSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
+	f = greatFromDaily(f)
 	switch sel.From {
 	case "gv_lic":
 		return gvLIC(f)
@@ -38,6 +39,31 @@ func greatVespersSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return gvTroparia(f, sel.Part)
 	}
 	return nil, fmt.Errorf("unknown great vespers selector %q", sel.From)
+}
+
+// greatFromDaily: a service with the entrance and the readings whose stichera
+// are printed without the heading of great vespers, the order of a day of
+// Lent beside it (24 February: «аще несть пост… стихиры на 6»): its hymns
+// are those of great vespers.
+func greatFromDaily(f Facts) Facts {
+	if len(mainMenaion(f, "gvespers.lic.sticheron")) > 0 || len(mainMenaion(f, "vespers.lic.sticheron")) == 0 ||
+		len(mainMenaion(f, "vespers.great")) == 0 {
+		return f
+	}
+	men := map[string][]string{}
+	for k, ids := range f.Menaion {
+		men[k] = ids
+	}
+	for k := range f.Menaion {
+		if rest, ok := strings.CutPrefix(k, "vespers."); ok {
+			men["gvespers."+rest] = mainMenaion(f, k)
+		}
+	}
+	if len(men["vespers.lic.on"]) == 0 {
+		men["gvespers.lic.on"] = []string{fmt.Sprintf("me.%02d.%02d.gvespers.lic.on.%d", int(f.Day.Menaion.Month), f.Day.Menaion.Day, licCount)}
+	}
+	f.Menaion = men
+	return f
 }
 
 func gvLIC(f Facts) ([]SlotItem, error) {

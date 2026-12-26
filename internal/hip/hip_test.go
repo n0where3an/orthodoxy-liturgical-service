@@ -84,3 +84,14 @@ func TestUnwrapped(t *testing.T) {
 		t.Error("ordinary file taken for unwrapped")
 	}
 }
+
+// The gloss to a marked word is not the text; other braces stay.
+func TestParseFileGloss(t *testing.T) {
+	paras, err := ParseFile([]byte("vodote @si'tiya@ \\%{sittim} egypet\r\n"))
+	if err != nil || len(paras) != 1 {
+		t.Fatal(paras, err)
+	}
+	if got := paras[0].Text(); strings.Contains(got, "sittim") || strings.Contains(got, "{") {
+		t.Errorf("%q", got)
+	}
+}

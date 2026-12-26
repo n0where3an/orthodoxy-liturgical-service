@@ -1,6 +1,7 @@
 package orthlib
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
@@ -89,5 +90,30 @@ func TestTriodionPrep(t *testing.T) {
 	// «Слава, троичен:» is the glory, not a troparion.
 	if b := got["tp.sat_meatfare.canon.ode.3.glory"].Body; b == "" {
 		t.Error("sat_meatfare: no glory of the 3rd ode")
+	}
+	// The canon of the fathers (Cheesefare Saturday) has the 2nd ode and the
+	// katavasia after each ode; the cheesefare Sunday's 1st irmos is given at
+	// its katavasia.
+	for _, ode := range []string{"1", "3", "4", "5", "6", "7", "8", "9"} {
+		for _, day := range []string{"sat_cheesefare", "cheesefare"} {
+			if _, ok := got["tp."+day+".canon.ode."+ode+".katavasia"]; !ok {
+				t.Errorf("tp.%s: no katavasia of ode %s", day, ode)
+			}
+		}
+	}
+	if _, ok := got["tp.sat_cheesefare.canon.ode.2.irmos"]; !ok {
+		t.Error("tp.sat_cheesefare: no irmos of the 2nd ode")
+	}
+	// The 8th ode's troparion of the Trinity after «Благословим Отца».
+	for _, day := range []string{"publican", "prodigal", "sat_meatfare", "meatfare", "sat_cheesefare", "cheesefare"} {
+		if _, ok := got["tp."+day+".canon.ode.8.glory"]; !ok {
+			t.Errorf("tp.%s: no «Благословим» troparion of the 8th ode", day)
+		}
+	}
+	// The sessional hymns and the praises of these days are cut by anchors.
+	for id := range got {
+		if strings.HasPrefix(id, "tp.prodigal.matins.") || strings.HasPrefix(id, "tp.sat_cheesefare.matins.") {
+			t.Errorf("%s: taken by the generic parse", id)
+		}
 	}
 }

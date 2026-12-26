@@ -72,6 +72,7 @@ var (
 	reTPZach       = regexp.MustCompile(`зачало (\S+?)(?:\s+от полу)?(?:[.,:;]|\s|$)`)
 	reTPEpistle    = regexp.MustCompile(`апсл|апостол|\sк[о]? \S+(ном|ю|ем|еем|ям)\b|послания`)
 	reTPGospelBook = regexp.MustCompile(`(матфеа|марка|луки|иоанна)[^.:]{0,12}$`)
+	reTPTrinity    = regexp.MustCompile(`^(?:слава,?\s*)?тр\S*чен:\s*(.+)$`)
 	reTPNow        = regexp.MustCompile(`^(?:и ныне,?\s*)?(?:бгородичен|бцдичен)[^:]*:\s*(.+)$`)
 )
 
@@ -104,9 +105,28 @@ func ImportTriodionPrep(root string) ([]corpus.Unit, []string, error) {
 		if day.id == "sat_akathist" {
 			got = akathistPrepFix(got)
 		}
+		if prepMatinsManifest[day.id] {
+			got = dropPrepMatins(got)
+		}
 		units = append(units, got...)
 	}
 	return units, warnings, nil
+}
+
+// prepMatinsManifest: the days whose matins hymns outside the canon (the
+// sessional hymns, the exapostilaria, the praises) are cut by anchors
+// (data/orthlib/units.yaml): their headings («Слава, иный», «стих:» between
+// the praises, the rubrics after them) defy the generic parse.
+var prepMatinsManifest = map[string]bool{"publican": true, "prodigal": true, "meatfare": true, "sat_cheesefare": true, "cheesefare": true}
+
+func dropPrepMatins(units []corpus.Unit) []corpus.Unit {
+	var out []corpus.Unit
+	for _, u := range units {
+		if !strings.Contains(u.ID, ".matins.") {
+			out = append(out, u)
+		}
+	}
+	return out
 }
 
 // akathistPrepFix: the Akathist Saturday's matins is ImportAkathistMatins's
@@ -156,6 +176,10 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 	theodore := strings.HasSuffix(prefix, ".sat_lent1")
 	twoCanons, canon2 := lazarus || theodore, false
 	odesDone := map[int]bool{}
+	trinity8 := false // «Благословим Отца…» read: the 8th ode's troparion of the Trinity follows
+	// The canon of the fathers of the cheesefare Saturday: many troparia begin
+	// like a heading («Песньми восхвалим…», «По долгу Василий великий…»).
+	fathers := strings.HasSuffix(prefix, ".sat_cheesefare")
 	expect := "" // the next paragraph's text: kontakion | troparion | ikos | a matins key
 	expectTone := 0
 	lastOde := 0   // the last ode of the Triodion's canon finished
@@ -164,6 +188,8 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 	nSec := 0      // hymns in the section
 	kindOf := func(key string) string {
 		switch {
+		case strings.HasSuffix(key, ".katavasia"):
+			return "irmos"
 		case strings.HasSuffix(key, "theotokion"):
 			return "theotokion"
 		case strings.HasPrefix(key, "matins.sedalen"):
@@ -417,7 +443,15 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 		if lastOde > 0 && ode == 0 && strings.HasPrefix(plain, "катаваси") {
 			if rest := strings.TrimSpace(plain[strings.Index(plain, ":")+1:]); strings.Contains(plain, ":") && len(strings.Fields(rest)) > 6 {
 				add(fmt.Sprintf("canon.ode.%d.katavasia", lastOde), "irmos", after(text, plain, len(rest)), 0, nil)
+			} else if strings.Contains(plain, "поем ирмосы") {
+				// «Катавасию же поем ирмосы настоящаго канона:» — the irmos in full.
+				expect, expectTone = fmt.Sprintf("canon.ode.%d.katavasia", lastOde), 0
 			}
+			continue
+		}
+		if fathers && ode == 0 && lastOde > 0 && strings.HasPrefix(plain, "ирмос:") && len(strings.Fields(plain)) > 8 {
+			// «Ирмос: песнь возслем людие…» after the ode: its katavasia.
+			add(fmt.Sprintf("canon.ode.%d.katavasia", lastOde), "irmos", after(text, plain, len(plain)-len("ирмос:")), 0, nil)
 			continue
 		}
 		// Only the first canon supplies these irmoi. «Иный канон» can
@@ -484,6 +518,10 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 		if ode == 0 {
 			continue
 		}
+		if ode == 8 && strings.HasPrefix(plain, "блгословим оца") && len(strings.Fields(plain)) <= 9 {
+			trinity8 = true // instead of «Слава»: sung by the planner
+			continue
+		}
 		b := fmt.Sprintf("canon.ode.%d.", ode)
 		if canon2 {
 			b = fmt.Sprintf("canon2.ode.%d.", ode)
@@ -493,6 +531,15 @@ func parseTriodionPrep(d *Doc, prefix, path string) []corpus.Unit {
 			add(b+"theotokion", "theotokion", after(text, plain, len(strings.TrimSpace(strings.TrimPrefix(plain, "и ныне:")))), 0, nil)
 		case reTPGlory.MatchString(plain):
 			add(b+"glory", "troparion", after(text, plain, len(reTPGlory.FindStringSubmatch(plain)[1])), 0, nil)
+		case ode == 8 && !canon2 && reTPTrinity.MatchString(plain):
+			trinity8 = false
+			add(b+"glory", "troparion", after(text, plain, len(reTPTrinity.FindStringSubmatch(plain)[1])), 0, nil)
+		case trinity8 && ode == 8 && !canon2 && !reTPNow.MatchString(plain) && len(strings.Fields(plain)) >= 8:
+			trinity8 = false
+			add(b+"glory", "troparion", text, 0, nil)
+		case fathers && len(strings.Fields(plain)) >= 12 && (strings.HasPrefix(plain, "песньми") || strings.HasPrefix(plain, "песнь геласию") || strings.HasPrefix(plain, "по долгу")):
+			n++
+			add(fmt.Sprintf("%stroparion.%d", b, n), "troparion", text, 0, nil)
 		case reTPNow.MatchString(plain):
 			add(b+"theotokion", "theotokion", after(text, plain, len(reTPNow.FindStringSubmatch(plain)[1])), 0, nil)
 			if twoCanons && !canon2 { // the second canon follows

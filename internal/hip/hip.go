@@ -10,6 +10,7 @@ package hip
 import (
 	"bytes"
 	"io"
+	"regexp"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -60,6 +61,10 @@ func DecodeCP1251(b []byte) (string, error) {
 	return string(out), err
 }
 
+// reGloss: a marginal gloss to the words marked before it («@си'тiя@
+// \%{_Е=вр. ситти'мъ}»): the edition's note, not the text.
+var reGloss = regexp.MustCompile(`(@[^@{}]*@)\s*\\%\{[^{}]*\}`)
+
 // ParseFile decodes a cp1251 .hip file and parses it.
 func ParseFile(b []byte) ([]Paragraph, error) {
 	s, err := DecodeCP1251(b)
@@ -67,6 +72,7 @@ func ParseFile(b []byte) ([]Paragraph, error) {
 		return nil, err
 	}
 	s = strings.ReplaceAll(s, "\r\n", "\n")
+	s = reGloss.ReplaceAllString(s, "$1")
 	if unwrapped(s) {
 		s = wrap(s)
 	}

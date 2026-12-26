@@ -293,7 +293,9 @@ func parseOctoechosMatins(d *Doc, path string, tone, weekday int) ([]corpus.Unit
 			add(fmt.Sprintf("canon.%d.ode.%d.troparion.%d", canon, ode, nTrop), "canon_troparion", body, meta)
 		case "praises":
 			nPraises++
-			if l, _ := meta["label"].(string); l == "мертвен" || l == "покоин" {
+			l, _ := meta["label"].(string)
+			// Tone 5 prints it without its label.
+			if l == "мертвен" || l == "покоин" || sat && strings.HasPrefix(plain, "ты создавый мя гдси") {
 				add("praises.departed", "sticheron", body, meta) // left out at matins (Типикон, гл. 12)
 				break
 			}

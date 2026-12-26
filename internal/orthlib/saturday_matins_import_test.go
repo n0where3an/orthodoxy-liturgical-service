@@ -51,6 +51,7 @@ func TestOctoechosSaturdayMatinsImport(t *testing.T) {
 		"oc.1.sat.matins.praises.departed":          "делом спсе мой",
 		"oc.4.sat.matins.praises.theotokion":        "едина чстая и пречстая",
 		"oc.8.sat.matins.canon.1.ode.8.glory":       "правосуде",
+		"oc.5.sat.matins.praises.departed":          "ты создавый мя",
 		"oc.8.sat.matins.praises.departed":          "безмерна есть",
 		"oc.8.sat.matins.aposticha.theotokion":      "яко заченши",
 		"oc.5.sat.matins.canon.1.ode.5.theotokion":  "поем тя дво",

@@ -5,6 +5,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // The matins of the parental Saturdays: the meatfare Saturday and the 2nd,
@@ -48,11 +49,23 @@ import (
 // мимошедшую субботу»), the Lenten evlogitaria and ikos to the meatfare
 // Saturday's: their units are taken from there.
 
+// The same order is sung on a Saturday of the ordinary year with «Аллилуиа»
+// (Типикон, гл. 13: «аще прилучится, и изволит настоятель в субботу пети
+// Аллилуиа»): a saint without a troparion of their own and without a sign,
+// and the Saturday of St Demetrius. Its differences: the troparia of the
+// Lenten Saturdays; after kathisma 16 the small litany and alleluiaSedalny;
+// the canon the Menaion's with its irmos and the Octoechos's first
+// (matinsCanon); after the 3rd ode the saint's kontakion (their own) and
+// sessional hymn; after the 6th the litany for the departed; the
+// exapostilarion of the Octoechos.
+
 // parentalSaturdays: the Triodion days whose matins is the parental order.
 var parentalSaturdays = map[string]bool{"sat_meatfare": true, "sat_lent2": true, "sat_lent3": true, "sat_lent4": true}
 
 func parentalMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
-	if !parentalSaturdays[f.TriodionDay] || len(f.Triodion) == 0 {
+	// A Saturday with «Аллилуиа» of the ordinary year.
+	ordinary := f.TriodionDay == "" && f.Day.Weekday == time.Saturday
+	if !ordinary && (!parentalSaturdays[f.TriodionDay] || len(f.Triodion) == 0) {
 		return nil, fmt.Errorf("no parental Saturday of the Triodion (%q)", f.TriodionDay)
 	}
 	meat := f.TriodionDay == "sat_meatfare"
@@ -91,6 +104,9 @@ func parentalMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 			reader("common.and_now"), choir(lent2("matins.troparion.theotokion"))}, nil
 	case "pm_sedalny":
 		// «Седальны мученичны октоиха три, и мертвен, и богородичен».
+		if ordinary {
+			return alleluiaSedalny(f)
+		}
 		return octoechosSedalny(f, "matins.sedalen.1")
 	case "pm_evlogitaria":
 		refrain := meatfare("matins.evlogitaria.refrain")
@@ -106,6 +122,9 @@ func parentalMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return []SlotItem{choir(own("matins.departed.sedalen", lent2)),
 			reader("common.glory_now"), choir(own("matins.departed.sedalen.theotokion", lent2))}, nil
 	case "pm_canon":
+		if ordinary {
+			return matinsCanonOrder(f, sel.Section, true)
+		}
 		if meat {
 			return meatfareCanon(f, sel.Section)
 		}
@@ -118,10 +137,21 @@ func parentalMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 			}
 			return []SlotItem{choir(s), reader("common.glory_now"), choir(th)}, nil
 		}
-		if len(mainMenaion(f, "matins.sedalen")) == 0 {
-			return nil, nil
+		var items []SlotItem
+		if ordinary {
+			// «По г-й песни… кондак, и седален минеи»: the saint's own.
+			if k := firstMain(f, "kontakion"); k != "" && !f.fromGeneralMenaion(k) {
+				items = append(items, reader(k))
+				if ikos := firstMain(f, "matins.ikos"); ikos != "" {
+					items = append(items, reader(ikos))
+				}
+			}
 		}
-		return matinsMenaionSedalen(f)
+		if len(mainMenaion(f, "matins.sedalen")) == 0 {
+			return items, nil
+		}
+		sed, err := matinsMenaionSedalen(f)
+		return append(items, sed...), err
 	case "pm_kontakion":
 		// «Кондак: Со святыми упокой: икос: Сам един еси безсмертный» — the
 		// Lenten Saturdays cite them; the meatfare Saturday prints them.
@@ -131,6 +161,9 @@ func parentalMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 			return []SlotItem{choir(tp("matins.exapostilarion.1")),
 				reader("common.glory"), choir(tp("matins.exapostilarion.3")),
 				reader("common.and_now"), choir(tp("matins.exapostilarion.theotokion"))}, nil
+		}
+		if ordinary { // «по ф-й песни светилен октоиха»
+			return []SlotItem{choir("oc.exapostilarion.sat"), reader("common.glory_now"), choir("oc.exapostilarion.sat.theotokion")}, nil
 		}
 		return []SlotItem{choir(lent2("matins.exapostilarion.1")),
 			reader("common.glory"), choir(lent2("matins.exapostilarion.2")),
@@ -183,6 +216,20 @@ func parentalMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return append(items, reader("common.glory_now"), choir(th)), nil
 	}
 	return nil, fmt.Errorf("unknown parental matins selector %q", sel.From)
+}
+
+// alleluiaSedalny: the sessional hymns after kathisma 16 with «Аллилуиа»
+// (Типикон, гл. 13): the martyrs' of the Octoechos, the 2nd and the 3rd
+// («первый оставляется»), with «Дивен Бог» the 4th («а богородичен а-й
+// оставляется»), with «Блажени, яже избрал» the departed one, «Слава, и
+// ныне» the second theotokion.
+func alleluiaSedalny(f Facts) ([]SlotItem, error) {
+	hymns := f.Octoechos["matins.sedalen.1"]
+	if len(hymns) < 2 {
+		return nil, fmt.Errorf("Octoechos tone %d: %d martyrs' sessional hymns after kathisma 16", f.Day.Tone, len(hymns))
+	}
+	rest, err := octoechosSedalny(f, "matins.sedalen.2")
+	return append([]SlotItem{choir(hymns[1])}, rest...), err
 }
 
 // octoechosSedalny: the Octoechos's sessional hymns of part p with their
@@ -304,8 +351,9 @@ func numbered(m map[string]string, prefix string) []string {
 }
 
 // lentParentalCanon: the odes 1–5: the Menaion's canon with its irmos, then
-// the church's (the Theotokos's of the past Sunday) without its irmos, after
-// the 3rd ode the Menaion's irmos as katavasia; the odes 6–9: the Menaion's
+// the church's (the Theotokos's of the past Sunday) without its irmos — a
+// church of the Lord or the Theotokos has its canon first, with its irmos
+// (гл. 49) —, after the 3rd ode the irmos as katavasia; the odes 6–9: the Menaion's
 // with the Triodion's four-ode canon, as the triodes of a Lenten weekday.
 func lentParentalCanon(f Facts, section string) ([]SlotItem, error) {
 	odes, err := parseOdes(section)
@@ -354,19 +402,24 @@ func lentParentalCanon(f Facts, section string) ([]SlotItem, error) {
 		if len(trop) == 0 {
 			return nil, fmt.Errorf("no Menaion canon for %02d.%02d in the corpus", int(f.Day.Menaion.Month), f.Day.Menaion.Day)
 		}
+		// The church's canon (else the Theotokos's of Sunday matins).
+		chIrmos, church, chTheotokion, err := f.churchOde(o)
+		if err != nil {
+			return nil, err
+		}
+		if f.templeForTheotokos() && chTheotokion != "" {
+			church = append(append([]string{}, church...), chTheotokion)
+		}
+		day := trop
+		if f.templeForTheotokos() && f.templeOde(o) && f.Temple.lordOrTheotokos() {
+			day = append(append([]string{}, church...), trop...)
+			church, irmos = nil, chIrmos
+		}
 		var ode []SlotItem
 		if irmos != "" {
 			ode = append(ode, choir(irmos))
 		}
-		for _, t := range trop {
-			ode = append(ode, choir(t))
-		}
-		// The church's canon on 4: the Theotokos's of Sunday matins.
-		th := f.SundayOctoechos[fmt.Sprintf("matins.canon.3.ode.%d.troparion", o)]
-		if len(th) == 0 {
-			return nil, fmt.Errorf("Octoechos tone %d: no canon of the Theotokos, ode %d", f.Day.Tone, o)
-		}
-		for _, t := range th {
+		for _, t := range append(append([]string{}, day...), church...) {
 			ode = append(ode, choir(t))
 		}
 		if len(f.OdeVerses) > 0 {

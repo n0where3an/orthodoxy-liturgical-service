@@ -27,6 +27,7 @@ func orthlibImporters(men, oct, psalter, theot *[]corpus.Unit) []orthlibImporter
 		{"eve vespers", men, orthlib.ImportEveVespers},
 		{"royal hours", men, orthlib.ImportRoyalHours},
 		{"special days", men, orthlib.ImportSpecialDays},
+		{"festal menaion", men, orthlib.ImportFestalMenaion},
 		{"general menaion", men, orthlib.ImportGeneralMenaion},
 		{"octoechos matins", oct, orthlib.ImportOctoechosMatins},
 		{"octoechos saturday matins", oct, orthlib.ImportOctoechosSaturdayMatins},
@@ -49,6 +50,7 @@ func orthlibImporters(men, oct, psalter, theot *[]corpus.Unit) []orthlibImporter
 		{"holy week vespers", oct, orthlib.ImportHolyWeekVespers},
 		{"bridegroom matins", oct, orthlib.ImportBridegroomMatins},
 		{"triodion lent", oct, orthlib.ImportTriodionLent},
+		{"triodion cheesefare", oct, orthlib.ImportTriodionCheesefare},
 		{"triodion palm", oct, orthlib.ImportTriodionPalm},
 		{"great thursday", oct, orthlib.ImportGreatThursday},
 		{"great friday", oct, orthlib.ImportGreatFriday},
@@ -61,7 +63,9 @@ func orthlibImporters(men, oct, psalter, theot *[]corpus.Unit) []orthlibImporter
 		{"octoechos sunday appendix", oct, orthlib.ImportOctoechosSundayAppendix},
 		{"psalter", psalter, orthlib.ImportPsalter},
 		{"dismissal theotokia", theot, orthlib.ImportDismissalTheotokia},
-		{"psalms 134, 135, 144", psalter, func(root string) ([]corpus.Unit, []string, error) { return orthlib.ImportPsalms(root, 134, 135, 144) }},
+		{"psalms 134, 135, 136, 144", psalter, func(root string) ([]corpus.Unit, []string, error) {
+			return orthlib.ImportPsalms(root, 134, 135, 136, 144)
+		}},
 		{"resurrectional dismissal theotokia", theot, orthlib.ImportResurrectionalDismissalTheotokia},
 	}
 }

@@ -13,6 +13,7 @@ import (
 //   - "saint": a saint with a sign (polyeleos, vigil);
 //   - "feast": a twelve feast of the Theotokos;
 //   - "council": the fathers of the councils (council.go);
+//   - "kinsmen": the Sunday after the Nativity (kinsmen.go);
 //   - "afterfeast": the afterfeast or apodosis of a twelve feast.
 //
 // «Бог Господь»: the resurrectional troparion twice, «Слава» the saint's,
@@ -46,6 +47,9 @@ func sundayMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	part := sel.Part
 	if part == "" {
 		part = "sunday"
+	}
+	if part == "kinsmen" { // the Sunday after the Nativity (kinsmen.go)
+		return kinsmenMatinsSlot(sel, f)
 	}
 	oc := func(k string) string { return first(f.Octoechos, "matins."+k) }
 	switch sel.From {

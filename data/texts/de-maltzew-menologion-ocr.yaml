@@ -256,7 +256,7 @@ units:
     source: de.maltzew.nachtwache4
     text: "Prophet und Seher der Grossthaten Gottes, Elias, dessen Name gross ist, der du durch deinen Ruf die wasserströmenden Wolken aufsteigen liessest, flehe für uns zu dem Menschenliebenden!"
   # PDF p. 270
-  - key: me.08.01.troparion.3
+  - key: me.08.01m.troparion.1
     source: de.maltzew.nachtwache4
     text: "Von oben herabschauend, die Elenden annehmend, habe Nachsicht mit unsern verruchten Sünden, allbarmherziger Gebieter; durch die Gebete der Gottesgebärerin schenke unsern Seelen grosse Gnade!"
   # PDF p. 271
@@ -566,12 +566,6 @@ units:
     text: "Lasset uns vollenden unser Morgengebet zu dem Herrn."
   # Teil 2, PDF p. 266
   # Teil 2, PDF p. 270
-  - key: me.01.05.matins.aposticha.theotokion
-    source: de.maltzew.nachtwache
-    text: "Wie sol-len wir dich nennen, o Gnadenerfüllte? Himmel, weil du hast aufgehen lassen die Sonne der Gerechtigkeit? Paradies, weil du hast aufspriessen lassen die Blume der Unvergänglichkeit? Jungfrau, weil du unversehrt geblieben bist? Hehre Mutter, weil du in deinen heiligen Armen hieltest als Sohn den Gott des Alls? Ihn flehe an, zu erlösen unsere Seelen!"
-  - key: me.12.24.matins.aposticha.theotokion
-    source: de.maltzew.nachtwache
-    text: "Wie sol-len wir dich nennen, o Gnadenerfüllte? Himmel, weil du hast aufgehen lassen die Sonne der Gerechtigkeit? Paradies, weil du hast aufspriessen lassen die Blume der Unvergänglichkeit? Jungfrau, weil du unversehrt geblieben bist? Hehre Mutter, weil du in deinen heiligen Armen hieltest als Sohn den Gott des Alls? Ihn flehe an, zu erlösen unsere Seelen!"
   # Teil 2, PDF p. 277
   - key: common.in_the_name_of_the_lord_bless
     source: de.maltzew.nachtwache
@@ -915,7 +909,7 @@ units:
   - key: ir.irmos.8.6.2
     source: de.maltzew.nachtwache
     text: "Im Innern des Meerungethüms die Hände kreuzförmig ausbreitend, bildete Jonas deutlich das heilbringende Leiden vor. Aus demselben nach drei Tagen hervorkommend, stellte er dar die überweltliche Auferstehung des im Fleische gekreuzigten Christos, des Gottes, welcher durch sein Erwachen: nach drei Tagen die Welt erleuchtet hat."
-  - key: me.08.01.matins.canon.3.ode.6.troparion.1
+  - key: me.09.14.matins.canon.1.ode.6.irmos
     source: de.maltzew.nachtwache
     text: "Im Innern des Meerungethüms die Hände kreuzförmig ausbreitend, bildete Jonas deutlich das heilbringende Leiden vor. Aus demselben nach drei Tagen hervorkommend, stellte er dar die überweltliche Auferstehung des im Fleische gekreuzigten Christos, des Gottes, welcher durch sein Erwachen: nach drei Tagen die Welt erleuchtet hat."
   - key: me.09.21p.matins.canon.1.ode.6.irmos
@@ -1023,9 +1017,6 @@ units:
     source: de.maltzew.nachtwache
     text: "Du beugtest dein Haupt dem Vorläufer, du zermalmtest die Häupter der Drachen, du tratest in die Gewässer, du erleuchtetest das All, damit es preise, dich, Erlöser, den Ersuchter unserer Seelen."
   # Teil 3, PDF p. 157
-  - key: me.01.05.matins.aposticha.sticheron.4
-    source: de.maltzew.nachtwache
-    text: "Gleich einem Menschen kamest du in den Fluss, Christos, König! und verlangst, die Taufe der Knechte zu empfangen, o Guter, von den Händen des Vorläufers, um unserer Sünden willen, Menschenliebender!"
   - key: wb.troparion.1
     source: de.maltzew.nachtwache
     text: "Die Stimme des Herrn ertönt über den Gewässern, sprechend: Kommt, empfanget Alle den Geist der Weisheit, den Geist der Erkenntniss, den Geist der Furcht Gottes, des erschienenen Christos!"
@@ -1057,7 +1048,7 @@ units:
   - key: ir.irmos.2.8.2
     source: de.maltzew.nachtwache
     text: "Ein unfassbares Geheimniss offenbarte der Flammenofen zu Babylon, da er Thau hervorquellen liess; dass der Jordan in seine Finthen aufnehmen sollte das übersinnliche Feuer und bedecken den, im Fleische getauften Schöpfer, den die Völker loben und hocherheben in alle Ewigkeiten."
-  - key: me.01.01.matins.canon.3.ode.8.troparion.1
+  - key: me.01.07.matins.canon.1.ode.8.irmos
     source: de.maltzew.nachtwache
     text: "Ein unfassbares Geheimniss offenbarte der Flammenofen zu Babylon, da er Thau hervorquellen liess; dass der Jordan in seine Finthen aufnehmen sollte das übersinnliche Feuer und bedecken den, im Fleische getauften Schöpfer, den die Völker loben und hocherheben in alle Ewigkeiten."
   # Teil 3, PDF p. 166
@@ -1074,7 +1065,7 @@ units:
   - key: ir.irmos.3.1.2
     source: de.maltzew.nachtwache
     text: "Den vom Abgrund gebornen Boden erreichte einst das Sonnenlicht, wie die Erdoberfläche. Denn wie eine Mauer sammelte sich zu beiden Seiten das Wasser dem Volke, welches das Meer durchwanderte und Gott wohlgefällig sang: Lasset uns singen dem Herrn, denn herrlich ward er verherrlicht!"
-  - key: me.01.17.matins.canon.3.ode.1.troparion.1
+  - key: me.02.03.matins.canon.1.ode.1.irmos
     source: de.maltzew.nachtwache
     text: "Den vom Abgrund gebornen Boden erreichte einst das Sonnenlicht, wie die Erdoberfläche. Denn wie eine Mauer sammelte sich zu beiden Seiten das Wasser dem Volke, welches das Meer durchwanderte und Gott wohlgefällig sang: Lasset uns singen dem Herrn, denn herrlich ward er verherrlicht!"
   - key: me.02.02.matins.canon.1.ode.1.irmos
@@ -1284,10 +1275,10 @@ units:
     source: de.maltzew.menologion1
     text: "Dem nach der Mannhaftigkeit Genannten, als dem Geheimnissverkünder der Frömmigkeit, dir, Gottseliger, rufen wir aus Liebe rühmende Dankeslieder zu; daher mögest du, weil du Gehör findest, bei dem Herrn, von allen Schäden uns erlösen, damit wir singen: Freue dich, in ewigem gedächtniss bleibender Vater!"
   # PDF p. 123
-  - key: me.10.19.kontakion.2
+  - key: me.10.19m.kontakion.1
     source: de.maltzew.menologion1
     text: "Nachahmend das Leben der Engel, Ehrwürdiger, nachdem du, alles Irdische verlassend, zu Christo gekommen bist, und mit dessen Geboten dich beschirmend, bist du erschienen als Säule, unerschütterlich durch den Ansturm der Feinde, Desshalb rufen wir dir: Freue dich, Vater Joannes, hellstrahlender Stern!"
-  - key: me.10.19.matins.aposticha.theotokion
+  - key: me.10.19m.troparion.1
     source: de.maltzew.menologion1
     text: "Der Busse Grundlage, Vorschrift der Milde, Vorbild der Tröstung und geistlichen Vollkommenheit, dein Leben, Ehrwürdiger, war dem der Engel gleich; im Gebete und Fasten und in Thränen verbleibend, bitte Christum, den Gott, für unsere Seelen!"
   # PDF p. 124
@@ -1351,7 +1342,7 @@ units:
     source: de.maltzew.menologion1
     text: "Nachdem du erleuchtet worden warst durch göttliche Gnade, unterwiesest du das ungläubige Volk zum Lichte der Gotteserkenntniss, und strahlend nach dem Tode durch den Glanz deines Lebens, lässest du Heilungen hervorquellen denjenigen, die gläubig kommen zudem Behältniss deiner Reliquien; unser Vater Abraamios, bitte Christum, unsern Gott, zu spenden uns grosse znade!"
   # PDF p. 150
-  - key: me.10.29.kontakion.2
+  - key: me.10.29.kontakion.3
     source: de.maltzew.menologion1
     text: "Nachdem du, Abraamios, das Joch Christi auf dich genommen und dessen Kreuz auf die Schulter empfangen hattest, folgtest du ihm, gepflanzt im Hause des Herrn und blühend wie eine Phönixpalme, und wie eine Ceder des Libanon hast du deine Kinder vermehrt, o Mann geistlichen Strebens; von dem Lieblingsapostel aber, Joannes dem Theologen empfingst du Gnade, und mit einem Stabe hast du den ötzen zertrümmert und wie Staub zerstreut, und du erschienest als grosser Wunderthäter, o Ehrwürdiger. Desshalb bitte unablässig Christum, unsern Gott, für uns Alle!"
   # PDF p. 151
@@ -1696,9 +1687,6 @@ units:
   - key: me.02.03p.matins.canon.1.ode.4.irmos
     source: de.maltzew.menologion1
     text: "Aufgeblüht bist du, Zweig aus der Wurzel Jessais und Blume aus derselben, o Christos, aus der Jungfrau, aus dem Berge, Gepriesener, dem vom Dickicht beschatteten, bist du gekommen, Fleisch geworden aus der vom Manne Unberührten, der du rei bist vom Stoff und gott! Ehre sei deiner Kraft, o Herr!"
-  - key: me.11.21.matins.canon.4.ode.4.troparion.1
-    source: de.maltzew.menologion1
-    text: "Aufgeblüht bist du, Zweig aus der Wurzel Jessais und Blume aus derselben, o Christos, aus der Jungfrau, aus dem Berge, Gepriesener, dem vom Dickicht beschatteten, bist du gekommen, Fleisch geworden aus der vom Manne Unberührten, der du rei bist vom Stoff und gott! Ehre sei deiner Kraft, o Herr!"
   - key: me.12.25.matins.canon.1.ode.4.troparion.1
     source: de.maltzew.menologion1
     text: "Ruhmvoller Christos, den Jakob einst vorher verkündete als die Erwartung der Völker, entsprossen bist du aus dem Stamme Juda und und gekommen, um die Macht von Damaskus und die Kriegsbeute von Samaria zu erobern, den Irrwahn bekehrend zum gottgefälligen Glauben, Ehre sei deiner Kraft, o Herr!"
@@ -1792,7 +1780,7 @@ units:
   - key: me.01.02.kontakion.2
     source: de.maltzew.menologion1
     text: "In die Fluthen des Jordans heut gekommen, ruft der Herr zum Joannes: Fürchte dich nicht, mich zu taufen, denn zu erlösen komme ich den Adam, den Erstgeschaffenen!"
-  - key: me.01.03.kontakion.1
+  - key: me.01.03.kontakion.3
     source: de.maltzew.menologion1
     text: "In die Fluthen des Jordans heut gekommen, ruft der Herr zum Joannes: Fürchte dich nicht, mich zu taufen, denn zu erlösen komme ich den Adam, den Erstgeschaffenen!"
   - key: me.01.03.matins.canon.3.ode.3.troparion.4
@@ -1822,9 +1810,6 @@ units:
   - key: ir.irmos.2.6.2
     source: de.maltzew.menologion1
     text: "Die Stimme des Wortes, der Leuchter des Lichtes, der Morgenstern, welcher der Sonne vorangeht, ruft in der Wüste allen Völkern zu: „Thuet Busse und reiniget euch zuvor: Denn, siehe, Christos ist zugegen, der die Welt vom Verderben erlöst!“"
-  - key: me.01.01.matins.canon.3.ode.6.troparion.1
-    source: de.maltzew.menologion1
-    text: "Die Stimme des Wortes, der Leuchter des Lichtes, der Morgenstern, welcher der Sonne vorangeht, ruft in der Wüste allen Völkern zu: „Thuet Busse und reiniget euch zuvor: Denn, siehe, Christos ist zugegen, der die Welt vom Verderben erlöst!“"
   - key: me.01.06.matins.canon.1.ode.6.irmos
     source: de.maltzew.menologion1
     text: "Die Stimme des Wortes, der Leuchter des Lichtes, der Morgenstern, welcher der Sonne vorangeht, ruft in der Wüste allen Völkern zu: „Thuet Busse und reiniget euch zuvor: Denn, siehe, Christos ist zugegen, der die Welt vom Verderben erlöst!“"
@@ -1832,7 +1817,7 @@ units:
   - key: ir.irmos.2.7.3
     source: de.maltzew.menologion1
     text: "Der, welcher einst des Flammenofens grosse Gluth Den frommen Jünglingen zur Rettung hat gekühlt, Der hat der Drachen Häupter jetzt im Strom verbrannt. Der Sünde schwer zu reinigende Flecken wäscht er ab Vollkommen durch des heil'gen Geistes reinen Thau!"
-  - key: me.01.01.matins.canon.4.ode.7.troparion.1
+  - key: me.01.06.matins.canon.2.ode.7.irmos
     source: de.maltzew.menologion1
     text: "Der, welcher einst des Flammenofens grosse Gluth Den frommen Jünglingen zur Rettung hat gekühlt, Der hat der Drachen Häupter jetzt im Strom verbrannt. Der Sünde schwer zu reinigende Flecken wäscht er ab Vollkommen durch des heil'gen Geistes reinen Thau!"
   # PDF p. 350
@@ -1955,7 +1940,7 @@ units:
   - key: ir.pripev.meeting.1.irmos2
     source: de.maltzew.menologion1
     text: "Gottesgebärerin, Jungfrau, der Welt gütige Helferin, decke, behüte, bewahre vor aller Noth und Trübsal!"
-  - key: me.01.17.matins.canon.3.ode.7.troparion.1
+  - key: me.02.06.matins.canon.1.ode.7.irmos
     source: de.maltzew.menologion1
     text: "Dich, der du im Feuer mit Thau benetztest die Gottweisen Jünglinge, und der unversehrten Jungfrau innewohntest, Gott, das Wort lobpreisen wir, indem wir fromm singen: Gelobt ist der Gott unserer Väter!"
   - key: me.02.02.matins.canon.1.ode.8.troparion.4
@@ -2028,7 +2013,7 @@ units:
   - key: me.03.02p.matins.ps50.sticheron
     source: de.maltzew.menologion1
     text: "Wir haben keine andere Hilfe, wir haben keine andere Hoffnung, ausser dir, o Gebieterin: du hilf uns, auf dich hoffen wir, denn wir sind deine Knechte, lass uns nicht zu Schanden werden!"
-  - key: me.07.28.kontakion.2
+  - key: me.07.28m.kontakion.1
     source: de.maltzew.menologion1
     text: "Wir haben keine andere Hilfe, wir haben keine andere Hoffnung, ausser dir, o Gebieterin: du hilf uns, auf dich hoffen wir, denn wir sind deine Knechte, lass uns nicht zu Schanden werden!"
   # PDF p. 501
@@ -2362,7 +2347,7 @@ units:
     source: de.maltzew.menologion2
     text: "Heut erstrahlt uns dein Gedächtniss, o Ruhmrei-her, wie eine Sonne, hell mit Strahlen die Welt erleuchtend und das nächtliche Dunkel der bösen Geister von uns vertreibend; heut feiern geistig die himmlischen Kräfte der heiligen Engel und die Seelen der Gerechten, frohlockend; heut auch beten wir Sünder, niederfallend: o ehrwürdiger Vater Abramios, zu Christo dem Gotte Gotte flehe unaufhörlich, zu erretten Stadt und Volk, die dich liebevoll verehren!"
   # DjVu p. 860
-  - key: me.08.24.matins.aposticha.theotokion
+  - key: me.08.24m.troparion.1
     source: de.maltzew.menologion2
     text: "Gekommen ist heut die allgeehrte Feier der Uebertragung deiner Reliquien, o Hierarch Petros, hohe Freude bringend deiner Heerde, dem gläubigen Kaiser und dem Volke. Lass nicht ab für dieselben zu Christo, dem Gotte, zu beten, damit die von ihm dir übergebene Heerde unversucht bewahrt bleibe vom Feinde und unsere Seelen errettet werden."
   # DjVu p. 869

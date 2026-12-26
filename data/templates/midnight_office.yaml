@@ -36,7 +36,7 @@ nodes:
       - {id: theotokion, ref: ch.midnight.theotokion, performer: reader}
   - {id: prayers, include: midnight_prayers}
   - {id: master, ref: ch.midnight.prayer.master, performer: reader}
-  - {id: bows, include: three_bows, when: lent_polyeleos}
+  - {id: bows, include: three_bows, when: "lent_polyeleos || cheesefare in ['wed', 'fri']"}
   - id: basil
     if_slot: basil_prayers
     children:

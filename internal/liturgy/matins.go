@@ -112,6 +112,13 @@ func matinsSedalny(f Facts, k int) ([]SlotItem, error) {
 
 // matinsCanon gives the odes listed in section ("1,3", "4-6", "7,8", "9").
 func matinsCanon(f Facts, section string) ([]SlotItem, error) {
+	return matinsCanonOrder(f, section, false)
+}
+
+// matinsCanonOrder: matinsCanon; alleluia: the order of a Saturday with
+// «Аллилуиа» (Типикон, гл. 13), where any church's canon follows the
+// Menaion's.
+func matinsCanonOrder(f Facts, section string, alleluia bool) ([]SlotItem, error) {
 	odes, err := parseOdes(section)
 	if err != nil {
 		return nil, err
@@ -138,6 +145,10 @@ func matinsCanon(f Facts, section string) ([]SlotItem, error) {
 	if sat {
 		octCanons = 1
 	}
+	// The church's canon (temple_canon.go): before the saint's or after it,
+	// left out with two saints.
+	temple := sat && len(f.TempleCanon) > 0 && (menCanons == 1 || f.Sign == "six_fold")
+	templeFirst := temple && !alleluia && (f.Temple.lordOrTheotokos() || f.Sign == "six_fold")
 	cross := f.Day.Weekday == time.Wednesday || f.Day.Weekday == time.Friday
 	var items []SlotItem
 	for _, o := range odes {
@@ -195,10 +206,23 @@ func matinsCanon(f Facts, section string) ([]SlotItem, error) {
 				return nil, err
 			}
 		}
+		templeCanon := func(sung bool) error {
+			if !sung || !f.templeOde(o) {
+				return nil
+			}
+			return part(f.TempleCanon, fmt.Sprintf("ode.%d", o), templeFirst, false)
+		}
+		if err := templeCanon(templeFirst); err != nil {
+			return nil, err
+		}
 		for c := 1; c <= menCanons; c++ {
-			if err := part(f.Menaion, fmt.Sprintf("matins.canon.%d.ode.%d", c, o), sat && c == 1, true); err != nil {
+			withIrmos := sat && c == 1 && !(templeFirst && f.templeOde(o))
+			if err := part(f.Menaion, fmt.Sprintf("matins.canon.%d.ode.%d", c, o), withIrmos, true); err != nil {
 				return nil, fmt.Errorf("Menaion %02d.%02d: %w", int(f.Day.Menaion.Month), f.Day.Menaion.Day, err)
 			}
+		}
+		if err := templeCanon(temple && !templeFirst); err != nil {
+			return nil, err
 		}
 		if sat {
 			if err := octoechos(); err != nil {
@@ -210,6 +234,9 @@ func matinsCanon(f Facts, section string) ([]SlotItem, error) {
 		}
 		// The katavasia: after every ode «в недели и праздники» (doxology and
 		// higher), after the 3rd, 6th, 8th and 9th otherwise (Ирмологий).
+		if k := f.Katavasia[o]; f.KatavasiaFixed && k != "" {
+			lastIrmos = k
+		}
 		if (f.OdeSet == "feast" || o == 3 || o == 6 || o == 8 || o == 9) && lastIrmos != "" {
 			items = append(items, reader("ch.canon.katavasia"), SlotItem{Ref: lastIrmos})
 		}
@@ -262,11 +289,10 @@ func matinsMenaionSedalen(f Facts) ([]SlotItem, error) {
 	}
 	th := theotokionFor(f, "matins.sedalen")
 	if g := firstMain(f, "matins.sedalen.glory"); g != "" {
-		items = append(items, reader("common.glory"), SlotItem{Ref: g})
-		if th != "" {
-			items = append(items, reader("common.and_now"), SlotItem{Ref: th})
+		if th == "" { // «Слава, и ныне, предпразднства»
+			return append(items, reader("common.glory_now"), SlotItem{Ref: g}), nil
 		}
-		return items, nil
+		return append(items, reader("common.glory"), SlotItem{Ref: g}, reader("common.and_now"), SlotItem{Ref: th}), nil
 	}
 	if th != "" {
 		items = append(items, reader("common.glory_now"), SlotItem{Ref: th})
@@ -409,8 +435,8 @@ func (f Facts) withTheotokosCanon() bool {
 // The Menaion's own canon of the Theotokos (marked canon.<C>.theotokos) or,
 // in a forefeast, of the forefeast is sung instead, first, with its irmos.
 // Katavasia after every ode, the irmos of the last canon. The troparia are
-// given once each (as in matinsCanon). The canon of a church of the Lord or
-// the Theotokos «прежде» is not supported yet.
+// given once each (as in matinsCanon). On Saturday the canon of a church of
+// the Lord or the Theotokos instead (churchOde).
 func theotokosCanon(f Facts, odes []int) ([]SlotItem, error) {
 	var men []string
 	for c := 1; c <= 3; c++ {
@@ -425,20 +451,18 @@ func theotokosCanon(f Facts, odes []int) ([]SlotItem, error) {
 	// же и канон бцды») or of the forefeast, first with its irmos, instead of
 	// the Octoechos's.
 	menTheotokos := len(men) > 1 && firstMain(f, men[0]+".theotokos") != "" || f.inFeastPeriod()
+	if menTheotokos && !f.inFeastPeriod() && f.templeForTheotokos() {
+		men, menTheotokos = men[1:], false // the church's canon instead of either
+	}
 	var items []SlotItem
 	for _, o := range odes {
 		items = append(items, reader(fmt.Sprintf("ch.canon.ode.%d", o)))
 		start := len(items)
 		lastIrmos := ""
 		if !menTheotokos {
-			b := fmt.Sprintf("matins.canon.3.ode.%d", o)
-			trop := f.SundayOctoechos[b+".troparion"]
-			if len(trop) == 0 {
-				return nil, fmt.Errorf("Octoechos tone %d: no canon of the Theotokos of Sunday matins, ode %d", f.Day.Tone, o)
-			}
-			irmos := first(f.SundayOctoechos, b+".irmos")
-			if irmos == "" {
-				irmos = first(f.SundayOctoechos, fmt.Sprintf("matins.canon.1.ode.%d.irmos", o))
+			irmos, trop, th, err := f.churchOde(o)
+			if err != nil {
+				return nil, err
 			}
 			lastIrmos = irmos
 			if irmos != "" {
@@ -446,6 +470,9 @@ func theotokosCanon(f Facts, odes []int) ([]SlotItem, error) {
 			}
 			for _, t := range trop {
 				items = append(items, SlotItem{Ref: t})
+			}
+			if th != "" && f.templeForTheotokos() {
+				items = append(items, SlotItem{Ref: th})
 			}
 		}
 		for i, c := range men {

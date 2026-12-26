@@ -4103,6 +4103,55 @@ units:
     file: mineya/dec/dec/Декабрь/26.hip
     from: "благовествуй, иосифе, двду"
     to: ""
+  - key: ms.after_nativity.vespers.lic.sticheron.1
+    book: menaion
+    kind: sticheron
+    tone: 1
+    source: orthlib.mineya
+    file: mineya/pm/Декабрь/nedpor.hip
+    from: "бгооца вси восхвалим двда царя"
+    to: ""
+  - key: ms.after_nativity.vespers.lic.sticheron.2
+    book: menaion
+    kind: sticheron
+    tone: 1
+    source: orthlib.mineya
+    file: mineya/pm/Декабрь/nedpor.hip
+    from: "пророческая проречения виде в старости"
+    to: ""
+  - key: ms.after_nativity.vespers.lic.sticheron.3
+    book: menaion
+    kind: sticheron
+    tone: 1
+    source: orthlib.mineya
+    file: mineya/pm/Декабрь/nedpor.hip
+    from: "брата бжия вси восхвалим"
+    to: ""
+  - key: ms.after_nativity.vespers.lic.glory
+    book: menaion
+    kind: sticheron
+    tone: 6
+    source: orthlib.mineya
+    file: mineya/pm/Декабрь/nedpor.hip
+    from: "память совершаем двда и иакова"
+    to: ""
+  - key: ms.after_nativity.vespers.aposticha.glory
+    book: menaion
+    kind: sticheron
+    tone: 6
+    source: orthlib.mineya
+    file: mineya/pm/Декабрь/nedpor.hip
+    from: "сщенных память и царей держава"
+    to: ""
+  - key: ms.after_nativity.vespers.aposticha.now
+    book: menaion
+    kind: sticheron
+    tone: 6
+    source: orthlib.mineya
+    file: mineya/pm/Декабрь/nedpor.hip
+    after: "на стиховне стихиры воскрсны"
+    from: "днесь невидимое естество человеком"
+    to: ""
   - key: ms.after_nativity.kontakion
     book: menaion
     kind: kontakion
@@ -5416,6 +5465,858 @@ units:
     from: "душевная ловления, и страсти"
     to: ""
 
+  # --- Триодь постная: недели мытаря и фарисея, блудного сына, мясопустная и
+  # сыропустная: вечерня в субботу вечера (стихиры Триоди, «Слава» литии и
+  # стиховны) и песнопения утрени вне канона (седален по 3-й песни,
+  # светильны, хвалитные стихиры со своими стихами).
+  - key: tp.publican.gvespers.lic.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 1
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "не помолимся фарисейски, братие: ибо"
+    to: ""
+  - key: tp.publican.gvespers.lic.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 1
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "фарисей тщеславием побеждаемь"
+    to: ""
+  - key: tp.publican.gvespers.lic.glory
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "вседержителю гдси, вем, колико"
+    to: ""
+  - key: tp.publican.gvespers.litiya.glory
+    book: triodion
+    kind: sticheron
+    tone: 3
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    after: "на литии стихира стаго"
+    from: "мытаря и фарисеа различие"
+    to: ""
+  - key: tp.publican.gvespers.aposticha.glory
+    book: triodion
+    kind: sticheron
+    tone: 5
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "отягченныма очима моима"
+    to: ""
+  - key: tp.publican.matins.sedalen.1
+    book: triodion
+    kind: sedalen
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "смирение вознесе одержимаго"
+    to: ""
+  - key: tp.publican.matins.sedalen.glory
+    book: triodion
+    kind: sedalen
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "смирение древле вознесе"
+    to: ""
+  - key: tp.publican.matins.sedalen.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "скоро приими влдчце, моления"
+    to: ""
+  - key: tp.publican.kontakion.2
+    book: triodion
+    kind: kontakion
+    tone: 3
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "воздыхания принесем мытарская"
+    to: ""
+  - key: tp.publican.matins.exapostilarion.1
+    book: triodion
+    kind: exapostilarion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "высокоречия убежим фарисеева"
+    to: ""
+  - key: tp.publican.matins.exapostilarion.theotokion
+    book: triodion
+    kind: theotokion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "творец создания, и бг всех"
+    to: ""
+  - key: tp.publican.matins.praises.verse.3
+    book: triodion
+    kind: verse
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    after: "писаны на вечерни"
+    from: "воскрсни гдси бже мой"
+    to: ""
+  - key: tp.publican.matins.praises.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 3
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    after: "не забуди убогих твоих до конца"
+    from: "мытаря и фарисеа различие"
+    to: ""
+  - key: tp.publican.matins.praises.verse.4
+    book: triodion
+    kind: verse
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "исповемся тебе гдси, всем"
+    to: ""
+  - key: tp.publican.matins.praises.sticheron.4
+    book: triodion
+    kind: sticheron
+    tone: 3
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "фарисеа велехвальный глас"
+    to: ""
+  - key: tp.publican.matins.praises.glory
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_mytar.hip
+    from: "от дел похваленьми, фарисеа"
+    to: ""
+  - key: tp.prodigal.gvespers.lic.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 1
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "в безгрешную страну и животную"
+    to: ""
+  - key: tp.prodigal.gvespers.lic.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 1
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "познаим братие, таинства силу"
+    to: ""
+  - key: tp.prodigal.gvespers.lic.glory
+    book: triodion
+    kind: sticheron
+    tone: 2
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "о коликих благ окаянный"
+    to: ""
+  - key: tp.prodigal.gvespers.litiya.glory
+    book: triodion
+    kind: sticheron
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    after: "на литии по обычаю"
+    from: "яко блудный сын приидох"
+    to: ""
+  - key: tp.prodigal.gvespers.aposticha.glory
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "оческаго дара расточив"
+    to: ""
+  - key: tp.prodigal.matins.sedalen.1
+    book: triodion
+    kind: sedalen
+    tone: 1
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "обятия оча отверсти"
+    to: ""
+  - key: tp.prodigal.matins.sedalen.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 1
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "безневестная чстая бцде дво, едина верных"
+    to: ""
+  - key: tp.prodigal.matins.exapostilarion.1
+    book: triodion
+    kind: exapostilarion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "богатство, еже ми дал еси"
+    to: ""
+  - key: tp.prodigal.matins.exapostilarion.2
+    book: triodion
+    kind: exapostilarion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "расточих богатство твое иждив"
+    to: ""
+  - key: tp.prodigal.matins.exapostilarion.theotokion
+    book: triodion
+    kind: theotokion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "стая мти дво, велие"
+    to: ""
+  - key: tp.prodigal.matins.praises.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 2
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "блуднаго глас приношаю"
+    to: ""
+  - key: tp.prodigal.matins.praises.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    after: "на хвалитех стихиры"
+    from: "яко блудный сын приидох"
+    to: ""
+  - key: tp.prodigal.matins.praises.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "иждих блудно оческаго имения"
+    to: ""
+  - key: tp.prodigal.matins.praises.glory
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_blud.hip
+    from: "оче блгий, удалихся от тебе"
+    to: ""
+  - key: tp.meatfare.gvespers.lic.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "егда хощеши приити, суд праведный"
+    to: ""
+  - key: tp.meatfare.gvespers.lic.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "книги разгнутся, явлена будут"
+    to: ""
+  - key: tp.meatfare.gvespers.lic.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "возгласят трубы, и истощатся"
+    to: ""
+  - key: tp.meatfare.gvespers.lic.sticheron.4
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "плачу и рыдаю, егда в чувство"
+    to: ""
+  - key: tp.meatfare.gvespers.lic.glory
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "егда поставятся престоли"
+    to: ""
+  - key: tp.meatfare.gvespers.litiya.glory
+    book: triodion
+    kind: sticheron
+    tone: 7
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "гдсни разумевше заповеди"
+    to: ""
+  - key: tp.meatfare.gvespers.litiya.now
+    book: triodion
+    kind: theotokion
+    tone: 7
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "под кров твой влдчце, вси"
+    to: ""
+  - key: tp.meatfare.gvespers.aposticha.glory
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "увы мне мрачная душе, доколе"
+    to: ""
+  - key: tp.meatfare.matins.sedalen.1
+    book: triodion
+    kind: sedalen
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "помышляю день страшный, и плачуся"
+    to: ""
+  - key: tp.meatfare.matins.sedalen.glory
+    book: triodion
+    kind: sedalen
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "во юдоли плача, в месте"
+    to: ""
+  - key: tp.meatfare.matins.sedalen.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "упование мира блгая бцде дво, твое и"
+    to: ""
+  - key: tp.meatfare.matins.exapostilarion.1
+    book: triodion
+    kind: exapostilarion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "страшный день суда, и неизреченныя"
+    to: ""
+  - key: tp.meatfare.matins.exapostilarion.2
+    book: triodion
+    kind: exapostilarion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "се день грядет гдса вседержителя"
+    to: ""
+  - key: tp.meatfare.matins.exapostilarion.theotokion
+    book: triodion
+    kind: theotokion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "час испытания, и страшнаго"
+    to: ""
+  - key: tp.meatfare.matins.praises.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "помышляю день оный и час"
+    to: ""
+  - key: tp.meatfare.matins.praises.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "о каковый час тогда, и день"
+    to: ""
+  - key: tp.meatfare.matins.praises.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "даниил пророк, муж желаний"
+    to: ""
+  - key: tp.meatfare.matins.praises.sticheron.4
+    book: triodion
+    kind: sticheron
+    tone: 1
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_myas.hip
+    from: "предочистим себе братие"
+    to: ""
+  - key: tp.cheesefare.gvespers.lic.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "создатель мой гдсь, персть"
+    to: ""
+  - key: tp.cheesefare.gvespers.lic.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "одежды бготканныя совлекохся"
+    to: ""
+  - key: tp.cheesefare.gvespers.lic.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "раю всечстный, краснейшая"
+    to: ""
+  - key: tp.cheesefare.gvespers.lic.sticheron.4
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "адам изгнан бысть из рая преслушанием"
+    to: ""
+  - key: tp.cheesefare.gvespers.lic.glory
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "седе адам прямо рая, и свою"
+    to: ""
+  - key: tp.cheesefare.gvespers.litiya.glory
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "солнце лучы скры, луна"
+    to: ""
+  - key: tp.cheesefare.gvespers.litiya.now
+    book: triodion
+    kind: theotokion
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "таинственно воспеваем тя бцде"
+    to: ""
+  - key: tp.cheesefare.gvespers.aposticha.glory
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "изгнан бысть адам из рая снедию"
+    to: ""
+  - key: tp.cheesefare.matins.sedalen.1
+    book: triodion
+    kind: sedalen
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "изгнан бысть адам от райския"
+    to: ""
+  - key: tp.cheesefare.matins.sedalen.glory
+    book: triodion
+    kind: sedalen
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "ныне время добродетелей явися"
+    to: ""
+  - key: tp.cheesefare.matins.sedalen.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    after: "вознесыйся:"
+    from: "не умолчим никогда бцде, силы"
+    to: ""
+  - key: tp.cheesefare.matins.exapostilarion.1
+    book: triodion
+    kind: exapostilarion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "заповедь твою, гдси, преслушав"
+    to: ""
+  - key: tp.cheesefare.matins.exapostilarion.theotokion
+    book: triodion
+    kind: theotokion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "изгнана бывша гдси рая"
+    to: ""
+  - key: tp.cheesefare.matins.praises.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 5
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "увы мне, адам рыданием возопи"
+    to: ""
+  - key: tp.cheesefare.matins.praises.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 5
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "поприще добродетелей отверзеся"
+    to: ""
+  - key: tp.cheesefare.matins.praises.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "адам из рая отгонится"
+    to: ""
+  - key: tp.cheesefare.matins.praises.sticheron.4
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "приспе время, духовных подвигов"
+    to: ""
+  # Стих перед 3-й стихирой Триоди на хвалитех (мясопустная и сыропустная).
+  - key: tp.prep.matins.praises.verse.rejoice
+    book: psalter
+    kind: verse
+    source: orthlib.psalter
+    file: sledpsalt/sp/01ps.hip
+    from: "возвеселюся и возрадуюся о тебе"
+    to: ""
+  # --- Триодь постная: вечерня в пяток вечера мясопустной субботы (памяти
+  # усопших) и сырной субботы (преподобных отцов).
+  - key: tp.sat_meatfare.vespers.lic.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_myas.hip
+    from: "от века мертвых днесь всех"
+    to: ""
+  - key: tp.sat_meatfare.vespers.lic.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_myas.hip
+    from: "твоею кровию человеки спсе"
+    to: ""
+  - key: tp.sat_meatfare.vespers.lic.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_myas.hip
+    from: "из мертвых востанием твоим хрсте"
+    to: ""
+  - key: tp.sat_meatfare.vespers.lic.glory
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_myas.hip
+    from: "плачу и рыдаю, егда помышляю"
+    to: ""
+  - key: tp.sat_meatfare.vespers.alleluia.verse.1
+    book: triodion
+    kind: verse
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_myas.hip
+    after: "на глас и"
+    from: "блжени, яже избрал и приял еси гдси"
+    to: "в род и род"
+  - key: tp.sat_meatfare.vespers.alleluia.verse.2
+    book: triodion
+    kind: verse
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_myas.hip
+    after: "на глас и"
+    from: "душы их во блгих водворятся"
+    to: ""
+  - key: tp.sat_meatfare.vespers.aposticha.glory
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_myas.hip
+    from: "начаток ми и состав"
+    to: ""
+  - key: tp.sat_meatfare.vespers.aposticha.now
+    book: triodion
+    kind: theotokion
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_myas.hip
+    from: "млтвами рождшия тя хрсте, мчнк"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.lic.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "приидите вси вернии, прпдбных"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.lic.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "радуйся египте верный"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.lic.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "кто изречет от земнородных"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.lic.glory
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "еже по образу соблюдше"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.prokeimenon.1
+    book: triodion
+    kind: prokeimenon
+    tone: 7
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "бже заступник мой еси ты"
+    to: "предварит мя."
+  - key: tp.sat_cheesefare.vespers.prokeimenon.1.verse
+    book: triodion
+    kind: verse
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "изми мя от враг моих бже"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.reading.1.title
+    book: triodion
+    kind: title
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "пророчества захариина чтение"
+    to: "захариина чтение"
+    suffix: "."
+  - key: tp.sat_cheesefare.vespers.reading.1
+    book: triodion
+    kind: reading
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "сице глаголет гдсь вседержитель: пост четвертый"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.prokeimenon.2
+    book: triodion
+    kind: prokeimenon
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "да уповает ииль на гдса"
+    to: "до века."
+  - key: tp.sat_cheesefare.vespers.prokeimenon.2.verse
+    book: triodion
+    kind: verse
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "гдси не вознесеся сердце мое"
+    to: "очи мои."
+  - key: tp.sat_cheesefare.vespers.aposticha.idiomelon
+    book: triodion
+    kind: sticheron
+    tone: 2
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "очистим себе братие от всякия"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.aposticha.martyricon
+    book: triodion
+    kind: sticheron
+    tone: 2
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "стым мчнком молящымся о нас"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.aposticha.glory
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "монахов множества, наставники"
+    to: ""
+  - key: tp.sat_cheesefare.vespers.aposticha.now
+    book: triodion
+    kind: theotokion
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "радуйся, чистоты сокровище"
+    to: ""
+  - key: tp.cheesefare.evening.lic.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 2
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/ned_syrn.hip
+    from: "воздержанием тело смирити"
+    to: ""
+  - key: tp.sat_cheesefare.canon.refrain
+    book: triodion
+    kind: verse
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    after: "вторыя же песни во псалтири"
+    from: "прпдбнии отцы молите"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.k1
+    book: triodion
+    kind: sedalen
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "отеческими молниями озарившеся"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.k1.glory
+    book: triodion
+    kind: sedalen
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "начальника монашествующих"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.k1.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "блгодарим тя приснодво"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.k2
+    book: triodion
+    kind: sedalen
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "антониа купно и еифимиа, вси"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.k2.glory
+    book: triodion
+    kind: sedalen
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "якоже в раи добродетелей"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.k2.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "безплотных твоих хрсте, и прдтечи"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.1
+    book: triodion
+    kind: sedalen
+    tone: 4
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "лучы якоже солнце правды"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.2
+    book: triodion
+    kind: sedalen
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "антониа кроткое и чистое"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.glory
+    book: triodion
+    kind: sedalen
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "узы разрешше страстей"
+    to: ""
+  - key: tp.sat_cheesefare.matins.sedalen.theotokion
+    book: triodion
+    kind: theotokion
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "в тимении углебох грехов"
+    to: ""
+  - key: tp.sat_cheesefare.matins.exapostilarion.1
+    book: triodion
+    kind: exapostilarion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "мира отвергшиися, и крст"
+    to: ""
+  - key: tp.sat_cheesefare.matins.exapostilarion.theotokion
+    book: triodion
+    kind: exapostilarion
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "в постничестве просиявшыя бгоносныя"
+    to: ""
+  - key: tp.sat_cheesefare.matins.praises.sticheron.1
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "отцев вси множество прпдбно"
+    to: ""
+  - key: tp.sat_cheesefare.matins.praises.sticheron.2
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "в постничестве просиявшыя светло"
+    to: ""
+  - key: tp.sat_cheesefare.matins.praises.sticheron.3
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "иерархов всех лик, првдных"
+    to: ""
+  - key: tp.sat_cheesefare.matins.praises.sticheron.4
+    book: triodion
+    kind: sticheron
+    tone: 8
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "бголепное торжество вернии"
+    to: ""
+  - key: tp.sat_cheesefare.matins.praises.glory
+    book: triodion
+    kind: sticheron
+    tone: 6
+    source: orthlib.triodion_postnaya
+    file: triodion/pt/sub_syrn.hip
+    from: "прпдбнии отцы, во всю землю изыде"
+    to: ""
+
   # --- Триодь постная: по 50-м псалме в недели от мытаря до 5-й недели поста
   # (неделя мытаря и фарисея: «покаяния отверзи ми двери…»).
   - key: tp.ps50.glory
@@ -5923,6 +6824,50 @@ units:
     source: orthlib.sluzhebnik
     file: sluzhebnik/sl/10prejdeosv.hip
     from: "гдси бже наш, введый нас во всечстныя дни сия"
+    to: ""
+
+  # 1 September: the troparion of the Synaxis of the Theotokos at Miasinae
+  # (printed after the saint's) and the prokeimenon of the new year.
+  - key: me.09.01.miasenae.troparion
+    book: menaion
+    kind: troparion
+    tone: 1
+    source: orthlib.mineya
+    file: mineya/sep/sep/Сентябрь/01.hip
+    from: "радуйся, обрадованная бцде дво, пристанище"
+    to: ""
+  - key: me.09.01.indiction.prokeimenon
+    book: menaion
+    kind: prokeimenon
+    tone: 3
+    source: orthlib.mineya
+    file: mineya/sep/sep/Сентябрь/01.hip
+    from: "велий гдсь наш, и велия крепость"
+    to: "стих:"
+  - key: me.09.01.indiction.prokeimenon.verse
+    book: menaion
+    kind: verse
+    source: orthlib.mineya
+    file: mineya/sep/sep/Сентябрь/01.hip
+    from: "хвалите гдса, яко благ псалом"
+    to: "и прпдбнаго"
+
+  # 27 June, the victory of Poltava (-temple me.06.27m): its magnification
+  # and the sessional hymn after the polyeleos, sung also at «Слава, и ныне».
+  - key: me.06.27m.matins.magnification
+    book: menaion
+    kind: magnification
+    source: orthlib.mineya
+    file: mineya/jun/jun/jun/27.hip
+    from: "величаем тя, три"
+    to: ""
+  - key: me.06.27m.matins.k_sedalen.p.1
+    book: menaion
+    kind: sedalen
+    tone: 4
+    source: orthlib.mineya
+    file: mineya/jun/jun/jun/27.hip
+    from: "не вопрошай прочее, двде"
     to: ""
 
   # Temple stichera at the Sunday litiya. These services are outside the

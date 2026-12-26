@@ -113,6 +113,9 @@ func resolveGreatVespersRefs(units []corpus.Unit) []corpus.Unit {
 		}
 		day, _ := ref.Meta["day"].(int)
 		srcDay := fmt.Sprintf("me.%s.%02d", strings.SplitN(ref.ID, ".", 4)[1], day)
+		if other := readingSources[dst]; other != "" {
+			srcDay = other
+		}
 		src := srcDay + ".gvespers."
 		withLitiya, _ := ref.Meta["litiya"].(bool)
 		for _, u := range units {
@@ -151,6 +154,12 @@ func resolveGreatVespersRefs(units []corpus.Unit) []corpus.Unit {
 	return append(units, add...)
 }
 
+// readingSources: a service whose reference is to one of the services of a
+// day the corpus does not have: the Smolensk icon — the Kazan icon (8 July,
+// after St Procopius), with the common three readings of the Theotokos, here
+// taken from the Dormition.
+var readingSources = map[string]string{"me.07.28m": "me.08.15"}
+
 // litiyaApostles: the apostles (in the vocative) whose days share the
 // stichera «Тростию благодати» at the litiya. The Menaion prints them for
 // Thomas and for Philip, each with his name, and refers the others to them.
@@ -177,9 +186,12 @@ var (
 	reGloryTroparion = regexp.MustCompile(`^слава, тропарь([^:.]*?)глас`)
 
 	reTroparion = regexp.MustCompile(`^(?:на [^.:]*?[.:]? |по тристом,? )?(?:и )?(?:ин )?тропарь([^:.]*?)глас`)
-	reKontakion = regexp.MustCompile(`^(?:на [^.:]*?[.:]? )?(?:и )?(?:ин )?кондак([^:.]*?)глас`)
-	reGlorySec  = regexp.MustCompile(`^слава,\s*([^,:]+?),\s*глас`)
-	reRubric    = regexp.MustCompile(`^(слава|и ныне|ныне|на |по |стих|канон|песнь|ирмос|икос|седален|светилен|прокимен|подобен|тропар|кондак|ин |богородичен|крестобогородичен|величание|блажен|таже|аще|в той же день|месяца|на литургии|аллилуиа|причастен|задостойник|стихира|самогласен|глас|конец)`)
+	reKontakion = regexp.MustCompile(`^(?:на [^.:]*?[.:]? )?(?:по [^ ]+ песни )?(?:и )?(?:ин |другий )?кондак([^:.]*?)(?:стаго \S+\. )?глас`)
+	// The troparion of the forefeast after the saint's («Слава, и ныне,
+	// предпразднства, глас тойже:»).
+	reForefeastTroparion = regexp.MustCompile(`^слава,? и ныне,? (тропарь )?предпразднства,? глас`)
+	reGlorySec           = regexp.MustCompile(`^слава,\s*([^,:]+?),\s*глас`)
+	reRubric             = regexp.MustCompile(`^(слава|и ныне|ныне|на |по |стих|канон|песнь|ирмос|икос|седален|светилен|прокимен|подобен|тропар|кондак|ин |богородичен|крестобогородичен|величание|блажен|таже|аще|в той же день|месяца|на литургии|аллилуиа|причастен|задостойник|стихира|самогласен|глас|конец)`)
 )
 
 // ParseMenaionDay extracts troparia and kontakia from one day file. service
@@ -195,12 +207,74 @@ func ParseMenaionDay(path string, month int, service string) ([]corpus.Unit, err
 // parseDayDoc parses a day of the Menaion: its service and that of the
 // Sunday of the fathers of the councils printed after it.
 func parseDayDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error) {
+	if prefix == "me.08.01" {
+		return parseProcessionOfCross(d, path, prefix, service)
+	}
+	d, err := fixHeadings(d, prefix)
+	if err != nil {
+		return nil, err
+	}
+	if heading, ok := secondServices[prefix]; ok {
+		return parseSecondService(d, path, prefix, service, heading)
+	}
 	units, err := parseServiceDoc(d, path, prefix, service)
 	if err != nil {
 		return nil, err
 	}
 	fathers, err := councilSunday(d, path, prefix, service)
 	return append(units, fathers...), err
+}
+
+// parseProcessionOfCross parses 1 August: the day's service (the Cross and the
+// Maccabees, with the great doxology) and the vigil of a church of the
+// All-merciful Saviour printed after it («Аще храм всемилостиваго Спаса»),
+// kept apart as the local service me.08.01m (sung with -temple me.08.01m).
+func parseProcessionOfCross(d *Doc, path, prefix, service string) ([]corpus.Unit, error) {
+	n := 0
+	for i, p := range d.Paras {
+		if strings.HasPrefix(hip.PlainString(p.Text()), "аще храм всемилостиваго спса") {
+			n = i
+		}
+	}
+	if n == 0 {
+		return nil, fmt.Errorf("%s: the service of the All-merciful Saviour not found", filepath.Base(path))
+	}
+	units, err := parseServiceDoc(d.head(n), path, prefix, service)
+	if err != nil {
+		return nil, err
+	}
+	temple, err := parseServiceDoc(newDoc(d.Path, d.Paras[n:]), path, prefix+"m", service+"m")
+	if err != nil {
+		return nil, err
+	}
+	// The readings and hymns of the Cross at the liturgy are printed only
+	// there («На литургии, блаженна… Прокимен, глас ѕ: Спаси, Господи»); by the
+	// Typikon the day sings them too, with the third ode of the canon of the
+	// Cross and the sixth of the martyrs' at the Beatitudes (1 August).
+	for _, u := range temple {
+		if u.ID != prefix+"m.lit.rubric" {
+			continue
+		}
+		meta := map[string]any{}
+		for k, v := range u.Meta {
+			meta[k] = v
+		}
+		meta["beatitudes"] = [][2]int{{1, 3}, {2, 6}}
+		u.ID, u.Meta = prefix+".lit.rubric", meta
+		units = append(units, u)
+	}
+	title := CleanText(d.Paras[n].Text())
+	if w := strings.Fields(title); len(w) > 2 {
+		title = strings.TrimRight(strings.Join(w[2:], " "), ".") // without «Аще храм»
+	}
+	for i, u := range temple {
+		if _, ok := u.Meta["title"]; ok {
+			temple[i].Meta["title"] = title
+		}
+	}
+	temple = append(temple, corpus.Unit{ID: prefix + "m.title", Book: "menaion", Kind: "title", Lang: "cu",
+		Body: title, SourceID: "orthlib.mineya", Meta: map[string]any{"title": title, "file": filepath.Base(path)}})
+	return append(units, temple...), nil
 }
 
 // parseServiceFile parses a Menaion-like service (a day of the Menaion, a
@@ -380,6 +454,36 @@ func parseServiceDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error
 				break
 			}
 		}
+		// The forefeast's troparion printed after the saint's, kept out of the
+		// day's troparia (forefeast.troparion).
+		for i, p := range d.Paras {
+			plain := hip.PlainString(p.Text())
+			if strings.HasPrefix(plain, "на утрени") {
+				break
+			}
+			if !reForefeastTroparion.MatchString(plain) || i+1 == len(d.Paras) || i == 0 || !hasUnit(units, prefix+".troparion.1") {
+				continue
+			}
+			var saint string
+			for _, u := range units {
+				if u.ID == prefix+".troparion.1" {
+					saint = u.Body
+				}
+			}
+			if CleanText(pageRef.ReplaceAllString(d.Paras[i-1].Text(), "")) != saint {
+				continue // after a sticheron, not the troparion
+			}
+			tone := toneOf(p.Text())
+			for _, u := range units {
+				if tone == 0 && u.ID == prefix+".troparion.1" {
+					tone = u.Tone // «глас тойже»
+				}
+			}
+			units = append(units, corpus.Unit{ID: prefix + ".forefeast.troparion", Book: "menaion", Kind: "troparion",
+				Tone: tone, Lang: "cu", Body: CleanText(pageRef.ReplaceAllString(d.Paras[i+1].Text(), "")), SourceID: "orthlib.mineya",
+				Meta: map[string]any{"heading": CleanText(p.Text()), "of": "предпразднства", "file": filepath.Base(path)}})
+			break
+		}
 		// The great doxology sung at matins: the red sign of the Typikon
 		// (the six-fold service, with the black sign, reads it).
 		for _, p := range d.Paras {
@@ -453,10 +557,12 @@ func appendedServiceStart(d *Doc) int {
 var (
 	reGreatVespers = regexp.MustCompile(`вход|паремии|чтения|на велицей вечерни|на малей вечерни|лития|литию`)
 	reVespStop     = regexp.MustCompile(`^(тропарь|на утрени|канон|на повечерии|на полунощнице|на велицей вечерни)`)
-	reInyStichery  = regexp.MustCompile(`^ины стихиры`)
+	// «И стых 3, глас 1. Подобен…» — the stichera of the second saint.
+	reInyStichery = regexp.MustCompile(`^ины стихиры|^и (стых|стаго|стыя|мчник\S*|прпдб\S*) [гдѕ],? `)
 	// The Lenten days of the Menaion (March, April): «Стихиры, глас 4.
 	// Подобен…» at the head of the service, without «на Господи, воззвах».
-	reBareStichery = regexp.MustCompile(`^стихиры,? глас`)
+	// 29 February: «Аще же есть висект, стихиры, глас ѕ…».
+	reBareStichery = regexp.MustCompile(`^(аще же \S+ висект,? )?стихиры,? глас`)
 	reOwnVespers   = regexp.MustCompile(`воззвах|вечерни|^стихиры `)
 	reGlory        = regexp.MustCompile(`^слава`)
 	reAndNow       = regexp.MustCompile(`^и ныне`)
@@ -562,7 +668,8 @@ func parseMenaionVespers(d *Doc, prefix, path string) []corpus.Unit {
 				part, heading = "theotokion", text
 				// A cue ("И ныне, Богородице, Ты еси лоза истинная:") points
 				// to a text given elsewhere; the Octoechos one is used instead.
-				if rest := strings.TrimSpace(strings.TrimPrefix(plain, "и ныне")); strings.HasSuffix(rest, ":") && len(strings.Fields(rest)) <= 10 &&
+				// («И ныне, глас тойже. Иоанна монаха:» heads a hymn printed here.)
+				if rest := strings.TrimLeft(strings.TrimPrefix(plain, "и ныне"), " ,"); !strings.HasPrefix(rest, "глас ") && strings.HasSuffix(rest, ":") && len(strings.Fields(rest)) <= 10 &&
 					!strings.Contains(rest, "бгородичен") && !strings.Contains(rest, "подобен") && !strings.Contains(rest, "под:") {
 					part = ""
 				}

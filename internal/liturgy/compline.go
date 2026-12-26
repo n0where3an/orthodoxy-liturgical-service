@@ -82,7 +82,8 @@ func octoechosReadCanon(f Facts, sub, refrainRef string) ([]SlotItem, error) {
 // complineTroparia: after the Trisagion (Типикон, гл. 52):
 //
 //   - in a forefeast or afterfeast the feast's kontakion; with a saint whose
-//     great doxology is sung, his kontakion, «Слава, и ныне» the feast's;
+//     great doxology is sung, his kontakion, «Слава, и ныне» the feast's
+//     (not on an apodosis with the feast's service alone);
 //   - a saint with a sign (the doxology and higher): his kontakion only;
 //   - Saturday evening (no vigil): the kontakion of the tone;
 //   - otherwise by the day: the troparion of a church of the Lord or of the
@@ -109,6 +110,8 @@ func complineTroparia(f Facts) []SlotItem {
 	saintK := saintHymn(f, "kontakion")
 	sign := f.greatDoxology()
 	switch {
+	case feastK != "" && feastAlone(f):
+		return []SlotItem{reader(feastK)}
 	case feastK != "" && sign && saintK != "":
 		return []SlotItem{reader(saintK), reader("common.glory_now"), reader(feastK)}
 	case feastK != "":

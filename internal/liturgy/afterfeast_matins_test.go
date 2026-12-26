@@ -50,7 +50,7 @@ func TestAfterfeastMatinsPlan(t *testing.T) {
 	want := map[string]string{
 		"troparia":      fe + "troparion.1x2,common.glory," + me + "troparion.1,common.and_now," + fe + "troparion.1",
 		"sedalny_1":     me + "matins.k_sedalen.1.1,common.glory_now," + me + "matins.k_sedalen.1.1",
-		"sedalen":       me + "kontakion.1," + me + "matins.sedalen.1,common.glory," + me + "matins.sedalen.glory",
+		"sedalen":       me + "kontakion.1," + me + "matins.sedalen.1,common.glory_now," + me + "matins.sedalen.glory",
 		"kontakion":     fe + "kontakion.1," + fe + "matins.ikos.1",
 		"exapostilaria": me + "matins.exapostilarion.1,common.glory_now," + fe + "matins.exapostilarion.1",
 		"aposticha": me + "matins.aposticha.sticheron.1," + me + "matins.aposticha.verse.2," + me + "matins.aposticha.sticheron.2," +

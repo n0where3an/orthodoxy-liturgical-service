@@ -274,7 +274,8 @@ nodes:
       - {id: cl_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
 
       # --- Стиховна ---
-      - {id: aposticha_rubric, rubric: matins_aposticha, audience: kliros}
+      - {id: aposticha_rubric, rubric: matins_aposticha, audience: kliros, when: cheesefare == ""}
+      - {id: aposticha_rubric_triodion, rubric: matins_aposticha_lent, audience: kliros, when: cheesefare != ""}
       - {id: aposticha, slot: aposticha, performer: choir}
       - {id: it_is_good, ref: ch.matins.it_is_good, performer: reader}
       - {id: end_trisagion, include: trisagion_to_our_father}
@@ -309,6 +310,8 @@ nodes:
       - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud}
       - {id: he_who_is_amen, ref: common.amen, performer: choir}
       - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
+  # Среда и пяток сырной в предпразднство и попразднство Сретения.
+  - {id: cheesefare_bows, include: three_bows, when: three_bows}
   - {id: ending_reader, ref: common.lord_have_mercy, performer: reader, repeat: 40, when: "!priest"}
   - id: joined
     when: "!standalone"

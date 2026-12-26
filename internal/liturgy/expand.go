@@ -184,12 +184,15 @@ func paramEnv() (*cel.Env, error) {
 		cel.Variable("sunday", cel.BoolType), // the liturgical day is a Sunday (its vespers: Saturday evening)
 		cel.Variable("pascha_offset", cel.IntType),
 		cel.Variable("saturday", cel.BoolType),       // the liturgical day is a Saturday
+		cel.Variable("ordinary", cel.BoolType),       // out of the Triodia (Plan.Day.Period)
 		cel.Variable("great_doxology", cel.BoolType), // the great doxology is sung (the red sign; slot great_doxology)
 		cel.Variable("basil", cel.BoolType),          // the liturgy of St Basil the Great (slot basil)
 		cel.Variable("royal", cel.BoolType),          // the Royal Hours (slot royal_psalms)
 		cel.Variable("lent_polyeleos", cel.BoolType),
-		cel.Variable("feast_day", cel.BoolType),  // the day of a twelve feast itself (the Annunciation in Lent)
-		cel.Variable("psalmody", cel.StringType)) // short | sung | read (Params.Psalmody)
+		cel.Variable("cheesefare", cel.StringType), // Monday to Friday of the cheesefare week: mon … fri; ""
+		cel.Variable("three_bows", cel.BoolType),   // its Wednesday or Friday in the days of the Meeting
+		cel.Variable("feast_day", cel.BoolType),    // the day of a twelve feast itself (the Annunciation in Lent)
+		cel.Variable("psalmody", cel.StringType))   // short | sung | read (Params.Psalmody)
 }
 
 // Expand fills the template with the plan's slots and the loaded texts.
@@ -202,9 +205,11 @@ func Expand(t *Template, plan *Plan, texts map[string]corpus.Text, lang *Lang) (
 		"deacon": plan.Params.Deacon, "sunday": plan.Day.Weekday == time.Sunday.String(),
 		"pascha_offset":  plan.Day.PaschaOffset,
 		"saturday":       plan.Day.Weekday == time.Saturday.String(),
+		"ordinary":       plan.Day.Period == "ordinary",
 		"great_doxology": len(plan.Slots["great_doxology"]) > 0, "psalmody": plan.Params.PsalmodyOrDefault(),
 		"basil": len(plan.Slots["basil"]) > 0, "royal": len(plan.Slots["royal_psalms"]) > 0,
-		"lent_polyeleos": plan.Day.LentPolyeleos, "feast_day": plan.Day.FeastDay}
+		"lent_polyeleos": plan.Day.LentPolyeleos, "feast_day": plan.Day.FeastDay,
+		"cheesefare": plan.Day.Cheesefare, "three_bows": plan.Day.ThreeBows}
 	var out []RNode
 	missing := map[string]bool{}
 	titles := map[string]string{}

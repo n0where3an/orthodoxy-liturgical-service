@@ -96,13 +96,15 @@ var irmosReadings = map[string]string{
 // SupplementIrmoi completes the irmoi given by their first words from the
 // Irmologion: the irmos of the same ode whose text begins with the cue, of
 // the unit's tone first (any tone when one only matches). Meta
-// "completed_from" names the Irmologion's unit. Returns the number completed
+// "completed_from" names the Irmologion's unit (or the katavasia of the ode). Returns the number completed
 // and the cues left (warnings).
 func SupplementIrmoi(units []corpus.Unit) ([]corpus.Unit, []string) {
 	byOde := map[int][]irm{}
 	endings := map[string]string{}
+	whole := map[string]irm{} // the irmoi printed whole as the katavasia of the same ode
 	for _, u := range units {
 		if base, ok := strings.CutSuffix(u.ID, ".katavasia"); ok && !irmosCue(u.Body) {
+			whole[base+".irmos"] = irm{id: u.ID, fold: letters(u.Body), body: u.Body}
 			// Later words can differ between editions («разумейте» /
 			// «уразумейте»). Require a unique match beyond the cue.
 			words := strings.Fields(irmosVariant(letters(u.Body)))
@@ -196,6 +198,11 @@ func SupplementIrmoi(units []corpus.Unit) ([]corpus.Unit, []string) {
 			if len(hit) > 1 {
 				break
 			}
+		}
+		// Not in the Irmologion, but printed whole after the ode («Тебе видѣную
+		// дверь», Cheesefare Monday).
+		if k, ok := whole[u.ID]; got == nil && len(all) == 0 && ok && strings.HasPrefix(k.fold, cue+" ") {
+			got = &k
 		}
 		if got == nil {
 			reason := "not in the Irmologion"

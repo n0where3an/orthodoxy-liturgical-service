@@ -20,6 +20,13 @@ var triodionDays = map[int]string{
 // triodionDay: the day's id in triodionDays, or a weekday of Great Lent
 // (lentWeekday: w<week>_<day>, orthlib.ImportTriodionLent), "" otherwise.
 func triodionDay(day calendar.DayContext) string {
+	// The departed of the Meatfare Saturday a week earlier (liturgicalDay).
+	switch {
+	case day.PaschaOffset == meatfareSaturday && day.Departed == "":
+		return ""
+	case day.PaschaOffset == prodigalSaturday && day.Departed == calendar.DepartedMeatfare:
+		return triodionDays[meatfareSaturday]
+	}
 	if d := triodionDays[day.PaschaOffset]; d != "" {
 		return d
 	}

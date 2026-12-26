@@ -65,6 +65,20 @@ func TestIrmoiUnknownTone(t *testing.T) {
 	}
 }
 
+// An irmos that the Irmologion has not is taken from the katavasia of its ode.
+func TestIrmoiFromKatavasia(t *testing.T) {
+	const ode = "tp.cheesefare_mon.canon.2.ode.9."
+	units := []corpus.Unit{
+		{ID: ode + "irmos", Tone: 1, Body: "Тебѐ ви́дѣнꙋю две́рь:"},
+		{ID: ode + "katavasia", Tone: 1, Body: "Тебѐ ви́дѣнꙋю две́рь і҆езекі́илемъ прⷪ҇ро́комъ, є҆́юже никто́же про́йде, то́кмѡ бг҃ъ є҆ди́нъ"},
+		{ID: "ir.irmos.1.9.1", Tone: 1, Body: "Ѡ҆́бразъ чи́стагѡ рождества̀ твоегѡ̀"},
+	}
+	got, w := SupplementIrmoi(units)
+	if len(w) != 0 || got[0].Body != units[1].Body || got[0].Meta["completed_from"] != ode+"katavasia" {
+		t.Errorf("%+v, %v", got[0], w)
+	}
+}
+
 func TestIrmoiVariants(t *testing.T) {
 	irm, _, err := ImportIrmoi(extractedRoot(t))
 	if err != nil {

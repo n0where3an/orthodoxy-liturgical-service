@@ -5,6 +5,11 @@ nodes:
       - {id: polyeleos_rubric, rubric: polyeleos, audience: laity}
       - {id: polyeleos_134, ref: ps.psalm.134, performer: choir}
       - {id: polyeleos_135, ref: ps.psalm.135, performer: choir}
+  # От Недели блуднаго сына до сыропустной — третий псалом «На реках вавилонских».
+  - id: polyeleos_third_group
+    if_slot: polyeleos_third
+    children:
+      - {id: polyeleos_third, slot: polyeleos_third, performer: choir}
   - {id: magnification, slot: magnification, performer: choir}
   # В воскресенье — «Ангельский собор» (тропари по непорочнах).
   - id: evlogitaria_group

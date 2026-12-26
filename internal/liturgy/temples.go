@@ -30,7 +30,10 @@ type Temple struct {
 	Kontakion string     `yaml:"kontakion" json:"kontakion"`
 	// LitiyaPrefix identifies a vigil outside the usual me.MM.DD.gvespers section.
 	LitiyaPrefix string `yaml:"litiya_prefix" json:"-"`
-	month, day   int
+	// Canon: the canon of the church where it is not the first of its service
+	// (me.10.01a.matins.canon.1); see loadTempleCanon.
+	Canon      string `yaml:"canon" json:"-"`
+	month, day int
 }
 
 // Temples is the list of dedications to choose from (data/calendar/temples.yaml).

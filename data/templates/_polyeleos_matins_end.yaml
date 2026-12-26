@@ -21,4 +21,4 @@ nodes:
   - {id: end_trisagion, include: trisagion_to_our_father}
   - {id: end_troparia, slot: end_troparia, performer: choir}
   - {id: augmented, include: augmented_litany, when: priest}
-  - {id: bows, include: three_bows}
+  - {id: bows, include: three_bows, when: lent_polyeleos || three_bows}

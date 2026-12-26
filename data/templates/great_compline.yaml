@@ -161,13 +161,22 @@ nodes:
       - {id: doxology_6, ref: ch.compline.doxology.6, performer: reader}
       - id: octoechos_canon
         unless_slot: great_canon
+        when: "!three_bows"
         children:
           - {id: canon_rubric, rubric: compline_canon, audience: kliros}
           - {id: canon, slot: canon, performer: reader}
+      # Сырная седмица: трипеснец утренний (в дни Сретения) и канон святого,
+      # чья служба приходится на сырную субботу.
+      - id: compline_triode_group
+        if_slot: compline_triode
+        children:
+          - {id: compline_triode_rubric, rubric: compline_triode, audience: kliros}
+          - {id: compline_triode, slot: compline_triode, performer: reader}
+      - {id: cheesefare_truly_meet, ref: ch.lit.it_is_truly_meet, performer: reader, when: cheesefare != ""}
       - {id: trisagion_3, include: trisagion_to_our_father}
-      - {id: polyeleos_kontakion, slot: kontakion, performer: reader, when: lent_polyeleos}
+      - {id: polyeleos_kontakion, slot: kontakion, performer: reader, when: lent_polyeleos || cheesefare != ""}
       - id: lord_of_hosts_group
-        when: "!lent_polyeleos"
+        when: "!lent_polyeleos && cheesefare == ''"
         children:
           - {id: lord_of_hosts, ref: ch.gcompline.lord_of_hosts, performer: choir}
           - {id: lord_of_hosts_2, ref: ch.gcompline.lord_of_hosts, performer: choir}
@@ -193,7 +202,7 @@ nodes:
       - {id: god_be_merciful_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
       - {id: amen_3, ref: common.amen, performer: reader}
       # В Великий пост — молитва св. Ефрема с поклонами.
-      - {id: bows, include: three_bows, when: lent_polyeleos}
+      - {id: bows, include: three_bows, when: lent_polyeleos || three_bows}
       - id: lent_ephrem
         if_slot: lent
         children:
@@ -210,9 +219,9 @@ nodes:
       - {id: end_glory_now, ref: common.glory_now, performer: reader}
       - {id: end_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
       - {id: end_bless, ref: common.bless, performer: reader}
-      - {id: short_dismissal, include: dismissal, when: lent_polyeleos}
+      - {id: short_dismissal, include: dismissal, when: lent_polyeleos || cheesefare != ""}
       - id: long_dismissal
-        when: "!lent_polyeleos"
+        when: "!lent_polyeleos && cheesefare == ''"
         children:
           - {id: merciful_master, ref: ch.gcompline.merciful_master, performer: priest, voice: aloud, when: priest}
           - id: forgiveness

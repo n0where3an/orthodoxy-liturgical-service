@@ -30,14 +30,14 @@ var (
 	reLitBeat      = regexp.MustCompile(`бла?женна[^.]*`)
 	// «песнь г-я, и ѕ-я» (the Meeting): an ode after «и» with its ending.
 	reLitBeatOde = regexp.MustCompile(`(?:(а|в|г)-го (?:канона )?)?песн[ьи] (\S+?)(?:-я|-ю)?[ ,.:]|и (\S{1,4}?)-[яю][ ,.:]`)
-	reLitProk    = regexp.MustCompile(`прокимен,?\s*(?:песнь бцды,? |стаго,?\s*)?(?:глас (\S+?)[.:,]\s*|:\s*)(?:песнь бцды:\s*)?(.+?)\s*стих:\s*(.+?)\s*(?:всякое дыхание|апсл|апостол|еиглие|евангелие)`)
+	reLitProk    = regexp.MustCompile(`прокимен,?\s*(?:песнь бцды,? |стаго,?\s*)?(?:глас (\S+?)[.:,]\s*|[:.]\s*)(?:песнь бцды:\s*)?(.+?)\s*стих:\s*(.+?)\s*(?:всякое дыхание|апсл|апостол|еиглие|евангелие)`)
 	// The special Sundays (ImportSpecialDays): also «прокимен, глас д, песнь
 	// оцев: …», «прокимен гласа: и стых, глас д: …» (the tone's, then the
 	// saints'). Not for the days, whose rubrics only mention such a Sunday.
 	reSpecProk     = regexp.MustCompile(`прокимен,?\s*(?:гласа:?\s*и (?:стаго|стых),?\s*)?(?:песнь (?:бцды|оцев),? |стаго,?\s*)?(?:глас (\S+?)[.:,]\s*|:\s*)(?:песнь (?:бцды|оцев):\s*)?(.+?)\s*стих:\s*(.+?)\s*(?:всякое дыхание|апсл|апостол|еиглие|евангелие)`)
 	reLitApostle   = regexp.MustCompile(`(?:апсл|апостол|апстол)[^.]*?зачало (\S+?)(,?\s+от полу)?[.,:]`)
 	reLitAlleluia  = regexp.MustCompile(`аллилуиа[,.]? глас (\S+?)[.:]\s*(.+?)\s*(?:стих:\s*(.+?)\s*)?(?:еиглие|евангелие)`)
-	reLitGospel    = regexp.MustCompile(`(?:еиглие|евангелие) (?:от )?(матфеа|марка|луки|иоанна)[^.]*?зачало (\S+?)(,?\s+от полу)?[.,:]`)
+	reLitGospel    = regexp.MustCompile(`(?:еиглие|евангелие),? (?:от )?(матфеа|марка|луки|иоанна)[^.]*?(?:зачало|зач\.) (\S+?)(,?\s+от полу)?[.,:]`)
 	reLitZadost    = regexp.MustCompile(`(?:за достойно|вместо достойн[оа])[^:]*?ирмос:\s*(.+?)[:.]`)
 	reLitKinonik   = regexp.MustCompile(`причастен:\s*(.+?)(?::|\.|$)`)
 	reLitAntiphonN = regexp.MustCompile(`антифон `)

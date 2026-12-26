@@ -214,8 +214,25 @@ nodes:
   - {id: praises_149, ref: ch.matins.praises.149, performer: reader, when: psalmody == "read"}
   - {id: praises, slot: praises, performer: choir}
   - {id: lent_ending, include: polyeleos_matins_end, when: lent_polyeleos}
+  # Сырная седмица: славословие читается, стиховна Триоди.
+  - id: cheesefare_ending
+    when: "!lent_polyeleos && cheesefare != ''"
+    if_slot: aposticha
+    children:
+      - {id: cheesefare_end, include: polyeleos_matins_end}
+      - id: cheesefare_he_who_is
+        when: priest
+        children:
+          - {id: cheesefare_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+          - {id: cheesefare_bless, ref: common.bless, performer: choir}
+          - {id: cheesefare_he_who_is_priest, ref: sl.matins.he_who_is, performer: priest, voice: aloud}
+          - {id: cheesefare_he_who_is_amen, ref: common.amen, performer: choir}
+          - {id: cheesefare_confirm, ref: lit.confirm_the_faith, performer: choir}
+      - {id: cheesefare_first_hour, rubric: first_hour_follows, when: "!standalone"}
+      - {id: cheesefare_dismissal, include: dismissal, when: standalone}
   - id: festal_ending
     when: "!lent_polyeleos"
+    unless_slot: aposticha
     children:
       - {id: who_showed_light, ref: ch.matins.glory_to_thee_who_showed, performer: priest, voice: aloud}
       - {id: great_doxology_1, ref: ch.matins.great_doxology.1, performer: choir}
@@ -265,6 +282,7 @@ nodes:
       - {id: he_who_is, ref: sl.matins.he_who_is, performer: priest, voice: aloud}
       - {id: he_who_is_amen, ref: common.amen, performer: choir}
       - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
+      - {id: feast_bows, include: three_bows, when: three_bows}
       - id: gospel_sticheron_group
         if_slot: gospel_sticheron
         children:

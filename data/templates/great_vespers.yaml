@@ -146,6 +146,11 @@ nodes:
   # Стих (в субботу вечера — три стиха, прокимен между ними).
   - {id: prokeimenon_verse, slot: prokeimenon_verse, performer: reader}
   - {id: prokeimenon_again, slot: prokeimenon, performer: choir}
+  # Среда сырной седмицы вечера: паремия и второй прокимен (Триодь).
+  - id: triodion_reading_group
+    if_slot: triodion_reading
+    children:
+      - {id: triodion_reading, slot: triodion_reading, performer: reader}
   - {id: paremias, slot: paremias, performer: reader}
   # Навечерие Рождества и Богоявления в субботу или воскресенье: по
   # паремиях малая ектения, прокимен, Апостол, аллилуиа, Евангелие.
@@ -203,6 +208,8 @@ nodes:
       - {id: psalm_33, ref: ch.vigil.psalm_33, performer: choir}
       - {id: blessing, ref: sl.lit.blessing_of_the_lord, performer: priest, voice: aloud}
       - {id: blessing_amen, ref: common.amen, performer: choir}
+      # Сретение в среду и пяток сырной: на конец вечерни три поклона.
+      - {id: feast_bows, include: three_bows, when: three_bows}
       - {id: matins_follows, rubric: matins_follows}
 
   # --- Бдение без литии: сразу утреня ---
@@ -219,6 +226,13 @@ nodes:
     children:
       - {id: eve_water_chin, include: great_blessing_of_water}
 
+  # Конец вечерни в среду сырной седмицы: три великих поклона, «Буди имя
+  # Господне», псалом 33 (Триодь).
+  - id: thursday_end_group
+    if_slot: thursday_end
+    children:
+      - {id: thursday_bows, include: three_bows}
+      - {id: thursday_end, slot: thursday_end, performer: reader}
   # --- Окончание великой вечерни без бдения ---
   - id: ending
     if_slot: plain_beginning

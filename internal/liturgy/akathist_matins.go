@@ -40,17 +40,25 @@ func akathistCanon(f Facts, section string) ([]SlotItem, error) {
 		}
 		items = append(items, reader(fmt.Sprintf("ch.canon.ode.%d", o)))
 		if o <= 5 {
-			// The church's canon (the Theotokos's of Sunday matins) with its irmos.
-			b := fmt.Sprintf("matins.canon.3.ode.%d", o)
-			trop := f.SundayOctoechos[b+".troparion"]
-			if len(trop) == 0 {
-				return nil, fmt.Errorf("Octoechos tone %d: no canon of the Theotokos, ode %d", f.Day.Tone, o)
-			}
-			if ir := first(f.SundayOctoechos, b+".irmos"); ir != "" {
-				items = append(items, choir(ir))
-			}
-			for _, t := range trop {
-				items = append(items, choir(t))
+			// The church's canon (else the Theotokos's of Sunday matins) with its
+			// irmos. «Аще ли храм Богородицы, поем канон праздника Богородицы, со
+			// ирмосом на 12»: the Akathist's alone.
+			if f.templeForTheotokos() && f.Temple.Kind == TempleTheotokos {
+				items = append(items, choir(kat))
+			} else {
+				ir, trop, th, err := f.churchOde(o)
+				if err != nil {
+					return nil, err
+				}
+				if ir != "" {
+					items = append(items, choir(ir))
+				}
+				for _, t := range trop {
+					items = append(items, choir(t))
+				}
+				if th != "" && f.templeForTheotokos() {
+					items = append(items, choir(th))
+				}
 			}
 			for _, t := range ak {
 				items = append(items, choir(t))

@@ -338,9 +338,6 @@ units:
   - key: me.01.25.matins.canon.2.ode.6.irmos
     source: de.maltzew.oktoichos1
     text: "Den Jonas spie aus seinem Innern wie eine Leibesfrucht das Seethier, so wie es ihn empfangen hatte. Das der Jungfrau innewohnende und von ihr Fleisch nehmende Wort aber ging hindurch, sie unversehrt bewahrend: denn von der Verwesung, die es nicht erlitt, bewahrte es auch die Gebärerin frei."
-  - key: me.11.21.matins.canon.4.ode.6.troparion.1
-    source: de.maltzew.oktoichos1
-    text: "Den Jonas spie aus seinem Innern wie eine Leibesfrucht das Seethier, so wie es ihn empfangen hatte. Das der Jungfrau innewohnende und von ihr Fleisch nehmende Wort aber ging hindurch, sie unversehrt bewahrend: denn von der Verwesung, die es nicht erlitt, bewahrte es auch die Gebärerin frei."
   - key: me.12.06.matins.canon.3.ode.6.irmos
     source: de.maltzew.oktoichos1
     text: "Den Jonas spie aus seinem Innern wie eine Leibesfrucht das Seethier, so wie es ihn empfangen hatte. Das der Jungfrau innewohnende und von ihr Fleisch nehmende Wort aber ging hindurch, sie unversehrt bewahrend: denn von der Verwesung, die es nicht erlitt, bewahrte es auch die Gebärerin frei."
@@ -388,9 +385,6 @@ units:
   - key: me.09.01.matins.canon.1.ode.7.irmos
     source: de.maltzew.oktoichos1
     text: "Die zur Gottesfurcht zusammen erzogenen Jünglinge verachteten den gottlosen Befehl und erschraken nicht vor der Drohung des Feuers, sondern, mitten in der Flammengluth stehend, sangen sie: Gott der Väter, gelobt bist du!"
-  - key: me.11.21.matins.canon.4.ode.7.troparion.1
-    source: de.maltzew.oktoichos1
-    text: "Die zur Gottesfurcht zusammen erzogenen Jünglinge verachteten den gottlosen Befehl und erschraken nicht vor der Drohung des Feuers, sondern, mitten in der Flammengluth stehend, sangen sie: Gott der Väter, gelobt bist du!"
   - key: me.12.15.matins.canon.2.ode.7.irmos
     source: de.maltzew.oktoichos1
     text: "Die zur Gottesfurcht zusammen erzogenen Jünglinge verachteten den gottlosen Befehl und erschraken nicht vor der Drohung des Feuers, sondern, mitten in der Flammengluth stehend, sangen sie: Gott der Väter, gelobt bist du!"
@@ -409,9 +403,6 @@ units:
     source: de.maltzew.oktoichos1
     text: "Der thauträufelnde Flammenofen zeigte ein Vorbild des übernatürlichen Wunders. Denn nicht verbrennt er die Jünglinge, welche er empfing: so auch nicht das Feuer der Gottheit der Jungfrau Schooss, in den es eingeht. Desshalb wollen wir lobpreisend singen: Es lobe die ganze Schöpfung den Herrn, und erhebe ihn in alle Ewigkeiten!"
   - key: me.08.08.matins.canon.2.ode.8.irmos
-    source: de.maltzew.oktoichos1
-    text: "Der thauträufelnde Flammenofen zeigte ein Vorbild des übernatürlichen Wunders. Denn nicht verbrennt er die Jünglinge, welche er empfing: so auch nicht das Feuer der Gottheit der Jungfrau Schooss, in den es eingeht. Desshalb wollen wir lobpreisend singen: Es lobe die ganze Schöpfung den Herrn, und erhebe ihn in alle Ewigkeiten!"
-  - key: me.11.21.matins.canon.4.ode.8.troparion.1
     source: de.maltzew.oktoichos1
     text: "Der thauträufelnde Flammenofen zeigte ein Vorbild des übernatürlichen Wunders. Denn nicht verbrennt er die Jünglinge, welche er empfing: so auch nicht das Feuer der Gottheit der Jungfrau Schooss, in den es eingeht. Desshalb wollen wir lobpreisend singen: Es lobe die ganze Schöpfung den Herrn, und erhebe ihn in alle Ewigkeiten!"
   - key: me.12.06.matins.canon.3.ode.8.irmos
@@ -4764,9 +4755,6 @@ units:
   - key: ir.irmos.3.8.1
     source: de.maltzew.oktoichos1
     text: "In unerträglichem Feuer weilend, durch die Gluth aber nicht versehrt, sangen die in Gottesfurcht dastehenden Jünglinge das göttliche Loblied: Lobet, alle Werke des Herrn, den Herrn, und erhebet ihn hoch in alle Ewigkeit!"
-  - key: me.01.17.matins.canon.3.ode.8.troparion.1
-    source: de.maltzew.oktoichos1
-    text: "In unerträglichem Feuer weilend, durch die Gluth aber nicht versehrt, sangen die in Gottesfurcht dastehenden Jünglinge das göttliche Loblied: Lobet, alle Werke des Herrn, den Herrn, und erhebet ihn hoch in alle Ewigkeit!"
   - key: me.01.27.matins.canon.3.ode.8.irmos
     source: de.maltzew.oktoichos1
     text: "In unerträglichem Feuer weilend, durch die Gluth aber nicht versehrt, sangen die in Gottesfurcht dastehenden Jünglinge das göttliche Loblied: Lobet, alle Werke des Herrn, den Herrn, und erhebet ihn hoch in alle Ewigkeit!"
@@ -5523,7 +5511,7 @@ units:
   - key: ir.irmos.3.6.2
     source: de.maltzew.oktoichos1
     text: "Es rief zu dir der Greis, nachdem er gesehen das Heil, das da kam für die Völker von Gott: Christos, du bist mein Gott!"
-  - key: me.01.17.matins.canon.3.ode.6.troparion.1
+  - key: me.02.02.matins.canon.1.ode.6.irmos
     source: de.maltzew.oktoichos1
     text: "Es rief zu dir der Greis, nachdem er gesehen das Heil, das da kam für die Völker von Gott: Christos, du bist mein Gott!"
   - key: oc.3.fri.matins.canon.1.ode.6.troparion.1
@@ -9708,7 +9696,7 @@ units:
     source: de.maltzew.oktoichos2
     text: "Die heiligen Martyrer kämpften auf Erden, sie blieben standhaft in der Luft, sie wurden dem Feuer übergeben, das Wasser nahm sie auf: ihnen gilt das Wort: Wir gingen durch Feuer und Wasser, und du führtest uns heraus zur Erquickung; auf ihre Fürbitten, o Gott, erbarme dich unser!"
   # PDF p. 385
-  - key: oc.5.sat.matins.praises.sticheron.5
+  - key: oc.5.sat.matins.praises.departed
     source: de.maltzew.oktoichos2
     text: "Der du mich-erschufest, o Herr, und auf mich deine Hand legtest, und mir, ein Gebot gebend, sagtest: „Du sollst wieder zur Erde zurückkehren“, lehre mich deinen rechten Weg, vergebend mir die Versündigungen, er lass mir und erlöse mich, ich flehe zu dir, als Menschenliebender!"
   - key: oc.5.sat.matins.praises.theotokion
@@ -13885,7 +13873,7 @@ units:
   - key: ir.irmos.8.3.5
     source: de.maltzew.oktoichos2
     text: "Befestige unser Gemüth und unsere Herzen, der du durch das Wort die Himmel befestigt hast, damit wir dich besingen und rühmen zur Erlösung unserer Seelen!"
-  - key: me.05.30.matins.canon.1.ode.1.troparion.4
+  - key: me.05.30.matins.canon.1.ode.3.irmos
     source: de.maltzew.oktoichos2
     text: "Befestige unser Gemüth und unsere Herzen, der du durch das Wort die Himmel befestigt hast, damit wir dich besingen und rühmen zur Erlösung unserer Seelen!"
   - key: oc.8.tue.matins.canon.1.ode.3.theotokion
@@ -14693,10 +14681,7 @@ units:
   - key: ir.irmos.8.1.2
     source: de.maltzew.oktoichos2
     text: "Des Kreuzes senkrechte Linie zeichnend mit dem Stabe, zertheilte Moses das rothe Meer dem wandernden Israel; als, er aber die Querlinie dieser unbesiegbaren Waffe zeichnete, liess er das Meer wieder zusammenfliessen, dasselbe den Wagen des Pharao entgegenschlagend. Desshalb lasset uns lobsingen Christo, unserm Gott, denn er ward verherrlicht!"
-  - key: me.09.01.matins.canon.5.ode.1.troparion.1
-    source: de.maltzew.oktoichos2
-    text: "Des Kreuzes senkrechte Linie zeichnend mit dem Stabe, zertheilte Moses das rothe Meer dem wandernden Israel; als, er aber die Querlinie dieser unbesiegbaren Waffe zeichnete, liess er das Meer wieder zusammenfliessen, dasselbe den Wagen des Pharao entgegenschlagend. Desshalb lasset uns lobsingen Christo, unserm Gott, denn er ward verherrlicht!"
-  - key: me.09.08.matins.canon.3.ode.1.troparion.1
+  - key: me.09.14.matins.canon.1.ode.1.irmos
     source: de.maltzew.oktoichos2
     text: "Des Kreuzes senkrechte Linie zeichnend mit dem Stabe, zertheilte Moses das rothe Meer dem wandernden Israel; als, er aber die Querlinie dieser unbesiegbaren Waffe zeichnete, liess er das Meer wieder zusammenfliessen, dasselbe den Wagen des Pharao entgegenschlagend. Desshalb lasset uns lobsingen Christo, unserm Gott, denn er ward verherrlicht!"
   - key: oc.8.fri.matins.canon.1.ode.1.troparion.1
@@ -14763,7 +14748,7 @@ units:
   - key: ir.irmos.8.5.2
     source: de.maltzew.oktoichos2
     text: "O dreimalseligstes Holz, an welches gekreuzigt ward Christos, der König und Herr, durch welches fiel, der durch das Holz betrog, getäuscht durch den im Fleische an dich gehefteten Gott, durch ihn, der Frieden schenkt unseren Seelen!"
-  - key: me.09.01.matins.canon.4.ode.5.troparion.1
+  - key: me.09.14.matins.canon.1.ode.5.irmos
     source: de.maltzew.oktoichos2
     text: "O dreimalseligstes Holz, an welches gekreuzigt ward Christos, der König und Herr, durch welches fiel, der durch das Holz betrog, getäuscht durch den im Fleische an dich gehefteten Gott, durch ihn, der Frieden schenkt unseren Seelen!"
   - key: oc.8.fri.matins.canon.1.ode.5.troparion.1
@@ -14821,10 +14806,7 @@ units:
   - key: ir.irmos.8.7.2
     source: de.maltzew.oktoichos2
     text: "Der unsinnige Befehl des bösen Tyrannen erschreckte die Völker, Drohungen sprühend und gotteslästerliche Schmähungen; dennoch schreckte die drei Jünglinge nicht die thierische Raserei, nicht das fressende Feuer, sondern mit dem gegen die Flammen wehenden, thauspendenden Geiste im Feuer weilend, sangen sie: Der Väter und unser hochgepriesener Gott, gelobt bist du!"
-  - key: me.08.01.matins.canon.3.ode.7.troparion.1
-    source: de.maltzew.oktoichos2
-    text: "Der unsinnige Befehl des bösen Tyrannen erschreckte die Völker, Drohungen sprühend und gotteslästerliche Schmähungen; dennoch schreckte die drei Jünglinge nicht die thierische Raserei, nicht das fressende Feuer, sondern mit dem gegen die Flammen wehenden, thauspendenden Geiste im Feuer weilend, sangen sie: Der Väter und unser hochgepriesener Gott, gelobt bist du!"
-  - key: me.09.01.matins.canon.4.ode.7.troparion.1
+  - key: me.09.14.matins.canon.1.ode.7.irmos
     source: de.maltzew.oktoichos2
     text: "Der unsinnige Befehl des bösen Tyrannen erschreckte die Völker, Drohungen sprühend und gotteslästerliche Schmähungen; dennoch schreckte die drei Jünglinge nicht die thierische Raserei, nicht das fressende Feuer, sondern mit dem gegen die Flammen wehenden, thauspendenden Geiste im Feuer weilend, sangen sie: Der Väter und unser hochgepriesener Gott, gelobt bist du!"
   - key: me.09.15.matins.canon.1.ode.7.irmos
@@ -14880,7 +14862,7 @@ units:
     source: de.maltzew.oktoichos2
     text: "Vom heiligen Leben, o Gebieterin, bin ich abgefallen, zur Sünde unaufhaltsam gezogen, und von ihr unterjocht, beraubt der durch Christos geschenkten Freiheit und wahren Gerechtigkeit; doch verachte nicht, o Schatz des Heiles, mich, den zu dir fliehenden Nackten und Verarmten!"
   # PDF p. 1180
-  - key: me.09.01.matins.canon.5.ode.9.troparion.1
+  - key: me.09.14.matins.canon.2.ode.9.irmos
     source: de.maltzew.oktoichos2
     text: "Der durch die Speise des Baumes dem Geschlechte entstandene Tod ward heut durch das Kreuz vernichtet; denn die auf alle Geschlechter vererbte Verfluchung der Urmutter ward getilgt durch den Sprossen der unschuldigen Gottesmutter, welche alle Kräfte der Himmel hochpreisen!"
   - key: me.10.04a.matins.canon.1.ode.9.irmos

@@ -85,6 +85,10 @@ type DaySummary struct {
 	// FeastDay: the day of the feast itself (not its forefeast, afterfeast).
 	LentPolyeleos bool `json:"lent_polyeleos,omitempty"`
 	FeastDay      bool `json:"feast_day,omitempty"`
+	// Cheesefare: a weekday of the cheesefare week, mon … fri; ThreeBows: its
+	// Wednesday or Friday with the Meeting, its forefeast or afterfeast.
+	Cheesefare string `json:"cheesefare,omitempty"`
+	ThreeBows  bool   `json:"three_bows,omitempty"`
 }
 
 // Planner builds plans.
@@ -103,13 +107,13 @@ func (e *UnsupportedError) Error() string { return fmt.Sprintf("%s (rule %s)", e
 
 // toneKinds: the Menaion units whose tones the selectors need (theotokia
 // by the tone of «Слава», prokeimena).
-var toneKinds = []string{"presanctified.glory", "gvespers.lic.glory", "gvespers.lic.now", "gvespers.litiya.glory", "gvespers.aposticha.glory", "gvespers.lic.sticheron",
+var toneKinds = []string{"matins.troparion", "presanctified.glory", "gvespers.lic.glory", "gvespers.lic.now", "gvespers.litiya.glory", "gvespers.aposticha.glory", "gvespers.lic.sticheron",
 	"gvespers.litiya.sticheron", "gvespers.aposticha.sticheron", "lit.prokeimenon", "lit.alleluia.verse", "matins.prokeimenon",
 	"vespers.lic.glory", "vespers.lic.glory_now", "vespers.aposticha.glory"}
 
 // Plan resolves service on liturgical day d.
 func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, params Params) (*Plan, error) {
-	day := calendar.NewDayContext(d)
+	day := liturgicalDay(d)
 	// The Friday Presanctified contains the entire Saturday vespers.
 	// Use Friday's plan, including its readings, litany and dismissal.
 	if service == "vespers" && day.Weekday == time.Saturday && day.PaschaOffset >= -43 && day.PaschaOffset <= -8 {
@@ -118,7 +122,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	md, poly := lentSaintDay(day)
 	nextPoly := false
 	if service == "liturgy" && day.PaschaOffset >= -50 && day.PaschaOffset <= -10 {
-		_, nextPoly = lentSaintDay(calendar.NewDayContext(d.AddDays(1)))
+		_, nextPoly = lentSaintDay(liturgicalDay(d.AddDays(1)))
 	}
 	if service == "vespers" && poly && (day.Weekday == time.Thursday || (day.Weekday == time.Friday && day.PaschaOffset == -16)) {
 		return p.Plan(ctx, d.AddDays(-1), "liturgy", params)
@@ -151,7 +155,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			men = local
 		}
 	}
-	if params.Litiya {
+	if params.Litiya || temple != nil && temple.IsFeastDay(int(md.Month), md.Day) {
 		singOptionalLitiya(men)
 	}
 	f := Facts{Day: day, Menaion: men, Temple: temple, NewMartyrs: own != nil && council == "", Council: council, Octoechos: oct, LentSaint: poly, NextLentSaint: nextPoly, rules: p.Rules}
@@ -181,6 +185,9 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		if f.Of, err = ml.UnitMeta(ctx, ids, "of"); err != nil {
 			return nil, err
 		}
+		if f.CopiedFrom, err = ml.UnitMeta(ctx, ids, "copied_from"); err != nil {
+			return nil, err
+		}
 	}
 	if f.Feast != nil && f.Feast.Offset == nil && !f.Feast.IsFeastDay(day) {
 		if f.FeastMenaion, err = MenaionFacts(ctx, p.Menaion, f.Feast.from); err != nil {
@@ -203,7 +210,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	// Saints use the Menaion of the following liturgical day.
 	if service == "vespers" && day.PaschaOffset == 7 ||
 		service == "compline" && (day.PaschaOffset == 54 || day.PaschaOffset == 55) {
-		if f.NextMenaion, err = MenaionFacts(ctx, p.Menaion, calendar.NewDayContext(d.AddDays(1)).Menaion); err != nil {
+		if f.NextMenaion, err = MenaionFacts(ctx, p.Menaion, liturgicalDay(d.AddDays(1)).Menaion); err != nil {
 			return nil, err
 		}
 	}
@@ -281,25 +288,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			f.Tones[id] = t
 		}
 	}
-	// Wednesday and Friday of the cheesefare week: the Lenten hours with the
-	// 6th hour's prophecy (tp.cheesefare_wed/fri.hour6.*); the day stays
-	// one of the Menaion for the other services.
-	if id := cheesefareHourDays[day.PaschaOffset]; id != "" && HourPosition(service) > 0 {
-		ids, err := p.Menaion.ListIDs(ctx, "tp."+id+".")
-		if err != nil {
-			return nil, err
-		}
-		f.Triodion = map[string]string{}
-		for _, uid := range ids {
-			f.Triodion[strings.TrimPrefix(uid, "tp."+id+".")] = uid
-		}
-		tones, err := p.Menaion.UnitTones(ctx, ids)
-		if err != nil {
-			return nil, err
-		}
-		for uid, t := range tones {
-			f.Tones[uid] = t
-		}
+	// The cheesefare week: the Triodion of the day beside the Menaion
+	// (cheesefare.go), the prophecy of the 6th hour among it.
+	if err := p.loadCheesefare(ctx, &f, service); err != nil {
+		return nil, err
 	}
 	if f.Special = specialSunday(day); f.Special == "" {
 		f.Special = specialSaturday(day)
@@ -324,11 +316,11 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	f.EveOf = eveOf(day)
 	eveFeastDay := day
 	if f.EveOf != "" {
-		eveFeastDay = calendar.NewDayContext(d.AddDays(1))
+		eveFeastDay = liturgicalDay(d.AddDays(1))
 	} else if service == "vespers" || service == "compline" {
 		// The vespers and the great compline of the feast itself, served on
 		// its eve.
-		f.EveOf = eveOf(calendar.NewDayContext(d.AddDays(-1)))
+		f.EveOf = eveOf(liturgicalDay(d.AddDays(-1)))
 	}
 	if f.EveOf != "" {
 		f.Eve = map[string]string{}
@@ -383,8 +375,11 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	// inserted between the feast and the day's saint. A temple may
 	// designate a particular service within the Menaion (me.MM.DDp).
 	if (weekdayBook != "" || f.TriodionDay == "sat_trinity") && day.Weekday == time.Saturday && service == "matins" && f.Temple != nil {
-		if book, _, ok := strings.Cut(f.Temple.Troparion, ".troparion."); ok {
-			base := book + ".matins.canon.1."
+		base, err := templeCanonPrefix(ctx, p.Menaion, f.Temple)
+		if err != nil {
+			return nil, err
+		}
+		if base != "" {
 			ids, err := p.Menaion.ListIDs(ctx, base)
 			if err != nil {
 				return nil, err
@@ -392,6 +387,11 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			for _, id := range ids {
 				f.Triodion["temple."+strings.TrimPrefix(id, base)] = id
 			}
+		}
+	}
+	if day.Weekday == time.Saturday && service == "matins" && weekdayBook == "" {
+		if f.TempleCanon, err = loadTempleCanon(ctx, p.Menaion, f); err != nil {
+			return nil, err
 		}
 	}
 	if f.Sign, err = p.daySign(ctx, day.Menaion); err != nil {
@@ -411,7 +411,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if service == "vespers" {
 		// «Егда прилучится празднество… глаголем на утрени две кафисмы, а
 		// третию рядовую на вечерни» (Устав о Псалтири).
-		eve := calendar.NewDayContext(d.Eve())
+		eve := liturgicalDay(d.Eve())
 		evm, err := MenaionFacts(ctx, p.Menaion, eve.Menaion)
 		if err != nil {
 			return nil, err
@@ -454,7 +454,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		case reLentWeekday.MatchString(f.TriodionDay):
 			f.OdeSet = "lent" // «Во стую и великую четыредесятницу стихословятся песни сице»
 		}
-		if params.Typikon {
+		// «Песней во псалтири не глаголем» in the meatfare week and on Monday,
+		// Tuesday and Thursday of the cheesefare week; on a feast the verses are
+		// the Irmologion's.
+		if params.Typikon && !(f.OdeSet == "weekday" && (meatfareWeek(day) || f.Cheesefare != "" && !f.lentenCheesefare())) {
 			set := f.OdeSet
 			if set == "feast" {
 				set = "sunday" // «песней стихи, поемии в недели и праздники»
@@ -496,6 +499,9 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		if f.Katavasia, f.KatavasiaSeasonal, err = p.Katavasia.ForSeason(ctx, p.Menaion, day.Menaion); err != nil {
 			return nil, err
 		}
+	}
+	if service == "matins" && prepSundayIDs[f.TriodionDay] && p.Katavasia != nil {
+		f.KatavasiaDefault = p.Katavasia.Default
 	}
 	if service == "matins" && day.Weekday == time.Sunday {
 		f.Eothinon = day.Eothinon
@@ -550,8 +556,19 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			annMarkHours(f, service, slots)
 		}
 	}
-	if f.LentSaint && (day.Weekday == time.Saturday || day.Weekday == time.Sunday) {
+	prepComposed := (service == "vespers" || service == "matins") && f.prepKind() != "" // prep_sundays.go
+	if f.LentSaint && !prepComposed && (day.Weekday == time.Saturday || day.Weekday == time.Sunday) {
 		if err := lentWeekend(f, service, slots); err != nil {
+			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+		}
+	}
+	if f.Joined != nil && f.forefeastDay() {
+		if err := joinedForefeastOverlay(f, service, slots); err != nil {
+			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+		}
+	}
+	if f.Cheesefare != "" && len(f.Triodion) > 0 {
+		if err := cheesefareOverlay(f, service, slots); err != nil {
 			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
 		}
 	}
@@ -559,7 +576,8 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		return nil, err
 	}
 	templeSticheron := r.TempleLitiya && len(slots["litiya"]) == 0 ||
-		paschalSunday && sunday.name != "myrrh" || f.Council != "" && service == "vespers"
+		paschalSunday && sunday.name != "myrrh" || f.Council != "" && service == "vespers" ||
+		service == "vespers" && f.prepTempleLitiya()
 	if templeSticheron && f.Typikon && f.Temple != nil && len(slots["vigil"]) > 0 {
 		items, err := templeLitiya(ctx, p.Menaion, f.Temple, slots["litiya"])
 		if err != nil {
@@ -595,9 +613,20 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			PaschaOffset: day.PaschaOffset, Tone: day.Tone, Feast: feastID(f.Feast),
 			LentPolyeleos: (f.LentSaint || service == "matins" && annunciationDay(f)) && reLentWeekday.MatchString(f.TriodionDay),
 			FeastDay:      f.Feast != nil && f.Feast.IsFeastDay(f.Day),
+			Cheesefare:    f.Cheesefare,
+			ThreeBows:     f.threeBows(),
 		},
 		Slots: slots,
 	}, nil
+}
+
+// secondServiceDays: the days whose second commemoration has a whole service
+// of its own in the Menaion (me.MM.DDm, sung with -temple).
+var secondServiceDays = map[calendar.MonthDay]bool{
+	{Month: 6, Day: 27}:  true, // the thanksgiving for the victory at Poltava
+	{Month: 7, Day: 28}:  true, // the Smolensk icon
+	{Month: 8, Day: 24}:  true, // St Peter of Moscow
+	{Month: 10, Day: 19}: true, // St John of Rila
 }
 
 // daySign: the sign of the day in the Typikon's calendar (the highest of its
@@ -610,6 +639,9 @@ func (p *Planner) daySign(ctx context.Context, md calendar.MonthDay) (string, er
 	ids, err := p.Menaion.ListIDs(ctx, fmt.Sprintf("ty.%02d.%02d.sign.", int(md.Month), md.Day))
 	if err != nil || len(ids) == 0 {
 		return "", err
+	}
+	if secondServiceDays[md] {
+		ids = ids[:1] // the second sign is that of the local service (me.MM.DDm)
 	}
 	signs, err := ml.UnitMeta(ctx, ids, "sign")
 	if err != nil {
@@ -631,7 +663,7 @@ func (p *Planner) daySign(ctx context.Context, md calendar.MonthDay) (string, er
 // Pskov-Pechery, 20 February) do not make a great feast; the rank of a
 // general one there is the Typikon's sign.
 func (p *Planner) greatFeast(ctx context.Context, d calendar.JDate) (bool, error) {
-	day := calendar.NewDayContext(d)
+	day := liturgicalDay(d)
 	if p.Feasts != nil {
 		if fe := p.Feasts.At(day); fe != nil && fe.IsFeastDay(day) {
 			return true, nil
@@ -661,13 +693,13 @@ func (p *Planner) greatFeast(ctx context.Context, d calendar.JDate) (bool, error
 // great feast, is moved a Saturday earlier (and again, while that one is a
 // great feast too).
 func (p *Planner) departed(ctx context.Context, d calendar.JDate) (string, error) {
-	day := calendar.NewDayContext(d)
+	day := liturgicalDay(d)
 	if day.Weekday != time.Saturday || day.Departed != "" && day.Departed != calendar.DepartedDemetrius {
 		return day.Departed, nil
 	}
 	for k := 0; k <= 3; k++ {
 		c := d.AddDays(7 * k)
-		if calendar.NewDayContext(c).Departed != calendar.DepartedDemetrius {
+		if liturgicalDay(c).Departed != calendar.DepartedDemetrius {
 			continue
 		}
 		for i := 0; i < 4; i++ {
@@ -710,7 +742,7 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 	}
 	switch service {
 	case "vespers":
-		if eve := triodionDay(calendar.NewDayContext(d.AddDays(-1))); reLentWeekday.MatchString(eve) {
+		if eve := triodionDay(liturgicalDay(d.AddDays(-1))); reLentWeekday.MatchString(eve) {
 			f.LentVespersDay = eve
 		}
 	case "liturgy":
@@ -740,7 +772,7 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 	if service != "liturgy" {
 		return p.lentHeadings(ctx, f, f.Menaion)
 	}
-	next := calendar.NewDayContext(d.AddDays(1))
+	next := liturgicalDay(d.AddDays(1))
 	nextMD, _ := lentSaintDay(next)
 	if f.NextMenaion, err = MenaionFacts(ctx, p.Menaion, nextMD); err != nil {
 		return err

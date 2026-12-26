@@ -121,17 +121,31 @@ nodes:
   - {id: peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud, when: priest}
   - {id: and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: reader, when: priest}
   - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud, when: priest}
-  - {id: prokeimenon_rubric, rubric: prokeimenon, audience: kliros, when: pascha_offset != 48}
-  - {id: prokeimenon, slot: prokeimenon, performer: choir}
-  - {id: prokeimenon_verse, slot: prokeimenon_verse, performer: reader}
-  - {id: prokeimenon_again, slot: prokeimenon, performer: choir}
+  # Мясопустная суббота: вместо прокимна «Аллилуиа» со стихами.
+  - id: alleluia_group
+    if_slot: alleluia
+    children:
+      - {id: alleluia, slot: alleluia, performer: choir}
+  - id: prokeimenon_group
+    unless_slot: alleluia
+    children:
+      - {id: prokeimenon_rubric, rubric: prokeimenon, audience: kliros, when: pascha_offset != 48}
+      - {id: prokeimenon, slot: prokeimenon, performer: choir}
+      - {id: prokeimenon_verse, slot: prokeimenon_verse, performer: reader}
+      - {id: prokeimenon_again, slot: prokeimenon, performer: choir}
+  # Среда сырной седмицы вечера: паремия и второй прокимен (Триодь).
+  - id: triodion_reading_group
+    if_slot: triodion_reading
+    children:
+      - {id: triodion_reading, slot: triodion_reading, performer: reader}
 
   # --- Сподоби, Господи; просительная ектения ---
   - {id: vouchsafe, ref: ch.vespers.vouchsafe, performer: reader}
   - {id: evening, include: evening_litany, when: priest}
 
   # --- Стиховна ---
-  - {id: aposticha_rubric, rubric: aposticha, audience: kliros}
+  - {id: aposticha_rubric, rubric: aposticha, audience: kliros, when: cheesefare == ""}
+  - {id: aposticha_rubric_triodion, rubric: matins_aposticha_lent, audience: kliros, when: cheesefare != ""}
   - {id: aposticha, slot: aposticha, performer: choir}
   - {id: aposticha_glory_now, slot: aposticha_glory_now, performer: choir}
 
@@ -146,6 +160,13 @@ nodes:
     when: priest
     children:
       - {id: augmented, include: augmented_litany}
+      # Вторник и четверг сырной вечера в дни Сретения.
+      - {id: cheesefare_bows, include: three_bows, when: three_bows}
+      - id: thursday_end_group
+        if_slot: thursday_end
+        children:
+          - {id: thursday_bows, include: three_bows}
+          - {id: thursday_end, slot: thursday_end, performer: reader}
       - {id: wisdom_2, ref: lit.wisdom, performer: litanist, voice: aloud}
       - {id: confirm, ref: lit.confirm_the_faith, performer: choir}
       - {id: theotokos_save_us, ref: sl.vespers.most_holy_theotokos_save_us, performer: priest, voice: aloud}
@@ -154,6 +175,12 @@ nodes:
   - id: ending_reader
     when: "!priest"
     children:
+      - {id: cheesefare_bows_reader, include: three_bows, when: three_bows}
+      - id: thursday_end_reader_group
+        if_slot: thursday_end
+        children:
+          - {id: thursday_bows_reader, include: three_bows}
+          - {id: thursday_end_reader, slot: thursday_end, performer: reader}
       - {id: lhm_40, ref: common.lord_have_mercy, performer: reader, repeat: 40}
       - {id: glory_now, ref: common.glory_now, performer: reader}
       - {id: more_honorable_reader, ref: common.more_honorable, performer: reader}

@@ -294,7 +294,7 @@ func parseCommonLiturgy(d *Doc, path string) ([]corpus.Unit, error) {
 // преподобническая», «чтения три стительская». Markers under
 // me.<MM>.<DD>.common: lit, paremias (Meta: category).
 var (
-	reCommonLit      = regexp.MustCompile(`на литургии,?:? (?:прочая )?(?:вся )?служба (?:вся )?([^.,:]+)`)
+	reCommonLit      = regexp.MustCompile(`на литургии(?:,?:?|[,:]? бла?женна от канона.*? и) (?:прочая )?(?:вся )?служба (?:вся )?([^.,:]+)`)
 	reCommonParemias = regexp.MustCompile(`(?:чтения|паремии) (?:три|г:?)?,? ?([^.,:\[(]+)`)
 	reCommonGospel   = regexp.MustCompile(`еиглие,? (\S+?ское)[.,:]`)
 )
@@ -319,7 +319,7 @@ func commonRank(words string) string {
 		return "hierarch"
 	case strings.HasPrefix(w, "мученическ"), strings.HasPrefix(w, "мчническ"):
 		return "martyr"
-	case strings.HasPrefix(w, "бцд"):
+	case strings.HasPrefix(w, "бцд"), strings.HasPrefix(w, "престыя бцды"):
 		return "theotokos_feast"
 	}
 	return ""

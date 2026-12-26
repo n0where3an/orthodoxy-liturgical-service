@@ -7,7 +7,9 @@
 # afterfeast or a saint with a sign, the Triodion and the movable feasts are
 # recognised and reported as not implemented yet; of the Triodion, the
 # Sundays of Lent (vespers.triodion.lent_sunday) and Palm Sunday
-# (vespers.triodion.palm) are implemented.
+# (vespers.triodion.palm) are implemented, and so are the Sundays before Lent,
+# the Meatfare and the Cheesefare Saturday (vespers.prep_sunday,
+# vespers.departed_saturday, vespers.cheesefare_saturday).
 
 - id: vespers.sunday
   temple_litiya: true
@@ -197,6 +199,21 @@
     aposticha: {from: sv_combined_aposticha, part: saint}
     troparia: {from: sv_combined_troparia, part: saint}
 
+# 1 September on Sunday, the new year and St Symeon
+# (internal/liturgy/indiction.go).
+- id: vespers.sunday.indiction
+  service: vespers
+  priority: 304
+  when: weekday == 0 && month == 9 && day == 1
+  template: great_vespers
+  slots:
+    <<: *vespers_sunday_saint
+    lord_i_call: {from: indiction, part: lic}
+    litiya: {from: indiction, part: litiya}
+    aposticha: {from: indiction, part: aposticha}
+    troparia: {from: indiction, part: loaves_troparia}
+    loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+
 # The Sundays of the fathers of the councils (internal/liturgy/council.go).
 - id: vespers.sunday.council
   service: vespers
@@ -211,7 +228,7 @@
   service: vespers
   priority: 299
   when: weekday == 0
-  unsupported: "Воскресная вечерня с праздником, попразднством, святым со знаком или в дни Триоди ещё не реализована"
+  unsupported: "Воскресная вечерня с праздником, попразднством или святым со знаком без чтений ещё не реализована"
 
 - id: vespers.great_friday
   service: vespers
@@ -347,7 +364,7 @@
 - id: vespers.triodion
   service: vespers
   priority: 250
-  when: period != "ordinary"
+  when: "!octoechos_day"
   unsupported: "Вечерня в дни Триоди ещё не реализована"
 
 - id: vespers.nativity_theophany
@@ -477,11 +494,97 @@
 - {id: vespers.eve_water, slot: eve_water, service: vespers, priority: 50, when: "month == 1 && day == 6 && (weekday == 0 || weekday == 1)", fill: {from: unit, refs: [sl.vespers.title]}}
 - {id: vespers.eve_water.none, slot: eve_water, service: vespers, priority: 10, when: "true", fill: {from: none}}
 
-- id: vespers.meeting.triodion_sunday
+# The vigils of the Sundays of the Publican and the Pharisee, of the Prodigal
+# Son, Meatfare and Cheesefare, also with the Meeting, its forefeast,
+# afterfeast and apodosis, the last days of the Theophany and a great saint
+# (internal/liturgy/prep_sundays.go).
+- id: vespers.prep_sunday
   service: vespers
-  priority: 311
-  when: weekday == 0 && feast == "meeting" && feast_day && triodion_day in ["publican", "prodigal", "meatfare", "cheesefare"]
-  unsupported: "Сретение Господне в подготовительную Неделю Триоди (воскресная служба, Триодь и праздник; Минея, 2 февраля, 2-я Маркова глава) ещё не реализовано"
+  priority: 427
+  when: triodion_day in ["publican", "prodigal", "meatfare", "cheesefare"]
+  template: great_vespers
+  slots:
+    title: {from: unit, refs: [ch.vigil.title]}
+    vigil: {from: unit, refs: [lit.vigil.arise]}
+    kathisma: {from: unit, refs: [ps.kathisma.1.1]}
+    lord_i_call: {from: prep_sunday, section: lic}
+    lord_i_call_glory_now: {from: prep_sunday, section: lic_glory_now}
+    prokeimenon: {from: unit, refs: [ch.vespers.prokeimenon.sun]}
+    prokeimenon_verse: {from: sv_prokeimenon_verses}
+    paremias: {from: prep_sunday, section: paremias}
+    litiya: {from: prep_sunday, section: litiya}
+    aposticha: {from: prep_sunday, section: aposticha}
+    troparia: {from: prep_sunday, section: vespers_troparia}
+    loaves: {from: prep_sunday, section: loaves}
+
+# The Meatfare Saturday, of the departed, and the Saturday before the Prodigal
+# Son when the service of the departed is moved there (prep_saturdays.go).
+- id: vespers.departed_saturday
+  service: vespers
+  priority: 426
+  when: triodion_day == "sat_meatfare"
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.18.1, ps.kathisma.18.2, ps.kathisma.18.3]}
+    lord_i_call: {from: prep_departed, section: lic}
+    lord_i_call_glory_now: {from: prep_departed, section: lic_glory_now}
+    alleluia: {from: prep_departed, section: alleluia}
+    prokeimenon: {from: none}
+    prokeimenon_verse: {from: none}
+    aposticha: {from: prep_departed, section: aposticha}
+    aposticha_glory_now: {from: prep_departed, section: aposticha_glory_now}
+    troparia: {from: prep_departed, section: troparia}
+
+# The Cheesefare Saturday, of all the venerable fathers (prep_saturdays.go).
+- id: vespers.cheesefare_saturday
+  service: vespers
+  priority: 427
+  when: triodion_day == "sat_cheesefare" && prep_kind in ["plain", "afterfeast", "apodosis"]
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.18.1, ps.kathisma.18.2, ps.kathisma.18.3]}
+    lord_i_call: {from: prep_saturday, section: lic}
+    lord_i_call_glory_now: {from: prep_saturday, section: lic_glory_now}
+    prokeimenon: &sat_cheesefare_prokeimenon {from: unit, refs: [tp.sat_cheesefare.vespers.prokeimenon.1]}
+    prokeimenon_verse: &sat_cheesefare_prokeimenon_verse {from: unit, refs: [tp.sat_cheesefare.vespers.prokeimenon.1.verse]}
+    triodion_reading: {from: prep_saturday, section: reading}
+    aposticha: {from: prep_saturday, section: aposticha}
+    aposticha_glory_now: {from: prep_saturday, section: aposticha_glory_now}
+    troparia: {from: prep_saturday, section: vespers_troparia}
+    thursday_end: {from: prep_saturday, section: end}
+
+# With the forefeast of the Meeting or a great saint: the entrance.
+- id: vespers.cheesefare_saturday.great
+  service: vespers
+  priority: 427
+  when: triodion_day == "sat_cheesefare" && prep_kind in ["forefeast", "saint"]
+  template: great_vespers
+  slots: &sat_cheesefare_great
+    title: {from: unit, refs: [sl.vespers.great_title]}
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    kathisma: {from: unit, refs: [ps.kathisma.1.1]}
+    lord_i_call: {from: prep_saturday, section: lic}
+    lord_i_call_glory_now: {from: prep_saturday, section: lic_glory_now}
+    prokeimenon: *sat_cheesefare_prokeimenon
+    prokeimenon_verse: *sat_cheesefare_prokeimenon_verse
+    triodion_reading: {from: prep_saturday, section: reading}
+    paremias: {from: prep_saturday, section: paremias}
+    aposticha: {from: prep_saturday, section: great_aposticha}
+    troparia: {from: prep_saturday, section: vespers_troparia}
+    thursday_end: {from: prep_saturday, section: end}
+
+- id: vespers.cheesefare_saturday.meeting
+  service: vespers
+  priority: 427
+  when: triodion_day == "sat_cheesefare" && prep_kind == "feast"
+  template: great_vespers
+  slots:
+    <<: *sat_cheesefare_great
+    title: {from: unit, refs: [ch.vigil.title]}
+    vigil: {from: unit, refs: [lit.vigil.arise]}
+    plain_beginning: {from: none}
+    triodion_reading: {from: none}
+    litiya: {from: gv_litiya}
+    loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+    thursday_end: {from: none}
 
 - id: vespers.vigil.lord_feast_on_sunday
   service: vespers
@@ -504,6 +607,21 @@
     aposticha: {from: gv_aposticha}
     troparia: {from: gv_troparia, part: feast}
     loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+
+- id: vespers.apodosis
+  service: vespers
+  priority: 215
+  # The apodosis on a weekday or Saturday: daily vespers with the feast's
+  # hymns alone (internal/liturgy/apodosis_vespers.go).
+  when: feast_alone
+  slots:
+    lord_i_call: {from: ap_vespers, section: lic}
+    lord_i_call_glory_now: {from: ap_vespers, section: lic_glory_now}
+    prokeimenon: {from: unit, refs: ["ch.vespers.prokeimenon.{day}"]}
+    prokeimenon_verse: {from: unit, refs: ["ch.vespers.prokeimenon.{day}.verse"]}
+    aposticha: {from: ap_vespers, section: aposticha}
+    aposticha_glory_now: {from: ap_vespers, section: aposticha_glory_now}
+    troparia: {from: ap_vespers, section: troparion}
 
 - id: vespers.vigil.feast
   service: vespers
@@ -557,7 +675,7 @@
   # Entrance and readings without a litiya: great vespers (polyeleos).
   when: menaion_paremias
   template: great_vespers
-  slots:
+  slots: &vespers_polyeleos_slots
     title: {from: unit, refs: [sl.vespers.great_title]}
     plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
     kathisma: {from: unit, refs: [ps.kathisma.1.1]}
@@ -569,6 +687,17 @@
     aposticha: {from: gv_aposticha}
     troparia: {from: gv_troparia}
 
+# 1 September on a weekday: at «И ныне» of the troparia that of the
+# Theotokos «Радуйся, обрадованная».
+- id: vespers.indiction
+  service: vespers
+  priority: 156
+  when: weekday != 0 && month == 9 && day == 1
+  template: great_vespers
+  slots:
+    <<: *vespers_polyeleos_slots
+    troparia: {from: indiction, part: troparia}
+
 - id: vespers.great
   service: vespers
   priority: 150
@@ -576,6 +705,20 @@
   # (references to the General Menaion, to another day without them).
   when: menaion_great_vespers
   unsupported: "Великая вечерня: чтения в Минее не приведены (ссылка на Общую Минею или на другой день) — ещё не поддерживается"
+
+# Tuesday and Thursday evenings of the cheesefare week (dated Wednesday,
+# Friday): the lenten end with the bows, no readings (the Triodion,
+# sedm_syrn.hip; internal/liturgy/cheesefare.go).
+- id: vespers.cheesefare
+  service: vespers
+  priority: 12
+  template: lenten_vespers
+  when: cheesefare in ["wed", "fri"] && !three_bows
+  slots:
+    lord_i_call: {from: cf_lic}
+    prokeimenon_1: {from: cf_prokeimenon}
+    readings: {from: none}
+    aposticha: {from: cf_vespers_aposticha}
 
 - id: vespers.daily
   service: vespers
@@ -645,12 +788,14 @@
       (eve_month == 12 && eve_day <= 19) || (eve_month == 1 && eve_day >= 15) || eve_month == 2)
     && weekday == 5
   fill: {from: unit, refs: [ps.kathisma.15.1, ps.kathisma.15.2, ps.kathisma.15.3]}
+# In the meatfare week matins has two kathismata, the third is read at vespers
+# (vespers.kathisma.tue…fri).
 - id: vespers.kathisma.winter
   slot: kathisma
   service: vespers
   priority: 90
   when: >-
-    weekday >= 2 && (
+    weekday >= 2 && !((meatfare_week || cheesefare != "") && weekday <= 5) && (
       (eve_month == 9 && eve_day >= 22) || eve_month == 10 || eve_month == 11 ||
       (eve_month == 12 && eve_day <= 19) || (eve_month == 1 && eve_day >= 15) || eve_month == 2)
   fill: {from: unit, refs: [ps.kathisma.18.1, ps.kathisma.18.2, ps.kathisma.18.3]}

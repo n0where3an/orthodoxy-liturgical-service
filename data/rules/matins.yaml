@@ -18,11 +18,79 @@
 # Recognised but not yet implemented: the apodosis on Saturday, Holy Week,
 # Paschal matins.
 
-- id: matins.meeting.triodion_sunday
+# The preparatory Sundays (internal/liturgy/prep_sundays.go).
+- id: matins.prep_sunday
   service: matins
-  priority: 321
-  when: weekday == 0 && feast == "meeting" && feast_day && triodion_day in ["publican", "prodigal", "meatfare", "cheesefare"]
-  unsupported: "Сретение Господне в подготовительную Неделю Триоди (воскресная служба, Триодь и праздник; Минея, 2 февраля, 2-я Маркова глава) ещё не реализовано"
+  priority: 427
+  when: triodion_day in ["publican", "prodigal", "meatfare", "cheesefare"]
+  template: great_matins
+  slots:
+    troparia: {from: prep_sunday, section: troparia}
+    sedalny_1: {from: sm_sedalny, section: "1"}
+    sedalny_2: {from: sm_sedalny, section: "2"}
+    sedalny_3: {from: none}
+    kathisma_17: {from: prep_sunday, section: kathisma_17}
+    polyeleos_third: {from: prep_sunday, section: polyeleos_third}
+    magnification: {from: prep_sunday, section: magnification}
+    evlogitaria: {from: sm_evlogitaria}
+    hypakoe: {from: prep_sunday, section: hypakoe}
+    sedalny_p: {from: prep_sunday, section: sedalny_p}
+    stepenna: {from: sm_stepenna}
+    prokeimenon: {from: prep_sunday, section: prokeimenon}
+    gospel: {from: prep_sunday, section: gospel}
+    after_gospel: {from: sm_after_gospel}
+    ps50: {from: prep_sunday, section: ps50}
+    canon_1_3: {from: prep_sunday, section: canon, part: "1-3"}
+    sedalen: {from: prep_sunday, section: sedalen}
+    canon_4_6: {from: prep_sunday, section: canon, part: "4-6"}
+    kontakion: {from: prep_sunday, section: kontakion}
+    canon_7_8: {from: prep_sunday, section: canon, part: "7-8"}
+    magnificat: {from: unit, refs: [ch.matins.magnificat.1]}
+    canon_9: {from: prep_sunday, section: canon, part: "9"}
+    exapostilaria: {from: prep_sunday, section: exapostilaria}
+    praises: {from: prep_sunday, section: praises}
+    end_troparia: {from: sm_end_troparion}
+    gospel_sticheron: {from: sm_gospel_sticheron}
+    plain_beginning: {from: none}
+
+# The Cheesefare Saturday (internal/liturgy/prep_saturdays.go): «Бог Господь»,
+# the great doxology.
+- id: matins.cheesefare_saturday
+  service: matins
+  priority: 427
+  when: triodion_day == "sat_cheesefare" && prep_kind in ["plain", "forefeast", "afterfeast", "apodosis"]
+  slots: &sat_cheesefare_matins
+    troparia: {from: prep_saturday, section: troparia}
+    sedalny_1: {from: prep_saturday, section: sedalny_1}
+    sedalny_2: {from: prep_saturday, section: sedalny_2}
+    canon_1_3: {from: prep_saturday, section: canon, part: "1-3"}
+    sedalen: {from: prep_saturday, section: sedalen}
+    canon_4_6: {from: prep_saturday, section: canon, part: "4-6"}
+    kontakion: {from: prep_saturday, section: kontakion}
+    canon_7_8: {from: prep_saturday, section: canon, part: "7-8"}
+    canon_9: {from: prep_saturday, section: canon, part: "9"}
+    exapostilaria: {from: prep_saturday, section: exapostilaria}
+    praises: {from: prep_saturday, section: praises}
+    aposticha: {from: none}
+    great_doxology: {from: unit, refs: [ch.matins.great_doxology.1]}
+    end_troparia: {from: prep_saturday, section: end_troparia}
+
+# With the Meeting or a great saint: the polyeleos and his Gospel.
+- id: matins.cheesefare_saturday.polyeleos
+  service: matins
+  priority: 427
+  when: triodion_day == "sat_cheesefare" && prep_kind in ["feast", "saint"]
+  template: great_matins
+  slots:
+    <<: *sat_cheesefare_matins
+    sedalny_3: {from: none}
+    sedalny_p: {from: gm_sedalny, section: "p"}
+    magnification: {from: gm_magnification}
+    prokeimenon: {from: gm_prokeimenon}
+    gospel: {from: gm_gospel}
+    ps50: {from: gm_ps50}
+    magnificat: {from: unit, refs: [ch.matins.magnificat.1]}
+    plain_beginning: {from: none}
 
 - id: matins.lord_feast_on_sunday
   service: matins
@@ -177,6 +245,27 @@
     end_troparia: {from: sm_end_troparion}
     plain_beginning: {from: none}
 
+# The Sunday after the Nativity: the holy kinsmen of the Lord with the
+# Sunday's and the feast's (internal/liturgy/kinsmen.go); a church's own saint
+# (-temple me.12.29m) is sung by matins.sunday.afterfeast.
+- id: matins.sunday.kinsmen
+  service: matins
+  priority: 310
+  when: kinsmen_sunday
+  template: great_matins
+  slots:
+    <<: *sunday_afterfeast_slots
+    troparia: {from: sm_troparia, part: kinsmen}
+    canon_1_3: {from: sm_canon, section: "1-3", part: kinsmen}
+    sedalen: {from: sm_sedalen, part: kinsmen}
+    canon_4_6: {from: sm_canon, section: "4-6", part: kinsmen}
+    kontakion: {from: sm_kontakion, part: kinsmen}
+    canon_7_8: {from: sm_canon, section: "7-8", part: kinsmen}
+    canon_9: {from: sm_canon, section: "9", part: kinsmen}
+    exapostilaria: {from: sm_exapostilaria, part: kinsmen}
+    praises: {from: sm_praises, part: kinsmen}
+    gospel_sticheron: {from: sm_gospel_sticheron}
+
 - id: matins.sunday.renewal
   service: matins
   priority: 310
@@ -225,6 +314,48 @@
     praises: {from: sm_praises, part: saint}
     end_troparia: {from: sm_end_troparion}
     plain_beginning: {from: none}
+
+# 1 September, the beginning of the indiction (the new year) and St Symeon
+# (internal/liturgy/indiction.go): on Sunday the martyred women are left
+# out; on the other days matins without the polyeleos and the Gospel (the
+# Menaion gives them for a church of St Symeon only).
+- id: matins.sunday.indiction
+  service: matins
+  priority: 304
+  when: weekday == 0 && month == 9 && day == 1
+  template: great_matins
+  slots:
+    <<: *matins_sunday_saint
+    troparia: {from: indiction, part: matins_troparia}
+    magnification: {from: none}
+    sedalny_p: {from: none}
+    canon_1_3: {from: indiction, part: canon, section: "1-3"}
+    sedalen: {from: indiction, part: sedalen}
+    canon_4_6: {from: indiction, part: canon, section: "4-6"}
+    kontakion: {from: indiction, part: kontakion}
+    canon_7_8: {from: indiction, part: canon, section: "7-8"}
+    canon_9: {from: indiction, part: canon, section: "9"}
+    exapostilaria: {from: indiction, part: exapostilaria}
+    praises: {from: indiction, part: praises}
+
+- id: matins.indiction
+  service: matins
+  priority: 304
+  when: weekday != 0 && month == 9 && day == 1
+  slots:
+    troparia: {from: indiction, part: matins_troparia}
+    sedalny_1: {from: indiction, part: sedalny_1}
+    sedalny_2: {from: gm_sedalny, section: "2"}
+    canon_1_3: {from: indiction, part: canon, section: "1-3"}
+    sedalen: {from: indiction, part: sedalen}
+    canon_4_6: {from: indiction, part: canon, section: "4-6"}
+    kontakion: {from: indiction, part: kontakion}
+    canon_7_8: {from: indiction, part: canon, section: "7-8"}
+    canon_9: {from: indiction, part: canon, section: "9"}
+    exapostilaria: {from: indiction, part: exapostilaria}
+    praises: {from: gm_praises}
+    aposticha: {from: none}
+    end_troparia: {from: indiction, part: troparia}
 
 # The Sundays of the fathers of the councils, nearest to 16 July and 11
 # October (internal/liturgy/council.go).
@@ -439,7 +570,7 @@
   service: matins
   priority: 299
   when: weekday == 0
-  unsupported: "Воскресная утреня в дни Триоди, с Рождеством или Богоявлением, со святым со знаком без чтений ещё не реализована"
+  unsupported: "Воскресная утреня с Рождеством или Богоявлением, со святым со знаком без чтений ещё не реализована"
 
 - id: matins.nativity_theophany
   service: matins
@@ -452,7 +583,7 @@
   service: matins
   priority: 295
   # A fixed twelve feast: matins of the vigil, from the Menaion.
-  when: feast_day && period == "ordinary" && menaion_paremias
+  when: feast_day && octoechos_day && menaion_paremias
   template: great_matins
   slots: *feast_slots
 
@@ -462,7 +593,7 @@
   # Saturday with «Бог Господь» (Типикон, гл. 12): a saint of the Menaion
   # with a troparion, without a sign (internal/liturgy/saturday_matins.go).
   when: >-
-    weekday == 6 && period == "ordinary" && feast == "" && departed == "" &&
+    weekday == 6 && octoechos_day && feast == "" && departed == "" &&
     !menaion_great_vespers && !menaion_great_doxology && menaion_troparia > 0
   slots:
     troparia: {from: matins_troparia}
@@ -518,20 +649,19 @@
     aposticha: {from: matins_aposticha}
     end_troparia: {from: vespers_troparia}
 
-- id: matins.triodion.parental
+- id: matins.saturday.alleluia
   service: matins
-  priority: 296
-  # The parental Saturdays: the meatfare Saturday, the 2nd, 3rd and 4th of
-  # Great Lent (Триодь постная; Типикон, гл. 49): matins with «Аллилуиа» for
-  # the departed (internal/liturgy/parental_matins.go). Not when the
-  # Forerunner's head (24.02), the Forty Martyrs (09.03) or the
-  # Annunciation (25.03) falls on them («егда ни един есть праздник от
-  # триех»).
+  priority: 297
+  # A Saturday with «Аллилуиа» for the departed (Типикон, гл. 13): the
+  # Saturday of St Demetrius, and a saint of the Menaion without a troparion
+  # of their own (the General Menaion's) and without a sign. The order of the
+  # parental Saturdays (internal/liturgy/parental_matins.go).
   template: parental_matins
   when: >-
-    triodion_day in ["sat_meatfare", "sat_lent2", "sat_lent3", "sat_lent4"] && !feast_day &&
-    !(month == 2 && day == 24) && !(month == 3 && (day == 9 || day == 25))
-  slots:
+    weekday == 6 && octoechos_day && feast == "" && triodion_day == "" && (departed == "demetrius" ||
+    departed == "" && !feast_period && !forefeast_day && !menaion_own_troparion && menaion_troparia > 0 &&
+    typikon_sign in ["", "none"] && !menaion_great_vespers && !menaion_great_doxology)
+  slots: &parental_slots
     alleluia: {from: pm_alleluia}
     troparia: {from: pm_troparia}
     sedalny_1: {from: pm_sedalny}
@@ -547,6 +677,21 @@
     praises: {from: pm_praises}
     aposticha: {from: pm_aposticha}
     end_troparia: {from: pm_end_troparia}
+
+- id: matins.triodion.parental
+  service: matins
+  priority: 296
+  # The parental Saturdays: the meatfare Saturday, the 2nd, 3rd and 4th of
+  # Great Lent (Триодь постная; Типикон, гл. 49): matins with «Аллилуиа» for
+  # the departed (internal/liturgy/parental_matins.go). Not when the
+  # Forerunner's head (24.02), the Forty Martyrs (09.03) or the
+  # Annunciation (25.03) falls on them («егда ни един есть праздник от
+  # триех»).
+  template: parental_matins
+  when: >-
+    triodion_day in ["sat_meatfare", "sat_lent2", "sat_lent3", "sat_lent4"] && !feast_day &&
+    !(month == 2 && day == 24) && !(month == 3 && (day == 9 || day == 25))
+  slots: *parental_slots
 
 - id: matins.triodion.akathist
   service: matins
@@ -745,14 +890,39 @@
       seq:
         - choir: "@troparion"
 
+- id: matins.forefeast
+  service: matins
+  priority: 298
+  # A weekday or Saturday of the forefeast of a twelve feast: the Menaion's
+  # own order, without the Octoechos (internal/liturgy/forefeast_matins.go),
+  # and «обычныя кафисмы». On 13 September, the Renewal, the great doxology
+  # and no aposticha. 1 February in the weeks after the Sundays of the
+  # Publican and of the Prodigal too, whose weekdays have nothing of the
+  # Triodion (to the Friday before the Meatfare Saturday).
+  when: forefeast_day
+  slots:
+    troparia: {from: ff_troparia}
+    sedalny_1: {from: ff_sedalny, section: "1"}
+    sedalny_2: {from: ff_sedalny, section: "2"}
+    canon_1_3: {from: ff_canon, section: "1-3"}
+    sedalen: {from: ff_sedalen}
+    canon_4_6: {from: ff_canon, section: "4-6"}
+    kontakion: {from: ff_kontakion}
+    canon_7_8: {from: ff_canon, section: "7-8"}
+    canon_9: {from: ff_canon, section: "9"}
+    exapostilaria: {from: ff_exapostilaria}
+    praises: {from: ff_praises}
+    aposticha: {from: ff_aposticha}
+    end_troparia: {from: ff_end_troparia}
+
 - id: matins.saturday.unsupported
   service: matins
   priority: 290
   # Not a Saturday of the afterfeast (or its apodosis) of the ordinary
   # year: the afterfeast's matins with the Saturday's kathismata 16 and 17
   # (the Octoechos is not sung, matins.afterfeast).
-  when: weekday == 6 && !(period == "ordinary" && feast != "" && !feast_day)
-  unsupported: "Субботняя утреня с «Аллилуиа», родительская, в предпразднство и попразднство, со святым со знаком без паремий в Минее ещё не реализована"
+  when: weekday == 6 && !(octoechos_day && feast != "" && !feast_day)
+  unsupported: "Утреня этой субботы (в дни Триоди, со святым со знаком, чья служба в Минее неполна) ещё не реализована"
 
 # Bridegroom Matins, Holy Monday through Wednesday (Типикон, гл. 49).
 - id: matins.triodion.bridegroom
@@ -1355,7 +1525,7 @@
 - id: matins.triodion
   service: matins
   priority: 250
-  when: period != "ordinary"
+  when: "!octoechos_day"
   unsupported: "Утреня в дни Триоди ещё не реализована: в Великий пост — со святым со знаком (полиелей, славословие), в среду и пяток Крестопоклонной седмицы, Страстная седмица, Цветная Триодь"
 
 - id: matins.apodosis.weekday
@@ -1365,7 +1535,9 @@
   # (internal/liturgy/apodosis_matins.go). Not where the Menaion of the
   # apodosis gives its own matins (11.25, with the saints: «канон праздника
   # со ирмосом на з, и стых оба канона на и») — matins.apodosis.menaion.
-  when: feast != "" && apodosis && weekday >= 1 && weekday <= 6 && !menaion_exapostilaria
+  # (9 February and the days to which the Meeting's is moved print the
+  # saint's service for the years when it is not the apodosis.)
+  when: feast_alone || feast != "" && apodosis && weekday >= 1 && weekday <= 6 && !menaion_exapostilaria
   template: great_matins
   slots:
     troparia: {from: ap_troparia}
@@ -1661,7 +1833,7 @@
   service: matins
   priority: 294
   when: >-
-    weekday == 6 && period == "ordinary" && feast == "" && !feast_period && departed == "" &&
+    weekday == 6 && octoechos_day && feast == "" && !feast_period && departed == "" &&
     menaion_great_doxology && menaion_litiya && menaion_paremias
   template: great_matins
   slots: *saint_slots
@@ -1670,7 +1842,7 @@
   service: matins
   priority: 293
   when: >-
-    weekday == 6 && period == "ordinary" && feast == "" && !feast_period && departed == "" &&
+    weekday == 6 && octoechos_day && feast == "" && !feast_period && departed == "" &&
     menaion_great_doxology && menaion_paremias
   template: great_matins
   slots: &matins_saturday_saint
@@ -1684,7 +1856,7 @@
   # doxology; the Menaion's sessional hymns after the kathismata where it
   # gives them, the saint's stichera at the praises, no aposticha.
   when: >-
-    weekday == 6 && period == "ordinary" && feast == "" && !feast_period && departed == "" &&
+    weekday == 6 && octoechos_day && feast == "" && !feast_period && departed == "" &&
     menaion_great_doxology && !menaion_great_vespers && !menaion_paremias && menaion_troparia > 0
   slots:
     troparia: {from: matins_troparia}
@@ -1701,11 +1873,87 @@
     aposticha: {from: none}
     end_troparia: {from: vespers_troparia}
 
+- id: matins.procession_of_cross
+  service: matins
+  priority: 299
+  # 1 August, the Procession of the Cross and the Maccabees (Типикон, гл. 48):
+  # daily matins with the Octoechos and the great doxology
+  # (internal/liturgy/procession_of_cross_matins.go). In a church of the
+  # All-merciful Saviour the vigil: -temple me.08.01m.
+  when: procession_of_cross && weekday >= 1 && weekday <= 6
+  slots:
+    troparia: {from: pc_troparia}
+    sedalny_1: {from: pc_sedalny_1}
+    sedalny_2: {from: matins_sedalny, section: "2"}
+    canon_1_3: {from: pc_canon, section: "1-3"}
+    sedalen: {from: pc_sedalen}
+    canon_4_6: {from: pc_canon, section: "4-6"}
+    kontakion: {from: pc_kontakion}
+    canon_7_8: {from: pc_canon, section: "7-8"}
+    canon_9: {from: pc_canon, section: "9"}
+    exapostilaria: {from: matins_exapostilaria}
+    praises: {from: gm_praises}
+    aposticha: {from: none}
+    end_troparia: {from: pc_end_troparia}
+
+- id: matins.appended_vigil
+  service: matins
+  priority: 299
+  # A vigil out of an afterfeast whose service of matins is printed after the
+  # day's (08.02, 10.28, 10.29, 12.21): internal/liturgy/appended_vigil_matins.go.
+  when: appended_vigil && octoechos_day && departed == "" && weekday >= 1 && weekday <= 6
+  template: great_matins
+  slots:
+    <<: *saint_slots
+    troparia: {from: av_troparia}
+    sedalny_1: {from: av_sedalny, section: "1"}
+    sedalny_2: {from: av_sedalny, section: "2"}
+    sedalny_3: {from: none}
+    sedalny_p: {from: av_sedalny, section: "p"}
+    magnification: {from: av_magnification}
+    prokeimenon: {from: av_prokeimenon}
+    gospel: {from: av_gospel}
+    ps50: {from: av_ps50}
+    canon_1_3: {from: av_canon, section: "1-3"}
+    sedalen: {from: av_sedalen}
+    canon_4_6: {from: av_canon, section: "4-6"}
+    kontakion: {from: av_kontakion}
+    canon_7_8: {from: av_canon, section: "7-8"}
+    canon_9: {from: av_canon, section: "9"}
+    exapostilaria: {from: av_exapostilaria}
+    praises: {from: av_praises}
+    end_troparia: {from: av_end_troparia}
+
 - id: matins.great_saint
   service: matins
   priority: 150
   when: menaion_great_vespers
   unsupported: "Утреня святому со знаком, чья служба в Минее неполна, ещё не реализована"
+
+# Wednesday and Friday of the cheesefare week without a feast («аще не
+# прилучится праздник»): «Аллилуиа», the canon of the Cross of the Octoechos,
+# the Menaion's, the Triodion's whole canon and its triodes, the lenten end
+# (internal/liturgy/cheesefare.go). Monday, Tuesday and Thursday, and a feast:
+# the rules of the ordinary period, changed by cheesefareOverlay.
+- id: matins.cheesefare
+  service: matins
+  priority: 12
+  template: lenten_matins
+  when: cheesefare in ["wed", "fri"] && !three_bows
+  slots:
+    alleluia: {from: cf_alleluia}
+    troparia: {from: cf_troparia}
+    sedalny_1: {from: matins_sedalny, section: "1"}
+    sedalny_2: {from: cf_sedalen}
+    canon_1_3: {from: cf_canon, section: "1-3"}
+    sedalen: {from: matins_sedalen}
+    canon_4_6: {from: cf_canon, section: "4-6"}
+    kontakion: {from: cf_kontakion}
+    canon_7_8: {from: cf_canon, section: "7-8"}
+    canon_9: {from: cf_canon, section: "9"}
+    exapostilaria: {from: cf_exapostilaria}
+    aposticha: {from: cf_matins_aposticha}
+    end_troparia: {from: unit, refs: [ch.matins.in_the_temple]}
 
 - id: matins.weekday
   service: matins
@@ -1741,12 +1989,23 @@
 # the katavasia after every ode), black (six-fold) — the doxology read. The
 # Menaion says «славословие великое» on the red days.
 - {id: matins.great_doxology, slot: great_doxology, service: matins, priority: 50, when: "menaion_great_doxology", fill: {from: unit, refs: [ch.matins.great_doxology.1]}}
+# The other days of a forefeast: «славословие великое» in their Menaion is
+# that of the Sunday or of another service.
+- {id: matins.great_doxology.forefeast, slot: great_doxology, service: matins, priority: 60, when: "forefeast_day && !(month == 9 && day == 13)", fill: {from: none}}
 - {id: matins.great_doxology.none, slot: great_doxology, service: matins, priority: 10, when: "true", fill: {from: none}}
 # «Егда же прилучится в те дни празднество, в нихже глаголется на утрени по
 # три кафисмы, и тогда глаголем на утрени две кафисмы, а третию рядовую на
 # вечерни» (Устав о Псалтири): at a polyeleos, vigil or twelve feast.
-- {id: matins.kathisma_3.feast, slot: kathisma_3, service: matins, priority: 70, when: "menaion_paremias || menaion_great_vespers || feast_day", fill: {from: none}}
-- {id: matins.sedalny_3.feast, slot: sedalny_3, service: matins, priority: 70, when: "menaion_paremias || menaion_great_vespers || feast_day", fill: {from: none}}
+- {id: matins.kathisma_3.feast, slot: kathisma_3, service: matins, priority: 70, when: "(menaion_paremias || menaion_great_vespers) && !forefeast_day || feast_day", fill: {from: none}}
+- {id: matins.sedalny_3.feast, slot: sedalny_3, service: matins, priority: 70, when: "(menaion_paremias || menaion_great_vespers) && !forefeast_day || feast_day", fill: {from: none}}
+# The meatfare and the cheesefare week («въ двѣ же недѣли, въ мясопустную и
+# сырную, стихологисуем на утрени по 2 кафисмы, а на вечерни 3-ю рядовую,
+# малаго ради покоя братии», гл. 17): the third is read at vespers.
+- {id: matins.kathisma_3.meatfare_week, slot: kathisma_3, service: matins, priority: 70, when: "meatfare_week || cheesefare != ''", fill: {from: none}}
+- {id: matins.sedalny_3.meatfare_week, slot: sedalny_3, service: matins, priority: 70, when: "meatfare_week || cheesefare != ''", fill: {from: none}}
+# «Седальны предпразднства»: the Menaion has them after two kathismata; after
+# the third (20 November, 1 February) none, the Octoechos not being sung.
+- {id: matins.sedalny_3.forefeast, slot: sedalny_3, service: matins, priority: 75, when: "forefeast_day", fill: {from: none}}
 - {id: matins.kathisma_1.mon.winter, slot: kathisma_1, service: matins, priority: 60, when: "weekday == 1 && ((month == 9 && day >= 22) || month == 10 || month == 11 || (month == 12 && day <= 19) || (month == 1 && day >= 15) || month == 2)", fill: {from: unit, refs: [ps.kathisma.4.1, ps.kathisma.4.2, ps.kathisma.4.3]}}
 - {id: matins.kathisma_2.mon.winter, slot: kathisma_2, service: matins, priority: 60, when: "weekday == 1 && ((month == 9 && day >= 22) || month == 10 || month == 11 || (month == 12 && day <= 19) || (month == 1 && day >= 15) || month == 2)", fill: {from: unit, refs: [ps.kathisma.5.1, ps.kathisma.5.2, ps.kathisma.5.3]}}
 - {id: matins.kathisma_3.mon.winter, slot: kathisma_3, service: matins, priority: 60, when: "weekday == 1 && ((month == 9 && day >= 22) || month == 10 || month == 11 || (month == 12 && day <= 19) || (month == 1 && day >= 15) || month == 2)", fill: {from: unit, refs: [ps.kathisma.6.1, ps.kathisma.6.2, ps.kathisma.6.3]}}

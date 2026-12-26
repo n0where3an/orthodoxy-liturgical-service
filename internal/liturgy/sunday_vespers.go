@@ -3,6 +3,7 @@ package liturgy
 import (
 	"context"
 	"fmt"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -143,12 +144,138 @@ func apodosisFacts(f Facts) Facts {
 		return f
 	}
 	g := f
-	g.Menaion = f.FeastMenaion
+	g.Menaion = maps.Clone(f.FeastMenaion)
+	if st, err := feastStichera(f, 6); err == nil { // without the repetitions the Menaion writes out
+		g.Menaion["gvespers.lic.sticheron"] = st
+	}
 	g.Day.Menaion = f.Feast.from
 	return g
 }
 
+// eveFeastApodosis: the Sunday apodosis of the Nativity (Типикон, 31 December,
+// «аще ли случится отдание Рождества Христова в неделю») and of the Theophany
+// (the Menaion, 14 January). Their stichera are in the vespers and the great
+// compline of the eve (ev.*, gc.*).
+//
+//   - 31 December, the Sunday after the Nativity, with the kinsmen of the Lord
+//     (Joseph, David, James): «стихиры воскресны 3, и праздника 4… и святых 3.
+//     Слава, святых… И ныне, праздника: Августу единоначальствующу»; the
+//     feast's litiya; the Sunday aposticha, «Слава, святых… И ныне, праздника»;
+//     at the loaves «Богородице Дево» twice and the kinsmen's troparion. The
+//     same on 26–30 December, with «И ныне, богородичен гласа», the litiya's
+//     «Слава, и ныне: Волсви персидстии» and at the loaves the feast's
+//     troparion twice;
+//   - 14 January: «стихиры воскресны 3, и восточен 1, и праздника 6… Слава,
+//     праздника: и ныне, богородичен 1-й гласа. На литии стихиры, и Слава, и
+//     ныне, праздника. На стиховне стихиры воскресны. Слава, и ныне, праздника.
+//     На благословении хлебов: Богородице Дево, дважды, и праздника единожды».
+func eveFeastApodosis(sel SlotSelector, f Facts) ([]SlotItem, error) {
+	nativity := f.Feast.ID == "nativity"
+	apodosis := f.Feast.IsApodosis(f.Day)
+	kin := func(k string) (string, error) { return kinsmen(f, k) }
+	two := func(glory, now string) []SlotItem {
+		return []SlotItem{reader("common.glory"), {Ref: glory}, reader("common.and_now"), {Ref: now}}
+	}
+	eveNow := "ev." + f.Feast.ID + ".lic.glory_now"
+	dogmatikon := first(f.Octoechos, "gvespers.lic.dogmatikon")
+	if dogmatikon == "" {
+		return nil, fmt.Errorf("Octoechos tone %d: no dogmatikon", f.Day.Tone)
+	}
+	switch sel.From {
+	case "sv_combined_lic":
+		oct := f.Octoechos["gvespers.lic.sticheron"]
+		if len(oct) != 7 {
+			return nil, fmt.Errorf("Octoechos tone %d: %d Sunday stichera at «Господи, воззвах», want 7", f.Day.Tone, len(oct))
+		}
+		nOct, nFeast := 4, 6
+		if nativity {
+			nOct, nFeast = 3, 4
+		}
+		st, err := feastStichera(f, nFeast)
+		if err != nil {
+			return nil, err
+		}
+		refs := append(append([]string{}, oct[:nOct]...), st...)
+		for i := 1; nativity && i <= 3; i++ {
+			id, err := kin(fmt.Sprintf("vespers.lic.sticheron.%d", i))
+			if err != nil {
+				return nil, err
+			}
+			refs = append(refs, id)
+		}
+		return licWithVerses(f, refs), nil
+	case "sv_combined_glory_now":
+		if nativity {
+			glory, err := kin("vespers.lic.glory")
+			if !apodosis {
+				return two(glory, dogmatikon), err
+			}
+			return two(glory, eveNow), err
+		}
+		return two(eveNow, dogmatikon), nil
+	case "sv_combined_paremias":
+		return nil, nil
+	case "sv_combined_litiya":
+		if nativity && !apodosis {
+			fv := feastView(f)
+			var items []SlotItem
+			for _, s := range mainMenaion(fv, "gvespers.litiya.sticheron") {
+				items = append(items, SlotItem{Ref: s})
+			}
+			glory := firstMain(fv, "gvespers.litiya.glory")
+			if len(items) == 0 || glory == "" {
+				return nil, fmt.Errorf("no stichera of the Nativity at the litiya")
+			}
+			return append(items, reader("common.glory_now"), SlotItem{Ref: glory}), nil
+		}
+		if nativity {
+			return gvStichera(feastView(f), "litiya")
+		}
+		var items []SlotItem
+		for i := 1; i <= 5; i++ {
+			items = append(items, SlotItem{Ref: fmt.Sprintf("gc.theophany.litiya.%d", i)})
+		}
+		return append(items, two("gc.theophany.litiya.glory", "gc.theophany.litiya.now")...), nil
+	case "sv_combined_loaves":
+		return []SlotItem{{Ref: "sl.vespers.loaves_prayer"}}, nil
+	case "sv_combined_aposticha":
+		items, err := svOctoechosAposticha(f)
+		if err != nil {
+			return nil, err
+		}
+		if nativity {
+			glory, err := kin("vespers.aposticha.glory")
+			if err != nil {
+				return nil, err
+			}
+			now, err := kin("vespers.aposticha.now")
+			return append(items, two(glory, now)...), err
+		}
+		now := firstMain(feastView(f), "vespers.aposticha.glory_now")
+		if now == "" {
+			return nil, fmt.Errorf("no «Слава, и ныне» of the aposticha of the Theophany")
+		}
+		return append(items, reader("common.glory_now"), SlotItem{Ref: now}), nil
+	case "sv_combined_troparia":
+		troparion := f.Feast.Troparion
+		if nativity {
+			var err error
+			if troparion, err = kin("troparion"); err != nil {
+				return nil, err
+			}
+			if !apodosis {
+				return []SlotItem{{Ref: f.Feast.Troparion, Repeat: 2}, {Ref: troparion}}, nil
+			}
+		}
+		return []SlotItem{{Ref: "ch.theotokos_rejoice", Repeat: 2}, {Ref: troparion}}, nil
+	}
+	return nil, fmt.Errorf("unknown Sunday vespers selector %q", sel.From)
+}
+
 func sundayCombinedSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
+	if f.Feast != nil && eveFeast(f) && f.Feast.IsApodosis(f.Day) || kinsmenSunday(f) {
+		return eveFeastApodosis(sel, f)
+	}
 	stichera := sel.From == "sv_combined_lic" || sel.From == "sv_combined_glory_now" || sel.From == "sv_combined_aposticha"
 	if sel.Part == "afterfeast" && stichera {
 		if g := apodosisFacts(f); g.Day.Menaion != f.Day.Menaion {
@@ -264,7 +391,8 @@ func svCombinedGloryNow(f Facts, part string) ([]SlotItem, error) {
 	return []SlotItem{reader("common.glory_now"), {Ref: dog}}, nil
 }
 
-func svCombinedAposticha(f Facts, part string) ([]SlotItem, error) {
+// svOctoechosAposticha: the Sunday aposticha of the Octoechos with their verses.
+func svOctoechosAposticha(f Facts) ([]SlotItem, error) {
 	st := f.Octoechos["gvespers.aposticha.sticheron"]
 	if len(st) == 0 {
 		return nil, fmt.Errorf("Octoechos tone %d: no Sunday aposticha", f.Day.Tone)
@@ -279,6 +407,14 @@ func svCombinedAposticha(f Facts, part string) ([]SlotItem, error) {
 			items = append(items, reader(v))
 		}
 		items = append(items, SlotItem{Ref: id})
+	}
+	return items, nil
+}
+
+func svCombinedAposticha(f Facts, part string) ([]SlotItem, error) {
+	items, err := svOctoechosAposticha(f)
+	if err != nil {
+		return nil, err
 	}
 	if part == "feast" {
 		gn, err := gvGloryNow(f, "aposticha")

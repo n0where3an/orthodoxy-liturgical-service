@@ -1,7 +1,8 @@
 # Rules for small compline (малое повечерие), served the evening before the
 # liturgical day (like vespers, it is planned for the day it begins).
 #
-# Implemented: the days of the Octoechos (the ordinary period): the canon of
+# Implemented: the days of the Octoechos (the ordinary period and the weekdays
+# up to the Meatfare Saturday; no canon in the meatfare week): the canon of
 # the Theotokos of the Octoechos (Типикон, гл. 9), the troparia or kontakia
 # of the day after the Trisagion (гл. 52) — internal/liturgy/compline.go.
 #
@@ -31,10 +32,39 @@
     troparion: {from: ann_vigil, part: loaves}
     loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
 
+# «На повечерии, по Достойно и по Отче наш, кондак триоди един… и в неделю
+# блуднаго, и мясопустную, и сыропустную» (Типикон, гл. 49).
+- id: compline.prep_sunday
+  service: compline
+  priority: 310
+  when: triodion_day in ["publican", "prodigal", "meatfare", "cheesefare"]
+  slots:
+    canon: {from: compline_canon}
+    troparia: {from: prep_kontakion}
+
+# The canon for the departed is sung at the panikhida after vespers; at
+# compline «Со святыми упокой».
+- id: compline.departed_saturday
+  service: compline
+  priority: 310
+  when: triodion_day == "sat_meatfare"
+  slots:
+    canon: {from: none}
+    troparia: {from: prep_kontakion}
+
+# «На повечерии же поем рядовый канон мертвен гласа» (Triodion).
+- id: compline.cheesefare_saturday
+  service: compline
+  priority: 310
+  when: triodion_day == "sat_cheesefare"
+  slots:
+    canon: {from: compline_canon}
+    troparia: {from: prep_kontakion}
+
 - id: compline.triodion
   service: compline
   priority: 300
-  when: period != "ordinary"
+  when: "!octoechos_day"
   unsupported: "Повечерие в дни Триоди (великое повечерие Великого поста) ещё не реализовано"
 
 - id: compline.great_friday
@@ -195,6 +225,63 @@
   priority: 280
   when: feast_day || menaion_litiya
   unsupported: "Под праздник со всенощным бдением повечерие не совершается"
+
+- id: compline.meatfare_week
+  service: compline
+  priority: 20
+  # The week after the Sunday of the Prodigal Son: «не поется же… канон
+  # молебный пресвятей Богородице, поемый на повечерии: повечерие же поется
+  # малое» (the Triodion, ned_blud.hip).
+  when: meatfare_week
+  slots:
+    canon: {from: none}
+    troparia: {from: compline_troparia}
+
+# The cheesefare week (the Triodion, sedm_syrn.hip; internal/liturgy/
+# cheesefare.go). Sunday, Monday and Wednesday evenings: small compline without
+# the canon of the Theotokos, on Wednesday with that of the saint of the
+# Cheesefare Saturday.
+- id: compline.cheesefare
+  service: compline
+  priority: 20
+  when: cheesefare in ["mon", "tue", "thu"]
+  slots:
+    canon: {from: none}
+    troparia: {from: compline_troparia}
+
+# Tuesday and Thursday evenings: great compline with the bows; the troparia of
+# the day for «Господи сил».
+- id: compline.cheesefare.great
+  service: compline
+  priority: 21
+  when: cheesefare in ["wed", "fri"] && !three_bows
+  template: great_compline
+  slots:
+    <<: *lent_tue_thu
+    kontakion: {from: compline_troparia}
+
+# In the forefeast and afterfeast of the Meeting: the first triode of matins,
+# the feast's kontakion, three bows.
+- id: compline.cheesefare.great.feast
+  service: compline
+  priority: 281
+  when: three_bows && !feast_day
+  template: great_compline
+  slots:
+    <<: *lent_tue_thu
+    canon: {from: none}
+    lent: {from: none}
+    kontakion: {from: compline_troparia}
+
+# The Meeting on Monday: its triode is sung at compline on Sunday evening,
+# though there is a vigil («трипеснец утренний поем на повечерии в неделю»).
+- id: compline.cheesefare.meeting_monday
+  service: compline
+  priority: 282
+  when: cheesefare == "mon" && feast == "meeting" && feast_day
+  slots:
+    canon: {from: none}
+    troparia: {from: feast, part: kontakion}
 
 - id: compline.daily
   service: compline

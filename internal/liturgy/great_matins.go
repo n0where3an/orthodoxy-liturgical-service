@@ -3,6 +3,7 @@ package liturgy
 import (
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -108,7 +109,18 @@ func greatMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	return nil, fmt.Errorf("unknown festal matins selector %q", sel.From)
 }
 
+// saviourTroparion: the troparion of the vigil of the All-merciful Saviour on
+// 1 August, a temple's service (me.08.01m), sung with that of the Cross for
+// the theotokion: «тропарь праздника, дважды. Слава, и ныне, Креста».
+const (
+	saviourTroparion = "me.08.01m.troparion.1"
+	crossTroparion   = "me.08.01.troparion.2"
+)
+
 func resurrectionalTheotokion(f Facts, troparion string) (string, error) {
+	if troparion == saviourTroparion {
+		return crossTroparion, nil
+	}
 	tone := f.Tones[troparion]
 	if tone == 0 {
 		return "", fmt.Errorf("unknown tone of %s", troparion)
@@ -253,6 +265,10 @@ func festalCanonKatavasia(f Facts, section string, kat func(ode int) string) ([]
 
 func gmExapostilaria(f Facts, feast bool) ([]SlotItem, error) {
 	ex := mainMenaion(f, "matins.exapostilarion")
+	if len(ex) == 2 && strings.HasPrefix(ex[0], "me.08.01m.") {
+		// «Светилен Спаса… Дважды. Слава, и ныне, Креста».
+		return []SlotItem{{Ref: ex[0], Repeat: 2}, reader("common.glory_now"), {Ref: ex[1]}}, nil
+	}
 	if len(ex) == 0 || !feast && f.Day.Weekday == time.Saturday {
 		return matinsExapostilaria(f)
 	}

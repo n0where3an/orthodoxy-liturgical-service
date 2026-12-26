@@ -248,6 +248,46 @@
 # кафисмою»): the Lenten hours with the feast's hymns, without St Ephrem's
 # prayer (at the 1st hour with three great prostrations; templates: when
 # feast_day).
+# Wednesday and Friday of the cheesefare week with the Meeting, its forefeast
+# or afterfeast: the feast's troparion, «Слава» the saint's, its kontakion, the
+# prophecy at the 6th hour, three bows (Типикон, 1 and 2 February).
+- id: hours.cheesefare.first
+  services: [first_hour]
+  priority: 206
+  template: lenten_first_hour
+  when: three_bows
+  slots:
+    troparion: {from: cf_hours, part: troparion}
+    kontakion: {from: cf_hours, part: kontakion}
+
+- id: hours.cheesefare.third
+  services: [third_hour]
+  priority: 206
+  template: lenten_third_hour
+  when: three_bows
+  slots:
+    troparion: {from: cf_hours, part: troparion}
+    kontakion: {from: cf_hours, part: kontakion}
+
+- id: hours.cheesefare.sixth
+  services: [sixth_hour]
+  priority: 206
+  template: lenten_sixth_hour
+  when: three_bows
+  slots:
+    troparion: {from: cf_hours, part: troparion}
+    prophecy: *hour_prophecy
+    kontakion: {from: cf_hours, part: kontakion}
+
+- id: hours.cheesefare.ninth
+  services: [ninth_hour]
+  priority: 206
+  template: lenten_ninth_hour
+  when: three_bows
+  slots:
+    troparion: {from: cf_hours, part: troparion}
+    kontakion: {from: cf_hours, part: kontakion}
+
 - id: hours.annunciation.lenten.first
   services: [first_hour]
   priority: 205
@@ -383,13 +423,13 @@
     troparion: {from: sunday_hours, part: troparion}
     kontakion: {from: sunday_hours, part: kontakion}
 
-- id: hours.meeting.moved_apodosis
+- id: hours.apodosis
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 121
-  # The apodosis of the Meeting moved by the Triodion to a weekday: the
-  # feast alone («рядоваго же святаго службу поем на повечерии»; the
-  # Typikon, 2 February).
-  when: feast == "meeting" && apodosis && period != "ordinary" && weekday >= 1 && weekday <= 5 && !(month == 2 && day == 9)
+  # The apodosis on a weekday or Saturday, the Meeting's moved by the
+  # Triodion too: the feast alone («рядоваго же святаго службу поем на
+  # повечерии»; the Typikon, 2 February; internal/liturgy/apodosis_vespers.go).
+  when: feast_alone
   slots:
     troparion: {from: feast, part: troparion}
     kontakion: {from: feast, part: kontakion}

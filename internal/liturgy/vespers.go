@@ -156,6 +156,9 @@ func vespersTroparia(f Facts) ([]SlotItem, error) {
 	troparia := f.Menaion["troparion"]
 	day := WeekdayKey(f.Day.Weekday)
 	theotokion := func(tropRef string) (SlotItem, error) {
+		if tropRef == saviourTroparion {
+			return SlotItem{Ref: crossTroparion}, nil
+		}
 		tone := f.Tones[tropRef]
 		if tone == 0 {
 			return SlotItem{}, fmt.Errorf("unknown tone of %s", tropRef)
@@ -185,6 +188,10 @@ func vespersTroparia(f Facts) ([]SlotItem, error) {
 		}
 		return []SlotItem{{Ref: troparia[0]}, doxology("common.glory_now"), th}, nil
 	default:
+		if strings.HasPrefix(f.Of[troparia[1]], "и ныне") {
+			// 1 August: «Слава, и ныне, глас тойже: Спаси, Господи».
+			return []SlotItem{{Ref: troparia[0]}, doxology("common.glory_now"), {Ref: troparia[1]}}, nil
+		}
 		th, err := theotokion(troparia[1])
 		if err != nil {
 			return nil, err

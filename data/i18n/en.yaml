@@ -31,6 +31,8 @@ rubrics:
   andrew_synaxarion: "Synaxarion."
   andrew_beatitudes: "Beatitudes of the Great Canon, with bows."
   compline_canon: "Canon of supplication to the Theotokos (Octoechos), with the refrain: Most holy Theotokos, save us."
+  compline_triode: "The triode of matins, from the Triodion."
+  compline_saturday_saint: "The canon of the saint whose service falls on the Cheesefare Saturday."
   compline_troparia: "Troparia of the day (or kontakion), by the Typikon."
   psalms: "Then the Psalms:"
   and_again: "And again:"
@@ -93,6 +95,7 @@ rubrics:
   amomos_departed: "“Blessed are the blameless” (kathisma 17) in two stases, with the refrain to every verse: Blessed art thou, O Lord, teach me thy statutes. After the first stasis, the litany for the departed."
   evlogitaria_departed: "The troparia for the departed, with the refrain: Blessed art thou, O Lord."
   canon_parental: "Psalm 50. The canon: on the meatfare Saturday the church’s on 6 and the Triodion’s on 8, the second ode sung too; on the Saturdays of Lent the Menaion’s with its irmos on 6 and the church’s on 4, from the 6th ode with the Triodion’s four-ode canon."
+  canon_alleluia: "Psalm 50. The canon: the Menaion’s with its irmos on 6, the church’s on 4 and the first of the Octoechos on 4."
   # The Akathist Saturday
   akathist_god_is_the_lord: "“God is the Lord” in the 8th tone, with the verses. The troparion thrice, slowly."
   akathist_station: "The kontakion “To thee, the Champion Leader” sung slowly; the ikoi and kontakia in order, the ikoi read by the priest. After them again: “To thee, the Champion Leader”."

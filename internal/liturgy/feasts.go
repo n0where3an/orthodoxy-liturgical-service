@@ -109,7 +109,9 @@ func (f *Feast) shortenedEnd(day calendar.DayContext) (int, bool) {
 	if f.ID != "meeting" || day.Menaion.Month != f.from.Month {
 		return 0, false
 	}
-	m := day.PaschaOffset - (day.Menaion.Day - f.from.Day)
+	// By the date, not by the Menaion's day, which a transfer may change.
+	_, _, dd := day.Date.Date()
+	m := day.PaschaOffset - (dd - f.from.Day)
 	switch {
 	case m >= -64 && m <= -61:
 		return -58, true

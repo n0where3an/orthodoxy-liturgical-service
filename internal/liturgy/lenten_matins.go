@@ -172,10 +172,10 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 	}
 	var items []SlotItem
 	for _, o := range odes {
-		var tri [][]lentPlace
+		var tri []int
 		for c := 1; c <= 3; c++ {
-			if p := triode(f, c, o); len(p) > 0 {
-				tri = append(tri, p)
+			if len(triode(f, c, o)) > 0 {
+				tri = append(tri, c)
 			}
 		}
 		if annunciationDay(f) && len(tri) == 0 && o != 2 {
@@ -230,79 +230,88 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 			}
 			continue
 		}
-		// The triodes: the last's «Слава» (its triadikon) and «И ныне» (its
-		// theotokion) close the ode's places; its further troparia follow
-		// with «Слава Тебе, Боже наш, слава Тебе»; then its irmos.
-		lastC := len(tri) - 1
-		last := tri[lastC]
-		cut := len(last) // the first of the closing places
-		for i, p := range last {
-			if p.kind == "triadikon" || p.kind == "theotokion" {
-				cut = i
-				if i > 0 && last[i-1].kind == "refrain" { // «Благословим Отца…» before the triadikon
-					cut = i - 1
-				}
-				break
+		items = append(items, triodeOde(f, o, men, tri)...)
+	}
+	return items, nil
+}
+
+// triodeOde: an ode with the triodes canons of the Triodion after head (the
+// Menaion's hymns with their irmos).
+func triodeOde(f Facts, o int, head []SlotItem, canons []int) []SlotItem {
+	var items []SlotItem
+	// The triodes: the last's «Слава» (its triadikon) and «И ныне» (its
+	// theotokion) close the ode's places; its further troparia follow
+	// with «Слава Тебе, Боже наш, слава Тебе»; then its irmos.
+	lastC := len(canons) - 1
+	last := triode(f, canons[lastC], o)
+	cut := len(last) // the first of the closing places
+	for i, p := range last {
+		if p.kind == "triadikon" || p.kind == "theotokion" {
+			cut = i
+			if i > 0 && last[i-1].kind == "refrain" { // «Благословим Отца…» before the triadikon
+				cut = i - 1
 			}
+			break
 		}
-		head := men
-		if len(men) == 0 { // the 2nd ode: the triode's irmos first
-			if irm := tpIrmos(f, 1, o); irm != "" {
-				head = append(head, SlotItem{Ref: irm})
-			}
+	}
+	if len(head) == 0 { // the 2nd ode: the triode's irmos first
+		if irm := tpIrmos(f, canons[0], o); irm != "" {
+			head = append(head, SlotItem{Ref: irm})
 		}
-		for i, places := range tri {
-			end := len(places)
-			if i == lastC {
-				end = cut
-			}
-			for _, p := range places[:end] {
-				it := SlotItem{Ref: p.id}
-				if p.kind == "refrain" {
-					it.Performer = Reader
-				}
-				head = append(head, it)
-			}
+	}
+	for i, c := range canons {
+		places := triode(f, c, o)
+		end := len(places)
+		if i == lastC {
+			end = cut
 		}
-		if verses := f.OdeVerses[o]; len(verses) > 0 {
-			// The verses before the last places, counted from the end
-			// (versesBefore: the last two get «Слава», «И ныне»).
-			n := min(len(head), len(verses))
-			unversed := len(head) - n
-			vs := verses[len(verses)-n:]
-			var out []SlotItem
-			for i, it := range head {
-				if i >= unversed && it.Performer != Reader {
-					out = append(out, reader(vs[i-unversed]))
-				}
-				out = append(out, it)
-			}
-			head = out
-		}
-		items = append(items, head...)
-		for i := cut; i < len(last); i++ {
-			p := last[i]
-			switch {
-			case p.kind == "triadikon" && (i == 0 || last[i-1].kind != "refrain"):
-				items = append(items, reader("common.glory"))
-			case p.kind == "theotokion":
-				items = append(items, reader("common.and_now"))
-			}
+		for _, p := range places[:end] {
 			it := SlotItem{Ref: p.id}
 			if p.kind == "refrain" {
 				it.Performer = Reader
 			}
-			items = append(items, it)
-		}
-		kat := f.Triodion[fmt.Sprintf("canon.%d.ode.%d.katavasia", lastC+1, o)]
-		if kat == "" {
-			kat = tpIrmos(f, lastC+1, o)
-		}
-		if kat != "" {
-			items = append(items, reader("ch.canon.katavasia"), SlotItem{Ref: kat})
+			head = append(head, it)
 		}
 	}
-	return items, nil
+	if verses := f.OdeVerses[o]; len(verses) > 0 {
+		// The verses before the last places, counted from the end
+		// (versesBefore: the last two get «Слава», «И ныне»).
+		n := min(len(head), len(verses))
+		unversed := len(head) - n
+		vs := verses[len(verses)-n:]
+		var out []SlotItem
+		for i, it := range head {
+			if i >= unversed && it.Performer != Reader {
+				out = append(out, reader(vs[i-unversed]))
+			}
+			out = append(out, it)
+		}
+		head = out
+	}
+	items = append(items, head...)
+	for i := cut; i < len(last); i++ {
+		p := last[i]
+		switch {
+		case p.kind == "triadikon" && (i == 0 || last[i-1].kind != "refrain"):
+			items = append(items, reader("common.glory"))
+		case p.kind == "theotokion":
+			items = append(items, reader("common.and_now"))
+		}
+		it := SlotItem{Ref: p.id}
+		if p.kind == "refrain" {
+			it.Performer = Reader
+		}
+		items = append(items, it)
+	}
+	kat := f.Triodion[fmt.Sprintf("canon.%d.ode.%d.katavasia", canons[lastC], o)]
+	if kat == "" {
+		kat = tpIrmos(f, canons[lastC], o)
+	}
+	if kat != "" {
+		items = append(items, reader("ch.canon.katavasia"), SlotItem{Ref: kat})
+	}
+
+	return items
 }
 
 // tpIrmos: the irmos of the triode c in ode o (the full text printed after

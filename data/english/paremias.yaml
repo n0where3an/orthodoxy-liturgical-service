@@ -121,11 +121,11 @@ readings:
     lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
     begins: "And looking up, Jacob saw the"
   - ref: III_Kings 13:20, 13:21, 17:1-22, 17:21-23
-    units: [om.elijah.gvespers.paremia.1]
+    units: [om.elijah.gvespers.paremia.1, me.07.20.gvespers.paremia.1]
     lambertsen: MenaionLambertsenJuly/chapters/0720.md
     begins: "The word of the Lord came"
   - ref: III_Kings 18:1, 18:17-36, 18:37-41, 18:44-45, 18:42, 18:45-19:16
-    units: [om.elijah.gvespers.paremia.2]
+    units: [om.elijah.gvespers.paremia.2, me.07.20.gvespers.paremia.2]
     lambertsen: MenaionLambertsenJuly/chapters/0720.md
     begins: "The word of God came to"
   - ref: III_Kings 18:30-36, 18:37-39
@@ -153,13 +153,23 @@ readings:
     lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
     begins: "And Elijah said to Elisha: “Stay"
   - ref: IV_Kings 3:6-7, 1:12, 2:8, 2:1-2, 2:6-14
-    units: [om.elijah.gvespers.paremia.3]
+    units: [om.elijah.gvespers.paremia.3, me.07.20.gvespers.paremia.3]
     lambertsen: MenaionLambertsenJuly/chapters/0720.md
     begins: "It came to pass in those days that Elijah found Elisha"
   - ref: IV_Kings 5:9-14
     units: [ev.theophany.reading.15]
     lambertsen: MenaionLambertsenJanuary/chapters/010650504.md
     begins: "There came Naaman, prince of the"
+  - ref: Isa 61:1-9
+    units: [me.09.01.gvespers.paremia.1]
+    lambertsen: MenaionLambertsenSeptember/chapters/0901.md
+    begins: "The Spirit of the Lord God is upon me"
+    replace: {"He hath send me": "He hath sent me"}
+  - ref: Lev 26:3-12, 26:14-17, 26:19-20, 26:22-24
+    units: [me.09.01.gvespers.paremia.2, me.06.27m.gvespers.paremia.2]
+    lambertsen: MenaionLambertsenSeptember/chapters/0901.md
+    begins: "If ye walk in my statues"
+    replace: {"If ye walk in my statues": "The Lord spake unto the children of Israel, saying: If ye walk in my statutes"}
   - ref: I_Jn 1:1-7
     units: [me.10.06.gvespers.paremia.1]
     lambertsen: MenaionLambertsenOctober/chapters/1006.md
@@ -246,7 +256,7 @@ readings:
     lambertsen: MenaionLambertsenAugust/chapters/0830404.md
     begins: "Be enlightened, be enlightened, O Jerusalem,"
   - ref: Isa 60:11-16
-    units: [me.09.14.gvespers.paremia.3, me.08.01.gvespers.paremia.2]
+    units: [me.09.14.gvespers.paremia.3, me.08.01m.gvespers.paremia.2]
     lambertsen: MenaionLambertsenSeptember/chapters/0914406.md
     begins: "Thus saith the Lord: Thy gates"
   - ref: Isa 61:10-62:5
@@ -351,7 +361,7 @@ readings:
     lambertsen: MenaionLambertsenApril/chapters/0410286.md
     begins: "The memory of the just is"
   - ref: Prov 3:11-18
-    units: [me.09.14.gvespers.paremia.2, me.08.01.gvespers.paremia.1]
+    units: [me.09.14.gvespers.paremia.2, me.08.01m.gvespers.paremia.1]
     lambertsen: MenaionLambertsenSeptember/chapters/0914406.md
     begins: "My son, despise not the chastening"
   - ref: Prov 3:19-34
@@ -363,7 +373,7 @@ readings:
     lambertsen: MenaionLambertsenJanuary/chapters/0101501.md
     begins: "The Lord made me the beginning"
   - ref: Prov 9:1-11
-    units: [me.08.17p.gvespers.paremia.3, me.08.01.gvespers.paremia.3, me.07.12p.gvespers.paremia.3, tc.pascha.midfeast.reading.3, me.10.24p.gvespers.paremia.3, me.03.25.vigil.paremia.3, me.01.25p.gvespers.paremia.3, me.02.05p.gvespers.paremia.3, me.09.13.renewal.paremia.3]
+    units: [me.08.17p.gvespers.paremia.3, me.08.01m.gvespers.paremia.3, me.07.12p.gvespers.paremia.3, tc.pascha.midfeast.reading.3, me.10.24p.gvespers.paremia.3, me.03.25.vigil.paremia.3, me.01.25p.gvespers.paremia.3, me.02.05p.gvespers.paremia.3, me.09.13.renewal.paremia.3]
     lambertsen: MenaionLambertsenAugust/chapters/0801.md
     begins: "Wisdom hath built a house for"
   - ref: Wisd 1:11-12, 3:14, 1:1-2, 6:12, 6:14, 6:15-16, 8:2, 8:3-4, 8:7-8, 7:6-7, 8:21-9:3, 9:4-5, 9:10, 9:11, 9:14
@@ -404,6 +414,11 @@ readings:
     brenton: Ex
     verses:
     - "12:1-11"
+  - ref: Ex 13:20-14:31
+    units: [me.06.27m.gvespers.paremia.1]
+    brenton: Ex
+    verses:
+    - "13:20-14:31"
   - ref: Ex 13:20-14:32
     units: [tp.great_sat.vespers.paremia.6]
     brenton: Ex
@@ -941,6 +956,11 @@ readings:
     - "2:23": "Ye children of Sion, rejoice and be glad in the Lord your God: for he has given you food fully, and he will rain on you the early and the latter rain, as before."
     - "2:24-31"
     - "2:32": "And it shall come to pass that whosoever shall call on the name of the Lord shall be saved."
+  - ref: Joel 3:12-21
+    units: [tp.cheesefare_thu.vespers.reading.1]
+    brenton: Joel
+    verses:
+    - "3:12-21"
   - ref: Jona 1:1-2:3
     units: [tp.great_sat.vespers.paremia.4]
     brenton: Jona
@@ -1166,6 +1186,11 @@ readings:
     brenton: Zech
     verses:
     - "8:7-17"
+  - ref: Zech 8:19-23
+    units: [tp.sat_cheesefare.vespers.reading.1]
+    brenton: Zech
+    verses:
+    - "8:19-23"
   - ref: Zech 9:9-15
     units: [tp.palm.vespers.paremia.3]
     brenton: Zech
@@ -1173,7 +1198,7 @@ readings:
     - "9:9-14"
     - "9:15": "The Lord Almighty shall protect them."
   - ref: Zeph 3:14-19
-    units: [tp.palm.vespers.paremia.2]
+    units: [tp.palm.vespers.paremia.2, me.06.27m.gvespers.paremia.3]
     brenton: Zeph
     verses:
     - "3:14-19"
