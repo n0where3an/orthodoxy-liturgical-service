@@ -72,6 +72,16 @@ var announcements = map[string]string{
 	"Jn":       "W\\т i=wа'нна ст~а'гw _е=v\\гл~iа чте'нiе.",
 }
 
+// lectionaryMisprints: the rows (week, weekday, Apostle) of Ponomar's table
+// numbered one week too low. Their pericopes are those of the next week in
+// the Apostol and the Gospel (Monday of the 4th: Rom. 102, Matt. 40).
+var lectionaryMisprints = map[string]bool{
+	"3 1 Rom_9:18-33":       true,
+	"4 1 Rom_12:4-5, 15-21": true,
+	"4 2 Rom_14:9-18":       true,
+	"4 3 Rom_15:7-16":       true,
+}
+
 // ImportReadings builds the ordinary (рядовые) Apostle and Gospel readings
 // of the lectionary table (Ponomar, scripts/Perl/data/lectionary.tsv: effweek,
 // weekday, epistle, pericope, gospel, pericope) from the orthlib Apostol and
@@ -146,7 +156,8 @@ func ImportReadings(root, lectionaryTSV string) ([]corpus.Unit, []string, error)
 	}
 	// The rows run Monday..Saturday, Sunday for each week. The week column
 	// has misprints (two runs of week 3 and 4 rows are numbered one week
-	// too low), so the week is counted from the order of the rows.
+	// too low), so the week is counted from the order of the rows; a
+	// misprint not known (lectionaryMisprints) is a warning.
 	sc := bufio.NewScanner(f)
 	week, prevPos := 0, -1
 	for sc.Scan() {
@@ -172,7 +183,7 @@ func ImportReadings(root, lectionaryTSV string) ([]corpus.Unit, []string, error)
 			week++
 		}
 		prevPos = pos
-		if col != week {
+		if col != week && !lectionaryMisprints[strings.Join(v[:3], " ")] {
 			warnings = append(warnings, fmt.Sprintf("lectionary: row %q counted as week %d", line, week))
 		}
 		w, d := strconv.Itoa(week), strconv.Itoa(dow)

@@ -196,3 +196,21 @@ func TestParemiaUnits(t *testing.T) {
 		t.Errorf("units: %+v", en)
 	}
 }
+
+func TestNearestParemia(t *testing.T) {
+	long := strings.Repeat("слово ", 40) + "праведных душы милость язык"
+	keys := []string{long, "праведных душы"}
+	for in, want := range map[string]string{
+		strings.Repeat("слово ", 40) + "праведных души милость язык":   long,
+		strings.Repeat("слово ", 40) + "праведных душы млсть язык":     long,
+		strings.Repeat("слово ", 40) + "праведных душы милость языков": long,
+		strings.Repeat("слово ", 40) + "праведных души млсть язык":     "", // two of 44
+		strings.Repeat("слово ", 40) + "праведных душы милость народ":  "", // another word
+		strings.Repeat("слово ", 41) + "праведных душы милость язык":   "",
+		"праведных души": "", // too short to tell
+	} {
+		if got := nearestParemia(in, keys); got != want {
+			t.Errorf("%q: %q", in, got)
+		}
+	}
+}

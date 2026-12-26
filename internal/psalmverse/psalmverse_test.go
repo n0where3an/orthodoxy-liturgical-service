@@ -20,8 +20,8 @@ func TestSameWord(t *testing.T) {
 		{"сия", "сию", false}, // too short for another ending
 		{"на", "нас", false},  // too short to be an abbreviation
 	} {
-		if got := sameWord(c.a, c.b); got != c.want {
-			t.Errorf("sameWord(%q, %q) = %v", c.a, c.b, got)
+		if got := SameWord(c.a, c.b); got != c.want {
+			t.Errorf("SameWord(%q, %q) = %v", c.a, c.b, got)
 		}
 	}
 }

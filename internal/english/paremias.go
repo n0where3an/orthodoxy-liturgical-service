@@ -2,6 +2,7 @@ package english
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -168,6 +169,7 @@ func (f *ParemiaFile) Units(units []corpus.Unit, src ParemiaTexts) ([]corpus.Uni
 			byWords[paremiaKey(body[u.ID])] = text{lection.UpperFirst(reParemiaLink.ReplaceAllString(u.Body, "")), u.SourceID}
 		}
 	}
+	keys := slices.Sorted(maps.Keys(byWords))
 	var out []corpus.Unit
 	for _, u := range units {
 		id, isTitle := strings.CutSuffix(u.ID, ".title")
@@ -180,7 +182,11 @@ func (f *ParemiaFile) Units(units []corpus.Unit, src ParemiaTexts) ([]corpus.Uni
 			}
 			continue
 		}
-		if t := byWords[paremiaKey(u.Body)]; t.body != "" {
+		t := byWords[paremiaKey(u.Body)]
+		if t.body == "" {
+			t = byWords[nearestParemia(paremiaKey(u.Body), keys)]
+		}
+		if t.body != "" {
 			out = append(out, corpus.Unit{ID: u.ID, Lang: "en", Body: t.body, SourceID: t.source})
 		} else if src.Lambertsen != "" && src.Brenton != nil && src.KJV != nil {
 			warnings = append(warnings, fmt.Sprintf("%s: no English reading: add it to data/english/paremias.yaml", u.ID))
@@ -194,6 +200,41 @@ var reChapterNote = regexp.MustCompile(`\[[^\]]*\]`)
 // paremiaKey: the words of a Slavonic reading, without «[Глава̀ г҃]».
 func paremiaKey(cu string) string {
 	return psalmverse.Key(reChapterNote.ReplaceAllString(cu, " "))
+}
+
+// nearestParemia: the reading of keys that differs from key only in the
+// spelling of a few words («дꙋ́ши» «дꙋ́шы», «млⷭ҇ть» «ми́лость», «ꙗ҆зы̑къ»
+// «ꙗ҆зы́кѡвъ»): one of forty at most, the others being the same in the same
+// order. "" when there is none.
+func nearestParemia(key string, keys []string) string {
+	words := strings.Fields(key)
+	best, fewest := "", len(words)/40+1
+	for _, k := range keys {
+		other := strings.Fields(k)
+		if len(other) != len(words) {
+			continue
+		}
+		n := 0
+		for i, w := range words {
+			if w == other[i] {
+				continue
+			}
+			if n++; n >= fewest || !spelledAlike(w, other[i]) {
+				n = fewest
+				break
+			}
+		}
+		if n < fewest {
+			best, fewest = k, n
+		}
+	}
+	return best
+}
+
+// spelledAlike: an abbreviation, or the same word with another ending.
+func spelledAlike(a, b string) bool {
+	ra, rb := []rune(a), []rune(b)
+	return psalmverse.SameWord(a, b) || len(ra) >= 4 && len(rb) >= 4 && string(ra[:4]) == string(rb[:4])
 }
 
 // brenton: the verses of the reading.

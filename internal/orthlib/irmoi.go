@@ -83,11 +83,14 @@ var irmosReadings = map[string]string{
 	// in tone 1 and «Воду прошед» in tone 8.
 	"oc.1.sun.matins.canon.2.ode.8.irmos": "Чуда преестественнаго, росодательная изобрази пещь",
 	"oc.8.sun.matins.canon.2.ode.4.irmos": "Услышах Гдⷭ҇и смотрения Твоего таинство",
-	"tp.lent4.canon.ode.3.irmos":          "Утверди ны Бж҃е Твоею силою, и низложи еретическая шатания",
-	"tp.lent5.canon.ode.4.irmos":          "Услышах Гдⷭ҇и смотрения Твоего таинство",
-	"tp.meatfare.canon.ode.6.irmos":       "Возопих всем сердцем моим к Щедрому Бг҃у",
-	"tp.w2_wed.canon.1.ode.3.irmos":       "Да утвердится сердце мое в воли Твоей",
-	"tp.w5_fri.canon.1.ode.8.irmos":       "Чуда преестественнаго, росодательная изобрази пещь",
+	// The canon is on the irmoi of the supplicatory canon of the Theotokos,
+	// «Воду прошед», «Небеснаго круга»; tone 8 has four such beginnings.
+	"me.12.29m.matins.canon.1.ode.4.irmos": "Услышах Гдⷭ҇и смотрения Твоего таинство",
+	"tp.lent4.canon.ode.3.irmos":           "Утверди ны Бж҃е Твоею силою, и низложи еретическая шатания",
+	"tp.lent5.canon.ode.4.irmos":           "Услышах Гдⷭ҇и смотрения Твоего таинство",
+	"tp.meatfare.canon.ode.6.irmos":        "Возопих всем сердцем моим к Щедрому Бг҃у",
+	"tp.w2_wed.canon.1.ode.3.irmos":        "Да утвердится сердце мое в воли Твоей",
+	"tp.w5_fri.canon.1.ode.8.irmos":        "Чуда преестественнаго, росодательная изобрази пещь",
 }
 
 // SupplementIrmoi completes the irmoi given by their first words from the

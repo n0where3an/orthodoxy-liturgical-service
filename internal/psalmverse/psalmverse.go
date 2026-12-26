@@ -88,10 +88,10 @@ func Words(s string) []string {
 	return out
 }
 
-// sameWord: two Slavonic words alike, or one the abbreviation of the other
+// SameWord: two Slavonic words alike, or one the abbreviation of the other
 // («чтна» «честна», «првднымъ» «праведнымъ»: the same first and last letter,
 // the letters of the shorter in the longer in order).
-func sameWord(a, b string) bool {
+func SameWord(a, b string) bool {
 	if a == b {
 		return true
 	}
@@ -129,7 +129,7 @@ func (m Match) Place() Match {
 	return Match{Psalm: m.Psalm, From: m.From, To: m.To, I0: m.I0, I1: m.I1, N: m.N}
 }
 
-// align: the longest in-order matching of u in w (sameWord): the number of
+// align: the longest in-order matching of u in w (SameWord): the number of
 // words matched and the first and last matched word of w.
 func align(u, w []string) (matched, i0, i1 int) {
 	n, m := len(u), len(w)
@@ -140,7 +140,7 @@ func align(u, w []string) (matched, i0, i1 int) {
 	for i := n - 1; i >= 0; i-- {
 		for j := m - 1; j >= 0; j-- {
 			switch {
-			case sameWord(u[i], w[j]):
+			case SameWord(u[i], w[j]):
 				dp[i][j] = dp[i+1][j+1] + 1
 			case dp[i+1][j] >= dp[i][j+1]:
 				dp[i][j] = dp[i+1][j]
@@ -158,7 +158,7 @@ func align(u, w []string) (matched, i0, i1 int) {
 	}
 	for i, j := 0, j0; i < n && j < m; {
 		switch {
-		case sameWord(u[i], w[j]) && dp[i][j] == dp[i+1][j+1]+1:
+		case SameWord(u[i], w[j]) && dp[i][j] == dp[i+1][j+1]+1:
 			if i0 < 0 {
 				i0 = j
 			}
@@ -199,7 +199,7 @@ func NewPsalter(slav map[int]map[int]string) *Psalter {
 }
 
 // stem: the first and last letter of a word, which its abbreviation keeps
-// (sameWord).
+// (SameWord).
 func stem(w string) string {
 	r := []rune(w)
 	return string([]rune{r[0], r[len(r)-1]})

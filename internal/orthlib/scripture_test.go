@@ -94,11 +94,8 @@ func TestImportReadings(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, w := range warnings {
-		// Only the known misprints of the week column are tolerated.
-		if !strings.Contains(w, "counted as week") {
-			t.Error(w)
-		}
+	for _, w := range warnings { // the known misprints give none
+		t.Error(w)
 	}
 	ids := map[string]bool{}
 	for _, u := range units {

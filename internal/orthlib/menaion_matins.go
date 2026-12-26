@@ -190,6 +190,11 @@ func parseMenaionMatins(d *Doc, prefix, path string) []corpus.Unit {
 					canons++
 					canon, ode, sequential = canons, 0, true
 				}
+				// «Канон преподобнаго…, глас и, на и:», the irmoi under it
+				// having no tone of their own.
+				if tone := toneOf(text); tone > 0 {
+					canonTones[canon] = tone
+				}
 				if reMTheotCanon.MatchString(plain) {
 					add(fmt.Sprintf("canon.%d.theotokos", canon), "marker", "", text, nil)
 				}

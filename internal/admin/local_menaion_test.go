@@ -66,6 +66,8 @@ func TestLocalServices(t *testing.T) {
 	}
 	o := importOptions{root: v("var/orthlib"), manifest: v("data/orthlib/units.yaml"), textsDir: v("data/texts"),
 		localMenaion: local, localManifest: v("data/menaion/services.yaml"), ponomar: os.Getenv("PONOMAR_DIR"),
+		kjvFixes: v("data/english/kjv.yaml"), kjvIncipits: v("data/english/incipits.yaml"),
+		paremias: v("data/english/paremias.yaml"), coverdaleVerses: v("data/english/coverdale-verses.yaml"),
 		coverdale: "none", stSergius: "none", kjv: "none", germanDir: "none", luther: "none", out: io.Discard}
 	st := newRecordingStore()
 	if err := importCorpus(t.Context(), o, func() (corpusStore, func(), error) { return st, func() {}, nil }); err != nil {
