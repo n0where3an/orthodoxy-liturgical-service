@@ -131,6 +131,9 @@ func triodionLiturgySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 
 // triodionDaySlot: the Triodion's day alone.
 func triodionDaySlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
+	if f.publicanTheophany() {
+		return publicanTheophanyLiturgy(sel, f)
+	}
 	switch f.TriodionDay {
 	case "palm":
 		return palmLiturgySlot(sel, f)
@@ -521,11 +524,14 @@ func triodionHours(f Facts, part string, hour int) ([]SlotItem, error) {
 		return nil, fmt.Errorf("no Triodion hours for %q", f.TriodionDay)
 	}
 	sunday := f.Day.Weekday == time.Sunday
-	if f.Feast != nil && f.Feast.ID == "meeting" && !f.Feast.IsFeastDay(f.Day) && f.TriodionDay != "sat_meatfare" {
+	if f.Feast != nil && f.Feast.ID == "meeting" && (!f.Feast.IsFeastDay(f.Day) || sunday) && f.TriodionDay != "sat_meatfare" {
 		return meetingAfterfeastHours(f, pr, part, hour)
 	}
 	if f.NewMartyrs {
 		return newMartyrsTriodionHours(f, pr, part, hour)
+	}
+	if f.publicanTheophany() {
+		return publicanTheophanyHours(f, part, hour)
 	}
 	if annunciationLeave(f) {
 		return annunciationLeaveHours(f, pr, part, hour)

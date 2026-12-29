@@ -58,11 +58,13 @@ var weekdayLiturgy = map[time.Weekday]dayLiturgy{
 func saintFirst(f Facts) bool { return f.Day.Weekday == time.Saturday && f.Feast == nil }
 
 // departed: a parental Saturday (Dimitrievskaya; the Triodion's are not yet
-// sung). After the day's, «и другий за упокой» (Типикон, гл. 13): the
+// sung), or a Saturday with «Аллилуиа» (alleluiaSaturday). After the day's, «и другий за упокой» (Типикон, гл. 13): the
 // prokeimenon «Души их во благих водворятся» (once), the Apostle (1 Thess,
 // зач. 270) and the Gospel (John, зач. 16), the alleluia verse and the
 // communion verse «Блажени, яже избрал».
-func departed(f Facts) bool { return f.Day.Weekday == time.Saturday && f.Day.Departed != "" }
+func departed(f Facts) bool {
+	return f.Day.Weekday == time.Saturday && (f.Day.Departed != "" || alleluiaSaturday(f.vars()))
+}
 
 const departedApostle, departedGospel = "lect.zach.ap.270", "lect.zach.jn.16"
 

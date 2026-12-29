@@ -80,18 +80,34 @@ func TestPreparatorySundays(t *testing.T) {
 		}},
 		{2012, 1, 30, "matins", "matins.prep_sunday", map[string]string{
 			"kontakion": "~tp.prodigal.kontakion", "sedalen": "~me.01.30.kontakion.1"}},
-		// The forefeast of the Meeting and the Meeting.
-		{2010, 2, 1, "vespers", "vespers.prep_sunday", map[string]string{
+		// The forefeast of the Meeting and the Meeting. On Clean Monday (2010)
+		// the Meeting is sung on the cheesefare Sunday (the Menaion, 2
+		// February), so the forefeast falls on a Sunday only before the
+		// Prodigal's or the Publican's Monday (2055, 2038).
+		{2055, 2, 1, "vespers", "vespers.prep_sunday", map[string]string{
 			"lord_i_call": "~me.02.01.vespers.lic.sticheron.1", "aposticha": "~common.and_now,me.02.01.vespers.aposticha.glory_now"}},
+		{2055, 2, 1, "compline", "compline.prep_sunday", map[string]string{
+			"troparia": "tp.prodigal.kontakion,common.glory_now,me.02.01.kontakion.2"}},
+		{2010, 2, 1, "vespers", "vespers.prep_sunday", map[string]string{
+			"lord_i_call": "~tp.cheesefare.gvespers.lic.sticheron.3,ch.vespers.lic.verse.27,me.02.02.gvespers.lic.sticheron.1",
+			"troparia":    "me.02.02.troparion.1x3"}},
 		{2010, 2, 1, "compline", "compline.prep_sunday", map[string]string{
-			"troparia": "tp.cheesefare.kontakion,common.glory_now,me.02.01.kontakion.2"}},
+			"troparia": "tp.cheesefare.kontakion,common.glory_now,me.02.02.kontakion.1"}},
 		{2015, 2, 2, "vespers", "vespers.prep_sunday", map[string]string{
 			"lord_i_call_glory_now": "common.glory,tp.meatfare.gvespers.lic.glory,common.and_now,me.02.02.gvespers.lic.now",
 			"troparia":              "me.02.02.troparion.1x3",
+			"kathisma":              "ps.kathisma.1.1,ps.kathisma.1.2,ps.kathisma.1.3", // «кафисму всю»
 		}},
+		// Богослужебные указания, 2 February 2026: the hypakoe, the feast's
+		// sessional hymns each once, «Молитвами Богородицы» twice, the
+		// dismissal theotokion after the 1st kathisma.
 		{2015, 2, 2, "matins", "matins.prep_sunday", map[string]string{
 			"kontakion": "~me.02.02.kontakion.1", "sedalen": "~tp.meatfare.kontakion",
-			"canon_1_3": "~ch.canon.katavasia,me.02.02.matins.canon.1.ode.1.irmos"}},
+			"canon_1_3": "~ch.canon.katavasia,me.02.02.matins.canon.1.ode.1.irmos",
+			"hypakoe":   "*",
+			"sedalny_p": "me.02.02.matins.k_sedalen.1.1,me.02.02.matins.k_sedalen.2.1,common.glory_now,me.02.02.matins.k_sedalen.p.1",
+			"ps50":      "~common.glory,ch.matins.ps50.now,common.and_now,ch.matins.ps50.now",
+			"sedalny_1": "~common.glory_now,ch.theotokion.dismissal."}},
 	})
 }
 

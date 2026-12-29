@@ -56,7 +56,8 @@ nodes:
       - {id: small_amen_3, ref: common.amen, performer: choir}
 
       # --- Господи, воззвах, на 10; вход с кадильницею, в Страстную седмицу с Евангелием ---
-  - {id: lic_rubric, rubric: presanctified_lic, audience: kliros, when: "pascha_offset < -6"}
+  - {id: lic_rubric, rubric: presanctified_lic, audience: kliros, when: "pascha_offset < -6 && !(rule in ['liturgy.presanctified.annunciation_wednesday', 'liturgy.presanctified.annunciation_eve'])"}
+  - {id: lic_rubric_annunciation, rubric: presanctified_lic_annunciation, audience: kliros, when: "rule in ['liturgy.presanctified.annunciation_wednesday', 'liturgy.presanctified.annunciation_eve']"}
   - {id: holy_week_lic, rubric: holy_week_lic, audience: kliros, when: "pascha_offset in [-6, -5, -4]"}
   - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
   - {id: lic_verse_2, ref: ch.vespers.lic.verse.2, performer: choir}

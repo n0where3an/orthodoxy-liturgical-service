@@ -44,7 +44,14 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 	}
 	switch name {
 	case "paremias", "feast_readings":
-		for i := 1; i <= 5; i++ {
+		// A weekday's eve of the Fast: the day's readings and the feast's
+		// first three («чтения дне, и праздника 3»); the other two are read
+		// at the vespers of the feast itself (annunciation_liturgy.go).
+		count := 5
+		if sel.Part == "lent_eve" {
+			count = 3
+		}
+		for i := 1; i <= count; i++ {
 			id := fmt.Sprintf("%sparemia.%d", annVigil, i)
 			out = append(out, litanist("lit.wisdom"), reader(id+".title"), litanist("lit.let_us_attend"), reader(id))
 		}
@@ -59,6 +66,24 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 		var stichera []string
 		glory := ""
 		switch {
+		case sel.Part == "lent_eve" || sel.Part == "wednesday":
+			// «Аще же несть преждеосвященных… подобны 3, Триоди: и праздника
+			// 5»; with the Presanctified the idiomelon of the day twice
+			// before them, on 10.
+			v := f.LentVespers
+			prosomoia := numbered(v, "lic.prosomoion.")
+			if len(prosomoia) < 3 {
+				return nil, fmt.Errorf("Annunciation: Triodion %s has %d prosomoia at «Господи, воззвах»", f.LentVespersDay, len(prosomoia))
+			}
+			if sel.Part == "wednesday" {
+				// Two different idiomela (the 5th week) each once.
+				stichera = []string{v["lic.idiomelon.1"], v["lic.idiomelon.1"]}
+				if second := v["lic.idiomelon.2"]; second != "" {
+					stichera[1] = second
+				}
+			}
+			stichera = append(stichera, prosomoia[:3]...)
+			stichera = append(stichera, fill(feast, 5)...)
 		case sel.Part == "friday":
 			v := f.LentVespers
 			stichera = []string{v["lic.idiomelon.1"], v["lic.idiomelon.1"]}
@@ -83,11 +108,15 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 		if name == "lord_i_call_glory_now" {
 			return end, nil
 		}
-		if len(stichera) != 10 || stichera[0] == "" {
+		want := 10
+		if sel.Part == "lent_eve" {
+			want = 8
+		}
+		if len(stichera) != want || stichera[0] == "" {
 			return nil, fmt.Errorf("Annunciation: incomplete stichera for %s", day)
 		}
 		out = licWithVerses(f, stichera)
-		if sel.Part == "friday" {
+		if sel.Part == "friday" || sel.Part == "wednesday" || sel.Part == "lent_eve" {
 			out = append(out, end...)
 		}
 		return out, nil
@@ -96,7 +125,11 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 			out = append(out, choir(fmt.Sprintf("%slitiya.%d", annVigil, i)))
 		}
 		glory, now := annVigil+"litiya.glory", annVigil+"litiya.now"
-		if akathistSat {
+		// «Аще суббота или неделя, Слава… Да веселятся небеса: И ныне…
+		// Благовествует Гавриил: Аще же день постен, Слава, и ныне:
+		// Благовествует Гавриил».
+		fastDay := f.Day.Weekday >= 1 && f.Day.Weekday <= 5 && f.Day.PaschaOffset >= -48 && f.Day.PaschaOffset < 0
+		if akathistSat || fastDay {
 			glory = ""
 		}
 		if palmSunday || crossSunday || lazarusSat {
@@ -116,6 +149,20 @@ func annunciationVigil(name string, sel SlotSelector, f Facts) ([]SlotItem, erro
 	case "aposticha":
 		const aposticha = annFeast + "vespers.aposticha."
 		glory := ""
+		if sel.Part == "lent_eve" {
+			// «На стиховне самогласен дне, дважды: и мученичен. Слава, и
+			// ныне: Днесь радость».
+			v, e := lentenVespersSlot(SlotSelector{Part: "aposticha"}, f)
+			if e != nil {
+				return nil, e
+			}
+			for i, it := range v {
+				if it.Ref == "common.glory" || it.Ref == "common.glory_now" {
+					return append(v[:i:i], annEnding("", aposticha+"glory_now")...), nil
+				}
+			}
+			return nil, fmt.Errorf("annunciation: incomplete aposticha of %s", f.LentVespersDay)
+		}
 		if palmSunday {
 			v, e := f.ruleSlot("vespers.triodion.palm", "aposticha", nil)
 			if e != nil {
@@ -344,6 +391,120 @@ func annunciationCanon(f Facts, section string) ([]SlotItem, error) {
 			out = append(out, odeOn("", mainMenaion(f, key+".troparion"), firstMain(f, key+".theotokion"), 6)...)
 			out = append(out, reader("ch.canon.katavasia"), choir(firstMain(f, key+".irmos")))
 		}
+	}
+	return out, nil
+}
+
+// annunciationHolyWeek: the matins of the Annunciation on Great Monday,
+// Tuesday or Wednesday (Типикон, гл. 48, «Аще случится благовещение во
+// святую и великую неделю»): «по обою кафисмах седальны Триоди… По 3-й
+// кафисме… седальны праздника… По 3-й песни, кондак дне, и икос: и седален
+// праздника… Светилен праздника: Слава, дне: И ныне, праздника. На
+// хвалитех стихиры… праздника на 4. Слава, дне… И ныне, праздника: Еже от
+// века таинство: На стиховне самогласны дне с припевы их… Слава,
+// праздника. Да веселятся небеса: И ныне, дне». «Дне» at the praises and
+// the aposticha: Tuesday «Душевною леностию», «Егда приидеши во славе»;
+// Wednesday «Днесь Христос приходит», «Господи, яже во многия грехи»;
+// Monday (not given) the Triodion's «Слава, и ныне».
+func annunciationHolyWeek(name string, sel SlotSelector, f Facts) ([]SlotItem, error) {
+	t := f.Triodion
+	if strings.HasPrefix(name, "canon_") {
+		return annHolyWeekCanon(f, sel.Section)
+	}
+	need := func(keys ...string) error {
+		for _, k := range keys {
+			if t[k] == "" {
+				return fmt.Errorf("Triodion %s: no %s", f.TriodionDay, k)
+			}
+		}
+		return nil
+	}
+	praisesGlory, apostichaNow := t["matins.praises.glory_now"], t["matins.aposticha.glory_now"]
+	switch f.TriodionDay {
+	case "great_tue":
+		praisesGlory, apostichaNow = t["matins.praises.sticheron.2"], t["matins.aposticha.sticheron.2"]
+	case "great_wed":
+		praisesGlory = t["matins.aposticha.sticheron.1"]
+	}
+	switch name {
+	case "sedalny_1", "sedalny_2":
+		k := "matins.sedalen." + name[len(name)-1:]
+		if err := need(k); err != nil {
+			return nil, err
+		}
+		return []SlotItem{choir(t[k]), reader("common.glory_now"), choir(t[k])}, nil
+	case "sedalny_3":
+		return []SlotItem{choir(annVigil + "sedalen.1"), reader("common.glory_now"), choir(annVigil + "sedalen.2")}, nil
+	case "sedalen":
+		if err := need("kontakion", "ikos"); err != nil {
+			return nil, err
+		}
+		s, err := greatMatinsSlot(SlotSelector{From: "gm_sedalen", Part: "feast"}, f)
+		return append([]SlotItem{reader(t["kontakion"]), reader(t["ikos"])}, s...), err
+	case "exapostilaria":
+		if err := need("matins.exapostilarion"); err != nil {
+			return nil, err
+		}
+		const ex = annFeast + "matins.exapostilarion."
+		return []SlotItem{choir(ex + "1"), reader("common.glory"), choir(t["matins.exapostilarion"]), reader("common.and_now"), choir(ex + "2")}, nil
+	case "praises":
+		p, err := annunciationPraises(f, false)
+		if err != nil || len(p) < 2 {
+			return nil, fmt.Errorf("Annunciation: incomplete praises: %v", err)
+		}
+		if praisesGlory == "" {
+			return nil, fmt.Errorf("Triodion %s: no «Слава» at the praises", f.TriodionDay)
+		}
+		return append(p[:len(p)-2:len(p)-2], reader("common.glory"), choir(praisesGlory), reader("common.and_now"), choir(annVigil+"praises.now")), nil
+	case "aposticha":
+		st := numbered(t, "matins.aposticha.sticheron.")
+		if len(st) < 3 || apostichaNow == "" {
+			return nil, fmt.Errorf("Triodion %s: incomplete aposticha", f.TriodionDay)
+		}
+		var out []SlotItem
+		for i, s := range st {
+			if i > 0 {
+				out = append(out, reader(fmt.Sprintf("ch.matins.aposticha.verse.%d", i+1)))
+			}
+			out = append(out, choir(s))
+		}
+		return append(out, reader("common.glory"), choir(annVigil+"praises.glory"), reader("common.and_now"), choir(apostichaNow)), nil
+	}
+	return nil, fmt.Errorf("unknown Annunciation Holy Week slot %q", name)
+}
+
+// annHolyWeekCanon: «А идеже трипеснец, поем канон праздника со ирмосом на
+// 6: и трипеснец на 8. Катавасиа, ирмос Триоди»: the feast's ode, then the
+// troparia of the day's triode (diode on Monday) with «Слава Тебе, Боже
+// наш», the katavasia its irmos; the feast's katavasia where the day has
+// no ode.
+func annHolyWeekCanon(f Facts, section string) ([]SlotItem, error) {
+	odes, err := parseOdes(section)
+	if err != nil {
+		return nil, err
+	}
+	var out []SlotItem
+	for _, o := range odes {
+		num := fmt.Sprint(o)
+		a, err := festalCanon(f, num, true)
+		if err != nil {
+			return nil, err
+		}
+		i := 0
+		for i < len(a) && a[i].Ref != "ch.canon.katavasia" {
+			i++
+		}
+		out = append(out, a[:i]...)
+		k := "canon.ode." + num + "."
+		tr := numbered(f.Triodion, k+"troparion.")
+		if len(tr) == 0 || f.Triodion[k+"irmos"] == "" {
+			out = append(out, a[i:]...)
+			continue
+		}
+		for _, t := range tr {
+			out = append(out, reader("common.glory_to_thee_our_god"), choir(t))
+		}
+		out = append(out, reader("ch.canon.katavasia"), choir(f.Triodion[k+"irmos"]))
 	}
 	return out, nil
 }

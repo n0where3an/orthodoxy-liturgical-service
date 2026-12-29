@@ -44,7 +44,8 @@ var (
 	reMAposticha   = regexp.MustCompile(`^на стиховне`)
 	reMGlory       = regexp.MustCompile(`^слава`)
 	reMAndNow      = regexp.MustCompile(`^и ныне`)
-	reMHeadText    = regexp.MustCompile(`^(глас \S+ )?песнь \S+ ирмос:?$|^(ин\.? )?ирмос( тойже)?[.:]?$|^глас \S+ ирмос:?$`)
+	// «Кондак, глас и:» with a red initial only (26.03, after the 6th ode).
+	reMHeadText    = regexp.MustCompile(`^(глас \S+ )?песнь \S+ ирмос:?$|^(ин\.? )?ирмос( тойже)?[.:]?$|^глас \S+ ирмос:?$|^кондак, глас \S+:$`)
 	reMSame        = regexp.MustCompile(`ирмос тойже`)
 	reMIrmosInline = regexp.MustCompile(`^(?:(?:ин|иный)\.?\s*)?ирмос\s*:`)
 	reMOdeOnly     = regexp.MustCompile(`^песнь \S+?\.?$`)

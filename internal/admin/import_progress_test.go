@@ -3,6 +3,7 @@ package admin
 import (
 	"bytes"
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
@@ -35,7 +36,7 @@ func TestTerminalImportProgress(t *testing.T) {
 	for _, fail := range []bool{false, true} {
 		var out bytes.Buffer
 		failure := errors.New("write failed")
-		err := importBatches(terminalProgress{&out}, "units", make([]corpus.Unit, 1000), func([]corpus.Unit) error {
+		err := importBatches(terminalProgress{Writer: &out}, "units", make([]corpus.Unit, 1000), func([]corpus.Unit) error {
 			if fail {
 				return failure
 			}
@@ -61,11 +62,23 @@ func TestOrthlibTerminalProgress(t *testing.T) {
 		return []corpus.Unit{{ID: "test"}}, nil, nil
 	}
 	list := []orthlibImporter{{"first", &units, run}, {"next", &units, run}}
-	_, err := runImporters("", list, terminalProgress{&out})
+	_, err := runImporters("", list, terminalProgress{Writer: &out})
 	want := "\rOrthlib: [----------------------------]   0% (0/2)\x1b[K first" +
 		"\rOrthlib: [==============--------------]  50% (1/2)\x1b[K next" +
 		"\rOrthlib: [============================] 100% (2/2)\x1b[K\n"
 	if err != nil || out.String() != want {
 		t.Fatalf("progress %q, err %v", out.String(), err)
+	}
+}
+
+// A colour terminal: the bar cyan while running, green when done.
+func TestColorProgress(t *testing.T) {
+	var out bytes.Buffer
+	term := terminalProgress{Writer: &out, color: true}
+	term.bar("units", 1, 2, "")
+	term.bar("units", 2, 2, " x")
+	got := out.String()
+	if !strings.Contains(got, "\r\x1b[0;36munits: [") || !strings.Contains(got, "\r\x1b[0;32munits: [") || !strings.HasSuffix(got, "\x1b[0m x") {
+		t.Errorf("%q", got)
 	}
 }

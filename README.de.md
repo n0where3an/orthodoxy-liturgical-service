@@ -20,7 +20,7 @@ go build -o var/ ./cmd/liturgy-admin ./cmd/liturgy ./cmd/liturgy-web
 #   -> /opt/orthodoxy-liturgical-service/{bin,conf}; Konfiguration conf/liturgy.env, Tests: ctest --test-dir build
 var/liturgy-admin migrate
 scripts/extract-english.sh      # Coverdale PDF -> var/english/coverdale.txt (optional)
-scripts/extract-german.sh       # Gottesdienstbücher der OBKD (PDF) -> var/german/*.xml (optional)
+scripts/extract-german.sh       # Bücher der OBKD (PDF) und die Stunden (DE_HOURS_PDF, DE_SITE_DIR, auch aus .env) -> var/german (optional)
 scripts/extract-st-sergius.sh   # Bücher von st-sergius.org (PDF) -> var/st-sergius (optional: Zivilschrift)
 var/liturgy-admin import -v           # kirchenslawischer Korpus (Lesungen, wenn PONOMAR_DIR gesetzt ist); Englisch, wenn ENGLISH_MD_DIR / coverdale.txt; Deutsch, wenn var/german existiert
 var/liturgy plan   -date 2026-11-12 -service first_hour      # Plan des Gottesdienstes als JSON
@@ -199,7 +199,7 @@ ohne Liturgie (nach den Königlichen Stunden, an Werktagen ohne Fest und in der 
 | Fest der Gottesgebärerin am Sonntag | ✅ Vigil | — | — | ✅ ³ | ✅ Troparion der Auferstehung, «Слава» des Festes; Kondakien der Auferstehung und des Festes im Wechsel (ab der Ersten Stunde das der Auferstehung) | ❌ | ✅ |
 | Geburt Christi, Theophanie und ihre Vortage (Königliche Stunden) | ✅ Vortag: werktags mit der Liturgie, am Samstag und Sonntag getrennt ¹³ | ✅ Große, mit Litija ¹⁴ | — am Fest | ✅ ¹⁵ | ✅ Königliche ¹³ | ✅ nach den Königlichen Stunden ¹³ | ✅ Fest ¹², Vortag ¹³ |
 | 25. Mai, 13. September und 20. November (Zeichen, aber keine Lesungen im Menaion) | ❌ | ✅ | ✅ | ⚠️ nicht am 25. Mai und nicht am Sonntag, 20. November | ✅ | ❌ | ❌ |
-| Vesper zum zweiten Tag eines Festes an Werktagen (26. Dezember, 7. Januar, 7. August, 15. September) | ❌ | — | — | — | — | — | — |
+| Vesper zum zweiten Tag eines Festes an Werktagen (26. Dezember, 7. Januar, 7. August, 15. September) | ✅ Große: ohne Kathisma, das große Prokimenon mit seinen Versen | — | — | — | — | — | — |
 
 ¹ Im Menaion fehlende Lesungen werden dem Allgemeinen Menaion nach dem Rang des Heiligen entnommen.
 
@@ -317,8 +317,11 @@ Samstag mit «Аллилуиа» (Kap. 13 — ein Heiliger, dem das Menaion kein
 Demetrius-Samstag): statt «Бог Господь» das «Аллилуиа» im 2. Ton mit den Versen für die Entschlafenen und das
 Troparion «Глубиною мудрости»; Psalm 118 mit seinen Troparien, Kanon des Heiligen und des Oktoechos für die
 Märtyrer, nach der 3. Ode Sedalion des Heiligen, nach der 6. «Со святыми упокой» mit Ikos; Lobstichiren und
-Aposticha des Oktoechos. Die Ordnung des
-Kap. 13 gibt es nur für den Orthros: Vesper, Stunden und Liturgie eines solchen Samstags sind die gewöhnlichen.
+Aposticha des Oktoechos. Vesper: zu «Господи, воззвах» 3 Stichiren des Heiligen und 3 Märtyrerstichiren des
+Oktoechos, «Слава, и ныне» das Dogmatikon des Tons, das Samstagsprokeimenon, die Aposticha des Oktoechos, die
+Troparien «Апостоли, мученицы» und «Помяни, Господи» mit dem Theotokion. Die Stunden haben dieselben Troparien und
+das Kontakion «Со святыми упокой». Die Liturgie hat dieselben Troparien und dasselbe Kontakion, dazu Prokeimenon,
+Apostel, Evangelium, Alleluia und Koinonikon für die Entschlafenen nach denen des Tages.
 
 Werktage und Samstage der Vorfeier (5. und 14. August, 7. und 13. September, 20. November, 20. und 22.–24. Dezember,
 2.–5. Januar, 1. Februar): Troparion der Vorfeier zweimal, «Слава» des Heiligen, «И ныне» der Vorfeier — hat der
@@ -349,7 +352,10 @@ Sonntag nach der Geburt Christi (26.–31. Dezember), Verwandte des Herrn: «С�
 Festes; Kanon der Auferstehung auf 4, der Gottesgebärerin auf 2, des Festes und der Verwandten auf je 4 (am 26. und
 31. Dezember ohne den der Gottesgebärerin, beide Kanones des Festes auf 6), Katavasia «Христос раждается»; ihr
 Kondakion, Ikos, ihre Sedalien, ihr Exapostilarion und das «Слава» der Lobpsalmen. Fällt die Geburt Christi auf einen
-Sonntag, wird ihr Dienst nicht auf Montag, den 26. Dezember, verlegt.
+Sonntag, wird ihr Dienst am Montag, dem 26. Dezember, mit dem Fest gesungen, nach dem Menaion dieses Tages: Vesper
+(am Sonntagabend) mit dem großen Prokimenon, Komplet, Orthros (der erste Kanon des Festes auf 6, der zweite auf 4, der
+der Verwandten auf 4, an der 9. Ode die Kehrverse), Stunden und Liturgie (ihr Apostel und Evangelium statt der
+gewöhnlichen); einen Sonntag nach der Geburt Christi gibt es dann nicht.
 
 Sonntäglicher Abschluss der Geburt Christi (31. Dezember): zu «Господи, воззвах» 3 Stichera der Auferstehung, 4
 des Festes und 3 der Verwandten des Herrn (Joseph, David, Jakobus), Litia des Festes; der Theophanie
@@ -380,8 +386,15 @@ Kanon des Festes auf 6 mit den Dreioden, die Aposticha des Triodions und die gel
 Samstag vor dem Fleischverzicht (und der Samstag vor dem Sonntag des verlorenen Sohnes, wenn der Dienst für die
 Entschlafenen auf ihn fällt): in der Vesper die 18. Kathisma, die Märtyrerstichera des Oktoechos und die des
 Triodions, statt des Prokimenons «Аллилуиа» im 8. Ton mit Versen, das Troparion «Глубиною мудрости»; in der Komplet
-«Со святыми упокой» ohne Kanon — der Kanon für die Entschlafenen wird in der Panichida nach der Vesper gesungen, die
-nicht ausgegeben wird; der samstägliche Mitternachtsgottesdienst.
+«Со святыми упокой» ohne Kanon — der Kanon für die Entschlafenen wird in der Panichida nach der Vesper gesungen; der
+samstägliche Mitternachtsgottesdienst. Die Panichida steht am Ende der Vesper, nach der Ordnung des Trebnik (foma.ru):
+Psalm 90, die große Ektenie für die Entschlafenen, «Аллилуиа» im 8. Ton, «Глубиною мудрости», «Благословен еси,
+Господи» mit seinen Troparien, das Sedalion «Покой, Спасе наш», Psalm 50, der Kanon des Oktoechos für die
+Entschlafenen im Ton der Woche (der des Samstags, nach dem Typikon «канон рядоваго гласа мертвых») mit dem Kehrvers
+«Покой, Господи», nach der 3. Ode das Sedalion «Воистинну суета», nach der 6. das Kontakion «Со святыми упокой» mit
+dem Ikos, die Troparien «Со духи праведных», die inständige Ektenie, die Entlassung «Живыми и мертвыми обладаяй» und
+«Вечная память». Was orthlib nicht hat, schneidet der Import aus der Ordnung von foma.ru in HIP aus (`panikhida.hip` in
+`FOMA_DIR`, Adressen in `data/foma/units.yaml`); es hat keine englische oder deutsche Übersetzung.
 
 Käsesamstag (die heiligen Asketen): in der Vesper am Freitag ein Prokimenon, die Lesung aus Sacharja und ein zweites
 Prokimenon, am Ende «Буди имя Господне» und Psalm 33; im Orthros der Kanon der Väter mit der 2. Ode und eigener
@@ -395,8 +408,11 @@ an der Begegnung Litia und Segnung der Brote, mit `-typikon` und `-temple` die S
 Sonntag des verlorenen Sohnes hat der Polyeleos einen dritten Psalm, «На реках Вавилонских». In der Komplet steht das
 Kontakion des Triodions. Das Typikon beschreibt diese Verbindungen für die Drei Hierarchen, den 24. Februar und die
 Begegnung; die übrigen großen Heiligen folgen ihrem Muster, ebenso der 1. Februar am Käsesonntag und die Nachfeier der
-Theophanie am Sonntag des Zöllners. Es fehlen: ein großer Heiliger zusammen mit der Nachfeier (11. Januar) am Sonntag
-des Zöllners und der Kanon des Heiligen, den das Triodion von diesen Sonntagen in die Komplet am Freitag verlegt.
+Theophanie am Sonntag des Zöllners. Am 11. Januar am Sonntag des Zöllners (2010, 2037) verlegt das Typikon den Gottesdienst des hl. Theodosius:
+gesungen wird die Auferstehung mit der Nachfeier und dem Triodion — zu «Господи, воззвах» Oktoechos, Nachfeier,
+Triodion; im Kanon der der Auferstehung auf 4, der des Festes und des Triodions; in der Liturgie die Seligpreisungen
+aus Oktoechos, Fest und Triodion, die Lesungen des Tages und des Festes, die Kontakien des Festes und des Triodions.
+Es fehlt der Kanon des Heiligen, den das Triodion von diesen Sonntagen in die Komplet am Freitag verlegt.
 
 ¹⁰ Kap. 52 des Typikons: Troparion der Auferstehung, «Слава» — des Heiligen (ohne Troparion
 des Heiligen — «Слава, и ныне»), «И ныне» — Theotokion der Stunde; Kondakion der Auferstehung.
@@ -525,6 +541,7 @@ Kehrversen des Hirmologions, Exapostilarion dreimal, Lobstichiren, Große Doxolo
 der Kanones des Menaions wurde korrigiert: Die Hypakoë wird als Sedalion nach der 3. Ode genommen, Kehrverse und
 Rubriken der 9. Ode geraten nicht mehr unter die Troparien (das korrigierte auch 06.29,
 08.15, 09.14, 01.01), die 7. Ode der Geburt Christi ohne Überschrift nach dem Ikos.
+Am Sonntag ebenso: «воскресно ничтоже поем» (Typikon, 24. Dezember).
 Das Megalynarion mit ausgewähltem Psalm — nach dem Hirmologion («Псалми избраннии» („Ausgewählte Psalmen“)), an allen
 Festen, für die es sie gibt (Geburt und Einführung der Gottesgebärerin, Kreuzerhöhung,
 Geburt Christi, Theophanie, Begegnung des Herrn, Verkündigung, Geburt und
@@ -768,7 +785,13 @@ Joel), Prokimenon nach dem Triodion; statt des Kondakions die Fastentroparien;
 «Господи, помилуй» 40, «Иже на всякое время», «Честнейшую», der Ausruf, das
 Gebet des hl. Ephräm mit Verneigungen (zur 9. Stunde drei große), das Gebet
 der Stunde. Die Werktage der Vorbereitungswochen haben die gewöhnlichen
-Stunden nach dem Menaion. Die Lesungen aus der Leiter werden nicht gegeben.
+Stunden nach dem Menaion. Die Begegnung des Herrn an einem Sonntag der
+Vorbereitungswochen (Menaion, 2. Februar): Troparion der Auferstehung, «Ehre»
+das des Festes, «Jetzt» das Theotokion der Stunde, die Kondakien des Festes
+und des Triodions im Wechsel (das des Festes zur 1. und 6. Stunde); fällt die
+Begegnung auf den Montag der 1. Woche, wird sie am Käsesonntag gefeiert, und
+am Montag sind die Stunden der Fastenzeit. Die Lesungen aus der Leiter werden
+nicht gegeben.
 
 Am Großen Montag, Dienstag und Mittwoch erklingt in allen vier Stunden das Kondakion des Tages. Zur dritten und sechsten Stunde werden die Kathismen 7 und 8, 12 und 13 bzw. 19 und 20 gelesen. Die sechste Stunde enthält eine Lesung aus Ezechiel. Die neun Evangelienlesungen zur dritten, sechsten und neunten Stunde reichen von Matthäus bis Joh 13,32. Zur Verkündigung siehe ³².
 
@@ -1115,9 +1138,25 @@ gesamte Abschnitt. Der 7. April 2026 entspricht dem Großen Dienstag,
 der 7. April 1991 der Kyriopascha. Stunden und Liturgie wurden für alle
 35 möglichen Termine geprüft. An Kyriopascha folgt das Festevangelium im
 Orthros auf die sechste Ode, am Montag bis Mittwoch der Lichten Woche
-steht es vor dem Kanon. Vesper, Orthros der Karwoche und automatische
-Verlegungen auf andere Tage einschließlich des Großen Kanons sind teilweise
-umgesetzt.
+steht es vor dem Kanon.
+
+Am Vorabend des Festes an einem Dienstag, Mittwoch oder Freitag der
+Fastenzeit wird die Vesper ohne Kathisma und ohne Vorgeweihte Liturgie
+gefeiert. Fällt das Fest auf einen Montag der 4.–6. Woche, wird am
+Sonntagabend die Große Vesper mit Litija gefeiert. Fällt es auf einen
+Donnerstag, übernimmt die Vorgeweihte Liturgie am Mittwoch die Stichiren
+und drei Lesungen des Festes. Die Vesper des Festes selbst ist an den
+Wochentagen der Fastenzeit, am Großen Montag bis Mittwoch und am Großen
+Freitag mit seiner Liturgie verbunden; `-service vespers` gibt diese Liturgie
+aus. Am Großen Montag bis Mittwoch gibt es den Festorthros mit den
+Sedalen, dem Kondakion und den Triodien des Triodions. Die Apodosis am 26. März (Synaxis des
+Erzengels Gabriel) hat an Fastenwochentagen den Orthros mit Alleluja. In der
+5. Woche werden Vorfest und Großer Kanon nach dem Typikon verlegt. Nicht
+umgesetzt: die Sonntagabendvesper, Orthros und Liturgie des Festes am
+Großen Donnerstag bis Samstag, der Apodosis-Orthros am Mittwoch und Freitag
+der Kreuzwoche und am Donnerstag der 5. Woche sowie die Komplet. Der Import
+des Menaions für den 26. März liest das Kondakion des Erzengels nicht mehr
+als Troparien der 6. Ode. Für die Korrektur ist ein neuer Import nötig.
 
 ### Was außerhalb des Kalenders noch fehlt
 

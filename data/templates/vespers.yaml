@@ -202,3 +202,9 @@ nodes:
       - {id: memorial_troparia, slot: troparia, performer: choir}
       - {id: litany_end, include: departed_litany, when: priest}
       - {id: memorial_dismissal, include: dismissal}
+
+  # Мясопустная суббота: панихида по отпусте вечерни (Типикон, гл. 49).
+  - id: panikhida
+    if_slot: panikhida_1
+    children:
+      - {id: p, include: panikhida}

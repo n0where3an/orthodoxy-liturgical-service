@@ -119,6 +119,25 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if service == "vespers" && day.Weekday == time.Saturday && day.PaschaOffset >= -43 && day.PaschaOffset <= -8 {
 		return p.Plan(ctx, d.AddDays(-1), "liturgy", params)
 	}
+	// So does the liturgy of the Annunciation on a weekday of the Fast the
+	// vespers of the next day (liturgy.annunciation.lent_weekday).
+	if eve := liturgicalDay(d.AddDays(-1)); service == "vespers" && eve.Menaion.Month == 3 && eve.Menaion.Day == 25 &&
+		eve.PaschaOffset >= -48 && eve.PaschaOffset <= -9 && eve.Weekday >= time.Monday && eve.Weekday <= time.Friday {
+		return p.Plan(ctx, d.AddDays(-1), "liturgy", params)
+	}
+	// In Holy Week vespers are dated by the day they are served on: the
+	// Annunciation's on Great Monday to Wednesday and Great Friday are
+	// joined with its liturgy (liturgy.annunciation.holy_week, .great_friday).
+	if o := day.PaschaOffset; service == "vespers" && day.Menaion.Month == 3 && day.Menaion.Day == 25 &&
+		(o >= -6 && o <= -4 || o == -2) {
+		return p.Plan(ctx, d, "liturgy", params)
+	}
+	// The eve of the Annunciation on Thursday: the Wednesday Presanctified
+	// (liturgy.presanctified.annunciation_wednesday).
+	if service == "vespers" && day.Menaion.Month == 3 && day.Menaion.Day == 25 && day.Weekday == time.Thursday &&
+		day.PaschaOffset >= -48 && day.PaschaOffset <= -9 {
+		return p.Plan(ctx, d.AddDays(-1), "liturgy", params)
+	}
 	md, poly := lentSaintDay(day)
 	nextPoly := false
 	if service == "liturgy" && day.PaschaOffset >= -50 && day.PaschaOffset <= -10 {
@@ -272,6 +291,18 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 				f.Triodion["feast."+strings.TrimPrefix(id, base)] = id
 			}
 		}
+		// The Great Canon moved to Tuesday of the 5th week before the
+		// Annunciation on Wednesday or Thursday (greatCanonMoved).
+		if greatCanonMoved(day) {
+			great, err := p.Menaion.ListIDs(ctx, "tp.w5_thu.great.")
+			if err != nil {
+				return nil, err
+			}
+			for _, id := range great {
+				f.Triodion["great."+strings.TrimPrefix(id, "tp.w5_thu.great.")] = id
+			}
+			ids = append(ids, great...)
+		}
 		// The hymns the day takes from the Menaion (St Gregory's, St Mary's…): their tones.
 		if pr, ok := triodionProfiles[f.TriodionDay]; ok {
 			for _, k := range []string{pr.troparion, pr.kontakion, pr.saintKontakion} {
@@ -295,6 +326,9 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	}
 	if f.Special = specialSunday(day); f.Special == "" {
 		f.Special = specialSaturday(day)
+	}
+	if kinsmenMonday(day) {
+		f.Special = "after_nativity"
 	}
 	if f.Special != "" {
 		ids, err := p.Menaion.ListIDs(ctx, "ms."+f.Special+".")
@@ -611,10 +645,11 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 		Day: DaySummary{
 			Weekday: weekdayName(day.Weekday), Period: day.Period.String(),
 			PaschaOffset: day.PaschaOffset, Tone: day.Tone, Feast: feastID(f.Feast),
-			LentPolyeleos: (f.LentSaint || service == "matins" && annunciationDay(f)) && reLentWeekday.MatchString(f.TriodionDay),
-			FeastDay:      f.Feast != nil && f.Feast.IsFeastDay(f.Day),
-			Cheesefare:    f.Cheesefare,
-			ThreeBows:     f.threeBows(),
+			LentPolyeleos: (f.LentSaint || (service == "matins" || service == "vespers") && annunciationDay(f)) && reLentWeekday.MatchString(f.TriodionDay) ||
+				service == "matins" && annunciationDay(f) && earlyHolyWeek[f.Day.PaschaOffset].id != "",
+			FeastDay:   f.Feast != nil && f.Feast.IsFeastDay(f.Day),
+			Cheesefare: f.Cheesefare,
+			ThreeBows:  f.threeBows(),
 		},
 		Slots: slots,
 	}, nil
@@ -658,11 +693,16 @@ func (p *Planner) daySign(ctx context.Context, md calendar.MonthDay) (string, er
 
 // greatFeast: a twelve feast, a sign of the polyeleos or higher in the
 // Typikon, or great vespers in the Menaion (feasts added after the Typikon,
-// as «Всех скорбящих Радость», 24 October). Only the day's main service
-// counts: the additional ones (files DDp: local saints, as St Cornelius of
-// Pskov-Pechery, 20 February) do not make a great feast; the rank of a
-// general one there is the Typikon's sign.
+// as «Всех скорбящих Радость», 24 October).
 func (p *Planner) greatFeast(ctx context.Context, d calendar.JDate) (bool, error) {
+	return p.greatFeastOf(ctx, d, true)
+}
+
+// greatFeastOf is greatFeast; without appendix, the great vespers of the
+// supplementary services (files DDp, the appendix of the Menaion: St
+// Cornelius of Pskov-Pechery, 20 February; St Hermogenes, 17 February) do
+// not count, the Typikon having no sign for them.
+func (p *Planner) greatFeastOf(ctx context.Context, d calendar.JDate, appendix bool) (bool, error) {
 	day := liturgicalDay(d)
 	if p.Feasts != nil {
 		if fe := p.Feasts.At(day); fe != nil && fe.IsFeastDay(day) {
@@ -679,8 +719,8 @@ func (p *Planner) greatFeast(ctx context.Context, d calendar.JDate) (bool, error
 		return false, err
 	}
 	for _, id := range ids {
-		if parts := strings.Split(id, "."); strings.HasSuffix(parts[2], "m") {
-			continue // a local service (localService)
+		if parts := strings.Split(id, "."); strings.HasSuffix(parts[2], "m") || !appendix && len(parts[2]) > 2 {
+			continue // a local service (localService), or the appendix
 		}
 		if strings.HasSuffix(id, ".vespers.great") || strings.HasSuffix(id, ".gvespers.paremia.1") {
 			return true, nil
@@ -793,7 +833,11 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 	if err = p.lentHeadings(ctx, f, f.NextMenaion); err != nil {
 		return err
 	}
-	f.NextFestal, err = p.greatFeast(ctx, d.AddDays(1))
+	// The services of the Menaion's appendix are sung with great vespers in
+	// a church dedicated to the saint; elsewhere they do not displace the
+	// Presanctified (Wednesday of the 2nd week of 2026: St Cornelius).
+	appendix := f.Temple.IsFeastDay(int(next.Menaion.Month), next.Menaion.Day)
+	f.NextFestal, err = p.greatFeastOf(ctx, d.AddDays(1), appendix)
 	// A fixed saint's service is displaced by the Saturdays with their
 	// own hymns (Theodore, the Akathist and Lazarus), but not the Annunciation.
 	ownSaturday := slices.Contains([]int{theodoreSaturday, akathistSaturday, lazarusSaturday}, next.PaschaOffset)

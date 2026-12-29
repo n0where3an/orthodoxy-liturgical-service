@@ -640,6 +640,9 @@ func places(units map[string]string, prefix string, kinds []string) ([]map[strin
 	for _, key := range keys {
 		num, kind, ok := strings.Cut(strings.TrimPrefix(key, prefix), ".")
 		n, err := strconv.Atoi(num)
+		if err != nil && !strings.Contains(num, ".") && !ok {
+			continue // the ode's own irmos or katavasia (canon.1.ode.8.irmos)
+		}
 		if !ok || err != nil || !slices.Contains(kinds, kind) {
 			return nil, fmt.Errorf("unknown place %s", key)
 		}

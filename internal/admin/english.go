@@ -2,11 +2,11 @@ package admin
 
 import (
 	"context"
-	"fmt"
 	"os"
 	"path/filepath"
 
 	biblepkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/bible"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/cli"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	englishpkg "github.com/n0where3an/orthodoxy-liturgical-service/internal/english"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/lection"
@@ -79,11 +79,11 @@ func importEnglishBible(ctx context.Context, st corpusStore, o importOptions, al
 		if err := lection.WriteIncipitTodo(todoPath, "King James Version", "data/english/incipits.yaml", todo); err != nil {
 			return nil, err
 		}
-		fmt.Fprintf(o.out, "English incipits: %d first verses to be written by hand (%s)\n", len(todo), todoPath)
+		o.say(cli.MSG, "English incipits: %d first verses to be written by hand (%s)", len(todo), todoPath)
 		if err := write("English readings", []corpus.Source{englishpkg.KJVSource}, en); err != nil {
 			return nil, err
 		}
-		fmt.Fprintf(o.out, "imported %d English readings and announcements (King James Version; %d warnings)\n", len(en), len(w))
+		o.say(cli.OK, "imported %d English readings and announcements (King James Version; %d warnings)", len(en), len(w))
 	}
 
 	brentonDir, err := dir(o.brenton, "en/bible/brenton")
@@ -109,7 +109,7 @@ func importEnglishBible(ctx context.Context, st corpusStore, o importOptions, al
 		for _, u := range en {
 			by[u.SourceID]++
 		}
-		fmt.Fprintf(o.out, "imported %d English paremias, readings of the Royal Hours and their titles %v (%d warnings)\n", len(en), by, len(w))
+		o.say(cli.OK, "imported %d English paremias, readings of the Royal Hours and their titles %v (%d warnings)", len(en), by, len(w))
 	}
 
 	// The verses of the psalms (antiphons, prokeimena, alleluias, koinonika,
@@ -141,7 +141,7 @@ func importEnglishBible(ctx context.Context, st corpusStore, o importOptions, al
 		if err := write("English psalm verses", nil, verses); err != nil {
 			return nil, err
 		}
-		fmt.Fprintf(o.out, "imported %d English verses of the psalms (%d as their liturgical translation, %d from the Psalter)\n", len(verses), len(same), len(verses)-len(same))
+		o.say(cli.OK, "imported %d English verses of the psalms (%d as their liturgical translation, %d from the Psalter)", len(verses), len(same), len(verses)-len(same))
 	}
 
 	// What these sources gave in an earlier import and give no more. The
@@ -168,6 +168,6 @@ func importEnglishBible(ctx context.Context, st corpusStore, o importOptions, al
 		}
 		stale += n
 	}
-	fmt.Fprintf(o.out, "removed %d stale English texts of the Scriptures\n", stale)
+	o.say(cli.OK, "removed %d stale English texts of the Scriptures", stale)
 	return warnings, nil
 }

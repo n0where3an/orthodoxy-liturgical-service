@@ -15,7 +15,7 @@ go build -o var/ ./cmd/liturgy-admin ./cmd/liturgy ./cmd/liturgy-web
 #   -> /opt/orthodoxy-liturgical-service/{bin,conf}; config conf/liturgy.env, tests: ctest --test-dir build
 var/liturgy-admin migrate
 scripts/extract-english.sh      # Coverdale PDF -> var/english/coverdale.txt (optional)
-scripts/extract-german.sh       # OBKD books (PDF) and the hours (DE_HOURS_PDF, DE_SITE_DIR) -> var/german (optional)
+scripts/extract-german.sh       # OBKD books (PDF) and the hours (DE_HOURS_PDF, DE_SITE_DIR, also from .env) -> var/german (optional)
 scripts/extract-st-sergius.sh   # st-sergius.org books (PDF) -> var/st-sergius (optional: civil script)
 cp deu1912_usfm.zip var/bible/  # Luther 1912, USFM from ebible.org (optional: the German Apostle and Gospel)
 var/liturgy-admin import -v           # Slavonic corpus (readings if PONOMAR_DIR); English if ENGLISH_MD_DIR / coverdale.txt, its Apostle, Gospel, Old Testament readings and psalm verses with PONOMAR_DIR; German if var/german exists
@@ -172,7 +172,7 @@ come from is told in "Sources and rules".
 | Feast of the Theotokos on Sunday | ✅ vigil | — | — | ✅ ³ | ✅ the resurrectional troparion, «Слава» the feast's; the resurrectional and the feast's kontakia alternately (the resurrectional at the 1st hour) | ❌ | ✅ |
 | Nativity of Christ, Theophany and their eves (Royal Hours) | ✅ the eve: on a weekday with the liturgy, on Saturday and Sunday apart ¹³ | ✅ great, with the litiya ¹⁴ | — on the feast | ✅ ¹⁵ | ✅ Royal ¹³ | ✅ after the Royal Hours ¹³ | ✅ the feast ¹², the eve ¹³ |
 | 25 May, 13 September and 20 November (a sign, but no readings in the Menaion) | ❌ | ✅ | ✅ | ⚠️ not 25 May nor Sunday 20 November | ✅ | ❌ | ❌ |
-| Vespers of the second day of a feast on weekdays (26 December, 7 January, 7 August, 15 September) | ❌ | — | — | — | — | — | — |
+| Vespers of the second day of a feast on weekdays (26 December, 7 January, 7 August, 15 September) | ✅ great: no kathisma, the great prokeimenon with its verses | — | — | — | — | — | — |
 
 ¹ Readings missing in the Menaion are taken from the General Menaion by the
 saint's rank.
@@ -317,8 +317,13 @@ tone 2, with the verses for the departed and the troparion «Глубиною
 мудрости»; the Blameless with its troparia, the saint's canon and the
 Octoechos's of the martyrs, after the 3rd ode the saint's sessional hymn,
 after the 6th «Со святыми упокой» with the ikos; the Octoechos's praises and
-aposticha. The order of ch. 13 exists for matins only: vespers, the hours and the liturgy of such a
-Saturday are the ordinary ones.
+aposticha. Vespers: at «Господи, воззвах» 3 stichera of the saint and 3 of
+the martyrs from the Octoechos, «Слава, и ныне» the dogmatikon of the tone,
+the Saturday prokeimenon, the Octoechos aposticha, the troparia «Апостоли,
+мученицы» and «Помяни, Господи» with the theotokion. The hours have the same
+troparia and the kontakion «Со святыми упокой». The liturgy has the same
+troparia and kontakion, and the prokeimenon, epistle, gospel, alleluia and
+communion verse for the departed after the day's.
 
 Weekdays and Saturdays of a forefeast (5 and 14 August, 7 and 13 September, 20
 November, 20 and 22–24 December, 2–5 January, 1 February): the forefeast's
@@ -357,8 +362,12 @@ their troparion, «И ныне» the feast's; the canons: the Sunday's on 4, the
 Theotokos's on 2, the feast's and the kinsmen's on 4 (on 26 and 31 December
 without the Theotokos's, both canons of the feast on 6), the katavasia «Христос
 раждается»; their kontakion, ikos, sessional hymns, exapostilarion and the
-«Слава» of the praises. When the Nativity is a Sunday, their service is not
-moved to Monday 26 December.
+«Слава» of the praises. When the Nativity is a Sunday, their service is sung
+on Monday 26 December with the feast, by that day's Menaion: vespers (on Sunday
+evening) with the great prokeimenon, compline, matins (the feast's first canon
+on 6, its second on 4, the kinsmen's on 4, the refrains at the 9th ode), the
+hours and the liturgy (their Apostle and Gospel instead of the ordinary ones);
+there is then no Sunday after the Nativity.
 
 The Sunday apodosis of the Nativity (31 December): at «Господи, воззвах» 3
 resurrectional stichera, 4 of the feast and 3 of the kinsmen of the Lord
@@ -400,7 +409,18 @@ service of the departed moves to it): at vespers the 18th kathisma, the martyrs'
 stichera of the Octoechos and those of the Triodion, «Аллилуиа» in tone 8 with
 its verses instead of the prokeimenon, the troparion «Глубиною мудрости»; at
 compline «Со святыми упокой» and no canon — the canon of the departed is sung at
-the panikhida after vespers, which is not printed; the Saturday midnight office.
+the panikhida after vespers; the Saturday midnight office. The panikhida is
+printed at the end of vespers after the Trebnik's order (foma.ru): Psalm 90,
+the great litany for the departed, «Аллилуиа» in tone 8, «Глубиною мудрости»,
+«Благословен еси, Господи» with its troparia, the sessional hymn «Покой, Спасе
+наш», Psalm 50, the Octoechos's canon for the departed in the tone of the week
+(the Saturday's, as the Typikon has it: «канон рядоваго гласа мертвых») with
+the refrain «Покой, Господи», after the 3rd ode the sessional hymn «Воистинну
+суета», after the 6th the kontakion «Со святыми упокой» and the ikos, the
+troparia «Со духи праведных», the augmented litany, the dismissal «Живыми и
+мертвыми обладаяй» and «Вечная память». The texts orthlib lacks are cut out of
+foma.ru's order put into HIP (`panikhida.hip` in `FOMA_DIR`, addresses in
+`data/foma/units.yaml`) and have no English or German translation.
 
 The Cheesefare Saturday (the holy ascetics): at vespers on Friday a prokeimenon,
 the reading of Zechariah and a second prokeimenon, at the end «Буди имя
@@ -418,8 +438,13 @@ third psalm, «На реках Вавилонских». Compline has the Triodi
 Typikon sets out these combinations for the Three Hierarchs, 24 February and the
 Meeting; the other great saints follow their pattern, and so do 1 February on
 the Cheesefare Sunday and the afterfeast of the Theophany on the Publican Sunday.
-Missing: a great saint together with the afterfeast (11 January) on the Publican
-Sunday, and the canon of the saint whom the Triodion moves from these Sundays to
+On 11 January on the Publican Sunday (2010, 2037) the Typikon moves the service
+of St Theodosius: the Resurrection is sung with the afterfeast and the
+Triodion — at «Господи, воззвах» the Octoechos, the afterfeast, the Triodion;
+at the canon the Resurrection's on 4, the feast's and the Triodion's; at the
+liturgy the beatitudes of the Octoechos, the feast and the Triodion, the
+readings of the day and the feast, the kontakia of the feast and the Triodion.
+Missing: the canon of the saint whom the Triodion moves from these Sundays to
 Friday's compline.
 
 ¹⁰ Typikon, ch. 52: the resurrectional troparion, «Слава» the saint's
@@ -557,7 +582,8 @@ ode with the Irmologion's refrains, the exapostilarion thrice, the praises,
 the great doxology. The Menaion canon parser was fixed: the ipakoi is taken
 as the sessional hymn after the 3rd ode, the 9th ode's refrains and rubrics
 no longer become troparia (this also fixed 06.29, 08.15, 09.14, 01.01), the
-Nativity's 7th ode lacking a heading after the ikos. The magnification with
+Nativity's 7th ode lacking a heading after the ikos. On Sunday the same:
+«воскресно ничтоже поем» (the Typikon, 24 December). The magnification with
 the selected psalm comes from the Irmologion («Псалми избраннии») on every
 feast it gives (the Nativity and the Entry of the Theotokos, the Exaltation,
 the Nativity of Christ, the Theophany, the Meeting, the Annunciation, the
@@ -794,8 +820,13 @@ cheesefare week); the hour's troparion thrice with its verses («Заутра
 instead of the kontakion; «Господи, помилуй» 40, «Иже на всякое время»,
 «Честнейшую», the exclamation, the prayer of St Ephrem with prostrations
 (three great at the 9th hour), the prayer of the hour. The weekdays of the
-preparatory weeks have the ordinary hours of the Menaion. The readings of
-the Ladder are not given.
+preparatory weeks have the ordinary hours of the Menaion. The Meeting on a
+Sunday of the preparatory weeks (the Menaion, 2 February): the
+resurrectional troparion, «Glory» the feast's, «Now and ever» the hour's
+theotokion, the kontakia of the feast and of the Triodion alternately (the
+feast's at the 1st and 6th hours); the Meeting falling on Monday of the 1st
+week is sung on the Cheesefare Sunday, and Monday has the Lenten hours. The
+readings of the Ladder are not given.
 
 On Holy Monday through Wednesday all four hours use the kontakion of the day. Terce and Sext have kathismata 7 and 8, 12 and 13, and 19 and 20 respectively. Sext includes a reading from Ezekiel. Nine Gospel readings at Terce, Sext and None cover Matthew through John 13:32. For the Annunciation see ³².
 
@@ -1213,8 +1244,23 @@ for the entire section. The civil dates 2026-04-07 and 1991-04-07 give Holy
 Tuesday and Kyriopascha respectively. The Hours and Liturgy were tested
 for all 35 possible dates relative to Pascha. On Kyriopascha the festal
 Matins Gospel follows ode six. On Bright Monday through Wednesday it precedes
-the canon. Vespers, Holy Week Matins and automatic transfers to other days,
-including the Great Canon, are partially implemented.
+the canon.
+
+On the eve of the feast on a Lenten Tuesday, Wednesday or Friday, Vespers
+are served without a kathisma or the Presanctified. On a Monday of weeks
+4–6, Great Vespers with the litiya are served on Sunday evening. For a
+Thursday feast, Wednesday's Presanctified takes the feast's stichera and
+three readings. The feast's own Vespers on Lenten weekdays, Holy Monday to
+Wednesday and Great Friday are joined to its Liturgy, so `-service vespers`
+prints that Liturgy. Holy Monday to Wednesday have the festal Matins with
+the Triodion's sessional hymns, kontakion and triodes. The leave-taking on
+March 26 (the Synaxis of the Archangel Gabriel) has Alleluia Matins on Lenten
+weekdays. In week 5 the forefeast and the Great Canon move as the Typikon
+directs. Not implemented: Sunday-evening Vespers, Matins and Liturgy of the
+feast on Great Thursday to Saturday, the leave-taking Matins on Wednesday
+and Friday of the Cross week and on Thursday of week 5, and Compline. The
+import of the Menaion for March 26 no longer reads the Archangel's kontakion
+as troparia of ode 6. Re-import to apply the fix.
 
 ### Still to do outside the calendar
 

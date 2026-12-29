@@ -4158,6 +4158,7 @@ units:
     tone: 3
     source: orthlib.mineya
     file: mineya/dec/dec/Декабрь/26.hip
+    after: "кондак, глас г. подобен: два днесь:"
     from: "веселия днесь двд исполняется"
     to: ""
   - key: lit.zadostoinik.nativity
@@ -4448,6 +4449,37 @@ units:
     file: sluzhebnik/sl/15prok_paskh.hip
     from: "помянух дела гдсня"
     to: "твоя."
+  # Великий прокимен «Бог наш на небеси» (вечер Светлого понедельника; вечерня
+  # второго дня Богоявления, Преображения, Воздвижения).
+  - key: ch.vespers.prokeimenon.great.our_god
+    book: sluzhebnik
+    kind: prokeimenon
+    tone: 7
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/15prok_paskh.hip
+    from: "бг наш на нбси и на земли, вся"
+    to: "сотвори."
+  - key: ch.vespers.prokeimenon.great.our_god.verse.1
+    book: sluzhebnik
+    kind: verse
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/15prok_paskh.hip
+    from: "во исходе иилеве"
+    to: "стыня его."
+  - key: ch.vespers.prokeimenon.great.our_god.verse.2
+    book: sluzhebnik
+    kind: verse
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/15prok_paskh.hip
+    from: "море виде и побеже"
+    to: "вспять."
+  - key: ch.vespers.prokeimenon.great.our_god.verse.3
+    book: sluzhebnik
+    kind: verse
+    source: orthlib.sluzhebnik
+    file: sluzhebnik/sl/15prok_paskh.hip
+    from: "что ти есть море"
+    to: "вспять;"
 
   # === Великое повечерие (Часослов) ===
   - key: ch.gcompline.psalm.4

@@ -101,6 +101,7 @@ func (f *Feast) contains(day calendar.DayContext) bool {
 //	Tue, Wed              Cheesefare Saturday
 //	Thu–Sat               Cheesefare Sunday
 //	Cheesefare Sunday     the feast day itself (no afterfeast)
+//	Clean Monday          moved to the Cheesefare Sunday (liturgicalDay)
 //
 // The Saturday before the Prodigal Sunday is not named by the Typikon (Feb 9
 // would fall on the meatfare Saturday); the apodosis is moved to the Friday,
@@ -125,6 +126,8 @@ func (f *Feast) shortenedEnd(day calendar.DayContext) (int, bool) {
 		return -49, true
 	case m == -49:
 		return m, true
+	case m == -48: // on Clean Monday: on the Sunday before, no afterfeast
+		return -49, true
 	}
 	return 0, false
 }

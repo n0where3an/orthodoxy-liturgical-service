@@ -16,11 +16,11 @@ type Command func(context.Context, []string) error
 
 func Run(cmds map[string]Command, usage string) {
 	if err := db.LoadDotEnv(".env"); err != nil {
-		fmt.Fprintln(os.Stderr, "warning: .env:", err)
+		Echo(os.Stderr, Debug, "warning: .env: %v", err)
 	}
 	if d := confDir(); d != "" {
 		if err := db.LoadDotEnv(filepath.Join(d, "liturgy.env")); err != nil {
-			fmt.Fprintln(os.Stderr, "warning: liturgy.env:", err)
+			Echo(os.Stderr, Debug, "warning: liturgy.env: %v", err)
 		}
 	}
 	if len(os.Args) < 2 {
@@ -35,7 +35,7 @@ func Run(cmds map[string]Command, usage string) {
 		os.Exit(2)
 	}
 	if err := f(ctx, os.Args[2:]); err != nil {
-		fmt.Fprintln(os.Stderr, "error:", err)
+		Echo(os.Stderr, Err, "error: %v", err)
 		os.Exit(1)
 	}
 }

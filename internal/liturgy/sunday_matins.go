@@ -48,7 +48,7 @@ func sundayMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	if part == "" {
 		part = "sunday"
 	}
-	if part == "kinsmen" { // the Sunday after the Nativity (kinsmen.go)
+	if part == "kinsmen" || part == "kinsmen_monday" { // the Sunday after the Nativity, on Monday 26 December (kinsmen.go)
 		return kinsmenMatinsSlot(sel, f)
 	}
 	oc := func(k string) string { return first(f.Octoechos, "matins."+k) }

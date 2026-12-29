@@ -59,6 +59,10 @@ func TestManifestExtracts(t *testing.T) {
 		"ch.none.psalm.83":  {"коль возлюбленна", "уповаяй на тя."},
 		"ch.none.psalm.85":  {"приклони гдси", "утешил мя еси."},
 		"common.our_father": {"оче наш", "от лукаваго."},
+		// The kontakion itself, not its incipit in the rubric of the Sunday.
+		"ms.after_nativity.kontakion":                  {"веселия днесь двд исполняется", "спасай тебе чтущыя."},
+		"ch.vespers.prokeimenon.great.our_god":         {"бг наш на нбси и на земли", "сотвори."},
+		"ch.vespers.prokeimenon.great.our_god.verse.3": {"что ти есть море", "вспять;"},
 	}
 	for _, u := range units {
 		if w, ok := want[u.ID]; ok {
@@ -113,6 +117,30 @@ func TestMenaionSeptember25(t *testing.T) {
 
 // The Lenten days of the Menaion: «Стихиры, глас 4» at the head of the
 // service, without «на Господи, воззвах» — the vespers stichera.
+// The kontakion after the 6th ode with a red initial only is not a
+// troparion of the Archangel's canon.
+func TestMenaionMarch26Kontakion(t *testing.T) {
+	root := extractedRoot(t)
+	units, err := ParseMenaionDay(filepath.Join(root, MonthDir(3), "26.hip"), 3, "26")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := map[string]bool{}
+	for _, u := range units {
+		ids[u.ID] = true
+	}
+	for _, id := range []string{"me.03.26.matins.canon.2.ode.6.troparion.4", "me.03.26.matins.canon.2.ode.6.troparion.5"} {
+		if ids[id] {
+			t.Errorf("%s: the kontakion read as a troparion", id)
+		}
+	}
+	for _, id := range []string{"me.03.26.matins.canon.2.ode.6.troparion.3", "me.03.26.matins.canon.2.ode.6.theotokion", "me.03.26.kontakion.1"} {
+		if !ids[id] {
+			t.Errorf("%s missing", id)
+		}
+	}
+}
+
 func TestMenaionMarch18Vespers(t *testing.T) {
 	root := extractedRoot(t)
 	units, err := ParseMenaionDay(filepath.Join(root, MonthDir(3), "18.hip"), 3, "18")

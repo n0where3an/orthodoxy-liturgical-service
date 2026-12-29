@@ -214,6 +214,32 @@ func TestPresanctified(t *testing.T) {
 			t.Errorf("theodore %q, lord_i_call %s", refs(p.Slots["theodore"]), lic)
 		}
 	})
+	t.Run("a service of the Menaion's appendix the next day", func(t *testing.T) {
+		// St Cornelius of Pskov-Pechery (me.02.20p, great vespers) does not
+		// displace the Presanctified, except in a church dedicated to him.
+		d := lentDay(2, 3)
+		c := lentVespersCorpus("w2_wed", []string{"lic.idiomelon.1", "lic.martyricon", "lic.prosomoion.1", "lic.prosomoion.2",
+			"lic.prosomoion.3", "lic.glory_now"}, d.AddDays(1), 1)
+		next := calendar.NewDayContext(d.AddDays(1))
+		app := fmt.Sprintf("me.%02d.%02dp", int(next.Menaion.Month), next.Menaion.Day)
+		c.ids = append(c.ids, app+".vespers.great", app+".gvespers.paremia.1", app+".troparion.1")
+		p, err := planLent(t, c, d, "liturgy")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.Rule != "liturgy.presanctified" {
+			t.Errorf("rule %s", p.Rule)
+		}
+		temples, err := LoadTemples(dataDir())
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = (&Planner{Rules: mustRules(t), Feasts: mustFeasts(t), Temples: temples, Menaion: c}).
+			Plan(context.Background(), d, "liturgy", Params{Priest: true, Temple: app})
+		if err == nil || !strings.Contains(err.Error(), "liturgy.presanctified.unsupported") {
+			t.Errorf("temple %s: %v", app, err)
+		}
+	})
 	t.Run("Wednesday of the 5th week", func(t *testing.T) {
 		d := lentDay(5, 3)
 		c := lentVespersCorpus("w5_wed", []string{"lic.idiomelon.1"}, d.AddDays(1), 1)

@@ -557,8 +557,12 @@ func appendedServiceStart(d *Doc) int {
 var (
 	reGreatVespers = regexp.MustCompile(`вход|паремии|чтения|на велицей вечерни|на малей вечерни|лития|литию`)
 	reVespStop     = regexp.MustCompile(`^(тропарь|на утрени|канон|на повечерии|на полунощнице|на велицей вечерни)`)
-	// «И стых 3, глас 1. Подобен…» — the stichera of the second saint.
-	reInyStichery = regexp.MustCompile(`^ины стихиры|^и (стых|стаго|стыя|мчник\S*|прпдб\S*) [гдѕ],? `)
+	// «И стых 3, глас 1. Подобен…» — the stichera of the second saint;
+	// «И предтечи 3» (7 January, after those of the feast).
+	reInyStichery = regexp.MustCompile(`^ины стихиры|^и (стых|стаго|стыя|мчник\S*|прпдб\S*|пре?дтечи) [гдѕ][,.]? `)
+	// The sign of St Mark's chapters in the margin («Мр», 26 December)
+	// before a heading.
+	reMarkSign = regexp.MustCompile(`^м\\р\s+`)
 	// The Lenten days of the Menaion (March, April): «Стихиры, глас 4.
 	// Подобен…» at the head of the service, without «на Господи, воззвах».
 	// 29 February: «Аще же есть висект, стихиры, глас ѕ…».
@@ -607,7 +611,7 @@ func parseMenaionVespers(d *Doc, prefix, path string) []corpus.Unit {
 	}
 	for _, p := range d.Paras {
 		text := CleanText(pageRef.ReplaceAllString(p.Text(), ""))
-		plain := hip.PlainString(text)
+		plain := reMarkSign.ReplaceAllString(hip.PlainString(text), "")
 		red := hip.PlainString(p.RedPrefix())
 		isHead := len([]rune(red)) > 3
 		if isHead {

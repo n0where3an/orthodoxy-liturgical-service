@@ -30,17 +30,22 @@ nodes:
   - {id: great_litany_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
 
   # --- Кафисма: 18-я (в 5-ю седмицу — по уставу Псалтири) ---
-  - {id: kathisma_rubric, rubric: kathisma, audience: kliros}
-  - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
-  - {id: doxology_1, include: stasis_doxology}
-  - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
-  - {id: doxology_2, include: stasis_doxology}
-  - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
-  - {id: doxology_3, include: stasis_doxology}
-  - {id: small_litany, include: small_litany, when: priest}
+  # Without it on the eve of the Annunciation («вечерню без кафисмы»).
+  - id: kathisma_group
+    if_slot: kathisma
+    children:
+      - {id: kathisma_rubric, rubric: kathisma, audience: kliros}
+      - {id: stasis_1, slot: kathisma, index: 1, performer: reader}
+      - {id: doxology_1, include: stasis_doxology}
+      - {id: stasis_2, slot: kathisma, index: 2, performer: reader}
+      - {id: doxology_2, include: stasis_doxology}
+      - {id: stasis_3, slot: kathisma, index: 3, performer: reader}
+      - {id: doxology_3, include: stasis_doxology}
+      - {id: small_litany, include: small_litany, when: priest}
 
   # --- Господи, воззвах, на 6: подобны Триоди и Минеи ---
-  - {id: lic_rubric, rubric: lord_i_call_lent, audience: kliros}
+  - {id: lic_rubric, rubric: lord_i_call_lent, audience: kliros, when: "!(rule == 'vespers.annunciation.lent_eve')"}
+  - {id: lic_rubric_annunciation, rubric: lord_i_call_annunciation_eve, audience: kliros, when: "rule == 'vespers.annunciation.lent_eve'"}
   - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
   - {id: lic_verse_2, ref: ch.vespers.lic.verse.2, performer: choir}
   - {id: lic_verse_3, ref: ch.vespers.lic.verse.3, performer: choir}
@@ -95,7 +100,8 @@ nodes:
   - {id: peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud, when: priest}
   - {id: and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: reader, when: priest}
   - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud, when: priest}
-  - {id: readings_rubric, rubric: lenten_readings, audience: kliros, when: cheesefare == ""}
+  - {id: readings_rubric, rubric: lenten_readings, audience: kliros, when: "cheesefare == '' && !(rule == 'vespers.annunciation.lent_eve')"}
+  - {id: readings_rubric_annunciation, rubric: readings_annunciation_eve, audience: kliros, when: "rule == 'vespers.annunciation.lent_eve'"}
   - {id: prokeimenon_1, slot: prokeimenon_1, performer: choir}
   - {id: readings, slot: readings, performer: reader}
   - {id: paremias, slot: paremias, performer: reader, when: lent_polyeleos}
@@ -105,7 +111,8 @@ nodes:
   - {id: evening, include: evening_litany, when: priest}
 
   # --- Стиховна: самогласен дважды, мученичен, богородичен ---
-  - {id: aposticha_rubric, rubric: matins_aposticha_lent, audience: kliros}
+  - {id: aposticha_rubric, rubric: matins_aposticha_lent, audience: kliros, when: "!(rule == 'vespers.annunciation.lent_eve')"}
+  - {id: aposticha_rubric_annunciation, rubric: aposticha_annunciation_eve, audience: kliros, when: "rule == 'vespers.annunciation.lent_eve'"}
   - {id: aposticha, slot: aposticha, performer: choir}
 
   # --- Ныне отпущаеши, Трисвятое, тропари с поклонами ---
@@ -151,8 +158,9 @@ nodes:
       - {id: ephrem_again_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
       - {id: ephrem_again_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
       - {id: ephrem_again_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
-  - {id: trisagion_2, include: trisagion_to_our_father}
-  - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
+  # The eve of the Annunciation: «Ектениа, и 3 поклоны великия, и отпуст».
+  - {id: trisagion_2, include: trisagion_to_our_father, when: "!(rule == 'vespers.annunciation.lent_eve')"}
+  - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!(rule == 'vespers.annunciation.lent_eve')"}
   # Вторник и четверг сырной седмицы вечера: «Слава, и ныне», «Господи,
   # помилуй» трижды, отпуст.
   - id: cheesefare_end
@@ -161,7 +169,7 @@ nodes:
       - {id: cheesefare_glory_now, ref: common.glory_now, performer: reader}
       - {id: cheesefare_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
   - id: lent_psalms
-    when: cheesefare == ""
+    when: cheesefare == "" && !(rule == 'vespers.annunciation.lent_eve')
     children:
       - {id: all_holy_trinity, ref: ch.typika.all_holy_trinity, performer: reader}
       - {id: blessed_be_the_name, ref: ch.typika.blessed_be_the_name, performer: choir, repeat: 3}

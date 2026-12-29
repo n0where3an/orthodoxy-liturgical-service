@@ -29,7 +29,8 @@ nodes:
   - id: canon_group
     if_slot: canon
     children:
-      - {id: canon_rubric, rubric: compline_canon, audience: kliros}
+      - {id: canon_rubric, rubric: compline_canon, audience: kliros, when: "rule != 'compline.cheesefare_saturday'"}
+      - {id: canon_departed_rubric, rubric: compline_canon_departed, audience: kliros, when: "rule == 'compline.cheesefare_saturday'"}
       - {id: canon, slot: canon, performer: reader}
   # Сырная седмица: трипеснец утренний (в дни Сретения) и канон святого,
   # чья служба приходится на сырную субботу.

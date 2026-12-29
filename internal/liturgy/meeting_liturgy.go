@@ -371,6 +371,10 @@ func rowOde(f Facts) []string {
 // February; the Typikon for the apodosis): «на часех тропарь воскрсн: Слава,
 // праздника: И ныне богородичен часов. По Отче наш кондак триоди, и
 // праздника, пременяюще» (at the apodosis «кондак праздника, и триоди»).
+// The feast itself on a Sunday of the preparatory weeks (the Publican's to
+// the cheesefare; on Clean Monday it is moved to the cheesefare): «на а-м
+// часе, и на прочих тропарь воскрсн: слава, праздника: и ныне, бгородичен
+// часов. по оче наш, кондак праздника и триоди, пременяюще глаголем».
 // Cheesefare Saturday: «на часех тропарь праздника, и отцев. Кондак
 // праздника, и отцев, пременяюще». hour: 1..4 (the 1st, 3rd, 6th, 9th).
 func meetingAfterfeastHours(f Facts, pr triodionProfile, part string, hour int) ([]SlotItem, error) {
@@ -399,7 +403,7 @@ func meetingAfterfeastHours(f Facts, pr triodionProfile, part string, hour int) 
 		case "troparion":
 			return []SlotItem{reader(feastT)}, nil
 		case "kontakion":
-			if f.Feast.IsApodosis(f.Day) {
+			if f.Feast.IsApodosis(f.Day) || f.Feast.IsFeastDay(f.Day) {
 				return alt(feastK, k), nil
 			}
 			return alt(k, feastK), nil

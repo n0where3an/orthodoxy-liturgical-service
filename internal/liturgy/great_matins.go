@@ -63,6 +63,12 @@ func greatMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		// «Слава» and «И ныне»: «Молитвами апостол», «Молитвами Богородицы»,
 		// or the feast's own (the Nativity, the Theophany: «Всяческая днесь…»).
 		g, n := "ch.matins.ps50.glory", "ch.matins.ps50.now"
+		if menaionKey(f) == "02.02" {
+			// The Meeting: «Молитвами Богородицы» on both, the Typikon being
+			// silent (Розанов В. Богослужебный Устав, с. 405; Богослужебные
+			// указания, 2 February 2026).
+			g = n
+		}
 		if m := firstMain(f, "matins.ps50.glory"); m != "" {
 			g, n = m, m
 			if mn := firstMain(f, "matins.ps50.now"); mn != "" {

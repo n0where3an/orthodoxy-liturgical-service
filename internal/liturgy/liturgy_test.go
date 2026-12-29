@@ -247,8 +247,9 @@ func TestTemplateRefsInManifest(t *testing.T) {
 	for i := 1; i <= 4; i++ {
 		keys[fmt.Sprintf("tc.pascha.verse.%d", i)] = true
 	}
-	// Texts typed in for the project.
+	// Texts typed in for the project, and those of the foma.ru manifest.
 	files, _ := filepath.Glob(filepath.Join(dataDir(), "texts", "*.yaml"))
+	files = append(files, filepath.Join(dataDir(), "foma", "units.yaml"))
 	for _, f := range files {
 		b, err := os.ReadFile(f)
 		if err != nil {

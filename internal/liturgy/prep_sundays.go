@@ -326,6 +326,12 @@ func prepSundayItems(sel SlotSelector, f Facts, kind string, h prepHymns) ([]Slo
 			return nil, fmt.Errorf("%s: no stichera of the Octoechos or the Triodion at «Господи, воззвах»", day)
 		}
 		st := append([]string{}, oct[:order.lic[0]]...)
+		if f.publicanTheophany() { // the feast's before the Triodion's
+			if len(h.lic) == 0 {
+				return nil, fmt.Errorf("%s: no stichera of the Menaion", day)
+			}
+			return licWithVerses(f, append(append(st, fill(h.lic, order.lic[2])...), fill(own, order.lic[1])...)), nil
+		}
 		if kind == prepApodosis { // «триоди 3 со славным», the feast's too
 			st = append(st, append(fill(own, order.lic[1]-1), tp("gvespers.lic.glory"))...)
 		} else {
@@ -399,6 +405,8 @@ func prepSundayItems(sel SlotSelector, f Facts, kind string, h prepHymns) ([]Slo
 		now := theotokion(glory)
 		if kind == prepSaint && h.apoGlory != "" {
 			glory, now = h.apoGlory, glory
+		} else if f.publicanTheophany() && h.apoNow != "" { // «слава, праздника: и ныне, триоди»
+			glory, now = h.apoNow, glory
 		} else if h.apoNow != "" {
 			now = h.apoNow
 		}
@@ -424,6 +432,17 @@ func prepSundayItems(sel SlotSelector, f Facts, kind string, h prepHymns) ([]Slo
 			return append(items, gloryAndNow(h.troparion, th)...), err
 		}
 		return append(items, reader("common.glory_now"), choir(h.troparion)), nil
+	case "sedalny_1":
+		items, err := smSedalny(f, "1", "")
+		if err != nil || kind != prepFeast && kind != prepAfterfeast && kind != prepApodosis || len(items) < 2 {
+			return items, err
+		}
+		// The feast's troparion takes «Слава, и ныне» at «Бог Господь» (the
+		// feast, its afterfeast and apodosis): the dismissal theotokion of
+		// the tone after the 1st kathisma (Богослужебные указания, 2 February
+		// 2026: «Тя, ходатайствовавшую»).
+		items[len(items)-1] = choir(fmt.Sprintf("ch.theotokion.dismissal.%d.sun", f.Day.Tone))
+		return items, nil
 	case "kathisma_17":
 		if !f.prepPolyeleos(kind) {
 			return []SlotItem{{Ref: "ps.kathisma.17.1"}, {Ref: "ps.kathisma.17.2"}, {Ref: "ps.kathisma.17.3"}}, nil
@@ -441,11 +460,13 @@ func prepSundayItems(sel SlotSelector, f Facts, kind string, h prepHymns) ([]Slo
 		if sel.Section == "magnification" {
 			return greatMatinsSlot(SlotSelector{From: "gm_magnification"}, h.view)
 		}
+		if kind == prepFeast {
+			return meetingPolyeleosSedalny(h.view)
+		}
 		return gmSedalny(h.view, "p")
 	case "hypakoe":
-		if kind == prepFeast {
-			return nil, nil
-		}
+		// The Meeting too: «Ипакои гласа» (Богослужебные указания, 2
+		// February 2026), before the feast's sessional hymns.
 		return sundayMatinsSlot(SlotSelector{From: "sm_hypakoe"}, f)
 	case "prokeimenon", "gospel":
 		if kind == prepFeast {
@@ -459,6 +480,9 @@ func prepSundayItems(sel SlotSelector, f Facts, kind string, h prepHymns) ([]Slo
 		return []SlotItem{reader("ch.psalm.50"), choir("common.glory"), choir("tp.ps50.glory"),
 			choir("common.and_now"), choir("tp.ps50.now"), choir("ch.matins.ps50.verse"), choir("tp.ps50.sticheron")}, nil
 	case "canon":
+		if f.publicanTheophany() {
+			order.canon = [5]int{4, 0, 0, 6, 4}
+		}
 		return prepCanon(f, sel.Part, kind, order.canon, h)
 	case "sedalen":
 		return prepAfterThird(f, kind, h), nil
@@ -487,7 +511,7 @@ func prepSundayItems(sel SlotSelector, f Facts, kind string, h prepHymns) ([]Slo
 			return append(items, gloryAndNow(own[len(own)-1], tp("matins.exapostilarion.theotokion"))...), nil
 		case kind == prepSaint && h.exapostilarion == "":
 			return append(items, gloryAndNow(own[0], tp("matins.exapostilarion.theotokion"))...), nil
-		case kind == prepSaint:
+		case kind == prepSaint, f.publicanTheophany():
 			return append(items, gloryAndNow(h.exapostilarion, own[0])...), nil
 		}
 		return append(items, gloryAndNow(own[0], h.exapostilarion)...), nil
@@ -538,6 +562,9 @@ func prepAfterThird(f Facts, kind string, h prepHymns) []SlotItem {
 	case prepFeast, prepApodosis:
 		return append(append(readers(tp("kontakion"), tp("ikos")), choir(s)), gloryAndNow("", theirs)...)
 	case prepAfterfeast:
+		if f.publicanTheophany() { // «и седален: слава, и ныне, триоди»
+			return append(append(readers(h.kontakion, h.ikos), choir(theirs)), gloryAndNow("", s)...)
+		}
 		return append(readers(h.kontakion, h.ikos), gloryAndNow(s, theirs)...)
 	}
 	g := tp("matins.sedalen.glory")
@@ -563,6 +590,18 @@ func prepPraisesItems(f Facts, kind string, h prepHymns) ([]SlotItem, error) {
 		for _, id := range oct[:n] {
 			st = append(st, versed{"", id})
 		}
+	}
+	if f.publicanTheophany() {
+		// The Sunday's 3, the feast's 3, the Triodion's two with their verses.
+		if len(h.praises) == 0 {
+			return nil, fmt.Errorf("publican: no stichera of the feast at the praises")
+		}
+		octoechos(3)
+		for _, id := range fill(onceEach(h), 3) {
+			st = append(st, versed{"", id})
+		}
+		st = append(st, own[2:]...)
+		return append(versedPraises(f, st), gloryAndNow(glory, "oc.sun.praises.now")...), nil
 	}
 	switch kind {
 	case prepPlain:
@@ -731,7 +770,7 @@ func prepCanon(f Facts, section, kind string, on [5]int, h prepHymns) ([]SlotIte
 			b := fmt.Sprintf("%s.ode.%d.", c, o)
 			other = append(other, odeOn("", mainMenaion(h.view, b+"troparion"), firstMain(h.view, b+"theotokion"), n)...)
 		}
-		if kind == prepForefeast {
+		if kind == prepForefeast || f.publicanTheophany() {
 			items = append(append(items, other...), tri...)
 		} else {
 			items = append(append(items, tri...), other...)
@@ -779,5 +818,23 @@ func prepComplineKontakion(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		return []SlotItem{reader(k)}, nil
 	}
+	if f.publicanTheophany() { // «кондак праздника. слава, и ныне, триоди»
+		return present([]SlotItem{reader(h.kontakion), reader("common.glory_now"), reader(k)})
+	}
 	return present([]SlotItem{reader(k), reader("common.glory_now"), reader(h.kontakion)})
+}
+
+// meetingPolyeleosSedalny: the Meeting on a preparatory Sunday, after the
+// polyeleos and the hypakoe: «седальны праздника, по единожды» (the
+// Menaion, 2 February, the 2nd Mark chapter) — those of the 1st and the 2nd
+// kathisma, «Слава, и ныне» the one after the polyeleos (Богослужебные
+// указания, 2 February 2026: «Лик ангельский», «Сый со Отцем», «Слава, и
+// ныне» «Младенствуеши»).
+func meetingPolyeleosSedalny(v Facts) ([]SlotItem, error) {
+	k1, k2 := firstMain(v, "matins.k_sedalen.1"), firstMain(v, "matins.k_sedalen.2")
+	p := firstMain(v, "matins.k_sedalen.p")
+	if k1 == "" || k2 == "" || p == "" {
+		return nil, fmt.Errorf("Menaion %s: no sessional hymns of the feast", menaionKey(v))
+	}
+	return []SlotItem{choir(k1), choir(k2), reader("common.glory_now"), choir(p)}, nil
 }

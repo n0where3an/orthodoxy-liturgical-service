@@ -118,10 +118,18 @@ nodes:
   - {id: praises_r2, ref: ch.matins.praises.refrain, performer: reader}
   - {id: praises_148, ref: ch.matins.praises.148, performer: reader}
   - {id: praises_149, ref: ch.matins.praises.149, performer: reader}
-  - {id: praises_149_verse, ref: ch.matins.praises.149.verse, performer: reader}
-  - {id: praises_150_1, ref: ch.matins.praises.150.1, performer: reader}
-  - {id: praises_150, ref: ch.matins.praises.150, performer: reader}
-  - {id: praises_glory_now, ref: common.glory_now, performer: reader}
+  # The stichera at the praises (26 March, the Archangel's) with their verses.
+  - id: praises_read
+    unless_slot: praises
+    children:
+      - {id: praises_149_verse, ref: ch.matins.praises.149.verse, performer: reader}
+      - {id: praises_150_1, ref: ch.matins.praises.150.1, performer: reader}
+      - {id: praises_150, ref: ch.matins.praises.150, performer: reader}
+      - {id: praises_glory_now, ref: common.glory_now, performer: reader}
+  - id: praises_sung
+    if_slot: praises
+    children:
+      - {id: praises, slot: praises, performer: choir}
   - {id: to_thee_glory, ref: ch.matins.to_thee_glory, performer: reader}
   - {id: who_showed_light, ref: ch.matins.glory_to_thee_who_showed, performer: reader}
   - {id: doxology_1, ref: ch.matins.doxology.1, performer: reader}

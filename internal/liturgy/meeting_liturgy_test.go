@@ -193,3 +193,59 @@ func TestMeetingShortenedAfterfeastLiturgy(t *testing.T) {
 		}
 	})
 }
+
+// The hours of the Meeting on a Sunday of the preparatory weeks (the
+// Menaion, 2 February: «на а-м часе, и на прочих тропарь воскрсн: слава,
+// праздника: и ныне, бгородичен часов. по оче наш, кондак праздника и
+// триоди, пременяюще глаголем»); on Clean Monday (2010) the feast is sung
+// on the cheesefare Sunday, and Monday has the Lenten hours.
+func TestMeetingHoursOnTriodionSunday(t *testing.T) {
+	const me = "me.02.02."
+	for _, tc := range []struct {
+		date   calendar.JDate
+		triode string
+	}{
+		{calendar.MustJDate(2026, time.February, 2), "meatfare"},
+		{calendar.MustJDate(2037, time.February, 2), "cheesefare"},
+		{calendar.MustJDate(2010, time.February, 1), "cheesefare"},
+	} {
+		res := fmt.Sprintf("oc.%d.sun.troparion", calendar.NewDayContext(tc.date).Tone)
+		c := meetingAfterfeastCorpus(tc.date, tc.triode)
+		p := &Planner{Rules: mustRules(t), Feasts: mustFeasts(t), Menaion: c}
+		for i, hour := range []string{"first_hour", "third_hour", "sixth_hour", "ninth_hour"} {
+			plan, err := p.Plan(t.Context(), tc.date, hour, Params{Priest: true})
+			if err != nil {
+				t.Errorf("%v %s: %v", tc.date, hour, err)
+				continue
+			}
+			k := me + "kontakion.1"
+			if i%2 == 1 {
+				k = "tp." + tc.triode + ".kontakion"
+			}
+			if plan.Rule != "hours.triodion" {
+				t.Errorf("%v %s: rule %s", tc.date, hour, plan.Rule)
+			}
+			for slot, want := range map[string]string{"troparion_first": res, "troparion": me + "troparion.1", "kontakion": k} {
+				if got := refs(plan.Slots[slot]); got != want {
+					t.Errorf("%v %s %s: %s, want %s", tc.date, hour, slot, got, want)
+				}
+			}
+		}
+	}
+	mon := calendar.MustJDate(2010, time.February, 2)
+	p := &Planner{Rules: mustRules(t), Feasts: mustFeasts(t), Menaion: triodionCorpus(mon, "w1_mon", false)}
+	plan, err := p.Plan(t.Context(), mon, "third_hour", Params{Priest: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plan.Rule != "hours.lenten.third" {
+		t.Errorf("Clean Monday 2010: rule %s", plan.Rule)
+	}
+	feasts := mustFeasts(t)
+	if f := feasts.At(liturgicalDay(mon)); f != nil {
+		t.Errorf("Clean Monday 2010: feast %s", f.ID)
+	}
+	if f := feasts.At(liturgicalDay(mon.AddDays(-1))); f == nil || f.ID != "meeting" || !f.IsFeastDay(liturgicalDay(mon.AddDays(-1))) {
+		t.Errorf("cheesefare Sunday 2010: not the Meeting")
+	}
+}

@@ -125,6 +125,8 @@ func dayEnv() (*cel.Env, error) {
 		cel.Variable("appended_vigil", cel.BoolType),        // the day's vigil is that service, out of an afterfeast
 		cel.Variable("procession_of_cross", cel.BoolType),   // 1 August, not the vigil of a church of the All-merciful Saviour
 		cel.Variable("kinsmen_sunday", cel.BoolType),        // the Sunday after the Nativity (kinsmenSunday)
+		cel.Variable("alleluia_saturday", cel.BoolType),     // a Saturday with «Аллилуиа» for the departed (alleluiaSaturday)
+		cel.Variable("kinsmen_monday", cel.BoolType),        // the kinsmen's service on Monday 26 December (kinsmenTransferred)
 		cel.Variable("menaion_own_troparion", cel.BoolType), // a troparion of the day's own, not of the General Menaion
 		cel.Variable("forefeast_day", cel.BoolType),         // a weekday or Saturday of a forefeast (forefeastDays)
 		cel.Variable("menaion_exapostilaria", cel.BoolType), // the day's Menaion has its own exapostilaria (its own matins)
@@ -384,7 +386,7 @@ func (f Facts) vars() map[string]any {
 	if f.Temple != nil {
 		temple, templeKind = f.Temple.ID, string(f.Temple.Kind)
 	}
-	return map[string]any{
+	v := map[string]any{
 		"typikon":                f.Typikon,
 		"eve_festal":             f.EveFestal,
 		"menaion_great_doxology": f.greatDoxology(),
@@ -404,6 +406,7 @@ func (f Facts) vars() map[string]any {
 		"menaion_appended":       hasAppendedService(f),
 		"appended_vigil":         f.appendedVigil(),
 		"kinsmen_sunday":         kinsmenSunday(f),
+		"kinsmen_monday":         kinsmenTransferred(f),
 		"procession_of_cross":    menaionKey(f) == "08.01" && f.MainPrefix == "",
 		"menaion_own_troparion":  f.ownTroparion(),
 		"forefeast_day":          f.forefeastDay(),
@@ -436,6 +439,27 @@ func (f Facts) vars() map[string]any {
 		"lent_vespers":           f.LentVespersDay,
 		"next_festal":            f.NextFestal,
 	}
+	v["alleluia_saturday"] = alleluiaSaturday(v)
+	return v
+}
+
+// alleluiaSaturday: a Saturday with «Аллилуиа» for the departed (Типикон, гл.
+// 13): the Saturday of St Demetrius, and a saint of the Menaion without a
+// troparion of their own (the General Menaion's) and without a sign; out of
+// the feasts, forefeasts, afterfeasts and the Triodion.
+func alleluiaSaturday(v map[string]any) bool {
+	b := func(k string) bool { x, _ := v[k].(bool); return x }
+	s := func(k string) string { x, _ := v[k].(string); return x }
+	if v["weekday"] != int64(time.Saturday) || !b("octoechos_day") || s("feast") != "" || s("triodion_day") != "" {
+		return false
+	}
+	if s("departed") == "demetrius" {
+		return true
+	}
+	sign := s("typikon_sign")
+	return s("departed") == "" && !b("feast_period") && !b("forefeast_day") && !b("menaion_own_troparion") &&
+		v["menaion_troparia"].(int64) > 0 && (sign == "" || sign == "none") &&
+		!b("menaion_great_vespers") && !b("menaion_great_doxology")
 }
 
 // Match returns the highest-priority rule of the service whose condition holds.
@@ -825,6 +849,12 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 			return thomasGospel(f)
 		case "thomas_canon":
 			return thomasCanon(f, sel.Section)
+		case "ann_holy_week":
+			as, err := annunciationHolyWeek(name, sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, as...)
 		case "ann_vigil":
 			as, err := annunciationVigil(name, sel, f)
 			if err != nil {

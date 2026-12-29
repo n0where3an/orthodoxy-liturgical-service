@@ -48,14 +48,38 @@ var movedTo = map[int][]int{
 func liturgicalDay(d calendar.JDate) calendar.DayContext {
 	day := calendar.NewDayContext(d)
 	o := day.PaschaOffset
-	if o < prodigalSaturday || o > cheesefareFriday {
-		return day
-	}
 	at := func(offset int) calendar.MonthDay {
 		_, m, dd := d.AddDays(offset - o).Date()
 		return calendar.MonthDay{Month: m, Day: dd}
 	}
 	meeting, forefeast := calendar.MonthDay{Month: time.February, Day: 2}, calendar.MonthDay{Month: time.February, Day: 1}
+	// «Аще случится праздник сретения гдсня в понедельник первыя недели
+	// поста: и службу праздника пети в неделю сыропустную по
+	// предписанному» (the Menaion, 2 February); the feast's apodosis is the
+	// Sunday itself (Feast.shortenedEnd).
+	if o == forgivenessSunday && at(cleanMonday) == meeting {
+		day.Menaion = meeting
+	}
+	// The Annunciation on Wednesday or Friday of the 5th week: «поем службу
+	// предпразднства, стихиры и канон в понедельник (напреди в среду) на
+	// ряду… великаго ради канона: минеи же святаго поем на повечерии»
+	// (Типикон, гл. 48, 25 марта): the forefeast on the 23rd, the 23rd's
+	// saint on the 24th (the Great Canon then on Tuesday, resp. Thursday).
+	annunciation := calendar.MonthDay{Month: time.March, Day: 25}
+	for _, feast := range []int{-18, -16} {
+		if at(feast) != annunciation {
+			continue
+		}
+		switch o {
+		case feast - 2:
+			day.Menaion = calendar.MonthDay{Month: time.March, Day: 24}
+		case feast - 1:
+			day.Menaion = calendar.MonthDay{Month: time.March, Day: 23}
+		}
+	}
+	if o < prodigalSaturday || o > cheesefareFriday {
+		return day
+	}
 	switch at(meatfareSaturday) {
 	case meeting:
 		switch o {
@@ -96,4 +120,13 @@ func liturgicalDay(d calendar.JDate) calendar.DayContext {
 func joinedForefeast(day calendar.DayContext) bool {
 	_, m, dd := day.Date.Date()
 	return day.PaschaOffset == meatfareSaturday-1 && m == time.January && dd == 31
+}
+
+// greatCanonMoved: Tuesday of the 5th week when the Annunciation is on its
+// Wednesday or Thursday: «прелагается великий канон с четвертка на
+// вторник тояже недели, и поем великий канон с трипеснцем вторничным… а
+// трипеснец апостольский поем с праздником» (Типикон, гл. 48, 25 марта).
+func greatCanonMoved(day calendar.DayContext) bool {
+	_, m, dd := day.Date.Date()
+	return day.PaschaOffset == -19 && m == time.March && (dd == 23 || dd == 24)
 }

@@ -1,0 +1,130 @@
+# Панихида по отпусте вечерни мясопустной субботы (Типикон, гл. 49: «по
+# отпущении вечерни, творим паннихиду за усопших. и поем канон рядоваго
+# гласа мертвых»). Порядок — «Последование панихиды» (foma.ru): начало,
+# псалом 90, великая ектения за упокой, «Аллилуиа» гласа 8 со стихами,
+# тропарь «Глубиною мудрости», «Благословен еси, Господи» с тропарями, малая
+# ектения, седален «Покой, Спасе наш», псалом 50; канон — Октоиха гласа
+# седмицы за упокой (oc.<глас>.sat.matins.canon.2, слоты panikhida_1–3), по
+# 3-й песни ектения и седален «Воистинну суета», по 6-й ектения, кондак
+# «Со святыми упокой» и икос; Трисвятое, тропари «Со духи праведных»,
+# сугубая ектения, отпуст «Живыми и мертвыми обладаяй», «Вечная память».
+# Без священника ектении заменяет «Господи, помилуй».
+nodes:
+  - {id: title, ref: sl.panikhida.title, heading: true}
+  - {id: bless_master, ref: lit.deacon.bless_master, performer: litanist, voice: aloud, when: priest}
+  - {id: blessed, ref: sl.exclamation.blessed_is_our_god, performer: priest, voice: aloud, when: priest}
+  - {id: holy_fathers, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - {id: amen, ref: common.amen, performer: reader}
+  - {id: trisagion, include: trisagion_to_our_father}
+  - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
+  - {id: come, include: come_let_us_worship}
+  - {id: psalm_90, ref: ch.sext.psalm.90, performer: reader}
+
+  # --- Великая ектения за упокой ---
+  - id: great_litany
+    when: priest
+    children:
+      - {id: peace, ref: lit.peace, performer: litanist, voice: aloud}
+      - {id: great_litany_r1, ref: common.lord_have_mercy, performer: choir}
+      - {id: above, ref: lit.great.peace_from_above, performer: litanist, voice: aloud}
+      - {id: great_litany_r2, ref: common.lord_have_mercy, performer: choir}
+      - {id: remission, ref: lit.panikhida.remission, performer: litanist, voice: aloud}
+      - {id: great_litany_r3, ref: common.lord_have_mercy, performer: choir}
+      - {id: ever_memorable, ref: lit.panikhida.ever_memorable, performer: litanist, voice: aloud}
+      - {id: great_litany_r4, ref: common.lord_have_mercy, performer: choir}
+      - {id: forgive, ref: lit.panikhida.forgive, performer: litanist, voice: aloud}
+      - {id: great_litany_r5, ref: common.lord_have_mercy, performer: choir}
+      - {id: uncondemned, ref: lit.panikhida.uncondemned, performer: litanist, voice: aloud}
+      - {id: r6, ref: common.lord_have_mercy, performer: choir}
+      - {id: mourning, ref: lit.panikhida.mourning, performer: litanist, voice: aloud}
+      - {id: r7, ref: common.lord_have_mercy, performer: choir}
+      - {id: release, ref: lit.panikhida.release, performer: litanist, voice: aloud}
+      - {id: r8, ref: common.lord_have_mercy, performer: choir}
+      - {id: bright_place, ref: lit.panikhida.bright_place, performer: litanist, voice: aloud}
+      - {id: r9, ref: common.lord_have_mercy, performer: choir}
+      - {id: abraham, ref: lit.panikhida.abraham, performer: litanist, voice: aloud}
+      - {id: r10, ref: common.lord_have_mercy, performer: choir}
+      - {id: deliverance, ref: lit.great.deliverance, performer: litanist, voice: aloud}
+      - {id: r11, ref: common.lord_have_mercy, performer: choir}
+      - {id: help, ref: lit.help_us, performer: litanist, voice: aloud}
+      - {id: r12, ref: common.lord_have_mercy, performer: choir}
+      - {id: commend, ref: lit.panikhida.commend, performer: litanist, voice: aloud}
+      - {id: r13, ref: lit.response.to_thee_o_lord, performer: choir}
+      - {id: great_litany_exclamation, ref: sl.departed.exclamation, performer: priest, voice: aloud}
+      - {id: great_litany_amen, ref: common.amen, performer: choir}
+  - {id: great_litany_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
+
+  # --- «Аллилуиа», глас 8, со стихами; «Глубиною мудрости»; «Благословен
+  # еси, Господи», глас 5, с тропарями (слот правила: тексты Триоди) ---
+  - {id: alleluia, slot: panikhida_alleluia, performer: choir}
+  - {id: litany_1, include: departed_litany, when: priest}
+  - {id: litany_1_reader, ref: common.lord_have_mercy, performer: reader, repeat: 40, when: "!priest"}
+
+  # --- Седален, глас 5; псалом 50 ---
+  - {id: sedalen, slot: panikhida_sedalen, performer: choir}
+  - {id: psalm_50, ref: ch.psalm.50, performer: reader}
+
+  # --- Канон Октоиха гласа за упокой ---
+  - {id: canon_rubric, rubric: canon_panikhida, audience: kliros}
+  - {id: canon_1_3, slot: panikhida_1, performer: choir}
+  - {id: litany_3, include: departed_litany, when: priest}
+  - {id: litany_3_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: sedalen_3, slot: panikhida_sedalen_3, performer: choir}
+  - {id: canon_4_6, slot: panikhida_2, performer: choir}
+  - {id: litany_6, include: departed_litany, when: priest}
+  - {id: litany_6_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+  - {id: kontakion, slot: panikhida_kontakion, performer: choir}
+  - {id: canon_7_9, slot: panikhida_3, performer: choir}
+  - {id: magnify, ref: sl.panikhida.magnify, performer: priest, voice: aloud, when: priest}
+  - {id: spirits, ref: ch.panikhida.spirits_of_the_righteous, performer: choir}
+  - {id: katavasia_9, slot: panikhida_katavasia, performer: choir}
+
+  # --- Трисвятое; тропари, глас 4; сугубая ектения ---
+  - {id: end_trisagion, include: trisagion_to_our_father}
+  - {id: end_troparion_1, ref: ch.panikhida.troparion.1, performer: choir}
+  - {id: end_troparion_2, ref: ch.panikhida.troparion.2, performer: choir}
+  - {id: end_glory, ref: common.glory, performer: reader}
+  - {id: end_troparion_glory, ref: ch.panikhida.troparion.glory, performer: choir}
+  - {id: end_now, ref: common.and_now, performer: reader}
+  - {id: end_theotokion, ref: ch.panikhida.troparion.theotokion, performer: choir}
+  - id: augmented_litany
+    when: priest
+    children:
+      - {id: have_mercy, ref: lit.augmented.have_mercy, performer: litanist, voice: aloud}
+      - {id: augmented_litany_r1, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: repose, ref: lit.departed.repose, performer: litanist, voice: aloud}
+      - {id: augmented_litany_r2, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: where_righteous, ref: lit.departed.where_righteous, performer: litanist, voice: aloud}
+      - {id: augmented_litany_r3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: mercies, ref: lit.departed.mercies, performer: litanist, voice: aloud}
+      - {id: augmented_litany_r4, ref: lit.response.grant_o_lord, performer: choir}
+      - {id: let_us_pray, ref: lit.let_us_pray_to_the_lord, performer: litanist, voice: aloud}
+      - {id: augmented_litany_r5, ref: common.lord_have_mercy, performer: choir}
+      - {id: prayer, ref: sl.departed.prayer, performer: priest, voice: aloud}
+      - {id: augmented_litany_exclamation, ref: sl.departed.exclamation, performer: priest, voice: aloud}
+      - {id: augmented_litany_amen, ref: common.amen, performer: choir}
+  - {id: augmented_litany_reader, ref: common.lord_have_mercy, performer: reader, repeat: 40, when: "!priest"}
+
+  # --- Отпуст; вечная память ---
+  - id: dismissal
+    when: priest
+    children:
+      - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+      - {id: theotokos_save_us, ref: sl.vespers.most_holy_theotokos_save_us, performer: priest, voice: aloud}
+      - {id: dismissal_more_honorable, ref: common.more_honorable, performer: choir}
+      - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud}
+      - {id: dismissal_glory_now, ref: common.glory_now, performer: choir}
+      - {id: dismissal_lhm_3, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: bless, ref: common.bless, performer: choir}
+      - {id: dismissal_dismissal, ref: sl.panikhida.dismissal, performer: priest, voice: aloud}
+      - {id: dismissal_amen, ref: common.amen, performer: choir}
+      - {id: eternal_memory, ref: lit.panikhida.eternal_memory, performer: litanist, voice: aloud}
+  - id: dismissal_reader
+    when: "!priest"
+    children:
+      - {id: dismissal_reader_more_honorable, ref: common.more_honorable, performer: reader}
+      - {id: dismissal_reader_glory_now, ref: common.glory_now, performer: reader}
+      - {id: dismissal_reader_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
+      - {id: dismissal_reader_holy_fathers, ref: common.prayers_of_holy_fathers, performer: reader}
+      - {id: dismissal_reader_amen, ref: common.amen, performer: reader}
+  - {id: memory_eternal, ref: ch.panikhida.memory_eternal, performer: choir, repeat: 3}

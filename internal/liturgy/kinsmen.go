@@ -3,6 +3,8 @@ package liturgy
 import (
 	"fmt"
 	"time"
+
+	"github.com/n0where3an/orthodoxy-liturgical-service/calendar"
 )
 
 // The Sunday after the Nativity (26–31 December): the holy kinsmen of the
@@ -31,6 +33,24 @@ import (
 // own saint's service (-temple me.12.29m, localService).
 func kinsmenSunday(f Facts) bool {
 	return f.MainPrefix == "" && f.Special == "after_nativity" && f.Day.Weekday == time.Sunday && f.Feast != nil && f.Feast.ID == "nativity"
+}
+
+// kinsmenMonday: 26 December on Monday, the Nativity on Sunday: the
+// kinsmen's service on the morrow of the feast (the Menaion, 26 December:
+// «аще случится рождество христово в неделю, не совершаем памяти святых
+// богоотец во грядущую неделю: занеже начало прияти ианнуарию месяцу, и
+// праздник христова рождества уже отдается: но совершаем сию неделю в 26
+// декемвриа месяца, наутрие праздника в понедельник»). Its units are the
+// Sunday's (Facts.Special "after_nativity"); the vespers and compline of the
+// date are those of Sunday evening.
+func kinsmenMonday(day calendar.DayContext) bool {
+	return day.Weekday == time.Monday && day.Menaion.Month == time.December && day.Menaion.Day == 26
+}
+
+// kinsmenTransferred: the kinsmen's service on Monday 26 December, not when a
+// church sings its own saint's service.
+func kinsmenTransferred(f Facts) bool {
+	return f.MainPrefix == "" && f.Special == "after_nativity" && kinsmenMonday(f.Day) && f.Feast != nil && f.Feast.ID == "nativity"
 }
 
 // kinsmen: a unit of the kinsmen's service.
@@ -71,6 +91,9 @@ func kinsmenMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		return append([]SlotItem{{Ref: res, Repeat: 2, Performer: Choir}}, gloryNow(kin["troparion"], f.Feast.Troparion)...), nil
 	case "sm_canon":
+		if sel.Part == "kinsmen_monday" {
+			return kinsmenMondayCanon(f, fv, sel.Section)
+		}
 		return kinsmenCanon(f, fv, sel.Section)
 	case "sm_sedalen", "sm_kontakion":
 		ikos, err := feast("matins.ikos")
@@ -169,6 +192,56 @@ func kinsmenCanon(f, fv Facts, section string) ([]SlotItem, error) {
 			return nil, fmt.Errorf("no katavasia of ode %d", o)
 		}
 		items = append(items, reader("ch.canon.katavasia"), SlotItem{Ref: k})
+	}
+	return items, nil
+}
+
+// kinsmenMondayCanon: the canons on Monday 26 December (kinsmenMonday): «канон
+// праздника 1-й со ирмосом на 6: ирмосы по дважды, тропари на 4: и другий
+// канон праздника на 4: и святых на 4. катавасиа, ирмосы обою канонов… на 9
+// песни, честнейшую не поем, но поем припевы праздника».
+func kinsmenMondayCanon(f, fv Facts, section string) ([]SlotItem, error) {
+	odes, err := parseOdes(section)
+	if err != nil {
+		return nil, err
+	}
+	var items []SlotItem
+	for _, o := range odes {
+		items = append(items, reader(fmt.Sprintf("ch.canon.ode.%d", o)))
+		var irmoi [2]string
+		var feast [2][]string
+		for c := range 2 {
+			b := fmt.Sprintf("matins.canon.%d.ode.%d.", c+1, o)
+			irmoi[c], feast[c] = firstMain(fv, b+"irmos"), mainMenaion(fv, b+"troparion")
+			if irmoi[c] == "" || len(feast[c]) == 0 {
+				return nil, fmt.Errorf("the Nativity: no irmos or troparia of the canon %d, ode %d", c+1, o)
+			}
+		}
+		b := fmt.Sprintf("matins.canon.1.ode.%d.", o)
+		var kin []string
+		for i := 1; f.SpecialUnits[fmt.Sprintf("%stroparion.%d", b, i)] != ""; i++ {
+			kin = append(kin, f.SpecialUnits[fmt.Sprintf("%stroparion.%d", b, i)])
+		}
+		if len(kin) == 0 {
+			return nil, fmt.Errorf("Monday after the Nativity: no troparia of the kinsmen's canon, ode %d: reimport Menaion", o)
+		}
+		if th := f.SpecialUnits[b+"theotokion"]; th != "" {
+			kin = append(kin, th)
+		}
+		if o == 9 {
+			canons := []odeCanon{{irmoi[0], feast[0], 1}, {irmoi[1], feast[1], 2}, {"", kin, 3}}
+			if r, k, ok := odeNineRefrains(f, canons); ok {
+				items = append(append(items, r...), reader("ch.canon.katavasia"))
+				items = append(items, k...)
+				continue
+			}
+			// Without the Irmologion's refrains in the corpus: as the other odes.
+		}
+		items = append(items, SlotItem{Ref: irmoi[0]}, SlotItem{Ref: irmoi[0]})
+		items = append(items, odeOn("", feast[0], "", 4)...)
+		items = append(items, odeOn("", feast[1], "", 4)...)
+		items = append(items, odeOn("", kin, "", 4)...)
+		items = append(items, reader("ch.canon.katavasia"), SlotItem{Ref: irmoi[0]}, SlotItem{Ref: irmoi[1]})
 	}
 	return items, nil
 }

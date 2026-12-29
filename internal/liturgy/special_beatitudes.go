@@ -32,6 +32,11 @@ func nativityBeatitudes(f Facts) ([]SlotItem, error) {
 	if day < 20 {
 		n = 6
 	}
+	if kinsmenMonday(f.Day) {
+		// «блаженна от канона праздника песнь 3, на 4: и святых песнь 6-я,
+		// на 4» (the Menaion, 26 December).
+		n = 0
+	}
 	if len(oct) < n {
 		return nil, fmt.Errorf("missing Sunday beatitudes for tone %d", f.Day.Tone)
 	}

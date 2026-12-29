@@ -192,7 +192,8 @@ func paramEnv() (*cel.Env, error) {
 		cel.Variable("cheesefare", cel.StringType), // Monday to Friday of the cheesefare week: mon … fri; ""
 		cel.Variable("three_bows", cel.BoolType),   // its Wednesday or Friday in the days of the Meeting
 		cel.Variable("feast_day", cel.BoolType),    // the day of a twelve feast itself (the Annunciation in Lent)
-		cel.Variable("psalmody", cel.StringType))   // short | sung | read (Params.Psalmody)
+		cel.Variable("psalmody", cel.StringType),   // short | sung | read (Params.Psalmody)
+		cel.Variable("rule", cel.StringType))       // the id of the plan's rule (Plan.Rule)
 }
 
 // Expand fills the template with the plan's slots and the loaded texts.
@@ -209,7 +210,7 @@ func Expand(t *Template, plan *Plan, texts map[string]corpus.Text, lang *Lang) (
 		"great_doxology": len(plan.Slots["great_doxology"]) > 0, "psalmody": plan.Params.PsalmodyOrDefault(),
 		"basil": len(plan.Slots["basil"]) > 0, "royal": len(plan.Slots["royal_psalms"]) > 0,
 		"lent_polyeleos": plan.Day.LentPolyeleos, "feast_day": plan.Day.FeastDay,
-		"cheesefare": plan.Day.Cheesefare, "three_bows": plan.Day.ThreeBows}
+		"cheesefare": plan.Day.Cheesefare, "three_bows": plan.Day.ThreeBows, "rule": plan.Rule}
 	var out []RNode
 	missing := map[string]bool{}
 	titles := map[string]string{}

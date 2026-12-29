@@ -52,13 +52,31 @@
     canon: {from: none}
     troparia: {from: prep_kontakion}
 
-# «На повечерии же поем рядовый канон мертвен гласа» (Triodion).
+# «На повечерии же поем рядовый канон мертвен гласа» (Triodion): the
+# Octoechos's Saturday canon for the departed (oc.<tone>.sat.matins.canon.2,
+# left out at matins for the canon of the fathers), read, «Покой, Господи»
+# before each troparion — as at the panikhida of the Meatfare Saturday.
 - id: compline.cheesefare_saturday
   service: compline
   priority: 310
   when: triodion_day == "sat_cheesefare"
   slots:
-    canon: {from: compline_canon}
+    canon:
+      seq:
+        - each: {var: o, in: "[1, 3, 4, 5, 6, 7, 8, 9]"}
+          seq:
+            - reader: ch.canon.ode.${o}
+            - reader: "${octoechos('matins.canon.2.ode.' + string(o) + '.irmos')[0]}"
+            - each: {var: h, in: "octoechos('matins.canon.2.ode.' + string(o) + '.troparion')"}
+              seq:
+                - reader: ch.canon.refrain.departed
+                - reader: ${h}
+            - when: size(octoechos('matins.canon.2.ode.' + string(o) + '.glory')) > 0
+              seq:
+                - reader: "${o == 8 ? 'ir.ode.8.weekday.glory' : 'common.glory'}"
+                - reader: "${octoechos('matins.canon.2.ode.' + string(o) + '.glory')[0]}"
+            - reader: common.and_now
+            - reader: "${octoechos('matins.canon.2.ode.' + string(o) + '.theotokion')[0]}"
     troparia: {from: prep_kontakion}
 
 - id: compline.triodion
@@ -282,6 +300,21 @@
   slots:
     canon: {from: none}
     troparia: {from: feast, part: kontakion}
+
+# Monday 26 December, the Nativity on Sunday (kinsmen.go): «на повечерии
+# по тристом кондак богоотцев: слава, и ныне, богородицы: Иже прежде
+# денницы» (the Menaion, 26 December).
+- id: compline.kinsmen_monday
+  service: compline
+  priority: 11
+  when: kinsmen_monday
+  slots:
+    canon: {from: compline_canon}
+    troparia:
+      seq:
+        - reader: ms.after_nativity.kontakion
+        - reader: common.glory_now
+        - reader: me.12.26.kontakion.1
 
 - id: compline.daily
   service: compline

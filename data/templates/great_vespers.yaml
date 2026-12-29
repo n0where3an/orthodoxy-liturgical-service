@@ -82,7 +82,8 @@ nodes:
       - {id: leave_litany, include: small_litany}
 
   # --- Господи, воззвах; вход ---
-  - {id: lic_rubric, rubric: lord_i_call_great, audience: kliros, when: "!sunday"}
+  - {id: lic_rubric, rubric: lord_i_call_great, audience: kliros, when: "!sunday && !(rule == 'vespers.annunciation.monday')"}
+  - {id: lic_rubric_annunciation, rubric: lord_i_call_annunciation_monday, audience: kliros, when: "rule == 'vespers.annunciation.monday'"}
   - {id: lic_rubric_sunday, rubric: lord_i_call_sunday, audience: kliros, when: sunday}
   - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
   - {id: lic_verse_2, ref: ch.vespers.lic.verse.2, performer: choir}
@@ -141,7 +142,12 @@ nodes:
   - {id: peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
   - {id: and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
   - {id: wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
-  - {id: prokeimenon_rubric, rubric: prokeimenon, audience: kliros}
+  - {id: prokeimenon_rubric, rubric: prokeimenon, audience: kliros, when: "!lent_polyeleos && !(rule in ['vespers.feast_second_day', 'vespers.kinsmen_monday'])"}
+  # Monday of Lent with a polyeleos saint, Sunday evening: the great
+  # prokeimenon of the Triodion (polyeleos.monday_vespers).
+  - {id: prokeimenon_rubric_great, rubric: prokeimenon_great_lent, audience: kliros, when: lent_polyeleos}
+  # The evening of a great feast of the Lord (vespers.feast_second_day).
+  - {id: prokeimenon_rubric_feast, rubric: prokeimenon_great_feast, audience: kliros, when: "rule in ['vespers.feast_second_day', 'vespers.kinsmen_monday']"}
   - {id: prokeimenon, slot: prokeimenon, performer: choir}
   # Стих (в субботу вечера — три стиха, прокимен между ними).
   - {id: prokeimenon_verse, slot: prokeimenon_verse, performer: reader}
@@ -188,7 +194,9 @@ nodes:
   - id: aposticha_part
     unless_slot: eve_gospel
     children:
-      - {id: aposticha_rubric, rubric: aposticha_great, audience: kliros, when: "!sunday"}
+      - {id: aposticha_rubric, rubric: aposticha_great, audience: kliros, when: "!sunday && !lent_polyeleos"}
+      - {id: aposticha_rubric_triodion, rubric: aposticha_triodion, audience: kliros, when: "lent_polyeleos && !(rule == 'vespers.annunciation.monday')"}
+      - {id: aposticha_rubric_annunciation, rubric: aposticha_annunciation_monday, audience: kliros, when: "rule == 'vespers.annunciation.monday'"}
       - {id: aposticha_rubric_sunday, rubric: aposticha_sunday, audience: kliros, when: sunday}
       - {id: aposticha, slot: aposticha, performer: choir}
       - {id: nunc_dimittis, ref: ch.vespers.nunc_dimittis, performer: reader}

@@ -38,7 +38,9 @@ func (g *Generator) Generate(ctx context.Context, r Request, w io.Writer) (*Plan
 	if err != nil {
 		return nil, err
 	}
-	name := r.Service
+	// plan.Service: the vespers of a Lenten Saturday are the Friday's
+	// liturgy (Planner.Plan), its template the liturgy's by default.
+	name := plan.Service
 	if plan.Template != "" {
 		name = plan.Template
 	}

@@ -1,0 +1,172 @@
+# Texts of the panikhida cut out of panikhida.hip: «Последование панихиды»
+# of the journal «Фома» (foma.ru/posledovanie-panihidyi.html, civil script)
+# put into HIP with the spelling of the orthlib.ru books. Only the texts the
+# corpus lacks; the rest of the order (psalms, the departed litany, the
+# Triodion's hymns of the Meatfare Saturday) comes from orthlib.
+#
+# Paths are relative to FOMA_DIR (liturgy-admin import -foma). Anchors as
+# in data/orthlib/units.yaml: civil script, words under titla as abbreviated.
+
+sources:
+  - id: foma.panikhida
+    title: Последование панихиды
+    edition: "Журнал «Фома», «Последование панихиды» (foma.ru), в HIP по правописанию orthlib.ru"
+    url: https://foma.ru/posledovanie-panihidyi.html
+    license: unknown
+    note: "Civil-script text of foma.ru retyped in HIP (panikhida.hip); terms of use to be verified."
+
+units:
+  - key: sl.panikhida.title
+    book: trebnik
+    kind: title
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "последование паннихиды"
+    to: "паннихиды."
+
+  # --- Великая ектения за упокой (прошения, которых нет в Служебнике) ---
+  - key: lit.panikhida.remission
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "о оставлении согрешений"
+    to: ""
+  - key: lit.panikhida.ever_memorable
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "о приснопамятных рабех"
+    to: ""
+  - key: lit.panikhida.forgive
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "о простити им"
+    to: ""
+  - key: lit.panikhida.uncondemned
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "о неосужденным"
+    to: ""
+  - key: lit.panikhida.mourning
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "о плачущих"
+    to: ""
+  - key: lit.panikhida.release
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "о отпуститися им"
+    to: ""
+  - key: lit.panikhida.bright_place
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "о яко да гдсь бг наш"
+    to: ""
+  - key: lit.panikhida.abraham
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "о причтении их"
+    to: ""
+  - key: lit.panikhida.commend
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "млсти бжия, црства нбснаго и оставления грехов испросивше"
+    to: ""
+
+  # --- Канон: запев; пред катавасией 9-й песни ---
+  - key: ch.canon.refrain.departed
+    book: trebnik
+    kind: refrain
+    source: foma.panikhida
+    file: panikhida.hip
+    after: "запевы:"
+    from: "покой, гдси"
+    to: ""
+  - key: sl.panikhida.magnify
+    book: trebnik
+    kind: exclamation
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "бцду и мтрь света"
+    to: ""
+  - key: ch.panikhida.spirits_of_the_righteous
+    book: trebnik
+    kind: refrain
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "дуси и душы првдных"
+    to: ""
+
+  # --- По Трисвятом тропари, глас 4 ---
+  - key: ch.panikhida.troparion.1
+    book: trebnik
+    kind: troparion
+    tone: 4
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "со духи прв"
+    to: ""
+  - key: ch.panikhida.troparion.2
+    book: trebnik
+    kind: troparion
+    tone: 4
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "в покоищи твоем"
+    to: ""
+  - key: ch.panikhida.troparion.glory
+    book: trebnik
+    kind: troparion
+    tone: 4
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "ты еси бг сошедый"
+    to: ""
+  - key: ch.panikhida.troparion.theotokion
+    book: trebnik
+    kind: theotokion
+    tone: 4
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "едина чстая и непорочная"
+    to: ""
+
+  # --- Отпуст; вечная память ---
+  - key: sl.panikhida.dismissal
+    book: trebnik
+    kind: dismissal
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "живыми и мертвыми"
+    to: ""
+  - key: lit.panikhida.eternal_memory
+    book: trebnik
+    kind: petition
+    source: foma.panikhida
+    file: panikhida.hip
+    from: "во блженном успении"
+    to: ""
+  - key: ch.panikhida.memory_eternal
+    book: trebnik
+    kind: response
+    source: foma.panikhida
+    file: panikhida.hip
+    after: "певцы поют:"
+    from: "вечная память"
+    to: "вечная память."

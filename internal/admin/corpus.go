@@ -46,6 +46,8 @@ func Import(ctx context.Context, args []string) error {
 	manifest := fs.String("manifest", cli.DataPath("data/orthlib/units.yaml"), "manifest of fixed units")
 	localMenaion := fs.String("local-menaion", os.Getenv("LOCAL_MENAION_DIR"), "directory with the HIP files of data/menaion/services.yaml (saints the orthlib Menaion lacks); empty to skip")
 	localManifest := fs.String("local-menaion-manifest", cli.DataPath("data/menaion/services.yaml"), "the services of -local-menaion and their sources")
+	foma := fs.String("foma", os.Getenv("FOMA_DIR"), "directory with the HIP files of data/foma/units.yaml (the panikhida of foma.ru); empty to skip")
+	fomaManifest := fs.String("foma-manifest", cli.DataPath("data/foma/units.yaml"), "the texts cut out of -foma and their sources")
 	textsDir := fs.String("texts", cli.DataPath("data/texts"), "texts typed in for the project (HIP)")
 	englishMD := fs.String("english-md", os.Getenv("ENGLISH_MD_DIR"), "english-md checkout (Lambertsen Menaion); empty to skip")
 	coverdale := fs.String("coverdale", "var/english/coverdale.txt", "Coverdale Psalter as text (scripts/extract-english.sh); missing file is skipped")
@@ -65,18 +67,18 @@ func Import(ctx context.Context, args []string) error {
 	ponomar := fs.String("ponomar", os.Getenv("PONOMAR_DIR"), "Ponomar checkout (lectionary table); empty to skip the readings")
 	verbose := fs.Bool("v", false, "print preparation stages, batch progress and warnings")
 	fs.Parse(args)
-	o := importOptions{localMenaion: *localMenaion, localManifest: *localManifest, root: *root, manifest: *manifest, textsDir: *textsDir, englishMD: *englishMD, coverdale: *coverdale,
+	o := importOptions{localMenaion: *localMenaion, localManifest: *localManifest, foma: *foma, fomaManifest: *fomaManifest, root: *root, manifest: *manifest, textsDir: *textsDir, englishMD: *englishMD, coverdale: *coverdale,
 		stSergius: *stSergius, kjv: *kjv, kjvFixes: *kjvFixes, kjvIncipits: *kjvIncipits,
 		brenton: *brenton, paremias: *paremias, coverdaleVerses: *coverdaleVerses, germanDir: *germanDir, luther: *luther, lutherFixes: *lutherFixes, lutherIncipits: *lutherIncipits,
-		maltzew: *maltzew, germanUnits: *germanUnits, ponomar: *ponomar, verbose: *verbose, out: os.Stdout}
+		maltzew: *maltzew, germanUnits: *germanUnits, ponomar: *ponomar, verbose: *verbose, out: os.Stdout, color: cli.IsColorTerminal(os.Stdout)}
 	if *verbose {
 		o.progress = os.Stderr
 		if info, err := os.Stderr.Stat(); err == nil && info.Mode()&os.ModeCharDevice != 0 && os.Getenv("TERM") != "dumb" {
-			o.progress = terminalProgress{os.Stderr}
+			o.progress = terminalProgress{Writer: os.Stderr, color: cli.IsColorTerminal(os.Stderr)}
 		}
 	}
 	if *verbose {
-		fmt.Fprintln(os.Stderr, "Checking the database...")
+		cli.Echo(os.Stderr, cli.Msg, "Checking the database...")
 	}
 	if err := checkDatabase(ctx); err != nil {
 		return err
@@ -112,18 +114,20 @@ func checkDatabase(ctx context.Context) error {
 type importOptions struct {
 	root, manifest, textsDir, englishMD, coverdale, stSergius, germanDir string
 	localMenaion, localManifest                                          string
+	foma, fomaManifest                                                   string
 	kjv, kjvFixes, kjvIncipits                                           string
 	brenton, paremias, coverdaleVerses                                   string
 	luther, lutherFixes, lutherIncipits, maltzew, germanUnits, ponomar   string
 	incipitTodo                                                          string // default: incipits-todo.yaml beside luther
 	verbose                                                              bool
 	progress, out                                                        io.Writer
+	color                                                                bool // out is a colour terminal
 }
 
 // Shells do not expand ~ in paths read from .env or quoted flags.
 func (o *importOptions) expandHome() error {
 	for _, path := range []*string{
-		&o.root, &o.localMenaion, &o.localManifest, &o.manifest, &o.textsDir, &o.englishMD, &o.coverdale, &o.stSergius,
+		&o.root, &o.localMenaion, &o.localManifest, &o.foma, &o.fomaManifest, &o.manifest, &o.textsDir, &o.englishMD, &o.coverdale, &o.stSergius,
 		&o.kjv, &o.kjvFixes, &o.kjvIncipits, &o.brenton, &o.paremias, &o.coverdaleVerses,
 		&o.germanDir, &o.luther, &o.lutherFixes, &o.lutherIncipits, &o.maltzew,
 		&o.germanUnits, &o.ponomar, &o.incipitTodo,
@@ -161,7 +165,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	progress := o.progress
 	stage := func(format string, args ...any) {
 		if progress != nil {
-			fmt.Fprintf(progress, format+"\n", args...)
+			fmt.Fprintln(progress, paintProgress(progress, cli.Msg, fmt.Sprintf(format, args...)))
 		}
 	}
 	stage("Preparing corpus...")
@@ -210,6 +214,22 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	manualSrc, manual, manualTr, err := orthlib.ImportManual(o.textsDir)
 	if err != nil {
 		return err
+	}
+	// The panikhida (foma.ru, put into HIP): without it the panikhida after
+	// the vespers of the Meatfare Saturday cannot be printed.
+	if o.foma == "" {
+		warnings = append(warnings, "FOMA_DIR is not set: the texts of the panikhida (data/foma/units.yaml) are not imported")
+	} else {
+		stage("Reading the panikhida...")
+		fm, err := orthlib.LoadManifest(o.fomaManifest)
+		if err != nil {
+			return err
+		}
+		fu, err := fm.Extract(o.foma)
+		if err != nil {
+			return fmt.Errorf("%s: %w", o.fomaManifest, err)
+		}
+		manualSrc, manual = append(manualSrc, fm.SourceRecords()...), append(manual, fu...)
 	}
 	var readings []corpus.Unit
 	if o.ponomar != "" {
@@ -303,7 +323,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		men, stats := englishpkg.Align(services, all)
 		english = append(english, men...)
 		enSources = append(enSources, englishpkg.LambertsenSource)
-		fmt.Fprintf(o.out, "English Menaion aligned: troparia %d/%d, kontakia %d/%d, stichera at «Lord, I have cried» %d/%d\n",
+		o.say(cli.MSG, "English Menaion aligned: troparia %d/%d, kontakia %d/%d, stichera at «Lord, I have cried» %d/%d",
 			stats["troparion.en"], stats["troparion.cu"], stats["kontakion.en"], stats["kontakion.cu"],
 			stats["vespers.lic.sticheron.en"], stats["vespers.lic.sticheron.cu"])
 	}
@@ -321,7 +341,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		for _, u := range english {
 			byLang[u.Lang]++
 		}
-		fmt.Fprintf(o.out, "imported %d English and typed-in translations %v (%d skipped: no such unit)\n", len(english)-len(skipped), byLang, len(skipped))
+		o.say(cli.OK, "imported %d English and typed-in translations %v (%d skipped: no such unit)", len(english)-len(skipped), byLang, len(skipped))
 	}
 
 	// Church Slavonic in the civil script: the st-sergius.org editions where
@@ -341,7 +361,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	if err := importBatches(progress, "Civil-script texts", civilUnits, writeTranslations); err != nil {
 		return err
 	}
-	fmt.Fprintf(o.out, "imported %d civil-script texts (%d from the st-sergius.org editions)\n", len(civilUnits), fromEditions)
+	o.say(cli.OK, "imported %d civil-script texts (%d from the st-sergius.org editions)", len(civilUnits), fromEditions)
 
 	// Collect only translations from this run, in write order.
 	var germanTexts []corpus.Unit
@@ -368,7 +388,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return err
 		}
 		germanTexts = append(germanTexts, de...)
-		fmt.Fprintf(o.out, "imported %d German translations (%d skipped: no such unit; %d not found in the books)\n", len(de)-len(skipped), len(skipped), len(w))
+		o.say(cli.OK, "imported %d German translations (%d skipped: no such unit; %d not found in the books)", len(de)-len(skipped), len(skipped), len(w))
 	}
 
 	// The variable parts of the Liturgy in Maltzew's translation, where the
@@ -391,7 +411,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return err
 		}
 		germanTexts = append(germanTexts, de...)
-		fmt.Fprintf(o.out, "imported %d German texts from Maltzew 1911 (%d in the file, %d not in the corpus)\n", len(de), len(mt), len(w))
+		o.say(cli.OK, "imported %d German texts from Maltzew 1911 (%d in the file, %d not in the corpus)", len(de), len(mt), len(w))
 	} else if !os.IsNotExist(err) {
 		return err
 	}
@@ -427,7 +447,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		if err := lection.WriteIncipitTodo(todoPath, "Lutherbibel 1912", "data/german/incipits.yaml", todo); err != nil {
 			return err
 		}
-		fmt.Fprintf(o.out, "German incipits: %d first verses to be written by hand (%s)\n", len(todo), todoPath)
+		o.say(cli.MSG, "German incipits: %d first verses to be written by hand (%s)", len(todo), todoPath)
 		if err := st.UpsertSource(ctx, germanpkg.LutherSource); err != nil {
 			return err
 		}
@@ -435,7 +455,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return err
 		}
 		germanTexts = append(germanTexts, de...)
-		fmt.Fprintf(o.out, "imported %d German readings and announcements (Luther 1912; %d warnings)\n", len(de), len(w))
+		o.say(cli.OK, "imported %d German readings and announcements (Luther 1912; %d warnings)", len(de), len(w))
 
 		// The verses of the psalms (antiphons, prokeimena, alleluias,
 		// koinonika, aposticha): the German of a unit with the same
@@ -476,7 +496,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return err
 		}
 		germanTexts = append(germanTexts, verses...)
-		fmt.Fprintf(o.out, "imported %d German verses of the psalms (%d as their liturgical translation, %d from Luther)\n", len(verses), len(same), len(verses)-len(same))
+		o.say(cli.OK, "imported %d German verses of the psalms (%d as their liturgical translation, %d from Luther)", len(verses), len(same), len(verses)-len(same))
 
 		// What Luther gave in an earlier import and gives no more (a verse
 		// found otherwise now, a unit gone).
@@ -490,7 +510,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		if err != nil {
 			return err
 		}
-		fmt.Fprintf(o.out, "removed %d stale German texts of Luther\n", stale)
+		o.say(cli.OK, "removed %d stale German texts of Luther", stale)
 	}
 
 	if len(germanTexts) > 0 {
@@ -498,7 +518,7 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		if err := importBatches(progress, "Repeated German texts", repeated, writeTranslations); err != nil {
 			return err
 		}
-		fmt.Fprintf(o.out, "imported %d repeated German texts\n", len(repeated))
+		o.say(cli.OK, "imported %d repeated German texts", len(repeated))
 	}
 
 	// Last, when every supplement has filled what it could.
@@ -507,11 +527,11 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	for _, u := range men {
 		kinds[u.Kind]++
 	}
-	fmt.Fprintf(o.out, "imported %d fixed units, %d Menaion units (%d troparia, %d kontakia), %d Octoechos, %d Psalter, %d theotokia, %d typed-in, %d readings; %d warnings\n",
+	o.say(cli.OK, "imported %d fixed units, %d Menaion units (%d troparia, %d kontakia), %d Octoechos, %d Psalter, %d theotokia, %d typed-in, %d readings; %d warnings",
 		len(fixed), len(men), kinds["troparion"], kinds["kontakion"], len(oct), len(psalter), len(theot), len(manual), len(readings)/2, len(warnings))
 	if o.verbose {
 		for _, w := range warnings {
-			fmt.Fprintln(o.out, "warning:", w)
+			o.say(cli.Debug, "warning: %s", w)
 		}
 	}
 	return nil
@@ -529,14 +549,35 @@ func duplicateIDs(us []corpus.Unit) []string {
 	return dup
 }
 
-type terminalProgress struct{ io.Writer }
+// say writes a line of the summary in the colour of kind (cli.OK, …).
+func (o importOptions) say(kind, format string, args ...any) {
+	fmt.Fprintln(o.out, cli.Paint(o.color, kind, fmt.Sprintf(format, args...)))
+}
 
-// bar redraws the current line. Only completed items count toward the total.
+// terminalProgress: progress on a terminal, redrawn in place; color: it
+// shows colours.
+type terminalProgress struct {
+	io.Writer
+	color bool
+}
+
+// paintProgress is s in the colour of kind when out is a colour terminal.
+func paintProgress(out io.Writer, kind, s string) string {
+	t, ok := out.(terminalProgress)
+	return cli.Paint(ok && t.color, kind, s)
+}
+
+// bar redraws the current line, cyan while running and green when done.
+// Only completed items count toward the total.
 func (t terminalProgress) bar(label string, done, total int, detail string) {
 	const width = 28
 	filled := done * width / total
-	fmt.Fprintf(t, "\r%s: [%s%s] %3d%% (%d/%d)%s", label,
-		strings.Repeat("=", filled), strings.Repeat("-", width-filled), done*100/total, done, total, detail)
+	kind := cli.Msg
+	if done == total {
+		kind = cli.OK
+	}
+	fmt.Fprint(t, "\r"+cli.Paint(t.color, kind, fmt.Sprintf("%s: [%s%s] %3d%% (%d/%d)", label,
+		strings.Repeat("=", filled), strings.Repeat("-", width-filled), done*100/total, done, total))+detail)
 }
 
 func importBatches(out io.Writer, label string, units []corpus.Unit, write func([]corpus.Unit) error) error {

@@ -201,6 +201,27 @@
     reading_2: {from: lent_vespers, part: reading_2}
     feast_readings: {from: ann_vigil}
 
+# Wednesday before the Annunciation on Thursday (Типикон, гл. 48, 25
+# марта): «вечерню без кафисмы и без поклонов. На Господи воззвах… в
+# Триоди самогласен дне дважды, и подобны 3: и праздника 3: повторяюще
+# две… Слава, и ныне… Послан бысть: Вход. Свете тихий: Прокимен, и чтения
+# дне, и праздника 3… Таже, да исправится: и поклоны 3 великия: и прочая
+# преждесвященных». In the 5th week the Great Canon is moved to Tuesday
+# (transfers.go).
+- id: liturgy.presanctified.annunciation_wednesday
+  service: liturgy
+  priority: 417
+  when: month == 3 && day == 24 && lent_vespers in ["w3_wed","w4_wed","w5_wed","w6_wed"]
+  template: presanctified
+  slots:
+    kathisma: {from: none}
+    lord_i_call: {from: ann_vigil, part: wednesday}
+    prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+    reading_1: {from: lent_vespers, part: reading_1}
+    prokeimenon_2: {from: lent_vespers, part: prokeimenon_2}
+    reading_2: {from: lent_vespers, part: reading_2}
+    feast_readings: {from: ann_vigil, part: lent_eve}
+
 - id: liturgy.presanctified
   service: liturgy
   priority: 402
@@ -448,6 +469,16 @@
     gospels: {from: lit_gospels, part: feast}
     truly_meet: {from: lit_truly_meet, part: feast}
     kinonik: {from: lit_kinonik, part: feast}
+
+# St Basil's liturgy of Great Thursday and Great Saturday with the
+# Annunciation (Типикон, гл. 48: the feast's stichera, readings, apostle,
+# «Странствия владычня»): not implemented — refused rather than served
+# without the feast.
+- id: liturgy.annunciation.great_thursday_saturday
+  service: liturgy
+  priority: 430
+  when: feast == "annunciation" && feast_day && pascha_offset in [-3, -1]
+  unsupported: "Литургия свт. Василия Великого с Благовещением в Великий четверг или Великую субботу ещё не реализована"
 
 - id: liturgy.annunciation.holy_week
   service: liturgy
@@ -799,6 +830,68 @@
   when: period != "ordinary" && !(pascha_offset >= -69 && pascha_offset <= -50 && weekday != 0)
   unsupported: "Литургия в дни Триоди ещё не реализована"
 
+# Monday 26 December, the Nativity on Sunday: the kinsmen of the Lord with
+# the feast (kinsmen.go; the Menaion, 26 December): «блаженна от канона
+# праздника песнь 3, на 4: и святых песнь 6-я, на 4. по входе тропарь
+# праздника, и святых: слава, кондак святых: и ныне, богородицы: Иже прежде
+# денницы: прокимен, глас 3, песнь богородицы: Величит душа моя Господа…
+# другий святых, глас 4: Дивен Бог во святых своих… апостол ко евреем,
+# зачало 306: другий апостол святых, к галатом, зачало 200. аллилуиа,
+# богородицы, глас 8: Воскресни, Господи, в покой твой: стих: Помяни,
+# Господи, Давида: евангелие же едино богородицы, и святых, матфеа, зачало 4.
+# причастен: Избавление посла Господь людем своим: другий: Радуйтеся»; the
+# ordinary readings of the day are not read («на литургии чтем апостол и
+# евангелие недели, яже по рождестве христове»).
+- id: liturgy.kinsmen_monday
+  service: liturgy
+  priority: 202
+  when: kinsmen_monday
+  slots:
+    antiphon_1: {from: lit_antiphon, section: "1", part: afterfeast}
+    antiphon_2: {from: lit_antiphon, section: "2", part: afterfeast}
+    antiphon_3: {from: lit_antiphon, section: "3", part: sunday_special}
+    entrance: {from: lit_entrance, part: afterfeast}
+    troparia:
+      seq:
+        - choir: me.12.25.troparion.1
+        - choir: ms.after_nativity.troparion
+        - choir: common.glory
+        - choir: ms.after_nativity.kontakion
+        - choir: common.and_now
+        - choir: me.12.26.kontakion.1
+    trisagion: {from: lit_trisagion, part: afterfeast}
+    prokeimena:
+      seq:
+        - prokeimenon: {tone: 3, ref: me.12.26.lit.prokeimenon, verse: me.12.26.lit.prokeimenon.verse}
+        - prokeimenon: {tone: 4, ref: ms.after_nativity.lit.prokeimenon, once: true}
+    apostles:
+      seq:
+        - litanist: lit.wisdom
+        - reader: me.12.26.lit.apostle.announce
+        - litanist: lit.let_us_attend
+        - reader: me.12.26.lit.apostle
+        - reader: ms.after_nativity.lit.apostle
+    alleluia:
+      seq:
+        - reader: lit.alleluia.tone.8
+        - choir: common.alleluia.thrice
+        - reader: me.12.26.lit.alleluia.verse.1
+        - choir: common.alleluia.thrice
+        - reader: ms.after_nativity.lit.alleluia.verse.1
+        - choir: common.alleluia.thrice
+    gospels:
+      seq:
+        - litanist: me.12.26.lit.gospel.announce
+        - choir: sl.lit.glory_to_thee_o_lord
+        - priest: lit.let_us_attend
+        - litanist: me.12.26.lit.gospel
+    truly_meet: {from: lit_truly_meet, part: afterfeast}
+    kinonik:
+      seq:
+        - choir: me.12.26.lit.kinonik
+        - choir: ms.after_nativity.lit.kinonik
+        - choir: common.alleluia.thrice
+
 - id: liturgy.afterfeast.weekday
   service: liturgy
   priority: 201
@@ -862,6 +955,36 @@
   # (A Saturday before the Nativity or the Theophany reads its own: litReadings.)
   when: lections_omitted && special_sunday == ""
   unsupported: "В этот день рядовые чтения не положены (свои чтения дня) — ещё не реализовано"
+
+# A Saturday with «Аллилуиа» for the departed (Типикон, гл. 13): «на
+# литургии блаженна октоиха, на 6. по входе, тропарь: Апостоли, мученицы и
+# пророцы: и Помяни, Господи, яко благ: слава, кондак, Со святыми упокой: и
+# ныне богородичен: Тебе и стену и пристанище»; the prokeimena, readings,
+# alleluia and communion verses the day's and «за упокой» (departed).
+- id: liturgy.alleluia_saturday
+  service: liturgy
+  priority: 11
+  when: alleluia_saturday
+  slots:
+    antiphon_1: {from: lit_antiphon, section: "1"}
+    antiphon_2: {from: lit_antiphon, section: "2"}
+    antiphon_3: {from: lit_antiphon, section: "3"}
+    entrance: {from: lit_entrance}
+    troparia:
+      seq:
+        - choir: ch.troparion.day.sat
+        - choir: ch.troparion.day.sat.2
+        - choir: common.glory
+        - choir: ch.kontakion.with_the_saints
+        - choir: common.and_now
+        - choir: tp.sat_meatfare.theotokion
+    trisagion: {from: lit_trisagion}
+    prokeimena: {from: lit_prokeimena}
+    apostles: {from: lit_apostles}
+    alleluia: {from: lit_alleluia}
+    gospels: {from: lit_gospels}
+    truly_meet: {from: lit_truly_meet}
+    kinonik: {from: lit_kinonik}
 
 - id: liturgy.weekday
   service: liturgy

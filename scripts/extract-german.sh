@@ -8,9 +8,30 @@
 #   scripts/extract-german.sh [DE_PRAYER_DIR] [OUT_DIR]
 #
 # Defaults: $DE_PRAYER_DIR, var/german. $DE_HOURS_PDF and $DE_SITE_DIR are
-# optional: without them most of the hours have no German. Needs
-# `pdftohtml` (poppler-utils).
+# optional: without them most of the hours have no German. The three are
+# read from ./.env too, as liturgy-admin reads it (the environment wins, ~
+# is expanded). Needs `pdftohtml` (poppler-utils).
 set -eu
+
+# dotenv KEY: the value of KEY in ./.env, quotes trimmed, ~ expanded.
+dotenv() {
+	[ -f .env ] || return 0
+	v=$(sed -n "s/^[[:space:]]*\(export[[:space:]]\{1,\}\)\{0,1\}$1[[:space:]]*=//p" .env | head -n 1 |
+		sed "s/^[[:space:]]*//; s/[[:space:]]*\$//; s/^[\"']//; s/[\"']\$//")
+	case $v in
+	"~") v=$HOME ;;
+	"~/"*) v=$HOME/${v#"~/"} ;;
+	esac
+	printf '%s' "$v"
+}
+for k in DE_PRAYER_DIR DE_HOURS_PDF DE_SITE_DIR; do
+	eval "isset=\${$k+x}"
+	if [ -z "$isset" ] && v=$(dotenv "$k") && [ -n "$v" ]; then
+		eval "$k=\$v"
+		export "$k"
+	fi
+done
+
 src=${1:-${DE_PRAYER_DIR:?set DE_PRAYER_DIR or pass it}}
 out=${2:-var/german}
 command -v pdftohtml >/dev/null || { echo "pdftohtml not found" >&2; exit 1; }

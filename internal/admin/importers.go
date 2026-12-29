@@ -5,6 +5,7 @@ import (
 	"io"
 	"strings"
 
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/cli"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/orthlib"
 )
@@ -85,7 +86,7 @@ func runImporters(root string, list []orthlibImporter, progress io.Writer) ([]st
 			// Clear the previous name when the next one is shorter.
 			term.bar("Orthlib", i, len(list), "\x1b[K "+im.name)
 		} else if progress != nil {
-			fmt.Fprintf(progress, "Orthlib %d/%d: %s\n", i+1, len(list), im.name)
+			fmt.Fprintln(progress, paintProgress(progress, cli.Msg, fmt.Sprintf("Orthlib %d/%d: %s", i+1, len(list), im.name)))
 		}
 		units, w, err := im.run(root)
 		warnings = append(warnings, w...)

@@ -389,7 +389,11 @@
   priority: 160
   # The Sundays and Saturdays of the Triodion with a service of their own
   # (the preparatory weeks, Great Lent): internal/liturgy/triodion_liturgy.go.
-  when: triodion_day != "" && !feast_day
+  # The Meeting on a Sunday of the preparatory weeks (on Clean Monday moved
+  # to the cheesefare): the resurrectional troparion, «Слава» the feast's,
+  # the kontakia of the feast and of the Triodion alternately
+  # (meetingAfterfeastHours).
+  when: triodion_day != "" && (!feast_day || feast == "meeting" && weekday == 0)
   slots:
     troparion_first: {from: triodion_hours, part: troparion_first}
     troparion: {from: triodion_hours, part: troparion}
@@ -444,6 +448,21 @@
     troparion: {from: feast, part: troparion}
     kontakion: {from: feast, part: kontakion}
 
+# Monday 26 December, the Nativity on Sunday (kinsmen.go): «на часех
+# тропарь праздника: слава, святых: и ныне, богородичен часов. по Отче наш:
+# кондак богородицы: Иже прежде денницы: и святых кондак, пременяюще
+# глаголем» (the Menaion, 26 December).
+- id: hours.kinsmen_monday
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 111
+  when: kinsmen_monday
+  slots:
+    troparion_first: {from: unit, refs: [me.12.25.troparion.1]}
+    troparion: {from: unit, refs: [ms.after_nativity.troparion]}
+    kontakion:
+      seq:
+        - ref: "${service in ['first_hour', 'sixth_hour'] ? 'me.12.26.kontakion.1' : 'ms.after_nativity.kontakion'}"
+
 - id: hours.afterfeast
   services: [first_hour, third_hour, sixth_hour, ninth_hour]
   priority: 110
@@ -474,6 +493,18 @@
   priority: 99
   when: weekday == 0
   unsupported: "Воскресные часы в дни Триоди ещё не реализованы"
+
+# A Saturday with «Аллилуиа» for the departed (Типикон, гл. 13): «на часех
+# тропари: Апостоли, мученицы и пророцы: слава, Помяни, Господи, яко благ: и
+# ныне, богородичен часов. и по Отче наш: кондак, Со святыми упокой».
+- id: hours.alleluia_saturday
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 11
+  when: alleluia_saturday
+  slots:
+    troparion_first: {from: unit, refs: [ch.troparion.day.sat]}
+    troparion: {from: unit, refs: [ch.troparion.day.sat.2]}
+    kontakion: {from: unit, refs: [ch.kontakion.with_the_saints]}
 
 - id: hours.ordinary
   services: [first_hour, third_hour, sixth_hour, ninth_hour]

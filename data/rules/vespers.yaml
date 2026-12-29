@@ -155,6 +155,75 @@
     troparia: {from: ann_vigil, part: loaves}
     loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
 
+# The Annunciation on Monday of the 4th to 6th weeks: the great vespers on
+# Sunday evening (Типикон, гл. 48, 25 марта, «В понедельник 4-я недели»,
+# and the 5th and 6th weeks likewise): «по обычном псалме, поем Блажен
+# муж, 1-й антифон. На Господи воззвах, стихиры на 10: Триоди подобны 3,
+# и праздника 7. Слава, и ныне, Послан бысть: Вход, прокимен дне, и чтения
+# праздника 3. И посем ектениа: Рцем вси: Таже, Сподоби Господи: И
+# Исполним вечернюю: На литии стихиры праздника. Слава, и ныне праздника.
+# На стиховне стихиры праздника, с припевы праздника: Слава, и ныне,
+# праздника. На благословении хлебов тропарь праздника, трижды». The small
+# vespers before it are not given.
+- id: vespers.annunciation.monday
+  service: vespers
+  priority: 327
+  when: feast == "annunciation" && feast_day && triodion_day in ["w4_mon", "w5_mon", "w6_mon"]
+  template: great_vespers
+  slots:
+    title: {from: unit, refs: [sl.vespers.great_title]}
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    kathisma: {from: unit, refs: [ps.kathisma.1.1]}
+    lord_i_call:
+      let: {own: "numbered('eve.lic.')", ann: "main_menaion('vespers.lic.sticheron')"}
+      seq:
+        - assert: size(own) >= 3 && size(ann) > 0
+          error: incomplete Sunday evening stichera of the Annunciation
+        - lord_i_call: "fill(own, 3) + fill(ann, 7)"
+    lord_i_call_glory_now: {from: ann_vigil}
+    # The great prokeimenon of the Triodion: «Не отврати лица Твоего»
+    # (tp.w3_mon) on w5_mon, «Дал еси достояние» (tp.w4_mon) on the others.
+    prokeimenon:
+      let: &ann_monday_prokeimenon {p: "triodion_day == 'w5_mon' ? 'tp.w3_mon.eve.' : 'tp.w4_mon.eve.'"}
+      seq:
+        - choir: ${p}prok
+    prokeimenon_verse:
+      let: *ann_monday_prokeimenon
+      seq:
+        - reader: ${p}verse.1
+        - choir: ${p}prok
+        - reader: ${p}verse.2
+        - choir: ${p}prok
+        - reader: ${p}verse.3
+    paremias: {from: ann_vigil, part: lent_eve}
+    litiya: {from: ann_vigil}
+    aposticha: {from: ann_vigil}
+    troparia: {from: ann_vigil, part: loaves}
+    loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+
+# The eve of the Annunciation on a weekday of the Fast without the
+# Presanctified: the feast on Tuesday, Wednesday or Friday (Monday,
+# Tuesday, Thursday evening). Типикон, гл. 48, 25 марта: «Аще же несть
+# преждесвященных, на Господи воззвах: стихиры подобны 3, Триоди: и
+# праздника 5. Слава, и ныне: Послан бысть: Вход, прокимен, и чтения дне и
+# праздника 3. Таже, Сподоби Господи: На стиховне самогласен дне, дважды:
+# и мученичен. Слава, и ныне: Днесь радость: По Ныне отпущаеши: тропарь
+# праздника. Ектениа, и 3 поклоны великия, и отпуст»; «вечерню без
+# кафисмы и без поклонов». Great compline with the litiya follows.
+- id: vespers.annunciation.lent_eve
+  service: vespers
+  priority: 327
+  when: feast == "annunciation" && feast_day && lent_vespers.matches("^w[3-6]_(mon|tue|thu)$") && lent_vespers != "w5_thu"
+  template: lenten_vespers
+  slots:
+    kathisma: {from: none}
+    lord_i_call: {from: ann_vigil, part: lent_eve}
+    prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+    readings: {from: lent_vespers, part: readings}
+    paremias: {from: ann_vigil, part: lent_eve}
+    aposticha: {from: ann_vigil, part: lent_eve}
+    troparia: {from: unit, refs: [me.03.25.troparion.1]}
+
 - id: vespers.sunday.renewal
   service: vespers
   priority: 310
@@ -315,6 +384,15 @@
         - choir: "@vespers.troparion.1"
         - reader: common.glory_now
         - choir: "@vespers.troparion.2"
+
+# The Annunciation on Great Thursday or Great Saturday: the vespers with St
+# Basil's liturgy, the feast's stichera and readings added (Типикон, гл.
+# 48) — not implemented with the liturgy either.
+- id: vespers.annunciation.great_thursday_saturday
+  service: vespers
+  priority: 330
+  when: feast == "annunciation" && feast_day && pascha_offset in [-3, -1]
+  unsupported: "Вечерня с литургией свт. Василия Великого, когда Благовещение в Великий четверг или Великую субботу, ещё не реализована"
 
 - id: vespers.great_saturday
   service: vespers
@@ -506,7 +584,15 @@
   slots:
     title: {from: unit, refs: [ch.vigil.title]}
     vigil: {from: unit, refs: [lit.vigil.arise]}
-    kathisma: {from: unit, refs: [ps.kathisma.1.1]}
+    # The Meeting itself: «на велицей вечерни поем, блажен муж, кафисму
+    # всю» (the Menaion, 2 February, the 2nd Mark chapter).
+    kathisma:
+      seq:
+        - ref: ps.kathisma.1.1
+        - when: feast == "meeting" && feast_day
+          seq:
+            - ref: ps.kathisma.1.2
+            - ref: ps.kathisma.1.3
     lord_i_call: {from: prep_sunday, section: lic}
     lord_i_call_glory_now: {from: prep_sunday, section: lic_glory_now}
     prokeimenon: {from: unit, refs: [ch.vespers.prokeimenon.sun]}
@@ -533,6 +619,75 @@
     aposticha: {from: prep_departed, section: aposticha}
     aposticha_glory_now: {from: prep_departed, section: aposticha_glory_now}
     troparia: {from: prep_departed, section: troparia}
+    # Панихида по отпусте (_panikhida.yaml): «и поем канон рядоваго гласа
+    # мертвых» — Октоиха, субботний за упокой (oc.<глас>.sat.matins.canon.2),
+    # с запевом «Покой, Господи»; по 3-й, 6-й и 9-й песни катавасия — ирмос
+    # (9-й — в шаблоне, после «Богородицу и Матерь Света», foma.ru).
+    panikhida_alleluia:
+      seq:
+        - litanist: tp.sat_meatfare.lit.alleluia.verse.1
+        - choir: common.alleluia.thrice
+        - litanist: tp.sat_meatfare.lit.alleluia.verse.2
+        - choir: common.alleluia.thrice
+        - litanist: tp.sat_meatfare.lit.prokeimenon
+        - choir: common.alleluia.thrice
+        - choir: tp.sat_meatfare.troparion
+          repeat: "2"
+        - reader: common.glory_now
+        - choir: tp.sat_meatfare.theotokion
+        - each: {var: n, in: "ints(1, 6)"}
+          seq:
+            - choir: tp.sat_meatfare.matins.evlogitaria.refrain
+            - choir: tp.sat_meatfare.matins.evlogitaria.${n}
+        - reader: common.glory
+        - choir: tp.sat_meatfare.matins.evlogitaria.glory
+        - reader: common.and_now
+        - choir: tp.sat_meatfare.matins.evlogitaria.theotokion
+        - choir: common.alleluia_glory_to_thee
+          repeat: "3"
+    panikhida_sedalen:
+      seq:
+        - choir: tp.sat_meatfare.matins.departed.sedalen
+        - reader: common.glory_now
+        - choir: tp.sat_meatfare.matins.departed.sedalen.theotokion
+    # По 3-й песни седален «Воистинну суета», глас 6, с богородичным
+    # «Всесвятая Богородице» (те же, что на поминовении Троицкой субботы).
+    panikhida_sedalen_3:
+      seq:
+        - choir: tp.sat_trinity.memorial.sedalen.1
+        - reader: common.glory_now
+        - choir: tp.sat_trinity.memorial.sedalen.2
+    panikhida_kontakion:
+      seq:
+        - choir: tp.sat_meatfare.kontakion
+        - reader: tp.sat_meatfare.ikos
+    panikhida_1: &panikhida
+      let: {odes: "[1,3]"}
+      seq:
+        - each: {var: o, in: odes}
+          seq:
+            - reader: ch.canon.ode.${o}
+            - choir: "${octoechos('matins.canon.2.ode.' + string(o) + '.irmos')[0]}"
+            - each: {var: h, in: "octoechos('matins.canon.2.ode.' + string(o) + '.troparion')"}
+              seq:
+                - choir: ch.canon.refrain.departed
+                - choir: ${h}
+            - when: size(octoechos('matins.canon.2.ode.' + string(o) + '.glory')) > 0
+              seq:
+                - reader: "${o == 8 ? 'ir.ode.8.weekday.glory' : 'common.glory'}"
+                - choir: "${octoechos('matins.canon.2.ode.' + string(o) + '.glory')[0]}"
+            - reader: common.and_now
+            - choir: "${octoechos('matins.canon.2.ode.' + string(o) + '.theotokion')[0]}"
+            - when: o in [3, 6]
+              seq:
+                - reader: ch.canon.katavasia
+                - choir: "${octoechos('matins.canon.2.ode.' + string(o) + '.irmos')[0]}"
+    panikhida_2: {<<: *panikhida, let: {odes: "[4,5,6]"}}
+    panikhida_3: {<<: *panikhida, let: {odes: "[7,8,9]"}}
+    panikhida_katavasia:
+      seq:
+        - reader: ch.canon.katavasia
+        - choir: "${octoechos('matins.canon.2.ode.9.irmos')[0]}"
 
 # The Cheesefare Saturday, of all the venerable fathers (prep_saturdays.go).
 - id: vespers.cheesefare_saturday
@@ -643,6 +798,168 @@
     troparia: {from: gv_troparia, part: feast}
     loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
 
+# Monday 26 December, the Nativity on Sunday: on Sunday evening the vespers
+# of the feast's second day with the kinsmen of the Lord (kinsmen.go; the
+# Menaion, 26 December): «на Господи воззвах стихиры на 6: праздника 3, глас
+# 2… и святых 3, глас 1… слава, святых, глас 6: Память совершаем: и ныне,
+# праздника, глас тойже: Слава в вышних: вход. прокимен великий, глас 7: Кто
+# Бог велий: со стихи его… на стиховне стихиры праздника самогласны 3, глас
+# 8, с припевы их. слава, глас 6: Священных память: и ныне, праздника.
+# тропарь святых, глас 2: Благовествуй, Иосифе: слава, и ныне, праздника».
+- id: vespers.kinsmen_monday
+  service: vespers
+  priority: 206
+  when: kinsmen_monday
+  template: great_vespers
+  slots:
+    title: {from: unit, refs: [sl.vespers.great_title]}
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    kathisma: {from: none}
+    lord_i_call:
+      let: {st: "main_menaion('vespers.lic.sticheron')"}
+      seq:
+        - assert: size(st) >= 3
+          error: no stichera of the feast at «Господи, воззвах»
+        - lord_i_call: >-
+            [st[0], st[1], st[2], 'ms.after_nativity.vespers.lic.sticheron.1',
+            'ms.after_nativity.vespers.lic.sticheron.2', 'ms.after_nativity.vespers.lic.sticheron.3']
+    lord_i_call_glory_now:
+      let: {gn: "main_menaion('vespers.lic.glory_now')"}
+      seq:
+        - assert: size(gn) > 0
+          error: no «Слава в вышних» of the feast
+        - reader: common.glory
+        - choir: ms.after_nativity.vespers.lic.glory
+        - reader: common.and_now
+        - choir: ${gn[0]}
+    prokeimenon: {from: rule, rule: vespers.feast_second_day}
+    prokeimenon_verse: {from: rule, rule: vespers.feast_second_day}
+    paremias: {from: none}
+    aposticha:
+      let:
+        st: "main_menaion('vespers.aposticha.sticheron')"
+        vs: "main_menaion('vespers.aposticha.verse')"
+        gn: "main_menaion('vespers.aposticha.glory_now')"
+      seq:
+        - assert: >-
+            size(st) > 0 && size(gn) > 0 &&
+            ints(2, size(st)).all(i, vs.exists(v, v.endsWith('.verse.' + string(i))))
+          error: no aposticha of the feast with their verses
+        - each: {var: x, index: i, in: st}
+          seq:
+            - when: i > 1
+              reader: ${vs.filter(v, v.endsWith('.verse.' + string(i)))[0]}
+            - choir: ${x}
+        - reader: common.glory
+        - choir: ms.after_nativity.vespers.aposticha.glory
+        - reader: common.and_now
+        - choir: ${gn[0]}
+    troparia:
+      seq:
+        - choir: ms.after_nativity.troparion
+        - reader: common.glory_now
+        - choir: me.12.25.troparion.1
+
+# The evening of a great feast of the Lord: the vespers of its second day,
+# 26 December, 7 January, 7 August, 15 September (Типикон, гл. 48; the
+# Menaion of the day). Not on Saturday evening: that is the Sunday's vigil.
+#   - no kathisma («вечер стихологии не бывает, бдения ради бывшаго»);
+#   - «Господи, воззвах» on 6, the Menaion's of the day: the feast's (on 26
+#     December alone, the first two twice), the saint's; «Слава, и ныне» the
+#     feast's, or «Слава» the saint's, «И ныне» the feast's;
+#   - the entrance and the great prokeimenon in the 7th tone with its three
+#     verses: «Кто Бог велий» (26 December), «Бог наш на небеси» (the others);
+#   - the aposticha of the feast with its verses, «Слава, и ныне» as at
+#     «Господи, воззвах»;
+#   - the troparia: the saint's, «Слава, и ныне» the feast's.
+- id: vespers.feast_second_day
+  service: vespers
+  priority: 205
+  when: >-
+    weekday != 0 && ((month == 12 && day == 26) || (month == 1 && day == 7) ||
+    (month == 8 && day == 7) || (month == 9 && day == 15))
+  template: great_vespers
+  slots:
+    title: {from: unit, refs: [sl.vespers.great_title]}
+    plain_beginning: {from: unit, refs: [sl.exclamation.blessed_is_our_god]}
+    kathisma: {from: none}
+    lord_i_call:
+      let: {st: "main_menaion('vespers.lic.sticheron')"}
+      seq:
+        - assert: size(st) > 0
+          error: no stichera of the day at «Господи, воззвах»
+        - lord_i_call: fill(st, 6)
+    lord_i_call_glory_now:
+      seq:
+        - when: size(main_menaion('vespers.lic.glory_now')) > 0
+          seq:
+            - reader: common.glory_now
+            - choir: ${main_menaion('vespers.lic.glory_now')[0]}
+        - when: size(main_menaion('vespers.lic.glory_now')) == 0
+          seq:
+            - assert: >-
+                size(main_menaion('vespers.lic.glory')) > 0 &&
+                size(main_menaion('vespers.lic.theotokion')) > 0
+              error: no «Слава» and «И ныне» of the day at «Господи, воззвах»
+            - reader: common.glory
+            - choir: ${main_menaion('vespers.lic.glory')[0]}
+            - reader: common.and_now
+            - choir: ${main_menaion('vespers.lic.theotokion')[0]}
+    prokeimenon:
+      let: &second_day_prokeimenon {p: "month == 12 ? 'ch.vespers.prokeimenon.great.who' : 'ch.vespers.prokeimenon.great.our_god'"}
+      seq:
+        - choir: ${p}
+    prokeimenon_verse:
+      let: *second_day_prokeimenon
+      seq:
+        - reader: ${p}.verse.1
+        - choir: ${p}
+        - reader: ${p}.verse.2
+        - choir: ${p}
+        - reader: ${p}.verse.3
+    paremias: {from: none}
+    # The first sticheron without a verse, the others after theirs.
+    aposticha:
+      let: {st: "main_menaion('vespers.aposticha.sticheron')", vs: "main_menaion('vespers.aposticha.verse')"}
+      seq:
+        - assert: size(st) > 0 && ints(2, size(st)).all(i, vs.exists(v, v.endsWith('.verse.' + string(i))))
+          error: no aposticha of the day with their verses
+        - each: {var: x, index: i, in: st}
+          seq:
+            - when: i > 1
+              reader: ${vs.filter(v, v.endsWith('.verse.' + string(i)))[0]}
+            - choir: ${x}
+        - when: size(main_menaion('vespers.aposticha.glory_now')) > 0
+          seq:
+            - reader: common.glory_now
+            - choir: ${main_menaion('vespers.aposticha.glory_now')[0]}
+        - when: size(main_menaion('vespers.aposticha.glory_now')) == 0
+          seq:
+            - assert: >-
+                size(main_menaion('vespers.aposticha.glory')) > 0 &&
+                size(main_menaion('vespers.aposticha.theotokion')) > 0
+              error: no «Слава» and «И ныне» of the day at the aposticha
+            - reader: common.glory
+            - choir: ${main_menaion('vespers.aposticha.glory')[0]}
+            - reader: common.and_now
+            - choir: ${main_menaion('vespers.aposticha.theotokion')[0]}
+    # 26 December: the feast's troparion alone (the day's own is the
+    # feast's); the others: the saint's, «Слава, и ныне» the feast's.
+    troparia:
+      let:
+        t: "main_menaion('troparion')"
+        feast_trop: >-
+          month == 1 ? 'me.01.06.troparion.3' :
+          month == 8 ? 'me.08.06.troparion.1' : 'me.09.14.troparion.1'
+      seq:
+        - assert: size(t) > 0
+          error: no troparion of the day
+        - choir: ${t[0]}
+        - when: month != 12
+          seq:
+            - reader: common.glory_now
+            - choir: ${feast_trop}
+
 - id: vespers.feast_day
   service: vespers
   priority: 200
@@ -719,6 +1036,43 @@
     prokeimenon_1: {from: cf_prokeimenon}
     readings: {from: none}
     aposticha: {from: cf_vespers_aposticha}
+
+# A Saturday with «Аллилуиа» for the departed (Типикон, гл. 13): «в пяток
+# вечера, стихословим кафисму 18. таже на Господи воззвах, стихиры минеи
+# святаго 3. и октоиха мученичны три, 2-й, 3-й, 4-й, а первый оставляется.
+# слава, и ныне, богородичен воскресен, настоящаго гласа… прокимен… на
+# стиховне мученичен 1: и мертвена два… слава, и ныне, богородичен… тропарь,
+# глас 2: Апостоли, мученицы и пророцы. слава, Помяни, Господи, яко благ… и
+# ныне, богородичен: Мати святая». The litiya for the departed in the
+# narthex is not given.
+- id: vespers.alleluia_saturday
+  service: vespers
+  priority: 11
+  when: alleluia_saturday
+  slots:
+    lord_i_call:
+      let: {st: "main_menaion('vespers.lic.sticheron')"}
+      seq:
+        - assert: size(st) > 0
+          error: no stichera of the saint at «Господи, воззвах»
+        - lord_i_call: >-
+            fill(st, 3) + ['oc.' + string(tone) + '.sat.vespers.lic.sticheron.2',
+            'oc.' + string(tone) + '.sat.vespers.lic.sticheron.3', 'oc.' + string(tone) + '.sat.vespers.lic.sticheron.4']
+    lord_i_call_glory_now:
+      seq:
+        - reader: common.glory_now
+        - choir: oc.${tone}.sun.gvespers.lic.dogmatikon
+    prokeimenon: {from: unit, refs: [ch.vespers.prokeimenon.sat]}
+    prokeimenon_verse: {from: unit, refs: [ch.vespers.prokeimenon.sat.verse]}
+    aposticha: {from: vespers_aposticha}
+    aposticha_glory_now: {from: vespers_glory_now, section: aposticha}
+    troparia:
+      seq:
+        - choir: ch.troparion.day.sat
+        - reader: common.glory
+        - choir: ch.troparion.day.sat.2
+        - reader: common.and_now
+        - choir: tp.sat_lent2.matins.troparion.theotokion
 
 - id: vespers.daily
   service: vespers
