@@ -150,6 +150,11 @@
         - when: pascha_offset in [-6, -5, -4]
           seq:
             - choir: tp.${triodion_day}.kontakion
+        # Wednesday and Friday of the Cross week: «на часах – кондак Триоди
+        # (Креста), глас 7-й: Не ктому пламенное оружие» (указания 2026).
+        - when: triodion_day in ['w4_wed', 'w4_fri']
+          seq:
+            - choir: tp.${triodion_day}.cross.kontakion
         - when: service == 'first_hour'
           seq:
             - choir: "ch.prime.kontakion.lenten.${cross ? 2 : 1}"

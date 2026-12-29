@@ -567,8 +567,55 @@ On Monday through Thursday evenings of the first week, Psalm 69 and the
 day’s portion of St Andrew’s Great Canon precede Psalm 4. The Octoechos
 canon is omitted. Enter the following liturgical date, Tuesday through Friday.
 
-Not ready: Holy Week, the Annunciation in Lent, a Menaion canon at
-compline.
+On the Sunday evenings of Great Lent, from Cheesefare Sunday to the 5th (the
+Triodion, Cheesefare Sunday; Typikon, ch. 49), Small Compline with the Lenten
+bows: three bows at «Слава в вышних» and after the Trisagion, «Боже, ущедри
+ны» instead of «Молитвами святых отец», the prayer of St Ephrem with the
+prostrations, the Trisagion, «Господи, помилуй» 12 times, «Нескверная». No
+canon of the Theotokos, since the vigil was served the night before («аще было
+бдение, канон Богородице не глаголется»). On the evening of the Sunday of
+Orthodoxy, the canon of the holy prophets by Theophanes, tone 5, and the
+stichera of the prophets, tone 1 (from the Triodion; after the import).
+
+On the Friday evenings of Great Lent (Typikon, ch. 49), Great Compline without
+the bows: after the first Trisagion «Апостоли, мученицы», «Помяни, Господи»,
+«Мати святая»; after the second «Помилуй нас, Господи»; the canon for the
+departed of the tone (the Octoechos's second Saturday canon, with «Покой,
+Господи»), then the canon of the coming Sunday's saint of the Menaion when he
+has no sign and no feast falls then («последование минеи, прилучающихся святых
+в субботы и недели… тако творим во всех пятках в вечер»); «Достойно есть», the
+kontakion «Со святыми упокой» after the Trisagion, the short dismissal. On
+Friday of the 1st week, St Theodore's troparion «Велия веры», «Вся паче
+смысла» and kontakion «Веру Христову». On Friday of the 5th week, Small
+Compline with the canon for the departed; with the forefeast of the
+Annunciation on the Akathist Saturday, with its four-ode canons. On Friday of
+the 6th week, Great Compline with the troparion «Общее воскресение», the
+Triodion's canon by St Andrew of Crete, tone 1 (after the import), the irmos
+«Сотвори державу» instead of «Достойно», the feast's kontakion.
+
+On the Saturday evenings before the 1st to the 5th Sunday and Palm Sunday no
+Compline: the vigil is served. The Typikon gives the Compline «аще же несть
+бдения» only for the preparatory Sundays.
+
+In Holy Week (Typikon, ch. 49), on the Sunday, Monday, Tuesday and Wednesday
+evenings, the triode of St Andrew of Crete of the next day is sung (from the
+Triodion, after the import): the irmos twice, the troparia with the refrain
+«Слава Тебе, Боже наш, слава Тебе», the sessional hymn after the first ode,
+at the end of each ode the irmos by both choirs; after the Trisagion the
+kontakion of the Triodion. On Sunday evening, Small Compline with the Lenten
+bows, the kontakion «Иаков рыдаше». On Monday and Tuesday evenings, Great
+Compline with the bows and the usual troparia, the irmos of the 9th ode with a
+prostration instead of «Достойно», after the Trisagion the kontakion of the day
+and «Господи сил» as usual. On Wednesday evening, Small Compline without the
+bows (they cease in church after the Presanctified), the kontakion «Хлеб
+прием», after the dismissal three bows «вси равно косно». The Compline of
+Holy Friday evening is dated Holy Friday; none on Holy Saturday evening.
+
+Not ready: Friday evening with a saint
+with a litiya on Saturday or on March 24 to 26, Sunday evening
+before a feast or a saint with a sign on Monday, the Annunciation in Holy
+Week and Compline before March 26 there, a Menaion canon at compline
+(also the Menaion's saints in Holy Week).
 
 ¹⁵ Matins of the Nativity and the Theophany by the Menaion, as festal
 matins: «Бог Господь» and the feast's troparion thrice (on the Theophany its
@@ -801,10 +848,17 @@ synaxarion and the Beatitudes. The extraction script also needs
 synaxarion are not implemented.
 
 Not ready: the days of saints with a sign
-(doxology, polyeleos) in Lent, the Wednesday and Friday of the Cross (the
-Cross's canon), the Annunciation and its
-afterfeast; the martyrs' sessional hymn after the 6th ode where the saint has
+(doxology, polyeleos) in Lent; the martyrs' sessional hymn after the 6th ode where the saint has
 no kontakion; the readings at the kathismata; the prostrations.
+
+Wednesday and Friday of the Cross week (the Triodion, the Богослужебные
+указания 2026): the Cross's canon in place of the Menaion's, with the
+triodes; the Cross's irmos except at odes 3 and 6 without a triode; at ode 6
+the Cross's irmos is the katavasia. After ode 3 the Cross's sessional hymns,
+after ode 6 its kontakion and ikos, on Wednesday after ode 9 its
+exapostilarion. At the hours and the typika the Cross's kontakion «Не ктому
+пламенное оружие». The veneration of the Cross is not included. Re-import
+for the Cross's canon.
 
 ¹⁹ The Lenten hours, on the weekdays of the six weeks of Lent and on
 Wednesday and Friday of the cheesefare week, by the Horologion («аще же
@@ -1103,6 +1157,22 @@ Dialogist. Wednesday of week five and some other festal combinations remain unsu
 The Typika before the Presanctified end
 with the dismissal, without «Blessed be the name of the Lord».
 
+
+Sunday-evening Vespers in Lent (Cheesefare Sunday and Sundays 1–5) are
+dated by the Monday. Sources: the Triodion and the model in the Богослужебные
+указания 2026 (February 22). No kathisma. «Lord, I have cried» on 10: four
+penitential stichera of the Octoechos (the first two of the Sunday-evening
+aposticha and of Monday matins'), three of the Triodion, three of the
+Menaion; «Glory… Now and ever» of the Menaion. Entrance with the censer and
+the great prokeimenon: «Turn not away Thy face» on Cheesefare Sunday and
+Sundays 2 and 4, «Thou hast given an inheritance» on Sundays 1, 3 and 5. No
+augmented litany. Aposticha: the Triodion's idiomelon twice and the
+martyricon, «Glory… Now and ever» its theotokion (with a «Glory» in the
+Menaion, that and the Menaion's theotokion). Then the troparia «Rejoice, O
+Virgin Theotokos» with prostrations, «Lord, have mercy» 40 times, the prayer
+of St Ephrem with three prostrations and the dismissal. The rite of
+forgiveness is not included. Re-import for the aposticha theotokia and the
+Cheesefare Sunday service.
 ²⁸ Bridegroom Matins (Triodion, Typikon ch. 49). Select Holy Monday,
 Tuesday or Wednesday even when the service takes place the evening before.
 “Behold, the Bridegroom comes” is sung three times. The kathismata and
@@ -1140,10 +1210,10 @@ Sunday) is given by its first words only, as in the Horologion.
 | Great Lent, Saturdays and Sundays (St Basil's liturgy on Sundays) | ✅ ¹⁷ | ❌ | ❌ | ⚠️ Sundays, Saturdays ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | First and Second Finding of the Head of St John the Baptist and the Forty Martyrs of Sebaste in Lent | ⚠️ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ✅ ³¹ | ⚠️ ³¹ |
 | Annunciation — Mark chapters | ⚠️ ³² | ⚠️ ³² | ⚠️ ³² | ⚠️ ³² | ✅ ³² | ⚠️ ³² | ⚠️ ³² |
-| Lazarus Saturday | ✅ ¹⁷ | ❌ | ❌ | ✅ ¹⁷ | ✅ ²¹ | — | ✅ ²¹ |
-| Palm Sunday | ✅ ²¹ | ❌ | ❌ | ✅ ²¹ | ✅ ²¹ | — | ✅ ²¹ |
-| Holy Week: Monday to Wednesday | ✅ ²⁰ | ❌ | ❌ | ✅ ²⁸ | ✅ ¹⁹ | ✅ ²⁰ | ✅ Presanctified ²⁰ |
-| Holy Thursday | ✅ ²⁴ (with the liturgy) | ❌ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
+| Lazarus Saturday | ✅ ¹⁷ | ✅ ¹⁴ | ❌ | ✅ ¹⁷ | ✅ ²¹ | — | ✅ ²¹ |
+| Palm Sunday | ✅ ²¹ | — (vigil) ¹⁴ | ❌ | ✅ ²¹ | ✅ ²¹ | — | ✅ ²¹ |
+| Holy Week: Monday to Wednesday | ✅ ²⁰ | ✅ ¹⁴ | ❌ | ✅ ²⁸ | ✅ ¹⁹ | ✅ ²⁰ | ✅ Presanctified ²⁰ |
+| Holy Thursday | ✅ ²⁴ (with the liturgy) | ✅ ¹⁴ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
 | Holy Friday | ✅ ²⁵ | ✅ ²⁶ | ❌ | ✅ ²⁵ (Twelve Gospels) | ✅ Royal ²⁵ | ✅ ²⁵ | — (not served) |
 | Holy Saturday | ✅ ²⁶ (with the liturgy) | ✅ ²⁶ (on Friday evening) | ✅ ²⁶ | ✅ ²⁶ (the burial) | ✅ ²⁶ | ✅ ²⁶ | ✅ ²⁶ |
 | Pascha and Bright Week (Paschal hours) | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ |
@@ -1252,13 +1322,47 @@ are served without a kathisma or the Presanctified. On a Monday of weeks
 Thursday feast, Wednesday's Presanctified takes the feast's stichera and
 three readings. The feast's own Vespers on Lenten weekdays, Holy Monday to
 Wednesday and Great Friday are joined to its Liturgy, so `-service vespers`
-prints that Liturgy. Holy Monday to Wednesday have the festal Matins with
-the Triodion's sessional hymns, kontakion and triodes. The leave-taking on
+prints that Liturgy. On Great Thursday and Saturday Vespers are joined to
+St Basil's Liturgy, and the program refers to it (`-service liturgy`).
+Holy Monday to Wednesday have the festal Matins with the Triodion's
+sessional hymns, kontakion and triodes. Great Thursday has the feast's
+polyeleos Matins without kathismata, its canon joined with the day's.
+On Great Friday the feast's prokeimenon and Gospel follow the seventh
+Passion Gospel, and its canon is joined with the triode. On Great Saturday
+the feast's polyeleos and Gospel follow the Lamentations, and its stichera
+join the day's at the praises. The leave-taking on
 March 26 (the Synaxis of the Archangel Gabriel) has Alleluia Matins on Lenten
 weekdays. In week 5 the forefeast and the Great Canon move as the Typikon
-directs. Not implemented: Sunday-evening Vespers, Matins and Liturgy of the
-feast on Great Thursday to Saturday, the leave-taking Matins on Wednesday
-and Friday of the Cross week and on Thursday of week 5, and Compline. The
+directs. With the forefeast on Monday, Sunday-evening Vespers are the usual
+ones (²⁷) with «Glory… Now and ever» of the forefeast and «Языка, егоже не
+ведяше» at the aposticha; with the leave-taking on Monday, «Lord, I have
+cried» has three stichera of the Triodion, four of the feast and three of the
+Archangel, and «Glory… Now and ever» is the feast's there and at the
+aposticha. The leave-taking on Wednesday of the Cross week (the Mark chapter
+«Во вторник вечера»): the feast's canon with its irmos, the Cross's and the
+triodes, the triode's irmos after them. After ode 3 the feast's kontakion and
+ikos, the Triodion's sessional hymn and the feast's; after ode 6 the Cross's
+kontakion and ikos. The photagogikon alone; at the praises the Cross's
+stichera of Tuesday evening on 4, «Glory… Now and ever» of the feast; the
+aposticha of the Triodion. The Archangel is moved. Friday has no chapter of
+its own: the same service, with the Cross's stichera of Thursday evening. The
+leave-taking on Thursday of week 5 (the feast on Wednesday, the Great Canon on
+Tuesday) is as on Monday, with the apostles' triodes; after kathismata 2 and 3
+the apostles' sessional hymns of the Great Canon («Светила богозрачная»,
+«Апостольская двоенадесятице») with their theotokion. Compline: on the eve of
+the feast Great Compline with the litiya; the evening of March 23 the usual
+Great Compline. The 23rd's saint moved to the 24th is read at that day's
+Compline after the canon of the Theotokos. If the feast or its leave-taking
+falls on a Saturday with a four-ode canon of the Triodion (the 3rd, the 4th,
+the Akathist), that canon is read «напреди, в четверток на повечерии»: after
+the canon of the Theotokos, or, with the feast on Friday, at the Great
+Compline of its eve before the litiya. Not implemented: Compline on Friday
+evening before March 24 to 26 (but the forefeast on the Akathist Saturday),
+the Sunday-evening
+Small Compline before March 26 with the feast on Sunday («без поклонов… на
+немже глаголем канон рядовый минеи»), and the
+Archangel at Compline with the leave-taking on Wednesday of the Cross week.
+The
 import of the Menaion for March 26 no longer reads the Archangel's kontakion
 as troparia of ode 6. Re-import to apply the fix.
 
@@ -1266,7 +1370,7 @@ as troparia of ode 6. Re-import to apply the fix.
 
 | Item | Status |
 |---|---|
-| A Menaion canon at compline (forefeasts, a saint's service moved to compline) | ❌ |
+| A Menaion canon at compline (forefeasts, a saint's service moved to compline) | ⚠️ with the transfers of the Annunciation ³² |
 | Irmologion: the irmoi by tone (to complete the irmoi cited by their first words); the 9th-ode refrains in the afterfeast and on the apodosis | ✅ |
 | Psalter in the Triodion: Meatfare and Cheesefare weeks, Great Lent, its 5th week, Holy Week («Устав о Псалтири») | ⚠️ the Meatfare and Cheesefare weeks ⁹; the kathismata of matins on the weekdays of Great Lent (the 5th week too) ¹⁸; hours ¹⁹ and vespers ²⁷, including Holy Monday through Wednesday ²⁰ |
 | Liturgy of St Basil | ⚠️ by the Hieratikon: its own secret prayers (of the catechumens, the faithful, the offertory, the anaphora, before the Lord's Prayer, of the bowing of heads, of thanksgiving, of the consumption), the words of institution «Даде святым Своим учеником…», the consecration «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (a feast's zadostoinik on the feast), St Basil's dismissal (typed in: the orthlib Hieratikon lacks it). Served on 1 January, on the Nativity and the Theophany on Sunday and Monday, and on their weekday eves (with vespers). Holy Thursday: ²⁴; Holy Saturday: ²⁶. |

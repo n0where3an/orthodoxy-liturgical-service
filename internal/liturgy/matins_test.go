@@ -3,7 +3,6 @@ package liturgy
 import (
 	"bytes"
 	"context"
-	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -113,21 +112,6 @@ func TestMatinsOneMenaionCanon(t *testing.T) {
 	}
 	if got := refs(plan.Slots["kathisma_2"]); got != "ps.kathisma.8.1,ps.kathisma.8.2,ps.kathisma.8.3" {
 		t.Errorf("kathisma 2: %s", got)
-	}
-}
-
-func TestMatinsUnsupported(t *testing.T) {
-	for _, c := range []struct {
-		d    calendar.JDate
-		rule string
-	}{
-		{calendar.Pascha(2026).AddDays(-25), "matins.triodion"}, // Wednesday of the Cross: its own canon
-	} {
-		_, err := planMatins(t, matinsCorpus(c.d, 1), c.d)
-		var ue *UnsupportedError
-		if !errors.As(err, &ue) || ue.Rule != c.rule {
-			t.Errorf("%v (%v): want %s, got %v", c.d, c.d.Weekday(), c.rule, err)
-		}
 	}
 }
 

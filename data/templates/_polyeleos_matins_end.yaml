@@ -15,10 +15,11 @@ nodes:
   - {id: cl_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
 
   # --- Стиховна ---
-  - {id: aposticha_rubric, rubric: matins_aposticha_lent, audience: kliros}
+  - {id: aposticha_rubric, rubric: matins_aposticha_lent, audience: kliros, when: "pascha_offset < -6"}
   - {id: aposticha, slot: aposticha, performer: choir}
   - {id: it_is_good, ref: ch.matins.it_is_good, performer: reader}
   - {id: end_trisagion, include: trisagion_to_our_father}
   - {id: end_troparia, slot: end_troparia, performer: choir}
   - {id: augmented, include: augmented_litany, when: priest}
-  - {id: bows, include: three_bows, when: lent_polyeleos || three_bows}
+  # No prostrations from Great Thursday on (the Annunciation's matins then).
+  - {id: bows, include: three_bows, when: "lent_polyeleos && pascha_offset != -3 || three_bows"}

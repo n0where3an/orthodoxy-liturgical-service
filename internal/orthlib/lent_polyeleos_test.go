@@ -54,7 +54,7 @@ func TestLentPolyeleosEvenings(t *testing.T) {
 	if len(w) > 0 {
 		t.Fatal(w)
 	}
-	if len(us) != 45 {
+	if len(us) != 61 {
 		t.Errorf("got %d hymns and verses", len(us))
 	}
 	text := map[string]string{}
@@ -69,6 +69,13 @@ func TestLentPolyeleosEvenings(t *testing.T) {
 		"tp.w6_mon.eve.lic.1": "обнищав богатый", "tp.w6_mon.eve.lic.2": "злобою обогатихся",
 		"tp.w6_mon.eve.lic.3": "шестую от честных", "tp.w6_mon.eve.idiomelon": "чуден спсов",
 		"tp.w6_mon.eve.second": "чуден спсов", "tp.w6_mon.eve.martyr": "млтвами гдси, всех стых",
+		"tp.w6_mon.eve.theotokion": "нбсных чинов радование", "tp.w5_mon.eve.theotokion": "архаггльски воспоим",
+		"tp.w2_mon.eve.theotokion": "нбсная поют тя",
+		// Forgiveness Sunday evening (ned_syrn).
+		"tp.w1_mon.eve.lic.1": "воздержанием тело", "tp.w1_mon.eve.lic.2": "себе отчаяваю",
+		"tp.w1_mon.eve.lic.3": "постное время светло", "tp.w1_mon.eve.idiomelon": "возсия блгодать",
+		"tp.w1_mon.eve.martyr": "прославляемый в памятех", "tp.w1_mon.eve.theotokion": "аггльстии чини",
+		"tp.w1_mon.eve.prok": "не отврати лица",
 	} {
 		if !strings.HasPrefix(strings.TrimSpace(text[id]), start) {
 			t.Errorf("%s: %q, want %q…", id, text[id], start)

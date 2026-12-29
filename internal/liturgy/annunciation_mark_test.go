@@ -22,15 +22,12 @@ func TestAnnunciationMarkCorpus(t *testing.T) {
 			continue
 		}
 		seen[o] = true
-		services := []string{"mark_chapters", "first_hour", "third_hour", "sixth_hour", "ninth_hour", "liturgy"}
+		services := []string{"mark_chapters", "matins", "first_hour", "third_hour", "sixth_hour", "ninth_hour", "liturgy"}
 		if (o >= -6 && o < 0) || (o <= -9 && calendar.NewDayContext(d).Weekday != time.Saturday && calendar.NewDayContext(d).Weekday != time.Sunday) {
 			services = append(services, "typika")
 		}
 		if (o <= -8 && calendar.NewDayContext(d).Weekday >= 2) || o >= -5 && o <= -3 {
 			services = append(services, "compline")
-		}
-		if o >= 0 || o <= -7 {
-			services = append(services, "matins")
 		}
 		if o == 0 {
 			services = append(services, "midnight_office", "mark_chapters_all")

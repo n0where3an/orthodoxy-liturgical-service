@@ -470,16 +470,6 @@
     truly_meet: {from: lit_truly_meet, part: feast}
     kinonik: {from: lit_kinonik, part: feast}
 
-# St Basil's liturgy of Great Thursday and Great Saturday with the
-# Annunciation (Типикон, гл. 48: the feast's stichera, readings, apostle,
-# «Странствия владычня»): not implemented — refused rather than served
-# without the feast.
-- id: liturgy.annunciation.great_thursday_saturday
-  service: liturgy
-  priority: 430
-  when: feast == "annunciation" && feast_day && pascha_offset in [-3, -1]
-  unsupported: "Литургия свт. Василия Великого с Благовещением в Великий четверг или Великую субботу ещё не реализована"
-
 - id: liturgy.annunciation.holy_week
   service: liturgy
   priority: 420

@@ -74,23 +74,27 @@ func lentPolyeleosMenaion(d *Doc, prefix string, units []corpus.Unit) ([]corpus.
 	return units, nil
 }
 
-// The Sunday evening preceding a Monday polyeleos. Even weeks repeat
+// The Sunday evenings of Great Lent («в неделю вечера»), keyed by the
+// Monday they begin (w1_mon: Forgiveness Sunday, ned_syrn): the Triodion's
+// prosomoia at «Господи, воззвах», the idiomelon of the aposticha (twice, or
+// two), the martyricon and «Слава, и ныне» the theotokion. Even weeks repeat
 // the great prokeimenon of Forgiveness Sunday, odd ones that of the Cross.
 func lentPolyeleosEvenings(root string) ([]corpus.Unit, []string, error) {
 	var us []corpus.Unit
 	var warnings []string
 	for _, s := range []struct {
-		file, base          string
-		lic                 [3]int
-		first, second, mart int
+		file, base                 string
+		lic                        [3]int
+		first, second, mart, theot int
 	}{
-		{"ned_1sedm", "w2_mon", [3]int{131, 132, 135}, 137, 137, 138},
-		{"ned_2sedm", "w3_mon", [3]int{136, 138, 141}, 145, 145, 146},
-		{"ned_krest", "w4_mon", [3]int{161, 163, 165}, 168, 168, 171},
-		{"ned_4sedm", "w5_mon", [3]int{138, 139, 141}, 144, 146, 147},
-		{"ned_5sedm", "w6_mon", [3]int{124, 125, 128}, 131, 131, 132}, // самогласен «дважды»
-		{"ned_syrn", "w3_mon", [3]int{}, 0, 0, 0},
-		{"4sedm", "w4_fri", [3]int{}, 0, 0, 0},
+		{"ned_1sedm", "w2_mon", [3]int{131, 132, 135}, 137, 137, 138, 139},
+		{"ned_2sedm", "w3_mon", [3]int{136, 138, 141}, 145, 145, 146, 147},
+		{"ned_krest", "w4_mon", [3]int{161, 163, 165}, 168, 168, 171, 172},
+		{"ned_4sedm", "w5_mon", [3]int{138, 139, 141}, 144, 146, 147, 148},
+		{"ned_5sedm", "w6_mon", [3]int{124, 125, 128}, 131, 131, 132, 133}, // самогласен «дважды»
+		{"ned_syrn", "w1_mon", [3]int{112, 113, 115}, 121, 121, 125, 127},
+		{"ned_syrn", "w3_mon", [3]int{}, 0, 0, 0, 0},
+		{"4sedm", "w4_fri", [3]int{}, 0, 0, 0, 0},
 	} {
 		d, e := LoadDoc(filepath.Join(root, "triodion", "pt", s.file+".hip"))
 		if e != nil {
@@ -140,6 +144,11 @@ func lentPolyeleosEvenings(root string) ([]corpus.Unit, []string, error) {
 			add("eve.idiomelon", s.first, sep, "")
 			add("eve.second", s.second, sep, "")
 			add("eve.martyr", s.mart, ":", "")
+			sep = ":"
+			if s.file == "ned_syrn" {
+				sep = ""
+			}
+			add("eve.theotokion", s.theot, sep, "")
 		}
 		if s.file == "ned_krest" || s.file == "ned_syrn" {
 			i, end := 166, ""

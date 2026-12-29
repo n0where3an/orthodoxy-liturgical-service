@@ -91,6 +91,9 @@ var irmosReadings = map[string]string{
 	"tp.meatfare.canon.ode.6.irmos":        "Возопих всем сердцем моим к Щедрому Бг҃у",
 	"tp.w2_wed.canon.1.ode.3.irmos":        "Да утвердится сердце мое в воли Твоей",
 	"tp.w5_fri.canon.1.ode.8.irmos":        "Чуда преестественнаго, росодательная изобрази пещь",
+	// The Cross's canon of the Cross week's Wednesday: the Theotokos's
+	// «Отверзу уста моя» (tone 4), not the Dormition's or the Entry's.
+	"tp.w4_wed.cross.ode.5.irmos": "Ѹ҆жасо́шасѧ всѧ́чєскаѧ ѡ҆ бж҃е́ственнѣй сла́вѣ",
 }
 
 // SupplementIrmoi completes the irmoi given by their first words from the

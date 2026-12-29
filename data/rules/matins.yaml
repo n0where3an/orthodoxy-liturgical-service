@@ -194,14 +194,9 @@
     praises: {from: ann_holy_week}
     aposticha: {from: ann_holy_week}
 
-# Great Thursday, Friday and Saturday: the feast's service joined with the
-# Triodion's (the Twelve Gospels on Friday, «Непорочны» on Saturday) —
-# Типикон, гл. 48; not implemented.
-- id: matins.annunciation.great_thursday_saturday
-  service: matins
-  priority: 426
-  when: feast == "annunciation" && feast_day && pascha_offset in [-3, -2, -1]
-  unsupported: "Утреня Благовещения в Великие четверг, пяток и субботу ещё не реализована"
+# Great Thursday, Friday and Saturday: matins.annunciation.great_thursday,
+# great_friday, great_saturday (after the Triodion's Holy Week rules, whose
+# slots they take).
 
 - id: matins.annunciation.sunday
   service: matins
@@ -1175,7 +1170,7 @@
   priority: 325
   when: triodion_day == "great_sat" && !feast_day
   template: holy_saturday_matins
-  slots:
+  slots: &great_saturday_slots
     # «Бог Господь», «Благообразный Иосиф», «Слава» «Егда снизшел еси», «И
     # ныне» «Мироносицам женам».
     troparia:
@@ -1324,7 +1319,7 @@
   priority: 324
   when: triodion_day == "great_fri" && !feast_day
   template: holy_friday_matins
-  slots:
+  slots: &great_friday_slots
     alleluia: *holy_week_alleluia
     # «Слава страстем Твоим, Господи» before the Gospel: the custom
     # (Богослужебные указания; not in the Typikon); after it «Слава
@@ -1449,6 +1444,215 @@
       seq:
         - choir: "@matins.troparion"
 
+# The Annunciation on Great Friday (Типикон, гл. 48): the Twelve Gospels
+# with «Бог Господь» and the feast's troparion; after the 7th Gospel the
+# feast's prokeimenon and Gospel (template, feast_gospel); the feast's canon
+# with the triode (annHolyWeekCanon); the feast's stichera at the aposticha.
+- id: matins.annunciation.great_friday
+  service: matins
+  priority: 426
+  when: feast == "annunciation" && feast_day && pascha_offset == -2
+  template: holy_friday_matins
+  slots:
+    <<: *great_friday_slots
+    # «тропарь праздника, дважды: Слава, и ныне дне: Егда славнии ученицы».
+    troparia: &ann_troparia_thursday
+      seq:
+        - choir: me.03.25.troparion.1
+          repeat: 2
+        - reader: common.glory_now
+        - choir: tp.great_thu.troparion
+    feast_prokeimenon: {from: gm_prokeimenon, part: feast}
+    feast_gospel: {from: gm_gospel, part: feast}
+    ps50: {from: gm_ps50, part: feast}
+    canon_1_3: {from: ann_holy_week, section: "1-3"}
+    # «По 3-й песни, кондак и икос дне: Слава, и ныне, седален праздника».
+    sedalen:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+        - reader: common.glory_now
+        - choir: me.03.25.matins.sedalen.1
+    canon_4_6: {from: ann_holy_week, section: "4-6"}
+    canon_5: {from: none}
+    # «По 6-й песни, кондак и икос праздника».
+    kontakion: {from: ann_vigil}
+    canon_8: {from: ann_holy_week, section: "7-8"}
+    canon_9: {from: ann_holy_week, section: "9"}
+    # «Светилен праздника: Слава, дне: И ныне, праздника».
+    exapostilaria: {from: ann_holy_week}
+    # «На хвалитех стихиры самогласны дне: Слава, дне: И ныне, праздника».
+    praises:
+      let: {st: "numbered('matins.praises.sticheron.')"}
+      seq:
+        - assert: size(st) == 3
+          error: want 3 praises stichera
+        - seq: *praises_read_to_4
+        - each: {var: v, index: i, in: "last(praises_verses, 4)"}
+          seq:
+            - reader: ${v}
+            - choir: "${st[[0, 0, 1, 2][i - 1]]}"
+        - reader: common.glory
+        - choir: "@matins.praises.glory"
+        - reader: common.and_now
+        - choir: me.03.25.vigil.praises.now
+    # «на стиховне стихиры праздника: Слава, дне: И ныне, праздника».
+    aposticha:
+      seq:
+        - choir: me.03.25.vespers.aposticha.sticheron.1
+        - reader: me.03.25.vespers.aposticha.verse.2
+        - choir: me.03.25.vespers.aposticha.sticheron.2
+        - reader: me.03.25.vespers.aposticha.verse.3
+        - choir: me.03.25.vespers.aposticha.sticheron.3
+        - reader: common.glory
+        - choir: "@matins.aposticha.glory"
+        - reader: common.and_now
+        - choir: me.03.25.vespers.aposticha.glory_now
+    # «тропарь, глас 4: Искупил ны еси: Слава, и ныне, праздника».
+    end_troparion:
+      seq:
+        - choir: "@matins.troparion"
+        - reader: common.glory_now
+        - choir: me.03.25.troparion.1
+
+# The Annunciation on Great Saturday (Типикон, гл. 48): «Непорочны», then
+# the feast's polyeleos and Gospel (template, feast_gospel); the feast's
+# canon with the day's; the feast's stichera with the day's at the praises;
+# the rest as in the Triodion.
+- id: matins.annunciation.great_saturday
+  service: matins
+  priority: 426
+  when: feast == "annunciation" && feast_day && pascha_offset == -1
+  template: holy_saturday_matins
+  slots:
+    <<: *great_saturday_slots
+    # «Благообразный иосиф: единожды. Егда снизшел еси к смерти:
+    # единожды. Слава, Мироносицам женам: И ныне, праздника».
+    troparia:
+      seq:
+        - choir: "@troparion"
+        - choir: "@troparion.glory"
+        - reader: common.glory
+        - choir: "@troparion.now"
+        - reader: common.and_now
+        - choir: me.03.25.troparion.1
+    magnification: {from: gm_magnification}
+    sedalny_p: {from: ann_vigil}
+    feast_prokeimenon: {from: gm_prokeimenon, part: feast}
+    feast_gospel: {from: gm_gospel, part: feast}
+    ps50: {from: gm_ps50, part: feast}
+    canon_1_3: {from: ann_holy_week, section: "1-3"}
+    # «По 3-й песни кондак и икос дне, и седален дне. Слава, и ныне,
+    # праздника».
+    canon_sedalen:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+        - choir: "@canon.sedalen"
+        - reader: common.glory_now
+        - choir: me.03.25.matins.sedalen.1
+    canon_4_6: {from: ann_holy_week, section: "4-6"}
+    kontakion: {from: ann_vigil}
+    canon_7_9: {from: ann_holy_week, section: "7-9"}
+    # «Свят Господь Бог наш: на глас 2. Светилен праздника дважды» (the
+    # Menaion's «Слава, и ныне» after it).
+    exapostilarion:
+      seq:
+        - choir: ch.matins.holy_is_the_lord
+        - reader: ch.matins.holy_is_the_lord.verse.1
+        - choir: ch.matins.holy_is_the_lord
+        - reader: ch.matins.holy_is_the_lord.verse.2
+        - choir: ch.matins.holy_is_the_lord
+        - choir: me.03.25.matins.exapostilarion.1
+          repeat: 2
+        - reader: common.glory_now
+        - choir: me.03.25.matins.exapostilarion.2
+    # «стихиры самогласны дне три: и праздника подобны три. Таже самогласен
+    # праздника, глас 8: Да веселятся небеса: с припевом: Благовестите день
+    # от дне: Слава, дне: И ныне, Преблагословенна еси».
+    praises:
+      seq:
+        - each: {var: n, in: "ints(2, size(praises_verses) - 7)"}
+          seq:
+            - reader: ${praises_verses[n]}
+        - each: {var: v, index: i, in: "last(praises_verses, 6)"}
+          seq:
+            - reader: ${v}
+            - when: i <= 3
+              choir: "@matins.praises.sticheron.${i}"
+            - when: i > 3
+              choir: me.03.25.vigil.praises.${i - 3}
+        - reader: me.03.25.vespers.aposticha.verse.2
+        - choir: me.03.25.vigil.praises.glory
+        - reader: common.glory
+        - choir: "@matins.praises.glory"
+        - reader: common.and_now
+        - choir: oc.sun.praises.now
+
+# The Annunciation on Great Thursday (Типикон, гл. 48): the feast's
+# polyeleos matins (great_matins, lent_polyeleos: the doxology read, the
+# aposticha) joined with the day's: «Бог Господь» with the feast's troparion
+# and «Егда славнии ученицы»; the feast's canon with the day's
+# (annHolyWeekCanon), its irmos the katavasia; no kathismata, no «Честнейшую».
+- id: matins.annunciation.great_thursday
+  service: matins
+  priority: 426
+  when: feast == "annunciation" && feast_day && pascha_offset == -3
+  template: great_matins
+  slots:
+    <<: *ann_vigil
+    troparia: *ann_troparia_thursday
+    kathisma_1: {from: none}
+    kathisma_2: {from: none}
+    kathisma_3: {from: none}
+    sedalny_1: {from: none}
+    sedalny_2: {from: none}
+    canon_1_3: {from: ann_holy_week, section: "1-3"}
+    # «По 3-й песни, кондак и икос дне, и седален дне: Слава, и ныне,
+    # праздника».
+    sedalen:
+      seq:
+        - reader: "@kontakion"
+        - reader: "@ikos"
+        - choir: "@matins.sedalen"
+        - reader: common.glory_now
+        - choir: me.03.25.matins.sedalen.1
+    canon_4_6: {from: ann_holy_week, section: "4-6"}
+    canon_7_8: {from: ann_holy_week, section: "7-8"}
+    magnificat: {from: none}
+    canon_9: {from: ann_holy_week, section: "9"}
+    # «Светилен праздника: Слава, дне: И ныне, праздника».
+    exapostilaria: {from: ann_holy_week}
+    # «На хвалитех стихиры праздника, на 4: Слава, праздника, И ныне, дне».
+    praises:
+      seq:
+        - each: {var: v, index: i, in: "last(praises_verses, 4)"}
+          seq:
+            - reader: ${v}
+            - choir: me.03.25.vigil.praises.${i}
+        - reader: common.glory
+        - choir: me.03.25.vigil.praises.glory
+        - reader: common.and_now
+        - choir: "@matins.praises.glory_now"
+    # «на стиховне стихиры дне с припевы их: Слава, дне: И ныне, праздника».
+    aposticha:
+      seq:
+        - each: {var: st, index: i, numbered: "matins.aposticha.sticheron.", count: 4}
+          seq:
+            - when: i > 1
+              reader: "@matins.aposticha.verse.${i}"
+            - choir: ${st}
+        - reader: common.glory
+        - choir: "@matins.aposticha.glory"
+        - reader: common.and_now
+        - choir: me.03.25.vigil.praises.now
+    # «тропарь дне: Слава, и ныне, праздника».
+    end_troparia:
+      seq:
+        - choir: "@troparion"
+        - reader: common.glory_now
+        - choir: me.03.25.troparion.1
+
 - id: matins.triodion.great_canon
   service: matins
   priority: 265
@@ -1550,7 +1754,8 @@
   # A weekday of Great Lent (Monday..Friday of the six weeks) with a saint of
   # the Menaion without a sign: the matins with «Аллилуиа» (Типикон, гл. 49;
   # internal/liturgy/lenten_matins.go). Not the 4th week's Wednesday and
-  # Friday (the Cross's canon), the 5th week's Thursday (the Great Canon).
+  # Friday (the Cross's canon: matins.triodion.cross_weekday), the 5th week's
+  # Thursday (the Great Canon).
   template: lenten_matins
   when: >-
     triodion_day.matches("^w[1-6]_") && !(triodion_day in ["w4_wed", "w4_fri", "w5_thu"]) &&
@@ -1572,6 +1777,37 @@
     aposticha: {from: lm_aposticha}
     end_troparia: {from: lm_end_troparia}
 
+# Wednesday and Friday of the Cross week (Типикон, гл. 49; Триодь постная):
+# the Lenten matins with the Cross's canon in the Menaion's place (the
+# Menaion's at compline): «Канон Креста со ирмосом на 6 и трипеснец по
+# обычаю» (lentenCanon); after the 3rd ode the Triodion's sessional hymns,
+# after the 6th the Cross's kontakion and ikos; on Wednesday after the
+# photagogikon «Преполовением постов», «Слава» at the aposticha «Преполовивше
+# пучину». The veneration of the Cross at the first hour (Wednesday) or after
+# the typika (Friday) is not included.
+- id: matins.triodion.cross_weekday
+  service: matins
+  priority: 261
+  template: lenten_matins
+  when: >-
+    triodion_day in ["w4_wed", "w4_fri"] && feast == "" && !feast_day && !menaion_great_vespers &&
+    !menaion_paremias && !(typikon_sign in ["doxology", "polyeleos", "saint_vigil", "vigil"])
+  slots:
+    alleluia: {from: lm_alleluia}
+    troparia: {from: lm_troparia}
+    sedalny_1: {from: lm_sedalny, section: "1"}
+    sedalny_2: {from: lm_sedalny, section: "2"}
+    sedalny_3: {from: lm_sedalny, section: "3"}
+    canon_1_3: {from: lm_canon, section: "1-3"}
+    sedalen: {from: lm_sedalen}
+    canon_4_6: {from: lm_canon, section: "4-6"}
+    kontakion: {from: lm_kontakion}
+    canon_7_8: {from: lm_canon, section: "7-8"}
+    canon_9: {from: lm_canon, section: "9"}
+    exapostilaria: {from: lm_exapostilaria}
+    aposticha: {from: lm_aposticha}
+    end_troparia: {from: lm_end_troparia}
+
 # 26 March after the Annunciation on a weekday of the Fast, the Synaxis of
 # the Archangel Gabriel (Типикон, гл. 48, 25 марта): «На утрени, в 26-й
 # день поем Аллилуиа: И троичны гласа… По 1-й кафисме седальны октоиха.
@@ -1582,15 +1818,18 @@
 # архангела, на 4… Слава, и ныне, праздника, глас 2: Благовествует
 # Гавриил: На стиховне, Триоди самогласен дне, дважды, и мученичен: Слава,
 # и ныне, Богородичен, и прочее все поем с поклоны». Not on the Wednesday
-# and Friday of the Cross week (the Cross's canon) nor on the 5th week's
-# Thursday (the Great Canon moved to Tuesday; the Triodion gives no
-# sessional hymns of its own that day): matins.annunciation.synaxis.unsupported.
+# and Friday of the Cross week (the Cross's canon:
+# matins.annunciation.leave_cross). The 5th week's Thursday (the feast on
+# Wednesday, the Great Canon moved to Tuesday): «отдание поем благовещения в
+# четверток, на утрени с трипеснцем апостольским, якоже явленно есть в
+# понедельник» — here, the apostles' sessional hymns after the kathismata
+# (lenten_matins.go, w5ThuSedalny).
 - id: matins.annunciation.synaxis
   service: matins
   priority: 262
   template: lenten_matins
   when: >-
-    month == 3 && day == 26 && triodion_day.matches("^w[3-6]_") && !(triodion_day in ["w4_wed", "w4_fri", "w5_thu"]) &&
+    month == 3 && day == 26 && triodion_day.matches("^w[3-6]_") && !(triodion_day in ["w4_wed", "w4_fri"]) &&
     weekday >= 1 && weekday <= 5
   slots:
     alleluia: {from: lm_alleluia}
@@ -1609,17 +1848,46 @@
     aposticha: {from: lm_aposticha}
     end_troparia: {from: lm_end_troparia}
 
-- id: matins.annunciation.synaxis.unsupported
+# The leave-taking on the Cross week's Wednesday (the feast on Tuesday;
+# Типикон, гл. 48, 25 марта, the Mark chapter «Во вторник вечера…»): «На
+# утрени, канон праздника, со ирмосом на 6: и Креста на 4. А идеже
+# трипеснец, и поем канон праздника, со ирмосом на 4, и Креста на два.
+# Трипеснец же поем по чину их на 8. Последи ирмос трипеснца. По 3-й песни,
+# кондак и икос праздника, и седален Триоди. Слава, и ныне, праздника: По
+# 6-й песни, кондак и икос Креста. На 9-й песни, поем Честнейшую: Светилен
+# троичен. На хвалитех стихиры Креста, на 4: писаны во вторник вечера на
+# Господи воззвах: Слава, и ныне, праздника. На стиховне Триоди: Слава,
+# самогласен Триоди: И ныне, паки тойже. На 1-м часе, поклонение Креста».
+# The Archangel «во ин день, или на повечерии». Friday (the feast on
+# Thursday) has no chapter of its own: as Wednesday (lenten_matins.go,
+# annLeaveCross).
+- id: matins.annunciation.leave_cross
   service: matins
-  priority: 261
-  when: month == 3 && day == 26 && triodion_day in ["w4_wed", "w4_fri", "w5_thu"]
-  unsupported: "Утреня отдания Благовещения (Собор архангела Гавриила) в среду и пяток Крестопоклонной седмицы и в четверток 5-й седмицы ещё не реализована"
+  priority: 262
+  template: lenten_matins
+  when: month == 3 && day == 26 && triodion_day in ["w4_wed", "w4_fri"]
+  slots:
+    alleluia: {from: lm_alleluia}
+    troparia: {from: lm_troparia}
+    sedalny_1: {from: lm_sedalny, section: "1"}
+    sedalny_2: {from: lm_sedalny, section: "2"}
+    sedalny_3: {from: lm_sedalny, section: "3"}
+    canon_1_3: {from: lm_canon, section: "1-3"}
+    sedalen: {from: lm_leave_sedalen}
+    canon_4_6: {from: lm_canon, section: "4-6"}
+    kontakion: {from: lm_kontakion}
+    canon_7_8: {from: lm_canon, section: "7-8"}
+    canon_9: {from: lm_canon, section: "9"}
+    exapostilaria: {from: lm_exapostilaria}
+    praises: {from: lm_leave_praises}
+    aposticha: {from: lm_aposticha}
+    end_troparia: {from: lm_end_troparia}
 
 - id: matins.triodion
   service: matins
   priority: 250
   when: "!octoechos_day"
-  unsupported: "Утреня в дни Триоди ещё не реализована: в Великий пост — со святым со знаком (полиелей, славословие), в среду и пяток Крестопоклонной седмицы, Страстная седмица, Цветная Триодь"
+  unsupported: "Утреня в дни Триоди ещё не реализована: в Великий пост — со святым со знаком (полиелей, славословие), Страстная седмица, Цветная Триодь"
 
 - id: matins.apodosis.weekday
   service: matins

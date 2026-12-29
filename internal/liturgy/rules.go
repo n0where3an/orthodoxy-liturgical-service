@@ -906,7 +906,7 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, ps...)
-		case "lm_alleluia", "lm_troparia", "lm_sedalny", "lm_canon", "lm_kontakion", "lm_exapostilaria",
+		case "lm_alleluia", "lm_troparia", "lm_sedalny", "lm_sedalen", "lm_leave_sedalen", "lm_leave_praises", "lm_canon", "lm_kontakion", "lm_exapostilaria",
 			"lm_aposticha", "lm_end_troparia":
 			ls, err := lentenMatinsSlot(sel, f)
 			if err != nil {
@@ -938,6 +938,12 @@ func (sel SlotSelector) resolve(name string, f Facts, service string) ([]SlotIte
 				return nil, fmt.Errorf("slot %s: %w", name, err)
 			}
 			items = append(items, hs...)
+		case "lent_sunday_eve":
+			ls, err := lentSundayEveSlot(sel, f)
+			if err != nil {
+				return nil, fmt.Errorf("slot %s: %w", name, err)
+			}
+			items = append(items, ls...)
 		case "lent_vespers":
 			ls, err := lentenVespersSlot(sel, f)
 			if err != nil {

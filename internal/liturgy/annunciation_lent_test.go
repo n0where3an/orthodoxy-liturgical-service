@@ -1,6 +1,8 @@
 package liturgy
 
 import (
+	"bytes"
+	"context"
 	"strings"
 	"testing"
 	"time"
@@ -128,6 +130,61 @@ func TestAnnunciationFifthWeekTransfers(t *testing.T) {
 		day := liturgicalDay(calendar.MustJDate(c.year, time.March, c.day))
 		if day.Menaion != md(c.menaion) || greatCanonMoved(day) != c.moved {
 			t.Errorf("%d-03-%d: Menaion %v, Great Canon moved %v", c.year, c.day, day.Menaion, greatCanonMoved(day))
+		}
+	}
+}
+
+// The Annunciation on Great Thursday, Friday and Saturday (Типикон, гл.
+// 48): the feast's matins joined with the day's.
+func TestAnnunciationGreatThuSatMatins(t *testing.T) {
+	g := lentenCorpusGenerator(t)
+	const me = "me.03.25."
+	for _, c := range []struct {
+		year int
+		rule string
+		want map[string]string // slot: a substring of its references
+	}{
+		{2061, "matins.annunciation.great_thursday", map[string]string{
+			"troparia":     me + "troparion.1x2,common.glory_now,tp.great_thu.troparion",
+			"canon_1_3":    "tp.great_thu.canon.ode.1.irmos,common.glory_to_thee_our_god,tp.great_thu.canon.ode.1.troparion.1",
+			"canon_9":      "troparion.5,tp.great_thu.canon.ode.9.irmos,",
+			"sedalen":      "tp.great_thu.kontakion,tp.great_thu.ikos,tp.great_thu.matins.sedalen,common.glory_now," + me + "matins.sedalen.1",
+			"praises":      "common.glory," + me + "vigil.praises.glory,common.and_now,tp.great_thu.matins.praises.glory_now",
+			"aposticha":    "common.glory,tp.great_thu.matins.aposticha.glory,common.and_now," + me + "vigil.praises.now",
+			"end_troparia": "tp.great_thu.troparion,common.glory_now," + me + "troparion.1",
+		}},
+		{2034, "matins.annunciation.great_friday", map[string]string{
+			"troparia":      me + "troparion.1x2,common.glory_now,tp.great_thu.troparion",
+			"feast_gospel":  me + "matins.gospel,",
+			"canon_4_6":     me + "matins.canon.1.ode.5.troparion.4,common.glory_to_thee_our_god,tp.great_fri.canon.ode.5.troparion.1",
+			"canon_8":       "ch.canon.katavasia,tp.great_fri.canon.ode.8.irmos",
+			"sedalen":       "tp.great_fri.kontakion,tp.great_fri.ikos,common.glory_now," + me + "matins.sedalen.1",
+			"praises":       "common.and_now," + me + "vigil.praises.now",
+			"aposticha":     me + "vespers.aposticha.sticheron.3,common.glory,tp.great_fri.matins.aposticha.glory",
+			"end_troparion": "tp.great_fri.matins.troparion,common.glory_now," + me + "troparion.1",
+		}},
+		{2018, "matins.annunciation.great_saturday", map[string]string{
+			"troparia":       "tp.great_sat.troparion.now,common.and_now," + me + "troparion.1",
+			"feast_gospel":   me + "matins.gospel,",
+			"canon_sedalen":  "tp.great_sat.canon.sedalen,common.glory_now," + me + "matins.sedalen.1",
+			"canon_7_9":      "troparion.5,tp.great_sat.canon.ode.9.irmos,",
+			"exapostilarion": "ch.matins.holy_is_the_lord," + me + "matins.exapostilarion.1x2",
+			"praises":        me + "vigil.praises.3," + me + "vespers.aposticha.verse.2," + me + "vigil.praises.glory,common.glory,tp.great_sat.matins.praises.glory,common.and_now,oc.sun.praises.now",
+		}},
+	} {
+		var b bytes.Buffer
+		p, err := g.Generate(context.Background(), Request{Date: calendar.MustJDate(c.year, time.March, 25), Service: "matins", Params: Params{Priest: true}, Mode: "kliros", Lang: "cu"}, &b)
+		if err != nil {
+			t.Errorf("%d: %v", c.year, err)
+			continue
+		}
+		if p.Rule != c.rule {
+			t.Errorf("%d: rule %s", c.year, p.Rule)
+		}
+		for slot, w := range c.want {
+			if got := refs(p.Slots[slot]); !strings.Contains(got, w) {
+				t.Errorf("%d %s:\n got %s\nwant …%s…", c.year, slot, got, w)
+			}
 		}
 	}
 }

@@ -67,6 +67,12 @@ func typikaKontakia(f Facts) []SlotItem {
 	var items []SlotItem
 	temple := litTemple(f, nil)
 	day := dayKontakia[f.Day.Weekday]
+	if k := f.Triodion["cross.kontakion"]; k != "" {
+		// Wednesday and Friday of the Cross week: «на изобразительных –
+		// кондак Триоди (Креста), глас 7-й: Не ктому пламенное оружие» in
+		// place of the Octoechos' «Вознесыйся на Крест».
+		day = []string{k}
+	}
 	switch {
 	case f.LentSaint:
 		now := "ch.kontakion.protection"

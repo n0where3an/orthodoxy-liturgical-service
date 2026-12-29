@@ -32,7 +32,12 @@ func lentenCorpusGenerator(t *testing.T) Generator {
 		m    int
 		path string
 		d    string
-	}{{2, "feb/feb/Февраль", "24"}, {3, "mar/mar/Март", "09"}, {3, "mar/mar/Март", "25"}} {
+	}{{2, "feb/feb/Февраль", "24"}, {3, "mar/mar/Март", "09"}, {3, "mar/mar/Март", "25"},
+		// The Mondays of Lent 2026 (the Sunday evenings' vespers).
+		{2, "feb/feb/Февраль", "10"}, {2, "feb/feb/Февраль", "17"}, {3, "mar/mar/Март", "03"},
+		{3, "mar/mar/Март", "10"}, {3, "mar/mar/Март", "17"}, {3, "mar/mar/Март", "23"}, {3, "mar/mar/Март", "24"}, {3, "mar/mar/Март", "26"},
+		// The Sundays' saints moved to Friday evening's compline.
+		{2, "feb/feb/Февраль", "16"}, {3, "mar/mar/Март", "16"}} {
 		u, e := orthlib.ParseMenaionDay(root+"/mineya/"+x.path+"/"+x.d+".hip", x.m, x.d)
 		if e != nil {
 			t.Fatal(e)
@@ -44,7 +49,7 @@ func lentenCorpusGenerator(t *testing.T) Generator {
 		t.Fatal(e)
 	}
 
-	for _, fn := range []func(string) ([]corpus.Unit, []string, error){orthlib.ImportOctoechosMatins, orthlib.ImportAkathistMatins, orthlib.ImportTriodionPalm, orthlib.ImportAnnunciation, orthlib.ImportGreatThursday, orthlib.ImportGreatFriday, orthlib.ImportGreatSaturday, orthlib.ImportRoyalHours, orthlib.ImportHolyWeekHours, orthlib.ImportHolyWeekVespers, orthlib.ImportPascha, orthlib.ImportLentenSixthHour, orthlib.ImportOctoechosCompline, orthlib.ImportOctoechosMidnight, orthlib.ImportSaturdayBeatitudes, orthlib.ImportTriodionLent, orthlib.ImportTriodionLentVespers, orthlib.ImportTriodionPrep, orthlib.ImportOctoechosVespers, orthlib.ImportOctoechosSundayMatins, orthlib.ImportOctoechosSundayLiturgy, orthlib.ImportOctoechosSundayVespers, orthlib.ImportIrmologionOdes} {
+	for _, fn := range []func(string) ([]corpus.Unit, []string, error){orthlib.ImportOctoechosMatins, orthlib.ImportOctoechosSaturdayMatins, orthlib.ImportAkathistMatins, orthlib.ImportTriodionPalm, orthlib.ImportAnnunciation, orthlib.ImportBridegroomMatins, orthlib.ImportGreatThursday, orthlib.ImportGreatFriday, orthlib.ImportGreatSaturday, orthlib.ImportRoyalHours, orthlib.ImportHolyWeekHours, orthlib.ImportHolyWeekVespers, orthlib.ImportPascha, orthlib.ImportLentenSixthHour, orthlib.ImportOctoechosCompline, orthlib.ImportOctoechosMidnight, orthlib.ImportSaturdayBeatitudes, orthlib.ImportTriodionLent, orthlib.ImportCrossWeekMatins, orthlib.ImportTriodionCompline, orthlib.ImportTriodionLentVespers, orthlib.ImportTriodionPrep, orthlib.ImportOctoechosVespers, orthlib.ImportOctoechosSundayMatins, orthlib.ImportOctoechosSundayLiturgy, orthlib.ImportOctoechosSundayVespers, orthlib.ImportIrmologionOdes} {
 		u, _, err := fn(root)
 		if err != nil {
 			t.Fatal(err)
@@ -92,6 +97,12 @@ func TestLentPolyeleosCorpus(t *testing.T) {
 			seen[key] = true
 			prefix := fmt.Sprintf("me.%02d.%02d.", md.Month, md.Day)
 			for _, s := range []string{"vespers", "compline", "midnight_office", "matins", "first_hour", "third_hour", "sixth_hour", "ninth_hour", "typika", "liturgy"} {
+				// Saturday evening before a Sunday of Lent: the vigil, no
+				// compline (compline.lent.saturday_evening); the Sunday's
+				// saint is sung on Friday evening.
+				if s == "compline" && day.Weekday == time.Sunday && o > -49 {
+					continue
+				}
 				var b bytes.Buffer
 				p, e := g.Generate(context.Background(), Request{Date: d, Service: s, Params: Params{Priest: true, Typikon: true}, Mode: "kliros", Lang: "cu"}, &b)
 				if e != nil {

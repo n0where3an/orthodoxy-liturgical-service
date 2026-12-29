@@ -51,6 +51,8 @@ func orthlibImporters(men, oct, psalter, theot *[]corpus.Unit) []orthlibImporter
 		{"holy week vespers", oct, orthlib.ImportHolyWeekVespers},
 		{"bridegroom matins", oct, orthlib.ImportBridegroomMatins},
 		{"triodion lent", oct, orthlib.ImportTriodionLent},
+		{"cross week matins", oct, orthlib.ImportCrossWeekMatins},
+		{"triodion compline", oct, orthlib.ImportTriodionCompline},
 		{"triodion cheesefare", oct, orthlib.ImportTriodionCheesefare},
 		{"triodion palm", oct, orthlib.ImportTriodionPalm},
 		{"great thursday", oct, orthlib.ImportGreatThursday},

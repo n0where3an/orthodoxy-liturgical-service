@@ -385,14 +385,14 @@
         - reader: common.glory_now
         - choir: "@vespers.troparion.2"
 
-# The Annunciation on Great Thursday or Great Saturday: the vespers with St
-# Basil's liturgy, the feast's stichera and readings added (Типикон, гл.
-# 48) — not implemented with the liturgy either.
+# The Annunciation on Great Thursday or Great Saturday: the vespers joined
+# to St Basil's liturgy with the feast's stichera and readings
+# (liturgy.great_thursday, liturgy.great_saturday).
 - id: vespers.annunciation.great_thursday_saturday
   service: vespers
   priority: 330
   when: feast == "annunciation" && feast_day && pascha_offset in [-3, -1]
-  unsupported: "Вечерня с литургией свт. Василия Великого, когда Благовещение в Великий четверг или Великую субботу, ещё не реализована"
+  unsupported: "Вечерня с Благовещением в Великий четверг или Великую субботу соединена с литургией свт. Василия Великого: см. литургию (-service liturgy)"
 
 - id: vespers.great_saturday
   service: vespers
@@ -413,6 +413,53 @@
 # Triodion's «в понедельник… вечера»; templates/lenten_vespers,
 # internal/liturgy/lenten_vespers.go). The Menaion's polyeleos or vigil
 # and twelve feasts are not implemented with it yet.
+# The vespers of a Sunday evening of Great Lent (Forgiveness Sunday and the
+# 1st–5th Sundays), dated by the Monday they begin: templates/
+# lenten_sunday_vespers, lenten_vespers.go (lent_sunday_eve). A polyeleos
+# saint on Monday: polyeleos.monday_vespers.
+- id: vespers.triodion.sunday_evening
+  service: vespers
+  priority: 256
+  when: >-
+    triodion_day.matches("^w[1-6]_mon$") && feast == "" && !feast_day && !lent_saint &&
+    !menaion_paremias && !menaion_great_vespers && !(month == 3 && day == 24)
+  template: lenten_sunday_vespers
+  slots: &sunday_evening_slots
+    lord_i_call: {from: lent_sunday_eve, part: lord_i_call}
+    # The great prokeimenon, tone 8: «Не отврати лица Твоего» (tp.w3_mon,
+    # from Forgiveness Sunday) on Forgiveness Sunday and the 2nd and 4th
+    # Sundays, «Дал еси достояние» (tp.w4_mon) on the 1st, 3rd and 5th.
+    prokeimenon:
+      let: &sunday_eve_prokeimenon {p: "triodion_day in ['w1_mon', 'w3_mon', 'w5_mon'] ? 'tp.w3_mon.eve.' : 'tp.w4_mon.eve.'"}
+      seq:
+        - choir: ${p}prok
+    prokeimenon_verse:
+      let: *sunday_eve_prokeimenon
+      seq:
+        - reader: ${p}verse.1
+        - choir: ${p}prok
+        - reader: ${p}verse.2
+        - choir: ${p}prok
+        - reader: ${p}verse.3
+    aposticha: {from: lent_sunday_eve, part: aposticha}
+
+# The Annunciation's forefeast (24 March) or leave-taking (26 March) on
+# Monday (Типикон, гл. 48, the Mark chapters; lent_sunday_eve): the same
+# vespers, the feast's stichera in place of the Menaion's.
+- id: vespers.annunciation.sunday_evening_forefeast
+  service: vespers
+  priority: 257
+  when: triodion_day.matches("^w[1-6]_mon$") && month == 3 && day == 24
+  template: lenten_sunday_vespers
+  slots: *sunday_evening_slots
+
+- id: vespers.annunciation.sunday_evening_leave
+  service: vespers
+  priority: 257
+  when: triodion_day.matches("^w[1-6]_mon$") && month == 3 && day == 26
+  template: lenten_sunday_vespers
+  slots: *sunday_evening_slots
+
 - id: vespers.lenten_weekday
   service: vespers
   priority: 255

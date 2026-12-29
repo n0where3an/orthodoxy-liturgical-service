@@ -134,6 +134,13 @@ nodes:
   - id: festal_end
     if_slot: litiya
     children:
+      # The Annunciation on Friday: the Saturday's four-ode canon («поем
+      # напреди, в четверток на повечерии»).
+      - id: four_ode_eve_group
+        if_slot: four_ode
+        children:
+          - {id: four_ode_eve_rubric, rubric: compline_four_ode, audience: kliros}
+          - {id: four_ode_eve, slot: four_ode, performer: reader}
       - {id: litiya_rubric, rubric: litiya, audience: laity}
       - {id: litiya, slot: litiya, performer: choir}
       - {id: litiya_litany, include: litiya_litany}
@@ -163,7 +170,12 @@ nodes:
         unless_slot: great_canon
         when: "!three_bows"
         children:
-          - {id: canon_rubric, rubric: compline_canon, audience: kliros}
+          - {id: canon_rubric, rubric: compline_canon, audience: kliros, when: "!(rule in ['compline.lent.friday', 'compline.lent.theodore_eve', 'compline.lent.lazarus_eve', 'compline.holy_week.monday_evening', 'compline.holy_week.tuesday_evening'])"}
+          # Holy Week: St Andrew's triode.
+          - {id: canon_holy_week_rubric, rubric: compline_holy_week_triode, audience: kliros, when: "rule in ['compline.holy_week.monday_evening', 'compline.holy_week.tuesday_evening']"}
+          # Friday evenings in Lent: «покойный канон настоящаго гласа».
+          - {id: canon_departed_rubric, rubric: compline_canon_departed, audience: kliros, when: "rule in ['compline.lent.friday', 'compline.lent.theodore_eve']"}
+          - {id: canon_lazarus_rubric, rubric: compline_lazarus_canon, audience: kliros, when: "rule == 'compline.lent.lazarus_eve'"}
           - {id: canon, slot: canon, performer: reader}
       # Сырная седмица: трипеснец утренний (в дни Сретения) и канон святого,
       # чья служба приходится на сырную субботу.
@@ -172,11 +184,41 @@ nodes:
         children:
           - {id: compline_triode_rubric, rubric: compline_triode, audience: kliros}
           - {id: compline_triode, slot: compline_triode, performer: reader}
-      - {id: cheesefare_truly_meet, ref: ch.lit.it_is_truly_meet, performer: reader, when: cheesefare != ""}
+      # The days of the Annunciation: the Saturday's four-ode canon of the
+      # Triodion, the saint moved to compline (annunciation_compline.go).
+      - id: four_ode_group
+        if_slot: four_ode
+        children:
+          - {id: four_ode_rubric, rubric: compline_four_ode, audience: kliros}
+          - {id: four_ode, slot: four_ode, performer: reader}
+      - id: moved_saint_group
+        if_slot: moved_saint
+        children:
+          - {id: moved_saint_rubric, rubric: compline_moved_saint, audience: kliros}
+          - {id: moved_saint, slot: moved_saint, performer: reader}
+      - {id: cheesefare_truly_meet, ref: ch.lit.it_is_truly_meet, performer: reader, when: "cheesefare != '' || rule in ['compline.lent.friday', 'compline.lent.theodore_eve']"}
+      # Before Lazarus Saturday: «вместо Достойно, ирмос: Сотвори державу».
+      - id: truly_meet_own
+        if_slot: truly_meet
+        children:
+          - {id: truly_meet_irmos, slot: truly_meet, performer: choir}
+          # Holy Week: «ирмос 9-я песни… за Достойно: и поклон до земли».
+          - {id: truly_meet_prostration, rubric: holy_week_prostration, audience: kliros, when: "rule in ['compline.holy_week.monday_evening', 'compline.holy_week.tuesday_evening']"}
       - {id: trisagion_3, include: trisagion_to_our_father}
-      - {id: polyeleos_kontakion, slot: kontakion, performer: reader, when: lent_polyeleos || cheesefare != ""}
+      # Holy Week: «по тристом кондак триоди, и по нем тропарь: Господи сил
+      # с нами буди: и прочее по обычаю».
+      - id: day_kontakion_group
+        if_slot: day_kontakion
+        children:
+          - {id: day_kontakion, slot: day_kontakion, performer: reader}
+      # «По Достойно и по тристом, кондак» (a polyeleos in Lent, the
+      # cheesefare week, Friday evenings) instead of «Господи сил».
+      - id: polyeleos_kontakion_group
+        if_slot: kontakion
+        children:
+          - {id: polyeleos_kontakion, slot: kontakion, performer: reader}
       - id: lord_of_hosts_group
-        when: "!lent_polyeleos && cheesefare == ''"
+        unless_slot: kontakion
         children:
           - {id: lord_of_hosts, ref: ch.gcompline.lord_of_hosts, performer: choir}
           - {id: lord_of_hosts_2, ref: ch.gcompline.lord_of_hosts, performer: choir}
@@ -216,13 +258,21 @@ nodes:
       - {id: prayer_grant_us, ref: ch.compline.prayer.grant_us, performer: reader}
       - {id: prayer_most_glorious, ref: ch.compline.prayer.most_glorious, performer: reader}
       - {id: prayer_my_hope, ref: ch.compline.prayer.my_hope, performer: reader}
-      - {id: end_glory_now, ref: common.glory_now, performer: reader}
-      - {id: end_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
-      - {id: end_bless, ref: common.bless, performer: reader}
-      - {id: short_dismissal, include: dismissal, when: lent_polyeleos || cheesefare != ""}
-      - id: long_dismissal
-        when: "!lent_polyeleos && cheesefare == ''"
+      # The short dismissal (_dismissal.yaml) has its own «Слава, и ныне…
+      # Благослови» with a priest.
+      - id: short_dismissal_group
+        if_slot: kontakion
         children:
+          - {id: end_glory_now, ref: common.glory_now, performer: reader, when: "!priest"}
+          - {id: end_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+          - {id: end_bless, ref: common.bless, performer: reader, when: "!priest"}
+          - {id: short_dismissal, include: dismissal}
+      - id: long_dismissal
+        unless_slot: kontakion
+        children:
+          - {id: long_glory_now, ref: common.glory_now, performer: reader}
+          - {id: long_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3}
+          - {id: long_bless, ref: common.bless, performer: reader}
           - {id: merciful_master, ref: ch.gcompline.merciful_master, performer: priest, voice: aloud, when: priest}
           - id: forgiveness
             when: priest

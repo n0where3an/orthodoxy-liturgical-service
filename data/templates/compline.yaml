@@ -17,6 +17,12 @@ nodes:
   - {id: psalm_69, ref: ch.compline.psalm.69, performer: reader}
   - {id: psalm_101, ref: ch.compline.psalm.101, performer: reader}
 
+  # В неделю вечером Великого поста (Триодь, неделя сыропустная): «на Слава
+  # в вышних, метания 3».
+  - id: lent_metania_1_group
+    if_slot: lent
+    children:
+      - {id: lent_metania_1, rubric: metania_three, audience: kliros}
   - {id: doxology_1, ref: ch.compline.doxology.1, performer: reader}
   - {id: doxology_2, ref: ch.compline.doxology.2, performer: reader}
   - {id: doxology_3, ref: ch.compline.doxology.3, performer: reader}
@@ -29,11 +35,34 @@ nodes:
   - id: canon_group
     if_slot: canon
     children:
-      - {id: canon_rubric, rubric: compline_canon, audience: kliros, when: "rule != 'compline.cheesefare_saturday'"}
+      - {id: canon_rubric, rubric: compline_canon, audience: kliros, when: "rule != 'compline.cheesefare_saturday' && rule != 'compline.lent.orthodoxy_evening' && !(rule in ['compline.holy_week.palm_evening', 'compline.holy_week.wednesday_evening'])"}
+      # Страстная седмица: трипеснец Андрея Критского.
+      - {id: canon_holy_week_rubric, rubric: compline_holy_week_triode, audience: kliros, when: "rule in ['compline.holy_week.palm_evening', 'compline.holy_week.wednesday_evening']"}
+      - {id: canon_prophets_rubric, rubric: compline_prophets_canon, audience: kliros, when: "rule == 'compline.lent.orthodoxy_evening'"}
       - {id: canon_departed_rubric, rubric: compline_canon_departed, audience: kliros, when: "rule == 'compline.cheesefare_saturday'"}
       - {id: canon, slot: canon, performer: reader}
   # Сырная седмица: трипеснец утренний (в дни Сретения) и канон святого,
   # чья служба приходится на сырную субботу.
+  # Неделя Православия вечером: «таже стихиры пророком».
+  - id: stichera_group
+    if_slot: stichera
+    children:
+      - {id: stichera_rubric, rubric: compline_prophets_stichera, audience: kliros}
+      - {id: stichera, slot: stichera, performer: reader}
+  # Дни Благовещения: святой 23 марта, перенесённый на повечерие
+  # (annunciation_compline.go).
+  - id: moved_saint_group
+    if_slot: moved_saint
+    children:
+      - {id: moved_saint_rubric, rubric: compline_moved_saint, audience: kliros}
+      - {id: moved_saint, slot: moved_saint, performer: reader}
+  # The forefeast of the Annunciation on the Akathist Saturday: its four-ode
+  # canons on Friday evening (annunciation_compline.go).
+  - id: four_ode_group
+    if_slot: four_ode
+    children:
+      - {id: four_ode_rubric, rubric: compline_four_ode, audience: kliros}
+      - {id: four_ode, slot: four_ode, performer: reader}
   - id: compline_triode_group
     if_slot: compline_triode
     children:
@@ -59,6 +88,10 @@ nodes:
       - {id: truly_meet_irmos, slot: truly_meet, performer: choir}
   - {id: trisagion, include: trisagion_to_our_father}
 
+  - id: lent_metania_2_group
+    if_slot: lent
+    children:
+      - {id: lent_metania_2, rubric: metania_three, audience: kliros}
   - {id: troparia_rubric, rubric: compline_troparia, audience: kliros}
   - {id: troparia, slot: troparia, performer: reader}
   - {id: lhm_40, ref: common.lord_have_mercy, performer: reader, repeat: 40}
@@ -66,9 +99,29 @@ nodes:
   - {id: glory_now, ref: common.glory_now, performer: reader}
   - {id: more_honorable, ref: common.more_honorable, performer: reader}
   - {id: in_the_name, ref: common.in_the_name_of_the_lord_bless, performer: reader, when: priest}
-  - {id: holy_fathers, ref: common.prayers_of_holy_fathers, performer: priest, voice: aloud, when: priest}
-  - {id: holy_fathers_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  - id: holy_fathers_group
+    unless_slot: lent
+    children:
+      - {id: holy_fathers, ref: common.prayers_of_holy_fathers, performer: priest, voice: aloud, when: priest}
+      - {id: holy_fathers_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
+  # Великий пост: «Иерей: Боже ущедри ны: поклоны 3 великия, с молитвою
+  # святаго Ефрема… и прочих 12. Таже Трисвятое. По Отче наш: Господи,
+  # помилуй, 12».
+  - id: lent_exclamation
+    if_slot: lent
+    children:
+      - {id: god_be_merciful, ref: sl.exclamation.god_be_merciful, performer: priest, voice: aloud, when: priest}
+      - {id: god_be_merciful_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
   - {id: amen, ref: common.amen, performer: reader}
+  - id: lent_ephrem
+    if_slot: lent
+    children:
+      - {id: ephrem_rubric, rubric: ephrem_prostrations, audience: kliros}
+      - {id: ephrem_1, ref: ch.gcompline.ephrem.1, performer: reader}
+      - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: reader}
+      - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: reader}
+      - {id: trisagion_lent, include: trisagion_to_our_father}
+      - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
 
   - {id: prayer_undefiled, ref: ch.compline.prayer.undefiled, performer: reader}
   - {id: prayer_grant_us, ref: ch.compline.prayer.grant_us, performer: reader}
@@ -79,3 +132,5 @@ nodes:
   - {id: end_glory_now, ref: common.glory_now, performer: reader, when: "!priest"}
   - {id: end_lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
   - {id: dismissal, include: dismissal}
+  # Великая среда вечером: «и творим поклоны три вси равно косно».
+  - {id: holy_week_bows, rubric: holy_week_three_bows, audience: kliros, when: "rule == 'compline.holy_week.wednesday_evening'"}

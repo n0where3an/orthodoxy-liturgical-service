@@ -271,3 +271,101 @@ func presanctifiedLIC(f Facts, list func(string) []string) ([]SlotItem, error) {
 	}
 	return append(items, reader("common.glory"), SlotItem{Ref: g}, reader("common.and_now"), SlotItem{Ref: dog}), nil
 }
+
+// reLentSundayEve: the vespers of a Sunday evening of Great Lent, dated by
+// the Monday they begin (Forgiveness Sunday: w1_mon; the 5th Sunday: w6_mon).
+var reLentSundayEve = regexp.MustCompile(`^w[1-6]_mon$`)
+
+// lentSundayEveSlot: the vespers of a Sunday evening of Great Lent («в
+// неделю вечера», tp.w<N>_mon.eve.*). From the Triodion, the Typikon (гл.
+// 49) and the Богослужебные указания (Образец… накануне понедельника
+// Четыредесятницы, 2026):
+//
+//   - «Господи, воззвах» on 10: the Octoechos's penitential stichera of the
+//     tone on 4 («Из каждого цикла стихир берутся первые две – покаянные»:
+//     the Sunday evening's aposticha and Monday matins'), the Triodion's
+//     prosomoia on 3, the Menaion's on 3; «Слава, и ныне» the Menaion's
+//     theotokion, or its «Слава» and the theotokion of that tone;
+//   - the aposticha: the idiomelon twice (two of them on the 4th Sunday),
+//     the martyricon, «Слава, и ныне» the Triodion's theotokion (with the
+//     Menaion's samoglasen: «Слава» it, «И ныне» the Menaion's theotokion,
+//     else the minor one of its tone).
+//
+// The Annunciation (Типикон, гл. 48, 24 and 26 марта, the Mark chapters):
+//
+//   - the forefeast on Monday: «стихиры на 10, октоиха покаянныя 4, и
+//     Триоди 3, и предпразднства 3. Слава, и ныне, предпразднства… стиховну
+//     в Триоди с припевы обычными: Слава, и ныне, предпразднства, писан на
+//     утрени на стиховне, глас 4: Языка егоже не ведяше»;
+//   - the leave-taking on Monday: «стихиры Триоди 3: и праздника 4: и
+//     архангела 3. Слава, и ныне, праздника… На стиховне стихиры Триоди,
+//     самогласен дне, дважды, и мученичен: Слава, и ныне, праздника».
+func lentSundayEveSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
+	tp := func(k string) string { return f.Triodion["eve."+k] }
+	m, d := f.Day.Menaion.Month, f.Day.Menaion.Day
+	forefeast, leave := m == 3 && d == 24, m == 3 && d == 26
+	switch sel.Part {
+	case "lord_i_call":
+		if leave {
+			own := numbered(f.Triodion, "eve.lic.")
+			if len(own) != 3 {
+				return nil, fmt.Errorf("Triodion %s: %d prosomoia at «Господи, воззвах», want 3", f.TriodionDay, len(own))
+			}
+			feast := []string{annFeast + "lent.lic.1", annFeast + "lent.lic.2", annFeast + "lent.lic.3"}
+			refs := append(append(own, fill(feast, 4)...),
+				annFeast+"lent.lic.archangel.1", annFeast+"lent.lic.archangel.2", annFeast+"lent.lic.archangel.3")
+			return append(licWithVerses(f, refs), reader("common.glory_now"), SlotItem{Ref: annFeast + "vespers.lic.glory_now"}), nil
+		}
+		var oct []string
+		for _, k := range []string{"vespers.aposticha.sticheron", "matins.aposticha.sticheron"} {
+			st := f.Octoechos[k]
+			if len(st) < 2 {
+				return nil, fmt.Errorf("Octoechos tone %d: no penitential stichera (%s)", f.Day.Tone, k)
+			}
+			oct = append(oct, st[:2]...)
+		}
+		own := numbered(f.Triodion, "eve.lic.")
+		if len(own) != 3 {
+			return nil, fmt.Errorf("Triodion %s: %d prosomoia at «Господи, воззвах», want 3", f.TriodionDay, len(own))
+		}
+		men := f.Menaion["vespers.lic.sticheron"]
+		if len(men) == 0 {
+			return nil, fmt.Errorf("no Menaion stichera for %02d.%02d in the corpus", int(f.Day.Menaion.Month), f.Day.Menaion.Day)
+		}
+		refs := append(append(oct, own...), fill(men, 3)...)
+		gn, err := lentLicGloryNow(f, f.Menaion, f.Octoechos)
+		if err != nil {
+			return nil, err
+		}
+		return append(licWithVerses(f, refs), gn...), nil
+	case "aposticha":
+		idiom, second, mart, theot := tp("idiomelon"), tp("second"), tp("martyr"), tp("theotokion")
+		if idiom == "" || second == "" || mart == "" || theot == "" {
+			return nil, fmt.Errorf("Triodion %s: the Sunday evening's aposticha incomplete", f.TriodionDay)
+		}
+		items := []SlotItem{{Ref: idiom}, reader("ch.vespers.aposticha.verse.2"), {Ref: second},
+			reader("ch.vespers.aposticha.verse.3"), {Ref: mart}}
+		switch {
+		case forefeast:
+			gn := first(f.Menaion, "matins.aposticha.glory_now")
+			if gn == "" {
+				return nil, fmt.Errorf("Menaion 03.24: no «Слава, и ныне» at the matins aposticha")
+			}
+			return append(items, reader("common.glory_now"), SlotItem{Ref: gn}), nil
+		case leave:
+			return append(items, reader("common.glory_now"), SlotItem{Ref: annFeast + "vespers.aposticha.glory_now"}), nil
+		}
+		// «Слава, самогласен в минеи, аще имать: и ныне, бгородичен по
+		// гласу минеи» (ned_syrn).
+		if g := first(f.Menaion, "vespers.aposticha.glory"); g != "" {
+			if n := first(f.Menaion, "vespers.aposticha.theotokion"); n != "" {
+				theot = n
+			} else if t := f.Tones[g]; t >= 1 && t <= 8 { // «от меньших»
+				theot = fmt.Sprintf("oc.%d.thu.vespers.aposticha.theotokion", t)
+			}
+			return append(items, reader("common.glory"), SlotItem{Ref: g}, reader("common.and_now"), SlotItem{Ref: theot}), nil
+		}
+		return append(items, reader("common.glory_now"), SlotItem{Ref: theot}), nil
+	}
+	return nil, fmt.Errorf("unknown Sunday evening vespers part %q", sel.Part)
+}

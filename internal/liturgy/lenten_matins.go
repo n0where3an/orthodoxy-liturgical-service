@@ -65,6 +65,9 @@ func lentenMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		if sel.Section == "1" {
 			return matinsSedalny(f, 1)
 		}
+		if f.TriodionDay == "w5_thu" && tp("great.sedalen.1") != "" {
+			return w5ThuSedalny(f, sel.Section)
+		}
 		k := "matins.sedalen.k" + sel.Section
 		var items []SlotItem
 		for n := 1; tp(fmt.Sprintf("%s.%d", k, n)) != ""; n++ {
@@ -85,6 +88,9 @@ func lentenMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	case "lm_canon":
 		return lentenCanon(f, sel.Section)
 	case "lm_kontakion":
+		if crossCanon(f) { // the Cross's
+			return []SlotItem{reader(tp("cross.kontakion")), reader(tp("cross.ikos"))}, nil
+		}
 		// «Аще же имать святый кондак, глаголем его зде».
 		k := firstMain(f, "kontakion")
 		if k == "" {
@@ -96,7 +102,64 @@ func lentenMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		}
 		return items, nil
 	case "lm_exapostilaria":
-		return []SlotItem{{Ref: fmt.Sprintf("oc.%d.photagogikon.%s", tone, dow), Performer: Choir, Repeat: 3}}, nil
+		items := []SlotItem{{Ref: fmt.Sprintf("oc.%d.photagogikon.%s", tone, dow), Performer: Choir, Repeat: 3}}
+		// The Annunciation's leave-taking: «свети́лен тро́ичен» alone.
+		if ex := tp("matins.exapostilarion"); ex != "" && crossCanon(f) && !annLeaveCross(f) {
+			// «Светилен гласа, и настоящий ексапостиларий» (the Cross week's
+			// Wednesday): «Преполовением постов», «Слава, и ныне» its
+			// theotokion.
+			items = append(items, choir(ex))
+			if th := tp("matins.exapostilarion.theotokion"); th != "" {
+				items = append(items, reader("common.glory_now"), choir(th))
+			}
+		}
+		return items, nil
+	case "lm_sedalen":
+		// After the 3rd ode the Triodion's sessional hymn (the Cross week).
+		s := tp("matins.sedalen.ode3.1")
+		if s == "" {
+			return nil, fmt.Errorf("%s: no sessional hymn after the 3rd ode in the Triodion", f.TriodionDay)
+		}
+		items := []SlotItem{choir(s)}
+		if g := tp("matins.sedalen.ode3.glory"); g != "" {
+			items = append(items, reader("common.glory"), choir(g), reader("common.and_now"))
+		} else {
+			items = append(items, reader("common.glory_now"))
+		}
+		if n := tp("matins.sedalen.ode3.now"); n != "" {
+			return append(items, choir(n)), nil
+		}
+		return items[:1], nil
+	case "lm_leave_sedalen":
+		// The Annunciation's leave-taking on the Cross week's Wednesday or
+		// Friday: «По 3-й песни, кондак и икос праздника, и седален Триоди.
+		// Слава, и ныне, праздника».
+		s := tp("matins.sedalen.ode3.1")
+		if s == "" || f.Feast == nil {
+			return nil, fmt.Errorf("%s: no sessional hymn after the 3rd ode in the Triodion", f.TriodionDay)
+		}
+		return []SlotItem{reader(f.Feast.Kontakion), reader(annFeast + "matins.ikos.1"), choir(s),
+			reader("common.glory_now"), choir(annFeast + "matins.sedalen.1")}, nil
+	case "lm_leave_praises":
+		// «На хвалитех стихиры Креста, на 4: писаны во вторник вечера на
+		// Господи воззвах: Слава, и ныне, праздника». Tuesday evening's first
+		// three were sung at the feast's vespers, the remaining three here;
+		// on Friday Thursday evening's three (the Typikon gives no chapter
+		// for it: as on Wednesday).
+		var st []string
+		switch f.TriodionDay {
+		case "w4_wed":
+			st = []string{"tp.w4_tue.vespers.lic.prosomoion.4", "tp.w4_tue.vespers.lic.prosomoion.5", "tp.w4_tue.vespers.lic.prosomoion.6"}
+		case "w4_fri":
+			st = []string{"tp.w4_thu.vespers.lic.prosomoion.1", "tp.w4_thu.vespers.lic.prosomoion.2", "tp.w4_thu.vespers.lic.prosomoion.3"}
+		default:
+			return nil, fmt.Errorf("%s: no stichera of the Cross for the praises", f.TriodionDay)
+		}
+		now := firstMain(f, "matins.praises.now")
+		if now == "" {
+			return nil, fmt.Errorf("Menaion 03.26: no «Слава, и ныне» at the praises")
+		}
+		return praisesOnFourGloryNow(st, now), nil
 	case "lm_aposticha":
 		id, mart, th := tp("matins.aposticha.idiomelon"), tp("matins.aposticha.martyricon"), tp("matins.aposticha.theotokion")
 		if id == "" || mart == "" || th == "" {
@@ -113,6 +176,51 @@ func lentenMatinsSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 	}
 	return nil, fmt.Errorf("unknown Lenten matins selector %q", sel.From)
 }
+
+// w5ThuSedalny: the sessional hymns after the 2nd and 3rd kathismata on the
+// 5th week's Thursday when the Great Canon has been moved to Tuesday (the
+// Annunciation's leave-taking, Типикон, гл. 48, 25 марта: «отдание поем
+// благовещения в четверток, на утрени с трипеснцем апостольским, якоже
+// явленно есть в понедельник»: «по 2-й кафисме и по 3-й седален Триоди»).
+// The Triodion has only the apostles' sessional hymns, printed after the
+// Great Canon's 3rd ode: the first after the 2nd kathisma, the second after
+// the 3rd, each with their theotokion.
+func w5ThuSedalny(f Facts, section string) ([]SlotItem, error) {
+	n := map[string]string{"2": "1", "3": "2"}[section]
+	s, th := f.Triodion["great.sedalen."+n], f.Triodion["great.sedalen.3"]
+	if n == "" || s == "" || th == "" {
+		return nil, fmt.Errorf("w5_thu: no sessional hymn after the kathisma %s", section)
+	}
+	return []SlotItem{choir(s), reader("common.glory_now"), choir(th)}, nil
+}
+
+// annLeaveCross: the Annunciation's leave-taking (26 March) on the Cross
+// week's Wednesday or Friday (Типикон, гл. 48, 25 марта: «Во вторник вечера…
+// На утрени, канон праздника, со ирмосом на 6: и Креста на 4. А идеже
+// трипеснец… праздника, со ирмосом на 4, и Креста на два. Трипеснец же поем
+// по чину их на 8. Последи ирмос трипеснца»).
+func annLeaveCross(f Facts) bool {
+	return crossCanon(f) && f.Day.Menaion.Month == 3 && f.Day.Menaion.Day == 26
+}
+
+// praisesOnFourGloryNow: stichera on 4 at the praises (the first repeated),
+// the verses of Psalms 149 and 150 read up to them, «Слава, и ныне» now.
+func praisesOnFourGloryNow(st []string, now string) []SlotItem {
+	seq := fill(st, 4)
+	start := len(praisesVerses) - 4
+	var items []SlotItem
+	for i := 2; i < start; i++ {
+		items = append(items, reader(praisesVerses[i]))
+	}
+	for i, v := range praisesVerses[start:] {
+		items = append(items, reader(v), choir(seq[i]))
+	}
+	return append(items, reader("common.glory_now"), choir(now))
+}
+
+// crossCanon: the day has the Cross's canon (the Cross week's Wednesday and
+// Friday, orthlib.ImportCrossWeekMatins).
+func crossCanon(f Facts) bool { return f.Triodion["cross.ode.1.irmos"] != "" }
 
 // lentPlace: a place of a triode in the book's order.
 type lentPlace struct {
@@ -161,11 +269,18 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 			odes = append(odes, o)
 		}
 	}
+	// The Cross week's Wednesday and Friday: the Cross's canon in the
+	// Menaion's place («канон Креста со ирмосом на 6 и трипеснец по обычаю»;
+	// the Menaion's at compline).
+	cross := crossCanon(f)
 	menCanons := 0
-	for c := 1; c <= 3; c++ {
+	for c := 1; c <= 3 && !cross; c++ {
 		if firstMain(f, fmt.Sprintf("matins.canon.%d.ode.1.troparion", c)) != "" {
 			menCanons = c
 		}
+	}
+	if cross {
+		menCanons = 1
 	}
 	if menCanons == 0 {
 		return nil, fmt.Errorf("no Menaion canon for %02d.%02d in the corpus", int(f.Day.Menaion.Month), f.Day.Menaion.Day)
@@ -188,7 +303,39 @@ func lentenCanon(f Facts, section string) ([]SlotItem, error) {
 		}
 		var men []SlotItem
 		menIrmos := ""
-		if o != 2 {
+		if o != 2 && cross {
+			k := fmt.Sprintf("cross.ode.%d.", o)
+			menIrmos = f.Triodion[k+"irmos"]
+			leave := annLeaveCross(f)
+			if leave {
+				// The leave-taking: the feast's canon (the Theotokos's, 26
+				// March) with its irmos first, then the Cross's troparia.
+				base := fmt.Sprintf("matins.canon.1.ode.%d", o)
+				menIrmos = firstMain(f, base+".irmos")
+				if menIrmos == "" {
+					return nil, fmt.Errorf("Menaion 03.26: no irmos of the feast's canon, ode %d", o)
+				}
+			}
+			if menIrmos != "" && !((o == 3 || o == 6) && len(triode(f, 1, o)) == 0) {
+				men = append(men, SlotItem{Ref: menIrmos})
+			}
+			if leave {
+				for _, t := range mainMenaion(f, fmt.Sprintf("matins.canon.1.ode.%d.troparion", o)) {
+					men = append(men, SlotItem{Ref: t})
+				}
+			}
+			for _, t := range numbered(f.Triodion, k+"troparion.") {
+				men = append(men, SlotItem{Ref: t})
+			}
+			for _, x := range []string{"triadikon", "theotokion"} {
+				if t := f.Triodion[k+x]; t != "" {
+					men = append(men, SlotItem{Ref: t})
+				}
+			}
+			if kat := f.Triodion[k+"katavasia"]; kat != "" && !leave {
+				menIrmos = kat
+			}
+		} else if o != 2 {
 			for c := 1; c <= menCanons; c++ {
 				base := fmt.Sprintf("matins.canon.%d.ode.%d", c, o)
 				if c == 1 {

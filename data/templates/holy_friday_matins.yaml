@@ -93,13 +93,30 @@ nodes:
   - {id: great_litany_reader, ref: common.lord_have_mercy, performer: reader, repeat: 12, when: "!priest"}
 
   # --- Аллилуиа; тропарь ---
-  - {id: alleluia_rubric, rubric: holy_thursday_alleluia, audience: kliros}
-  - {id: alleluia, slot: alleluia, performer: choir}
-  - {id: troparion_1, ref: tp.great_thu.troparion, performer: choir}
-  - {id: troparion_glory, ref: common.glory, performer: reader}
-  - {id: troparion_2, ref: tp.great_thu.troparion, performer: choir}
-  - {id: troparion_now, ref: common.and_now, performer: reader}
-  - {id: troparion_3, ref: tp.great_thu.troparion, performer: choir}
+  - id: alleluia_troparion
+    unless_slot: troparia
+    children:
+      - {id: alleluia_rubric, rubric: holy_thursday_alleluia, audience: kliros}
+      - {id: alleluia, slot: alleluia, performer: choir}
+      - {id: troparion_1, ref: tp.great_thu.troparion, performer: choir}
+      - {id: troparion_glory, ref: common.glory, performer: reader}
+      - {id: troparion_2, ref: tp.great_thu.troparion, performer: choir}
+      - {id: troparion_now, ref: common.and_now, performer: reader}
+      - {id: troparion_3, ref: tp.great_thu.troparion, performer: choir}
+  # The Annunciation (Типикон, гл. 48): «На Бог Господь: тропарь праздника,
+  # дважды: Слава, и ныне дне: Егда славнии ученицы».
+  - id: god_is_the_lord
+    if_slot: troparia
+    children:
+      - {id: god_is_the_lord_v1, ref: ch.matins.god_is_the_lord.verse.1, performer: litanist, voice: aloud}
+      - {id: god_is_the_lord_1, ref: ch.matins.god_is_the_lord, performer: choir}
+      - {id: god_is_the_lord_v2, ref: ch.matins.god_is_the_lord.verse.2, performer: litanist, voice: aloud}
+      - {id: god_is_the_lord_2, ref: ch.matins.god_is_the_lord, performer: choir}
+      - {id: god_is_the_lord_v3, ref: ch.matins.god_is_the_lord.verse.3, performer: litanist, voice: aloud}
+      - {id: god_is_the_lord_3, ref: ch.matins.god_is_the_lord, performer: choir}
+      - {id: god_is_the_lord_v4, ref: ch.matins.god_is_the_lord.verse.4, performer: litanist, voice: aloud}
+      - {id: god_is_the_lord_4, ref: ch.matins.god_is_the_lord, performer: choir}
+      - {id: troparia, slot: troparia, performer: choir}
 
   - id: small_litany_0
     when: priest
@@ -244,7 +261,43 @@ nodes:
       - {id: gospel_7_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
       - {id: gospel_7_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
   - {id: gospel_7, slot: gospel_7, performer: priest, title: gospel}
-  - {id: psalm_50, ref: ch.psalm.50, performer: reader}
+  # The Annunciation: «по чтении 7-го евангелиа… степенна, 1-й антифон 4-го
+  # гласа. Прокимен праздника: Всякое дыхание: Евангелие праздника: и абие
+  # Евангелие святых страстей, 8-е. Псалом 50. Стихира праздника. Таже,
+  # молитва: Спаси Боже люди твоя: и Господи помилуй, 12».
+  - id: feast_gospel_group
+    if_slot: feast_gospel
+    children:
+      - {id: stepenna_rubric, rubric: stepenna, audience: kliros}
+      - {id: stepenna_1, ref: oc.stepenna.4.1.1, performer: choir}
+      - {id: stepenna_2, ref: oc.stepenna.4.1.2, performer: choir}
+      - {id: stepenna_glory, ref: common.glory, performer: choir}
+      - {id: stepenna_3, ref: oc.stepenna.4.1.glory, performer: choir}
+      - {id: stepenna_now, ref: common.and_now, performer: choir}
+      - {id: stepenna_4, ref: oc.stepenna.4.1.glory, performer: choir}
+      - {id: fpk_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+      - {id: fpk_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+      - {id: fpk_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+      - {id: fpk_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+      - {id: feast_prokeimenon, slot: feast_prokeimenon, performer: choir}
+      - {id: fpk_let_us_pray, ref: lit.let_us_pray_to_the_lord, performer: litanist, voice: aloud}
+      - {id: fpk_lhm, ref: common.lord_have_mercy, performer: choir}
+      - {id: fpk_exclamation, ref: sl.matins.exclamation.prokeimenon, performer: priest, voice: aloud}
+      - {id: fpk_amen, ref: common.amen, performer: choir}
+      - {id: every_breath, ref: lit.matins.every_breath, performer: litanist, voice: aloud}
+      - {id: every_breath_choir, ref: lit.matins.every_breath, performer: choir}
+      - {id: every_breath_verse, ref: lit.matins.every_breath.verse, performer: litanist, voice: aloud}
+      - {id: every_breath_choir_2, ref: lit.matins.every_breath, performer: choir}
+      - {id: fg_vouchsafe, ref: lit.matins.vouchsafe_gospel, performer: litanist, voice: aloud}
+      - {id: fg_vouchsafe_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: fg_wisdom, ref: sl.lit.wisdom_aright_gospel, performer: litanist, voice: aloud}
+      - {id: fg_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+      - {id: fg_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+      - {id: feast_gospel, slot: feast_gospel, performer: priest, title: gospel}
+  - id: psalm_50_group
+    unless_slot: feast_gospel
+    children:
+      - {id: psalm_50, ref: ch.psalm.50, performer: reader}
   - id: gospel_8_litany
     when: priest
     children:
@@ -254,6 +307,30 @@ nodes:
       - {id: gospel_8_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
       - {id: gospel_8_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
   - {id: gospel_8, slot: gospel_8, performer: priest, title: gospel}
+  - id: feast_ps50
+    if_slot: ps50
+    children:
+      - {id: ps50, slot: ps50, performer: choir}
+      - {id: save_o_god, ref: lit.litiya.save_o_god, performer: litanist, voice: aloud}
+      - {id: save_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 12}
+      - {id: after_ps50_exclamation, ref: sl.matins.exclamation.after_ps50, performer: priest, voice: aloud}
+      - {id: after_ps50_amen, ref: common.amen, performer: choir}
+  # The Annunciation: the feast's canon «со ирмосом на 6… и трипеснец на 8»;
+  # after the 3rd ode the day's kontakion and ikos, «Слава, и ныне, седален
+  # праздника»; canon_5 is then empty, canon_8 the 7th and 8th odes.
+  - id: festal_canon
+    if_slot: canon_1_3
+    children:
+      - {id: canon_1_3, slot: canon_1_3, performer: choir}
+      - id: small_litany_ode3
+        when: priest
+        children:
+          - {id: sl_ode3, include: small_litany_open}
+          - {id: sl_ode3_exclamation, ref: sl.matins.exclamation.ode3, performer: priest, voice: aloud}
+          - {id: sl_ode3_amen, ref: common.amen, performer: choir}
+      - {id: sl_ode3_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+      - {id: sedalen, slot: sedalen, performer: choir}
+      - {id: canon_4_6, slot: canon_4_6, performer: choir}
 
   # --- Трипеснец: песни 5, 8, 9 ---
   - {id: canon_5, slot: canon_5, performer: choir}

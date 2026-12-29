@@ -246,7 +246,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if day.Departed == calendar.DepartedTrinity {
 		f.TriodionDay = "sat_trinity"
 	}
-	if h, ok := earlyHolyWeek[day.PaschaOffset]; ok && (HourPosition(service) > 0 || service == "matins" || service == "typika" || service == "vespers" || service == "liturgy") {
+	if h, ok := earlyHolyWeek[day.PaschaOffset]; ok && (HourPosition(service) > 0 || service == "matins" || service == "typika" || service == "vespers" || service == "liturgy" ||
+		service == "compline") {
+		// Compline: the evening before (Palm Sunday to Tuesday), with the
+		// triode of the day (tp.<id>.compline.*).
 		f.TriodionDay = h.id
 	}
 	// These Sundays have appointed resurrection Gospels before the
@@ -574,6 +577,16 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if err != nil {
 		return nil, fmt.Errorf("rule %s: %w", r.ID, err)
 	}
+	if lentFridayComplines[r.ID] {
+		if err := p.lentFridayCompline(ctx, f, slots); err != nil {
+			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+		}
+	}
+	if service == "compline" && f.Day.Date.Month() == time.March {
+		if err := p.annunciationCompline(ctx, f, slots); err != nil {
+			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+		}
+	}
 	if annunciationDay(f) && day.PaschaOffset >= -6 && day.PaschaOffset <= 3 {
 		if service == "liturgy" {
 			if err := annMarkLiturgy(f, slots); err != nil {
@@ -646,7 +659,7 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			Weekday: weekdayName(day.Weekday), Period: day.Period.String(),
 			PaschaOffset: day.PaschaOffset, Tone: day.Tone, Feast: feastID(f.Feast),
 			LentPolyeleos: (f.LentSaint || (service == "matins" || service == "vespers") && annunciationDay(f)) && reLentWeekday.MatchString(f.TriodionDay) ||
-				service == "matins" && annunciationDay(f) && earlyHolyWeek[f.Day.PaschaOffset].id != "",
+				service == "matins" && annunciationDay(f) && (earlyHolyWeek[f.Day.PaschaOffset].id != "" || f.Day.PaschaOffset == -3),
 			FeastDay:   f.Feast != nil && f.Feast.IsFeastDay(f.Day),
 			Cheesefare: f.Cheesefare,
 			ThreeBows:  f.threeBows(),
@@ -784,6 +797,9 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 	case "vespers":
 		if eve := triodionDay(liturgicalDay(d.AddDays(-1))); reLentWeekday.MatchString(eve) {
 			f.LentVespersDay = eve
+		} else if reLentSundayEve.MatchString(f.TriodionDay) {
+			// A Sunday evening: the Menaion's headings for «Слава, и ныне».
+			return p.lentHeadings(ctx, f, f.Menaion)
 		}
 	case "liturgy":
 		if reLentPresanctified.MatchString(f.TriodionDay) || f.LentSaint && reLentWeekday.MatchString(f.TriodionDay) {

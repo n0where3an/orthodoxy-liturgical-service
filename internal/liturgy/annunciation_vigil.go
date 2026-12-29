@@ -475,14 +475,17 @@ func annunciationHolyWeek(name string, sel SlotSelector, f Facts) ([]SlotItem, e
 
 // annHolyWeekCanon: «А идеже трипеснец, поем канон праздника со ирмосом на
 // 6: и трипеснец на 8. Катавасиа, ирмос Триоди»: the feast's ode, then the
-// troparia of the day's triode (diode on Monday) with «Слава Тебе, Боже
-// наш», the katavasia its irmos; the feast's katavasia where the day has
-// no ode.
+// troparia of the day's triode (diode on Monday; the whole canon on Great
+// Thursday and Saturday, its irmos sung too) with «Слава Тебе, Боже наш»
+// (the feast's refrain at the 9th), the katavasia its irmos; the feast's
+// katavasia where the day has no ode.
 func annHolyWeekCanon(f Facts, section string) ([]SlotItem, error) {
 	odes, err := parseOdes(section)
 	if err != nil {
 		return nil, err
 	}
+	// Great Thursday and Saturday: «и дне со ирмосом на 8».
+	withIrmos := f.TriodionDay == "great_thu" || f.TriodionDay == "great_sat"
 	var out []SlotItem
 	for _, o := range odes {
 		num := fmt.Sprint(o)
@@ -501,10 +504,25 @@ func annHolyWeekCanon(f Facts, section string) ([]SlotItem, error) {
 			out = append(out, a[i:]...)
 			continue
 		}
-		for _, t := range tr {
-			out = append(out, reader("common.glory_to_thee_our_god"), choir(t))
+		ir := f.Triodion[k+"irmos"]
+		if withIrmos {
+			out = append(out, choir(ir))
 		}
-		out = append(out, reader("ch.canon.katavasia"), choir(f.Triodion[k+"irmos"]))
+		// «На 9-й песни, Честнейшую не поем: но поем припев праздника».
+		ref := reader("common.glory_to_thee_our_god")
+		rf := refrain(f, 1, "irmos")
+		if o == 9 && rf != "" {
+			ref = choir(rf)
+		}
+		for _, t := range tr {
+			out = append(out, ref, choir(t))
+		}
+		out = append(out, reader("ch.canon.katavasia"), choir(ir))
+		if o == 9 && withIrmos && rf != "" {
+			// «последи ирмос: Странствия владычня: таже припев праздника, и
+			// ирмос» (Great Thursday; «Не рыдай мене Мати» on Saturday).
+			out = append(out, choir(rf), choir(ir))
+		}
 	}
 	return out, nil
 }

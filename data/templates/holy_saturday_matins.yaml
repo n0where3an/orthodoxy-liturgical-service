@@ -129,8 +129,64 @@ nodes:
   - {id: sl_3_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
   - {id: sedalen, slot: sedalen, performer: choir}
 
+  # The Annunciation (Типикон, гл. 48): «Таже полиелей, и седален
+  # праздника… Степенна, 1-й антифон 4-го гласа. Прокимен праздника:
+  # Всякое дыхание: Евангелие праздника: псалом 50: стихиры праздника».
+  - id: festal_polyeleos
+    if_slot: feast_gospel
+    children:
+      - {id: polyeleos_rubric, rubric: polyeleos, audience: laity}
+      - {id: polyeleos_134, ref: ps.psalm.134, performer: choir}
+      - {id: polyeleos_135, ref: ps.psalm.135, performer: choir}
+      - id: magnification_group
+        if_slot: magnification
+        children:
+          - {id: magnification, slot: magnification, performer: choir}
+      - id: small_litany_poly
+        when: priest
+        children:
+          - {id: sl_poly, include: small_litany_open}
+          - {id: sl_poly_exclamation, ref: sl.matins.exclamation.polyeleos, performer: priest, voice: aloud}
+          - {id: sl_poly_amen, ref: common.amen, performer: choir}
+      - {id: sl_poly_reader, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: "!priest"}
+      - {id: sedalny_poly, slot: sedalny_p, performer: choir}
+      - {id: stepenna_rubric, rubric: stepenna, audience: kliros}
+      - {id: stepenna_1, ref: oc.stepenna.4.1.1, performer: choir}
+      - {id: stepenna_2, ref: oc.stepenna.4.1.2, performer: choir}
+      - {id: stepenna_glory, ref: common.glory, performer: choir}
+      - {id: stepenna_3, ref: oc.stepenna.4.1.glory, performer: choir}
+      - {id: stepenna_now, ref: common.and_now, performer: choir}
+      - {id: stepenna_4, ref: oc.stepenna.4.1.glory, performer: choir}
+      - {id: fpk_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+      - {id: fpk_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+      - {id: fpk_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+      - {id: fpk_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+      - {id: feast_prokeimenon, slot: feast_prokeimenon, performer: choir}
+      - {id: fpk_let_us_pray, ref: lit.let_us_pray_to_the_lord, performer: litanist, voice: aloud}
+      - {id: fpk_lhm, ref: common.lord_have_mercy, performer: choir}
+      - {id: fpk_exclamation, ref: sl.matins.exclamation.prokeimenon, performer: priest, voice: aloud}
+      - {id: fpk_amen, ref: common.amen, performer: choir}
+      - {id: every_breath, ref: lit.matins.every_breath, performer: litanist, voice: aloud}
+      - {id: every_breath_choir, ref: lit.matins.every_breath, performer: choir}
+      - {id: every_breath_verse, ref: lit.matins.every_breath.verse, performer: litanist, voice: aloud}
+      - {id: every_breath_choir_2, ref: lit.matins.every_breath, performer: choir}
+      - {id: fg_vouchsafe, ref: lit.matins.vouchsafe_gospel, performer: litanist, voice: aloud}
+      - {id: fg_vouchsafe_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+      - {id: fg_wisdom, ref: sl.lit.wisdom_aright_gospel, performer: litanist, voice: aloud}
+      - {id: fg_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+      - {id: fg_and_with_thy_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+      - {id: feast_gospel, slot: feast_gospel, performer: priest, title: gospel}
+      - {id: ps50, slot: ps50, performer: choir}
+      - {id: save_o_god, ref: lit.litiya.save_o_god, performer: litanist, voice: aloud}
+      - {id: save_lhm, ref: common.lord_have_mercy, performer: choir, repeat: 12}
+      - {id: after_ps50_exclamation, ref: sl.matins.exclamation.after_ps50, performer: priest, voice: aloud}
+      - {id: after_ps50_amen, ref: common.amen, performer: choir}
+
   # --- Псалом 50; канон ---
-  - {id: psalm_50, ref: ch.psalm.50, performer: reader}
+  - id: psalm_50_group
+    unless_slot: feast_gospel
+    children:
+      - {id: psalm_50, ref: ch.psalm.50, performer: reader}
   - {id: canon_1_3, slot: canon_1_3, performer: choir}
   - id: small_litany_ode3
     when: priest

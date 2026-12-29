@@ -528,7 +528,58 @@ der jeweilige Teil des Großen Kanons des hl. Andreas von Kreta vor Psalm 4.
 Der Kanon des Oktoechos entfällt. Als Datum gilt der folgende liturgische
 Tag (Dienstag bis Freitag).
 
-Nicht fertig: die Karwoche, die Verkündigung in der Fastenzeit und Kanones des Menaions in der Komplet.
+An den Sonntagabenden der Großen Fastenzeit, vom Sonntag des Käseverzichts
+bis zum 5. (Triodion, Sonntag des Käseverzichts; Typikon, Kap. 49), die kleine
+Komplet mit den Fastenverneigungen: drei Verneigungen bei «Слава в вышних» und
+nach dem Trisagion, «Боже, ущедри ны» statt «Молитвами святых отец», das
+Gebet des hl. Ephräm mit den Prostrationen, das Trisagion, zwölfmal «Господи,
+помилуй», «Нескверная». Kein Kanon der Gottesgebärerin, da am Vorabend die
+Vigil gefeiert wurde («аще было бдение, канон Богородице не глаголется»). Am
+Abend des Sonntags der Orthodoxie der Kanon der heiligen Propheten von
+Theophanes, 5. Ton, und die Stichiren der Propheten, 1. Ton (aus dem
+Triodion; nach dem Import).
+
+An den Freitagabenden der Großen Fastenzeit (Typikon, Kap. 49) die Große
+Komplet ohne Verneigungen: nach dem ersten Trisagion «Апостоли, мученицы»,
+«Помяни, Господи», «Мати святая»; nach dem zweiten «Помилуй нас, Господи»; der
+Kanon für die Entschlafenen des Tons (der zweite Samstagskanon des Oktoechos,
+mit «Покой, Господи»), danach der Kanon des Heiligen des Menaions am
+kommenden Sonntag, wenn er kein Zeichen hat und kein Fest in diese Tage fällt
+(«последование минеи, прилучающихся святых в субботы и недели… тако творим во
+всех пятках в вечер»); «Достойно есть», nach dem Trisagion das Kondakion «Со
+святыми упокой», die kleine Entlassung. Am Freitag der 1. Woche Troparion
+«Велия веры», «Вся паче смысла» und Kondakion «Веру Христову» des hl.
+Theodor. Am Freitag der 5. Woche die kleine Komplet mit dem Kanon für die
+Entschlafenen; mit dem Vorfest der Verkündigung am Akathistos-Samstag mit
+dessen Vieroden-Kanones. Am Freitag der 6. Woche die Große Komplet mit dem
+Troparion «Общее воскресение», dem Kanon des Triodions vom hl. Andreas von
+Kreta, 1. Ton (nach dem Import), dem Irmos «Сотвори державу» statt «Достойно»
+und dem Kondakion des Festes.
+
+Am Samstagabend vor dem 1. bis 5. Sonntag und vor dem Palmsonntag keine
+Komplet: es wird die Vigil gefeiert. Die Komplet «аще же несть бдения» gibt das
+Typikon nur für die vorbereitenden Sonntage.
+
+In der Karwoche (Typikon, Kap. 49) wird am Sonntag-, Montag-, Dienstag- und
+Mittwochabend die Dreiode des hl. Andreas von Kreta des folgenden Tages
+gesungen (aus dem Triodion, nach dem Import): der Irmos zweimal, die
+Troparien mit dem Kehrvers «Слава Тебе, Боже наш, слава Тебе», das Sedalen
+nach der ersten Ode, am Ende jeder Ode der Irmos von beiden Chören; nach dem
+Trisagion das Kondakion des Triodions. Am Sonntagabend die Kleine Komplet mit
+den Fastenverneigungen, Kondakion «Иаков рыдаше». Am Montag- und Dienstagabend
+die Große Komplet mit den Verneigungen und den gewöhnlichen Troparien, statt
+«Достойно» der Irmos der 9. Ode und eine Verneigung bis zur Erde, nach dem
+Trisagion das Kondakion des Tages und «Господи сил» wie gewöhnlich. Am
+Mittwochabend die Kleine Komplet ohne Verneigungen (sie hören in der Kirche
+nach der Liturgie der Vorgeweihten Gaben auf), Kondakion «Хлеб прием», nach
+der Entlassung drei Verneigungen «вси равно косно». Die Komplet am Abend des
+Großen Freitags steht unter seinem Datum; am Abend des Großen Samstags keine.
+
+Nicht fertig: der Freitagabend mit einem Heiligen mit Litija am Samstag oder vor dem 24. bis 26.
+März, der Sonntagabend vor einem Fest oder einem Heiligen mit Zeichen am
+Montag, die Verkündigung in der Karwoche und die Komplet vor dem 26. März
+dort, Kanones des Menaions in der Komplet (auch die Heiligen des Menaions in
+der Karwoche).
 
 ¹⁵ Orthros der Geburt Christi und der Theophanie — nach dem Menaion, in der Ordnung des festlichen
 Orthros: «Бог Господь» und Troparion des Festes dreimal (an der Theophanie das eigene, nicht
@@ -766,10 +817,17 @@ benötigt auch `hiptexts/zhitia/01mar.rar`. Die Verlegung bei Verkündigung
 und das Synaxarion des Menaions fehlen noch.
 
 Nicht fertig: Tage von Heiligen
-mit Zeichen (Große Doxologie, Polyeleos) in der Fastenzeit, Mittwoch und Freitag der Woche der Kreuzverehrung
-(Kanon des Kreuzes), Verkündigung
-und ihre Nachfeier; Märtyrer-Sedalion nach der 6. Ode, wenn der Heilige kein
+mit Zeichen (Große Doxologie, Polyeleos) in der Fastenzeit; Märtyrer-Sedalion nach der 6. Ode, wenn der Heilige kein
 Kondakion hat; Sedalien und Lesungen zu den Kathismen; Metanien.
+
+Mittwoch und Freitag der Kreuzwoche (Triodion, Богослужебные указания
+2026): der Kanon des Kreuzes statt des Menaions, mit den Triodien; der
+Irmos des Kreuzes außer in der 3. und 6. Ode ohne Triodion; in der 6. Ode ist
+der Irmos des Kreuzes die Katavasia. Nach der 3. Ode die Sedalien des
+Kreuzes, nach der 6. sein Kondakion und Ikos, am Mittwoch nach der 9. sein
+Exapostilarion. In den Horen und den Typika das Kondakion des Kreuzes «Не
+ктому пламенное оружие». Die Kreuzverehrung ist nicht enthalten. Für den
+Kanon des Kreuzes ist ein neuer Import nötig.
 
 ¹⁹ Stunden der Fastenzeit — an den Werktagen der sechs Fastenwochen sowie
 am Mittwoch und Freitag der Käsewoche, nach dem Horologion («аще же
@@ -981,6 +1039,22 @@ Die Typika
 vor den vorgeweihten Gaben enden mit der Entlassung, ohne «Der Name des
 Herrn sei gepriesen».
 
+
+Die Sonntagabendvesper der Fastenzeit (Käsesonntag und 1.–5. Sonntag) wird
+nach dem Montag datiert. Quellen: das Triodion und das Muster der
+Богослужебные указания 2026 (22. Februar). Kein Kathisma. «Herr, ich rufe»
+auf 10: vier Bußstichiren des Oktoichos (je die ersten zwei der Aposticha der
+Sonntagabendvesper und des Montagsorthros), drei des Triodions, drei des
+Menaions; «Ehre… Jetzt…» des Menaions. Einzug mit dem Weihrauchfass und das
+große Prokimenon: «Не отврати лица Твоего» am Käsesonntag und am 2. und 4.
+Sonntag, «Дал еси достояние» am 1., 3. und 5. Keine inständige Litanei.
+Aposticha: das Idiomelon des Triodions zweimal und das Martyrikon, «Ehre…
+Jetzt…» sein Theotokion (mit einem «Ehre» im Menaion dieses und das
+Theotokion des Menaions). Dann die Troparien «Gottesgebärerin, Jungfrau» mit
+Verneigungen, «Herr, erbarme dich» 40-mal, das Gebet des hl. Ephräm mit drei
+Verneigungen und die Entlassung. Der Ritus der Vergebung ist nicht enthalten.
+Für die Theotokia der Aposticha und den Dienst des Käsesonntags ist ein neuer
+Import nötig.
 ²⁸ Orthros des Bräutigams (Triodion, Typikon Kap. 49). Als Datum gilt der
 Große Montag, Dienstag oder Mittwoch, auch wenn der Gottesdienst am Vorabend
 stattfindet. „Siehe, der Bräutigam kommt“ erklingt dreimal. Am Montag werden
@@ -1023,10 +1097,10 @@ Anfangsworten — so wird es auch ausgegeben.
 | Große Fastenzeit, Samstage und Sonntage (an Sonntagen Liturgie des hl. Basilius des Großen) | ✅ ¹⁷ | ❌ | ❌ | ⚠️ Sonntage, Samstage ¹⁷ | ✅ ¹⁷ | ❌ | ✅ ¹⁷ |
 | Erste und zweite Auffindung des Hauptes Johannes des Täufers und die 40 Märtyrer von Sebaste in der Fastenzeit | ⚠️ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ⚠️ ³¹ | ✅ ³¹ | ✅ ³¹ | ⚠️ ³¹ |
 | Verkündigung — Markuskapitel | ⚠️ ³² | ⚠️ ³² | ⚠️ ³² | ⚠️ ³² | ✅ ³² | ⚠️ ³² | ⚠️ ³² |
-| Lazarus-Samstag | ✅ ¹⁷ | ❌ | ❌ | ✅ ¹⁷ | ✅ | — | ✅ ¹⁷ |
-| Palmsonntag | ✅ ¹⁷ | ❌ | ❌ | ✅ ¹⁷ | ✅ ¹⁷ | — | ✅ ¹⁷ |
-| Karwoche: Montag bis Mittwoch | ✅ ²⁰ | ❌ | ❌ | ✅ ²⁸ | ✅ ¹⁹ | ✅ ²⁰ | ✅ Vorgeweihte Gaben ²⁰ |
-| Großer Donnerstag | ✅ ²⁴ (mit der Liturgie) | ❌ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
+| Lazarus-Samstag | ✅ ¹⁷ | ✅ ¹⁴ | ❌ | ✅ ¹⁷ | ✅ | — | ✅ ¹⁷ |
+| Palmsonntag | ✅ ¹⁷ | — (Vigil) ¹⁴ | ❌ | ✅ ¹⁷ | ✅ ¹⁷ | — | ✅ ¹⁷ |
+| Karwoche: Montag bis Mittwoch | ✅ ²⁰ | ✅ ¹⁴ | ❌ | ✅ ²⁸ | ✅ ¹⁹ | ✅ ²⁰ | ✅ Vorgeweihte Gaben ²⁰ |
+| Großer Donnerstag | ✅ ²⁴ (mit der Liturgie) | ✅ ¹⁴ | ❌ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ | ✅ ²⁴ |
 | Großer Freitag | ✅ ²⁵ | ✅ ²⁶ | ❌ | ✅ ²⁵ (Zwölf Evangelien) | ✅ Königliche ²⁵ | ✅ ²⁵ | — (wird nicht gefeiert) |
 | Großer Samstag | ✅ ²⁶ (mit der Liturgie) | ✅ ²⁶ (am Freitagabend) | ✅ ²⁶ | ✅ ²⁶ (Grablegung) | ✅ ²⁶ | ✅ ²⁶ | ✅ ²⁶ |
 | Pascha und Lichte Woche (Osterstunden) | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ | ✅ ²⁹ |
@@ -1148,13 +1222,46 @@ Donnerstag, übernimmt die Vorgeweihte Liturgie am Mittwoch die Stichiren
 und drei Lesungen des Festes. Die Vesper des Festes selbst ist an den
 Wochentagen der Fastenzeit, am Großen Montag bis Mittwoch und am Großen
 Freitag mit seiner Liturgie verbunden; `-service vespers` gibt diese Liturgie
-aus. Am Großen Montag bis Mittwoch gibt es den Festorthros mit den
-Sedalen, dem Kondakion und den Triodien des Triodions. Die Apodosis am 26. März (Synaxis des
+aus. Am Großen Donnerstag und Samstag ist die Vesper mit der
+Basilius-Liturgie verbunden; das Programm verweist auf sie
+(`-service liturgy`). Am Großen Montag bis Mittwoch gibt es den Festorthros
+mit den Sedalen, dem Kondakion und den Triodien des Triodions. Am Großen
+Donnerstag gibt es den Polyeleos-Orthros des Festes ohne Kathismen; sein
+Kanon wird mit dem des Tages verbunden. Am Großen Freitag folgen Prokeimenon
+und Evangelium des Festes auf das siebte Passionsevangelium, sein Kanon wird
+mit dem Triodion verbunden. Am Großen Samstag folgen Polyeleos und
+Evangelium des Festes auf die Lamentationen, und zu den Lobpsalmen kommen
+seine Stichiren zu denen des Tages. Die Apodosis am 26. März (Synaxis des
 Erzengels Gabriel) hat an Fastenwochentagen den Orthros mit Alleluja. In der
-5. Woche werden Vorfest und Großer Kanon nach dem Typikon verlegt. Nicht
-umgesetzt: die Sonntagabendvesper, Orthros und Liturgie des Festes am
-Großen Donnerstag bis Samstag, der Apodosis-Orthros am Mittwoch und Freitag
-der Kreuzwoche und am Donnerstag der 5. Woche sowie die Komplet. Der Import
+5. Woche werden Vorfest und Großer Kanon nach dem Typikon verlegt. Mit dem
+Vorfest am Montag ist die Sonntagabendvesper die gewöhnliche (²⁷), mit «Ehre…
+Jetzt…» des Vorfests und «Языка, егоже не ведяше» in den Aposticha; mit der
+Apodosis am Montag hat «Herr, ich rufe» drei Stichiren des Triodions, vier des
+Festes und drei des Erzengels, «Ehre… Jetzt…» des Festes dort und in den
+Aposticha. Die Apodosis am Mittwoch der Kreuzwoche (Markus-Kapitel «Во
+вторник вечера»): der Kanon des Festes mit seinem Irmos, der des Kreuzes und
+die Triodien, danach der Irmos des Triodions. Nach der 3. Ode Kondakion und
+Ikos des Festes, das Sedalion des Triodions und das des Festes; nach der 6.
+Kondakion und Ikos des Kreuzes. Nur das Photagogikon; zu den Lobpsalmen die
+Stichiren des Kreuzes vom Dienstagabend auf 4, «Ehre… Jetzt…» des Festes; die
+Aposticha des Triodions. Der Erzengel wird verlegt. Für den Freitag gibt es
+kein eigenes Kapitel: derselbe Dienst, mit den Stichiren des Kreuzes vom
+Donnerstagabend. Die Apodosis am Donnerstag der 5. Woche (das Fest am
+Mittwoch, der Große Kanon am Dienstag) wie am Montag, mit den Triodien der
+Apostel; nach dem 2. und 3. Kathisma die Sedalien der Apostel aus dem Großen
+Kanon («Светила богозрачная», «Апостольская двоенадесятице») mit ihrem
+Theotokion. Komplet: am Vorabend des Festes die Große Komplet mit Litija; am
+Abend des 23. März die gewöhnliche Große Komplet. Der auf den 24. verlegte
+Heilige des 23. wird in der Komplet dieses Tages nach dem Kanon der
+Gottesgebärerin gelesen. Fällt das Fest oder seine Apodosis auf einen Samstag
+mit einem Vieroden-Kanon des Triodions (3., 4., Akathistos), wird dieser
+«напреди, в четверток на повечерии» gelesen: nach dem Kanon der
+Gottesgebärerin oder, mit dem Fest am Freitag, in der Großen Komplet seines
+Vorabends vor der Litija. Nicht umgesetzt: die Komplet am Freitagabend
+vor dem 24. bis 26. März (außer dem Vorfest am Akathistos-Samstag), die kleine Komplet
+am Sonntagabend vor dem 26. März mit dem Fest am Sonntag («без поклонов… на
+немже глаголем канон рядовый минеи») sowie der
+Erzengel in der Komplet bei der Apodosis am Mittwoch der Kreuzwoche. Der Import
 des Menaions für den 26. März liest das Kondakion des Erzengels nicht mehr
 als Troparien der 6. Ode. Für die Korrektur ist ein neuer Import nötig.
 
@@ -1162,7 +1269,7 @@ als Troparien der 6. Ode. Für die Korrektur ist ein neuer Import nötig.
 
 | Was | Stand |
 |---|---|
-| Kanon des Menaions in der Komplet (Vorfeiern, in die Komplet verlegter Gottesdienst eines Heiligen) | ❌ |
+| Kanon des Menaions in der Komplet (Vorfeiern, in die Komplet verlegter Gottesdienst eines Heiligen) | ⚠️ bei den Verlegungen der Verkündigung ³² |
 | Hirmologion: Hirmen nach Tönen (zur Ergänzung der nur mit Anfangsworten angegebenen Hirmen); Kehrverse der 9. Ode in der Nachfeier und zum Abschluss | ✅ |
 | Psalter in den Tagen des Triodions: Woche des Fleischverzichts und Käsewoche, Große Fastenzeit, deren 5. Woche, Karwoche («Устав о Псалтири») | ⚠️ Fleisch- und Käsewoche ⁹; Kathismen des Orthros an Werktagen der Großen Fastenzeit (einschl. der 5. Woche) ¹⁸; Stunden ¹⁹ und Vesper ²⁷, einschließlich Montag bis Mittwoch der Karwoche ²⁰ |
 | Liturgie des hl. Basilius des Großen | ⚠️ nach dem Hieratikon (Служебник): eigene leise Gebete (für die Katechumenen, für die Gläubigen, der Darbringung, Anaphora, vor dem «Отче наш», der Hauptneigung, der Danksagung, des Verzehrens der Gaben), Einsetzungsworte «Даде святым Своим учеником…», Heiligung der Gaben «Хлеб убо сей…», «Чашу же сию…», «О Тебе радуется» (am Fest — dessen Zadostojnik), Entlassung des hl. Basilius (eigens erfasst: im Hieratikon von orthlib fehlt sie). Gefeiert am 1. Januar, an Geburt Christi und Theophanie, wenn sie auf Sonntag oder Montag fallen, und an deren werktäglichen Vortagen (mit der Vesper). Großer Donnerstag: ²⁴; Großer Samstag: ²⁶. |

@@ -230,10 +230,12 @@
     canon: {from: midnight_canon}
     hypakoe: {from: midnight_hypakoe}
 
+# Friday evening (dated Saturday); on Saturday evening the Sunday's vigil, no
+# compline (compline.lent.saturday_evening).
 - id: polyeleos.weekend_compline
   service: compline
   priority: 425
-  when: lent_saint && weekday in [0,6]
+  when: lent_saint && weekday == 6
   template: compline
   slots:
     canon: {from: compline_canon}
