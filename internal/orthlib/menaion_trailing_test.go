@@ -68,3 +68,25 @@ func TestMenaionTrailingTroparion(t *testing.T) {
 		}
 	}
 }
+
+// «Глас д. Подобен: Яко добля:» on its own after the heading of «Господи,
+// воззвах» (12 February, St Meletius) keeps the stichera.
+func TestMenaionLICToneParagraph(t *testing.T) {
+	root := extractedRoot(t)
+	us, err := ParseMenaionDay(filepath.Join(root, "mineya/feb/feb/Февраль/12.hip"), 2, "12")
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	for _, u := range us {
+		if strings.HasPrefix(u.ID, "me.02.12.vespers.lic.sticheron.") {
+			n++
+			if u.Tone != 4 {
+				t.Errorf("%s: tone %d", u.ID, u.Tone)
+			}
+		}
+	}
+	if n != 3 {
+		t.Errorf("%d stichera of St Meletius, want 3", n)
+	}
+}

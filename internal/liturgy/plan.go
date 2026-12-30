@@ -434,25 +434,22 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if f.Sign, err = p.daySign(ctx, day.Menaion); err != nil {
 		return nil, err
 	}
-	if reLentWeekday.MatchString(lentWeekday(day.PaschaOffset)) && f.Sign == "doxology" {
-		// A weekday of the Fast: the doxology of a second (Russian)
-		// commemoration is not kept — St Euthymius of Novgorod (11 March),
-		// St Macarius of Kalyazin (17 March): «рядовая» services
-		// (Богослужебные указания, 24 и 30 марта 2026).
-		if f.Sign, err = p.firstSign(ctx, day.Menaion); err != nil {
-			return nil, err
-		}
-		// Its great vespers (St Demetrius of Priluki, 11 February; St
-		// Euthymius of Suzdal, 1 April) is not sung either.
-		if signRank[f.Sign] < signRank["doxology"] {
-			men := map[string][]string{}
-			for k, v := range f.Menaion {
-				if !strings.HasPrefix(k, "gvespers.") && k != "vespers.great" && !strings.HasPrefix(k, "matins.polyeleos") && k != "matins.great_doxology" {
-					men[k] = v
-				}
+	sign := f.Sign
+	if f.Sign, err = p.lentSecondSign(ctx, day, sign); err != nil {
+		return nil, err
+	}
+	if f.Sign != sign && signRank[f.Sign] < signRank["doxology"] {
+		// The great vespers and the polyeleos of a second commemoration not
+		// kept (lentSecondSign) are not sung either: St Demetrius of
+		// Priluki (11 February), St Alexis (12 February), St Euthymius of
+		// Suzdal (1 April).
+		men := map[string][]string{}
+		for k, v := range f.Menaion {
+			if !reSecondFestal.MatchString(k) {
+				men[k] = v
 			}
-			f.Menaion = men
 		}
+		f.Menaion = men
 	}
 	if own != nil {
 		f.Sign = "saint_vigil"
@@ -731,6 +728,28 @@ func (p *Planner) daySign(ctx context.Context, md calendar.MonthDay) (string, er
 
 // firstSign: the sign of the day's first commemoration in the Typikon's
 // calendar.
+// reSecondFestal: the Menaion parts of a festal (doxology, polyeleos)
+// service that a «рядовая» service does not use.
+var reSecondFestal = regexp.MustCompile(`^(gvespers\.|vespers\.great$|lit\.|matins\.(polyeleos|great_doxology|magnification|gospel|prokeimenon|k_sedalen|ps50|praises))`)
+
+// lentSecondSign: on a weekday of the Fast the sign of a second (Russian)
+// commemoration is not kept — the doxology of St Euthymius of Novgorod (11
+// March) and St Macarius of Kalyazin (17 March), the polyeleos of St Alexis
+// (12 February, «могут быть перенесены на субботу») and St Cyril (14
+// February): «рядовая» services (Богослужебные указания, 25 и 27 февраля,
+// 24 и 30 марта 2026). The sign of the first service stays (24 February,
+// 9 March).
+func (p *Planner) lentSecondSign(ctx context.Context, day calendar.DayContext, sign string) (string, error) {
+	if !reLentWeekday.MatchString(lentWeekday(day.PaschaOffset)) || sign != "doxology" && sign != "polyeleos" {
+		return sign, nil
+	}
+	first, err := p.firstSign(ctx, day.Menaion)
+	if err != nil || signRank[first] >= signRank[sign] {
+		return sign, err
+	}
+	return first, nil
+}
+
 func (p *Planner) firstSign(ctx context.Context, md calendar.MonthDay) (string, error) {
 	ml, ok := p.Menaion.(metaLister)
 	if !ok {
@@ -766,8 +785,14 @@ func (p *Planner) greatFeastOf(ctx context.Context, d calendar.JDate, appendix b
 		}
 	}
 	sign, err := p.daySign(ctx, day.Menaion)
-	if err != nil || signRank[sign] >= signRank["polyeleos"] {
-		return err == nil, err
+	if err != nil {
+		return false, err
+	}
+	if kept, err := p.lentSecondSign(ctx, day, sign); err != nil || kept != sign {
+		return false, err // its great vespers not sung either
+	}
+	if signRank[sign] >= signRank["polyeleos"] {
+		return true, nil
 	}
 	// Include supplementary services (e.g. me.10.24p for the icon).
 	ids, err := p.Menaion.ListIDs(ctx, fmt.Sprintf("me.%02d.%02d", int(day.Menaion.Month), day.Menaion.Day))

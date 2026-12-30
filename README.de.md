@@ -1092,8 +1092,10 @@ Martyrikon und drei Prosomia des Triodions, ab «Verloren ist mir die
 Zuflucht» die alphabetischen Stichiren des hl. Andreas von Kreta mit ihren
 eigenen Versen, «Ehre» «О неизреченнаго Твоего благоутробия», «Jetzt» «О
 неизреченнаго снисхождения» (BU, 25. März 2026). Ein zweites (russisches)
-Gedächtnis mit dem Zeichen der Doxologie wird an Werktagen der Fastenzeit
-nicht gehalten: der gewöhnliche Gottesdienst (BU, 24. und 30. März 2026).
+Gedächtnis mit dem Zeichen der Doxologie oder des Polyeleos wird an
+Werktagen der Fastenzeit nicht gehalten: der gewöhnliche Gottesdienst (hl.
+Alexios am 12. Februar «kann auf Samstag verlegt werden», hl. Kyrill am 14.
+Februar; BU, 25. und 27. Februar, 24. und 30. März 2026).
 Einige Festkombinationen fehlen noch.
 Die Typika
 vor den vorgeweihten Gaben enden mit der Entlassung, ohne «Der Name des

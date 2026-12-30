@@ -343,3 +343,40 @@ func TestSaturdayVespersUsesFridayReadings(t *testing.T) {
 		}
 	}
 }
+
+// The polyeleos of a second (Russian) commemoration on a weekday of the
+// Fast is not kept (St Alexis, 12 February; St Cyril, 14 February:
+// Богослужебные указания, 25 и 27 февраля 2026): the Presanctified on the
+// eve and the daily vespers are «рядовые»; a first service's polyeleos
+// (24 February) still displaces them.
+func TestLentSecondSign(t *testing.T) {
+	d := lentDay(2, 3)
+	next := calendar.NewDayContext(d.AddDays(1))
+	md := fmt.Sprintf("%02d.%02d", int(next.Menaion.Month), next.Menaion.Day)
+	for _, tc := range []struct {
+		first, second, want string
+	}{
+		{"none", "polyeleos", "liturgy.presanctified"},
+		{"none", "doxology", "liturgy.presanctified"},
+		{"polyeleos", "", "liturgy.presanctified.unsupported"},
+	} {
+		c := lentVespersCorpus("w2_wed", []string{"lic.idiomelon.1", "lic.martyricon", "lic.prosomoion.1", "lic.prosomoion.2",
+			"lic.prosomoion.3", "lic.glory_now"}, d.AddDays(1), 1)
+		c.signs = map[string]string{"ty." + md + ".sign.1": tc.first}
+		c.ids = append(c.ids, "ty."+md+".sign.1", "me."+md+".vespers.great", "me."+md+".gvespers.paremia.1")
+		if tc.second != "" {
+			c.signs["ty."+md+".sign.2"] = tc.second
+			c.ids = append(c.ids, "ty."+md+".sign.2")
+		}
+		p, err := planLent(t, c, d, "liturgy")
+		rule := ""
+		if err != nil {
+			rule = err.Error()
+		} else {
+			rule = p.Rule
+		}
+		if !strings.Contains(rule, tc.want) || tc.want == "liturgy.presanctified" && rule != tc.want {
+			t.Errorf("%s/%s: %s, want %s", tc.first, tc.second, rule, tc.want)
+		}
+	}
+}

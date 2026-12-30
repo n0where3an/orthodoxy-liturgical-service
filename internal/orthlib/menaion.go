@@ -669,6 +669,10 @@ func parseMenaionVespers(d *Doc, prefix, path string) []corpus.Unit {
 				part, heading = "sticheron", text
 			case strings.HasPrefix(plain, "подобен"):
 				heading += " " + text
+			case part == "sticheron" && strings.HasPrefix(plain, "глас ") && strings.Contains(plain, "подобен"):
+				// «Глас д. Подобен: Яко добля:» on its own after «На
+				// Господи, воззвах, стихиры октоиха 3 и мелетиа 3» (12 February).
+				heading += " " + text
 			case reVerse.MatchString(plain):
 				// "Стих: С|лыши, дщи…" — the verse itself, drop cap inside.
 				pendingVerse = verseText(text)

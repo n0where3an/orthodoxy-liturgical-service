@@ -1207,8 +1207,9 @@ three prosomoia of the Triodion, from «Flight hath failed me» the
 alphabetical stichera of St Andrew of Crete with their own verses, «Glory»
 «О неизреченнаго Твоего благоутробия», «Now and ever» «О неизреченнаго
 снисхождения» (BU, 25 March 2026). A second (Russian) commemoration with the
-doxology sign is not kept on Lenten weekdays: the ordinary service (BU, 24
-and 30 March 2026). Some festal combinations remain unsupported.
+doxology or polyeleos sign is not kept on Lenten weekdays: the ordinary
+service (St Alexis on 12 February «may be moved to Saturday», St Cyril on 14
+February; BU, 25 and 27 February, 24 and 30 March 2026). Some festal combinations remain unsupported.
 The Typika before the Presanctified end
 with the dismissal, without «Blessed be the name of the Lord».
 
