@@ -125,6 +125,10 @@ nodes:
   - {id: come_3, include: come_let_us_worship}
   - {id: psalm_69, ref: ch.compline.psalm.69, performer: reader}
   - {id: psalm_142, ref: ch.gcompline.psalm.142, performer: reader}
+  # The Annunciation on Great Monday, its evening: «на повечерии, поклонов
+  # несть, точию по Слава в вышних, 3 поклоны: на тристом 3 поклоны… На
+  # конечном тристом 3 поклоны» (Типикон, гл. 48).
+  - {id: ann_metania_1, rubric: metania_three, audience: kliros, when: "rule == 'compline.holy_week.monday_evening.annunciation'"}
   - {id: doxology_1, ref: ch.compline.doxology.1, performer: reader}
   - {id: doxology_2, ref: ch.compline.doxology.2, performer: reader}
   - {id: doxology_3, ref: ch.compline.doxology.3, performer: reader}
@@ -167,16 +171,25 @@ nodes:
       - {id: doxology_5, ref: ch.compline.doxology.5, performer: reader}
       - {id: doxology_6, ref: ch.compline.doxology.6, performer: reader}
       - id: octoechos_canon
+        if_slot: canon
         unless_slot: great_canon
         when: "!three_bows"
         children:
-          - {id: canon_rubric, rubric: compline_canon, audience: kliros, when: "!(rule in ['compline.lent.friday', 'compline.lent.theodore_eve', 'compline.lent.lazarus_eve', 'compline.holy_week.monday_evening', 'compline.holy_week.tuesday_evening'])"}
+          - {id: canon_rubric, rubric: compline_canon, audience: kliros, when: "!(rule in ['compline.lent.friday', 'compline.lent.theodore_eve', 'compline.lent.friday.forefeast', 'compline.lent.lazarus_eve', 'compline.holy_week.monday_evening', 'compline.holy_week.tuesday_evening', 'compline.holy_week.monday_evening.annunciation'])"}
           # Holy Week: St Andrew's triode.
-          - {id: canon_holy_week_rubric, rubric: compline_holy_week_triode, audience: kliros, when: "rule in ['compline.holy_week.monday_evening', 'compline.holy_week.tuesday_evening']"}
+          - {id: canon_holy_week_rubric, rubric: compline_holy_week_triode, audience: kliros, when: "rule in ['compline.holy_week.monday_evening', 'compline.holy_week.tuesday_evening', 'compline.holy_week.monday_evening.annunciation']"}
           # Friday evenings in Lent: «покойный канон настоящаго гласа».
-          - {id: canon_departed_rubric, rubric: compline_canon_departed, audience: kliros, when: "rule in ['compline.lent.friday', 'compline.lent.theodore_eve']"}
+          - {id: canon_departed_rubric, rubric: compline_canon_departed, audience: kliros, when: "rule in ['compline.lent.friday', 'compline.lent.theodore_eve', 'compline.lent.friday.forefeast']"}
           - {id: canon_lazarus_rubric, rubric: compline_lazarus_canon, audience: kliros, when: "rule == 'compline.lent.lazarus_eve'"}
           - {id: canon, slot: canon, performer: reader}
+      # The canon of the Theotokos with the saint's of the Menaion
+      # (compline_saint_canon.go); «Достойно есть» after it.
+      - id: saint_canon_group
+        if_slot: saint_canon
+        children:
+          - {id: saint_canon_rubric, rubric: compline_saint_canon, audience: kliros}
+          - {id: saint_canon, slot: saint_canon, performer: reader}
+          - {id: saint_canon_truly_meet, ref: ch.lit.it_is_truly_meet, performer: reader}
       # Сырная седмица: трипеснец утренний (в дни Сретения) и канон святого,
       # чья служба приходится на сырную субботу.
       - id: compline_triode_group
@@ -196,7 +209,7 @@ nodes:
         children:
           - {id: moved_saint_rubric, rubric: compline_moved_saint, audience: kliros}
           - {id: moved_saint, slot: moved_saint, performer: reader}
-      - {id: cheesefare_truly_meet, ref: ch.lit.it_is_truly_meet, performer: reader, when: "cheesefare != '' || rule in ['compline.lent.friday', 'compline.lent.theodore_eve']"}
+      - {id: cheesefare_truly_meet, ref: ch.lit.it_is_truly_meet, performer: reader, when: "cheesefare != '' || rule in ['compline.lent.friday', 'compline.lent.theodore_eve', 'compline.lent.friday.forefeast']"}
       # Before Lazarus Saturday: «вместо Достойно, ирмос: Сотвори державу».
       - id: truly_meet_own
         if_slot: truly_meet
@@ -205,6 +218,7 @@ nodes:
           # Holy Week: «ирмос 9-я песни… за Достойно: и поклон до земли».
           - {id: truly_meet_prostration, rubric: holy_week_prostration, audience: kliros, when: "rule in ['compline.holy_week.monday_evening', 'compline.holy_week.tuesday_evening']"}
       - {id: trisagion_3, include: trisagion_to_our_father}
+      - {id: ann_metania_2, rubric: metania_three, audience: kliros, when: "rule == 'compline.holy_week.monday_evening.annunciation'"}
       # Holy Week: «по тристом кондак триоди, и по нем тропарь: Господи сил
       # с нами буди: и прочее по обычаю».
       - id: day_kontakion_group
@@ -253,6 +267,7 @@ nodes:
           - {id: ephrem_2, ref: ch.gcompline.ephrem.2, performer: reader}
           - {id: ephrem_3, ref: ch.gcompline.ephrem.3, performer: reader}
           - {id: trisagion_4, include: trisagion_to_our_father}
+          - {id: ann_metania_3, rubric: metania_three, audience: kliros, when: "rule == 'compline.holy_week.monday_evening.annunciation'"}
           - {id: lhm_12, ref: common.lord_have_mercy, performer: reader, repeat: 12}
       - {id: prayer_undefiled, ref: ch.compline.prayer.undefiled, performer: reader}
       - {id: prayer_grant_us, ref: ch.compline.prayer.grant_us, performer: reader}

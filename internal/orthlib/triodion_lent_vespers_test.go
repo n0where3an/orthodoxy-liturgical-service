@@ -82,6 +82,19 @@ func TestTriodionLentVespers(t *testing.T) {
 			t.Errorf("no tp.%s", k)
 		}
 	}
+	// Wednesday of the 5th week: St Andrew's 23 stichera with their verses,
+	// the 24th the «Слава»; «И ныне» the theotokion.
+	if n := count("w5_wed", "lic.andrew"); n != 23 {
+		t.Errorf("w5_wed: %d stichera of St Andrew, want 23", n)
+	}
+	for i := 1; i <= 23; i++ {
+		if !have[fmt.Sprintf("tp.w5_wed.vespers.lic.andrew.%d.verse", i)] {
+			t.Errorf("w5_wed: no verse of St Andrew's sticheron %d", i)
+		}
+	}
+	if !have["tp.w5_wed.vespers.lic.glory"] || !have["tp.w5_wed.vespers.lic.now"] {
+		t.Error("w5_wed: no «Слава» or «И ныне» at «Господи, воззвах»")
+	}
 	if n := count("w4_tue", "lic.prosomoion"); n != 6 { // «в минеи же оставляем»
 		t.Errorf("w4_tue: %d prosomoia, want 6", n)
 	}

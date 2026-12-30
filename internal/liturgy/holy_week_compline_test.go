@@ -13,7 +13,8 @@ import (
 // Holy Week, Palm Sunday to Wednesday evening (Типикон, гл. 49): St Andrew's
 // triode of the next day, the kontakion of the Triodion; small compline with
 // the bows on Sunday, great on Monday and Tuesday (the 9th ode's irmos for
-// «Достойно», «Господи сил»), small without the bows on Wednesday.
+// «Достойно», «Господи сил»), small without the bows on Wednesday and on
+// Thursday (dated Great Friday).
 func TestHolyWeekCompline(t *testing.T) {
 	g := lentenCorpusGenerator(t)
 	for _, c := range []struct {
@@ -45,6 +46,33 @@ func TestHolyWeekCompline(t *testing.T) {
 			"canon":    "ch.canon.ode.4,tp.great_thu.compline.canon.ode.4.irmosx2",
 			"troparia": "tp.great_thu.kontakion",
 		}, []string{"ch.lit.it_is_truly_meet", "#holy_week_bows", "common.prayers_of_holy_fathers"}, []string{"ch.gcompline.ephrem.1", "#lent_metania_1"}},
+		// The evening of the Annunciation (Типикон, гл. 48): on Great Monday
+		// great compline with only the bows appointed; on Great Tuesday small
+		// compline without the bows.
+		{calendar.MustJDate(2031, time.March, 26), "compline.holy_week.monday_evening.annunciation", map[string]string{
+			"canon":         "ch.canon.ode.2,tp.great_tue.compline.canon.ode.2.irmosx2",
+			"truly_meet":    "tp.great_tue.compline.canon.ode.9.irmos",
+			"day_kontakion": "tp.great_tue.kontakion",
+		}, []string{"#ann_metania_1", "#ann_metania_2", "#ann_metania_3", "ch.gcompline.ephrem.1", "#canon_holy_week_rubric"},
+			[]string{"#truly_meet_prostration", "#canon_rubric"}},
+		{calendar.MustJDate(2026, time.March, 26), "compline.holy_week.tuesday_evening.annunciation", map[string]string{
+			"canon":    "ch.canon.ode.3,tp.great_wed.compline.canon.ode.3.irmosx2",
+			"troparia": "tp.great_wed.kontakion",
+		}, []string{"ch.lit.it_is_truly_meet", "common.prayers_of_holy_fathers", "#canon_holy_week_rubric", "sl.dismissal.prefix.holy_week"},
+			[]string{"ch.gcompline.ephrem.1", "#lent_metania_1", "#canon_rubric"}},
+		// Great Thursday evening, dated Great Friday.
+		{calendar.MustJDate(2027, time.April, 17), "compline.holy_week.thursday_evening", map[string]string{
+			"canon":    "ch.canon.ode.5,tp.great_fri.compline.canon.ode.5.irmosx2",
+			"troparia": "tp.great_fri.kontakion",
+		}, []string{"ch.lit.it_is_truly_meet", "#canon_holy_week_rubric", "sl.dismissal.prefix.great_thursday",
+			"tp.great_fri.compline.canon.ode.9.theotokion,ch.canon.katavasia,tp.great_fri.compline.canon.ode.9.irmos"},
+			[]string{"ch.gcompline.ephrem.1", "#lent_metania_1", "sl.dismissal.prefix.holy_week"}},
+		// The Annunciation on Great Thursday: «кондак дне: Слава, и ныне,
+		// праздника».
+		{calendar.MustJDate(2061, time.March, 26), "compline.holy_week.thursday_evening.annunciation", map[string]string{
+			"canon":    "ch.canon.ode.5,tp.great_fri.compline.canon.ode.5.irmosx2",
+			"troparia": "tp.great_fri.kontakion,common.glory_now,me.03.25.kontakion.1",
+		}, nil, []string{"ch.gcompline.ephrem.1"}},
 	} {
 		var b bytes.Buffer
 		p, err := g.Generate(context.Background(), Request{Date: c.date, Service: "compline", Params: Params{Priest: true}, Mode: "kliros", Lang: "cu"}, &b)

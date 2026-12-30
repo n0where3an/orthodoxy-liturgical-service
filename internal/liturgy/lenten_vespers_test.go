@@ -242,8 +242,35 @@ func TestPresanctified(t *testing.T) {
 	})
 	t.Run("Wednesday of the 5th week", func(t *testing.T) {
 		d := lentDay(5, 3)
-		c := lentVespersCorpus("w5_wed", []string{"lic.idiomelon.1"}, d.AddDays(1), 1)
-		if _, err := planLent(t, c, d, "liturgy"); err == nil || !strings.Contains(err.Error(), "liturgy.presanctified.unsupported") {
+		tp := "tp.w5_wed.vespers."
+		keys := []string{"lic.idiomelon.1", "lic.martyricon", "lic.prosomoion.1", "lic.prosomoion.2", "lic.prosomoion.3",
+			"lic.glory", "lic.now"}
+		for i := 1; i <= 23; i++ {
+			keys = append(keys, fmt.Sprintf("lic.andrew.%d", i), fmt.Sprintf("lic.andrew.%d.verse", i))
+		}
+		c := lentVespersCorpus("w5_wed", keys, d.AddDays(1), 1)
+		p, err := planLent(t, c, d, "liturgy")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.Rule != "liturgy.presanctified.w5_wed" {
+			t.Fatalf("rule %s", p.Rule)
+		}
+		var want []string
+		for i, st := range []string{"lic.idiomelon.1", "lic.idiomelon.1", "lic.martyricon", "lic.prosomoion.1",
+			"lic.prosomoion.2", "lic.prosomoion.3"} {
+			want = append(want, fmt.Sprintf("ch.vespers.lic.verse.%d", 12+i), tp+st)
+		}
+		for i := 1; i <= 23; i++ {
+			want = append(want, fmt.Sprintf("%slic.andrew.%d.verse", tp, i), fmt.Sprintf("%slic.andrew.%d", tp, i))
+		}
+		check(t, p, map[string]string{
+			"lord_i_call": strings.Join(want, ",") + ",common.glory," + tp + "lic.glory,common.and_now," + tp + "lic.now",
+			"kathisma":    "ps.kathisma.7.1,ps.kathisma.7.2,ps.kathisma.7.3",
+		})
+		// Without St Andrew's stichera: an error, not a short service.
+		c = lentVespersCorpus("w5_wed", keys[:7], d.AddDays(1), 1)
+		if _, err := planLent(t, c, d, "liturgy"); err == nil || !strings.Contains(err.Error(), "St Andrew") {
 			t.Errorf("%v", err)
 		}
 	})

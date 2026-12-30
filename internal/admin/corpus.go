@@ -162,10 +162,14 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 		return err
 	}
 
+	// Each stage is stamped with the time since the import began, and the
+	// summary ends with the whole import's.
+	start := time.Now()
 	progress := o.progress
 	stage := func(format string, args ...any) {
 		if progress != nil {
-			fmt.Fprintln(progress, paintProgress(progress, cli.Msg, fmt.Sprintf(format, args...)))
+			msg := "[" + elapsed(time.Since(start)) + "] " + fmt.Sprintf(format, args...)
+			fmt.Fprintln(progress, paintProgress(progress, cli.Msg, msg))
 		}
 	}
 	stage("Preparing corpus...")
@@ -534,7 +538,18 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			o.say(cli.Debug, "warning: %s", w)
 		}
 	}
+	o.say(cli.OK, "import took %s", elapsed(time.Since(start)))
 	return nil
+}
+
+// elapsed: a duration as m:ss (h:mm:ss from an hour).
+func elapsed(d time.Duration) string {
+	d = d.Round(time.Second)
+	h, m, sec := int(d.Hours()), int(d.Minutes())%60, int(d.Seconds())%60
+	if h > 0 {
+		return fmt.Sprintf("%d:%02d:%02d", h, m, sec)
+	}
+	return fmt.Sprintf("%d:%02d", m, sec)
 }
 
 func duplicateIDs(us []corpus.Unit) []string {

@@ -35,12 +35,18 @@ nodes:
   - id: canon_group
     if_slot: canon
     children:
-      - {id: canon_rubric, rubric: compline_canon, audience: kliros, when: "rule != 'compline.cheesefare_saturday' && rule != 'compline.lent.orthodoxy_evening' && !(rule in ['compline.holy_week.palm_evening', 'compline.holy_week.wednesday_evening'])"}
+      - {id: canon_rubric, rubric: compline_canon, audience: kliros, when: "rule != 'compline.cheesefare_saturday' && rule != 'compline.lent.orthodoxy_evening' && !(rule in ['compline.holy_week.palm_evening', 'compline.holy_week.wednesday_evening', 'compline.holy_week.tuesday_evening.annunciation', 'compline.holy_week.thursday_evening', 'compline.holy_week.thursday_evening.annunciation'])"}
       # Страстная седмица: трипеснец Андрея Критского.
-      - {id: canon_holy_week_rubric, rubric: compline_holy_week_triode, audience: kliros, when: "rule in ['compline.holy_week.palm_evening', 'compline.holy_week.wednesday_evening']"}
+      - {id: canon_holy_week_rubric, rubric: compline_holy_week_triode, audience: kliros, when: "rule in ['compline.holy_week.palm_evening', 'compline.holy_week.wednesday_evening', 'compline.holy_week.tuesday_evening.annunciation', 'compline.holy_week.thursday_evening', 'compline.holy_week.thursday_evening.annunciation']"}
       - {id: canon_prophets_rubric, rubric: compline_prophets_canon, audience: kliros, when: "rule == 'compline.lent.orthodoxy_evening'"}
       - {id: canon_departed_rubric, rubric: compline_canon_departed, audience: kliros, when: "rule == 'compline.cheesefare_saturday'"}
       - {id: canon, slot: canon, performer: reader}
+  # Канон Богородицы и канон святого минеи вкупе (compline_saint_canon.go).
+  - id: saint_canon_group
+    if_slot: saint_canon
+    children:
+      - {id: saint_canon_rubric, rubric: compline_saint_canon, audience: kliros}
+      - {id: saint_canon, slot: saint_canon, performer: reader}
   # Сырная седмица: трипеснец утренний (в дни Сретения) и канон святого,
   # чья служба приходится на сырную субботу.
   # Неделя Православия вечером: «таже стихиры пророком».

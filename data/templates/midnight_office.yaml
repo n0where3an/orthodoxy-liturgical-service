@@ -4,10 +4,22 @@
 # Трисвятое, тропари «Се Жених грядет», «День оный страшный», «Тебе
 # необоримую стену», молитвы, с 22 сентября до Недели ваий — молитвы свт.
 # Василия Великого; «Приидите», Пс 120 и 133, тропари за усопших, отпуст.
+#
+# Великий пост (slot lent; Типикон, гл. 49): «полунощницу всю с поклоны. В
+# начале трисвятаго, поклоны 3: на Приидите поклонимся, поклоны 3. На
+# непорочнах, на коейждо славе поклоны 3. По Верую… трисвятое, поклоны 3. По
+# Иже на всякое время, и по Честнейшую, по возгласе Боже ущедри ны: творим
+# поклоны 3 великия… молитву святаго Ефрема… Таже малых 12… и паки… молитву
+# всю… Таже молитву: Владыко Боже Отче Вседержителю: Посем, Приидите
+# поклонимся: поклоны 3… трисвятое: поклоны 3».
 
 service: midnight_office
 nodes:
   - {id: title, ref: ch.midnight.title, heading: true}
+  - id: lent_bows_start
+    if_slot: lent
+    children:
+      - {id: lent_bows_start_rubric, rubric: midnight_lent_bows, audience: kliros}
   - {id: beginning, include: usual_beginning}
   - {id: psalms_rubric, rubric: psalms}
   - {id: psalm_50, ref: ch.psalm.50, performer: reader}
@@ -15,11 +27,27 @@ nodes:
   - {id: kathisma_rubric, rubric: kathisma, audience: kliros}
   - {id: k_stasis_1, slot: kathisma, index: 1, performer: reader}
   - {id: k_doxology_1, include: stasis_doxology}
+  - id: lent_bows_k1
+    if_slot: lent
+    children:
+      - {id: lent_metania_k1, rubric: metania_three, audience: kliros}
   - {id: k_stasis_2, slot: kathisma, index: 2, performer: reader}
   - {id: k_doxology_2, include: stasis_doxology}
+  - id: lent_bows_k2
+    if_slot: lent
+    children:
+      - {id: lent_metania_k2, rubric: metania_three, audience: kliros}
   - {id: k_stasis_3, slot: kathisma, index: 3, performer: reader}
   - {id: k_doxology_3, include: stasis_doxology}
+  - id: lent_bows_k3
+    if_slot: lent
+    children:
+      - {id: lent_metania_k3, rubric: metania_three, audience: kliros}
   - {id: creed, ref: common.creed, performer: reader}
+  - id: lent_bows_creed
+    if_slot: lent
+    children:
+      - {id: lent_metania_creed, rubric: metania_three, audience: kliros}
   - {id: trisagion, include: trisagion_to_our_father}
 
   - id: festal_troparion
@@ -35,8 +63,14 @@ nodes:
       - {id: and_now, ref: common.and_now, performer: reader}
       - {id: theotokion, ref: ch.midnight.theotokion, performer: reader}
   - {id: prayers, include: midnight_prayers}
+  - id: lent_ephrem
+    if_slot: lent
+    children:
+      - {id: lent_ephrem_prayer, include: lenten_ephrem}
+  # «По Честнейшую, г поклоны великия» (Типикон, гл. 48, 24 февраля; гл. 49,
+  # понедельник 1-й седмицы поста).
+  - {id: bows, include: three_bows, when: "lent_polyeleos || cheesefare in ['wed', 'fri'] || rule == 'midnight.lent.first_monday'"}
   - {id: master, ref: ch.midnight.prayer.master, performer: reader}
-  - {id: bows, include: three_bows, when: "lent_polyeleos || cheesefare in ['wed', 'fri']"}
   - id: basil
     if_slot: basil_prayers
     children:

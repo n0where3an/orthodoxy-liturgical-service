@@ -190,6 +190,17 @@ func (ed *Editions) Edition(converted string) (string, bool) {
 	if reBracket.MatchString(span) {
 		return "", false
 	}
+	// The editions drop a drop-cap initial (Триодь, the alphabetical
+	// stichera of St Andrew: «Яжестию» for «Тяжестию»): the corpus's letter.
+	if loc := reEdWord.FindStringIndex(span); loc != nil {
+		w := []rune(span[loc[0]:loc[1]])
+		cw := []rune(words[0])
+		if len(cw) == len(w)+1 && string(cw[1:]) == edNorm(string(w)) {
+			init := []rune(conv[0])[0]
+			w[0] = unicode.ToLower(w[0])
+			span = span[:loc[0]] + string(init) + string(w) + span[loc[1]:]
+		}
+	}
 	// Stress: from the converted word to the edition's, by the number of
 	// the stressed vowel; every polysyllable must get one.
 	var b strings.Builder
@@ -243,7 +254,8 @@ func Units(cu []corpus.Unit, ed *Editions) (units []corpus.Unit, fromEditions in
 		}
 		body := Text(u.Body)
 		src := ConvertedSource.ID
-		if ed != nil {
+		// A text composed at import (a refrain) is in no edition.
+		if gen, _ := u.Meta["generated"].(bool); ed != nil && !gen {
 			if e, ok := ed.Edition(body); ok {
 				body, src = e, EditionSource.ID
 				fromEditions++

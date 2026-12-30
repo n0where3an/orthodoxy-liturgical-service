@@ -25,8 +25,8 @@ func TestImportTriodionCompline(t *testing.T) {
 		got[u.ID] = u.Body
 		t.Logf("%s [%d] %.70s", u.ID, u.Tone, u.Body)
 	}
-	if len(units) != 263 { // the prophets 46, Lazarus 86, Holy Week 131
-		t.Errorf("%d units, want 263", len(units))
+	if len(units) != 294 { // the prophets 46, Lazarus 86, Holy Week 131 + 31
+		t.Errorf("%d units, want 294", len(units))
 	}
 	for id, want := range map[string]string{
 		"tp.w2_mon.compline.canon.ode.1.irmos":         "коня и всадника",

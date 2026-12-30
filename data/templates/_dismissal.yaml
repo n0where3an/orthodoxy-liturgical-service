@@ -1,10 +1,20 @@
 # Отпуст часа (дневной). Без священника — «Молитвами святых отец».
+# «Грядый Господь на вольную страсть» — «в ту же неделю [ваий] вечера» до
+# Великого четверга (Служебник), и на повечерии в среду вечером.
 nodes:
   - {id: glory_to_thee, ref: sl.dismissal.glory_to_thee_christ_god, performer: priest, voice: aloud, when: priest}
   - {id: glory_now, ref: common.glory_now, performer: reader, when: priest}
   - {id: lhm_3, ref: common.lord_have_mercy, performer: reader, repeat: 3, when: priest}
   - {id: bless, ref: common.bless, performer: reader, when: priest}
-  - {id: holy_week_prefix, ref: sl.dismissal.prefix.holy_week, performer: priest, voice: aloud, when: "priest && pascha_offset in [-6, -5, -4] && !feast_day"}
+  - {id: holy_week_prefix, ref: sl.dismissal.prefix.holy_week, performer: priest, voice: aloud, when: "priest && (pascha_offset in [-6, -5, -4] || rule == 'compline.holy_week.wednesday_evening') && !feast_day"}
+  # Great Thursday evening, the midnight office of Great Thursday: «Иже за
+  # превосходящую благость» («в великий
+  # четверток», Служебник).
+  - {id: great_thursday_prefix, ref: sl.dismissal.prefix.great_thursday, performer: priest, voice: aloud, when: "priest && (rule in ['compline.holy_week.thursday_evening', 'compline.holy_week.thursday_evening.annunciation'] || rule == 'midnight.holy_week.thursday_friday' && pascha_offset == -3)"}
+  # Great Friday evening (dated Holy Saturday), the midnight office of Great
+  # Friday: «Иже оплевания, и биения, и
+  # заушения» («во святый и великий пяток», Служебник).
+  - {id: passion_prefix, ref: sl.dismissal.prefix.passion, performer: priest, voice: aloud, when: "priest && (rule == 'compline.great_friday' || rule == 'midnight.holy_week.thursday_friday' && pascha_offset == -2)"}
   - {id: dismissal, ref: sl.dismissal.daily, performer: priest, voice: aloud, when: priest}
   - {id: dismissal_reader, ref: common.prayers_of_holy_fathers, performer: reader, when: "!priest"}
   - {id: amen, ref: common.amen, performer: reader}

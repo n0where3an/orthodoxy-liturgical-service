@@ -28,8 +28,10 @@ import (
 //     9) — tp.great_mon.compline.*; Monday evening (vt_vel.hip, odes 2, 8, 9;
 //     the 2nd ode twice, «Иный»: canon.ode.2.2.*) — tp.great_tue; Tuesday
 //     evening (sr_vel.hip, odes 3, 8, 9) — tp.great_wed; Wednesday evening
-//     (cht_vel.hip, odes 4, 8, 9) — tp.great_thu. Each with a sedalen after
-//     its first ode.
+//     (cht_vel.hip, odes 4, 8, 9) — tp.great_thu, each of these with a
+//     sedalen after its first ode; Thursday evening (pt_vel.hip, odes 5, 8,
+//     9; Типикон, гл. 49: «трипеснец поется, глас 8, песнь 5, ирмос: Мрак
+//     души моея») — tp.great_fri.
 //
 // Units:
 //
@@ -49,6 +51,7 @@ var triodionComplines = []struct {
 	{"great_tue", "vt_vel.hip", "", "повечерие глаголем", []int{2, 8, 9}, true},
 	{"great_wed", "sr_vel.hip", "", "на немже поем", []int{3, 8, 9}, true},
 	{"great_thu", "cht_vel.hip", "", "на немже поем", []int{4, 8, 9}, true},
+	{"great_fri", "pt_vel.hip", "", "повечерие глаголем", []int{5, 8, 9}, true},
 }
 
 // reTriadikon: «Троичен:» (Holy Week).
@@ -127,7 +130,8 @@ loop:
 		case state == before:
 			continue
 		case strings.HasPrefix(plain, "вместо достойно"),
-			strings.Contains(plain, "на утрени"), strings.HasPrefix(plain, "ведомо"):
+			strings.Contains(plain, "на утрени"), strings.HasPrefix(plain, "ведомо"),
+			strings.HasPrefix(plain, "последование"):
 			break loop
 		case strings.HasPrefix(plain, "песнь "):
 			if nOde >= len(odes) {
@@ -220,7 +224,7 @@ loop:
 	if day == "w2_mon" && (!seen["sedalen"] || !seen["sticheron.theotokion"]) {
 		warnings = append(warnings, fmt.Sprintf("%s: no sedalen or stichera of the prophets", path))
 	}
-	if strings.HasPrefix(day, "great_") && !seen["sedalen"] {
+	if strings.HasPrefix(day, "great_") && day != "great_fri" && !seen["sedalen"] {
 		warnings = append(warnings, fmt.Sprintf("%s: no sedalen", path))
 	}
 	if day == "great_tue" {

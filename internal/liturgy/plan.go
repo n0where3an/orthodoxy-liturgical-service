@@ -434,6 +434,26 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if f.Sign, err = p.daySign(ctx, day.Menaion); err != nil {
 		return nil, err
 	}
+	if reLentWeekday.MatchString(lentWeekday(day.PaschaOffset)) && f.Sign == "doxology" {
+		// A weekday of the Fast: the doxology of a second (Russian)
+		// commemoration is not kept — St Euthymius of Novgorod (11 March),
+		// St Macarius of Kalyazin (17 March): «рядовая» services
+		// (Богослужебные указания, 24 и 30 марта 2026).
+		if f.Sign, err = p.firstSign(ctx, day.Menaion); err != nil {
+			return nil, err
+		}
+		// Its great vespers (St Demetrius of Priluki, 11 February; St
+		// Euthymius of Suzdal, 1 April) is not sung either.
+		if signRank[f.Sign] < signRank["doxology"] {
+			men := map[string][]string{}
+			for k, v := range f.Menaion {
+				if !strings.HasPrefix(k, "gvespers.") && k != "vespers.great" && !strings.HasPrefix(k, "matins.polyeleos") && k != "matins.great_doxology" {
+					men[k] = v
+				}
+			}
+			f.Menaion = men
+		}
+	}
 	if own != nil {
 		f.Sign = "saint_vigil"
 	}
@@ -582,6 +602,11 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
 		}
 	}
+	if lentMenaionComplines[r.ID] {
+		if err := p.lentMenaionCompline(ctx, f, slots); err != nil {
+			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+		}
+	}
 	if service == "compline" && f.Day.Date.Month() == time.March {
 		if err := p.annunciationCompline(ctx, f, slots); err != nil {
 			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
@@ -700,6 +725,24 @@ func (p *Planner) daySign(ctx context.Context, md calendar.MonthDay) (string, er
 		if signRank[s] > signRank[sign] {
 			sign = s
 		}
+	}
+	return sign, nil
+}
+
+// firstSign: the sign of the day's first commemoration in the Typikon's
+// calendar.
+func (p *Planner) firstSign(ctx context.Context, md calendar.MonthDay) (string, error) {
+	ml, ok := p.Menaion.(metaLister)
+	if !ok {
+		return "", nil
+	}
+	signs, err := ml.UnitMeta(ctx, []string{fmt.Sprintf("ty.%02d.%02d.sign.1", int(md.Month), md.Day)}, "sign")
+	if err != nil {
+		return "", err
+	}
+	sign := "none"
+	for _, s := range signs {
+		sign = s
 	}
 	return sign, nil
 }

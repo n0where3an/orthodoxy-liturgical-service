@@ -19,12 +19,18 @@
 # evenings, before the vigil (compline.lent.*).
 #
 # Not served: on the eve of a vigil (a twelve feast, a saint with a vigil) —
-# compline is not sung before the all-night vigil. Great Friday evening: the
-# canon of the Lament of the Theotokos (compline.great_friday). Palm Sunday
-# to Wednesday evenings: St Andrew's triodes (compline.holy_week.*).
-# Recognised but not yet implemented: a canon of the Menaion
-# sung at compline (forefeasts, a saint's service moved there) — but in the
-# days of the Annunciation (annunciation_compline.go).
+# compline is not sung before the all-night vigil. Holy Week: Palm Sunday to
+# Thursday evenings, the triodes of the Triodion (compline.holy_week.*); Great
+# Friday evening, dated Holy Saturday — every compline belongs to the next
+# day — the canon of the Lament of the Theotokos (compline.great_friday).
+# A service of the Menaion at Lent's complines: the saints from Lazarus
+# Saturday to Thomas Sunday sung ahead, the services moved there
+# (lent_menaion_compline.go, lent_friday_compline.go,
+# annunciation_compline.go), in the full order — with the canon of the
+# Theotokos (saint_canon) or alone (moved_saint), the molebnye refrains, the
+# sessional hymn, kontakion and stichera (compline_saint_canon.go). Not yet:
+# the forefeasts at compline outside Lent; the Annunciation on Great Friday
+# and Saturday.
 
 - id: compline.annunciation.saturday
   service: compline
@@ -99,9 +105,8 @@
 # Theotokos. The Menaion's saints of the Sundays are sung on Friday evening
 # («последование минеи, прилучающихся святых в субботы и недели святыя
 # четыредесятницы, поется в повечериях… Тако творим во всех пятках в
-# вечер», Типикон, гл. 49), not here. Not here: the Annunciation on Sunday
-# (Monday the 26th: «повечерие малое, без поклонов… на немже глаголем канон
-# рядовый минеи», Типикон, гл. 48, 25 марта).
+# вечер», Типикон, гл. 49), not here; Monday the 26th after the Annunciation
+# on Sunday: compline.lent.annunciation_leave.
 - id: compline.lent.sunday_evening
   service: compline
   priority: 304
@@ -164,13 +169,14 @@
 # упокой: И отпуст малый». The canon for the departed of the tone as on the
 # Cheesefare Saturday («в гробницы»: the Octoechos's, read). The coming
 # Sunday's saint of the Menaion follows (lent_friday_compline.go). Not here:
-# the Annunciation on the 24th to the 26th (its Mark chapters).
+# the Annunciation on the 24th and 25th (compline.lent.friday.forefeast,
+# compline.lent.vigil); the leave-taking on the 26th is an ordinary Friday.
 - id: compline.lent.friday
   service: compline
   priority: 304
   when: >-
     pascha_offset in [-36, -29, -22] && !feast_day && !menaion_litiya &&
-    !(month == 3 && day >= 24 && day <= 26)
+    !(month == 3 && day >= 24 && day <= 25)
   template: great_compline
   slots: &lent_friday
     troparia_1:
@@ -196,6 +202,22 @@
     troparia_1: {from: unit, refs: [me.02.17.troparion.1, common.glory_now, ch.theotokion.dismissal.2.sat]}
     kontakion: {from: unit, refs: [tp.sat_lent1.kontakion]}
 
+# The forefeast of the Annunciation on the Saturday of the 3rd or 4th week:
+# «в пяток вечера… Повечерие поем великое без поклонов. По 1-м тристом,
+# вместо Просвети очи мои: глаголем тропарь предпразднства: Днесь
+# всемирныя: По 2-м тристом тропари обычныя: Помилуй нас Господи: Канон
+# октоиха мертвен. По Достойно: кондак предпразднства» (Типикон, гл. 48, 24
+# марта). The Sunday is the feast: no saint moved here.
+- id: compline.lent.friday.forefeast
+  service: compline
+  priority: 304
+  when: pascha_offset in [-29, -22] && month == 3 && day == 24 && !menaion_litiya
+  template: great_compline
+  slots:
+    <<: *lent_friday
+    troparia_1: {from: unit, refs: [me.03.24.troparion.1]}
+    kontakion: {from: unit, refs: [me.03.24.kontakion.1]}
+
 # The 5th week, the eve of the Akathist Saturday: «повечерие же малое и
 # полунощницу поем в келлиах. Канон мертвен гласа поем в гробницы»
 # (Типикон, гл. 49): small compline without the bows, the canon for the
@@ -206,7 +228,7 @@
   priority: 304
   when: >-
     pascha_offset == -15 && !feast_day && !menaion_litiya &&
-    !(month == 3 && (day == 25 || day == 26))
+    !(month == 3 && day == 25)
   slots:
     canon: *departed_canon
     troparia: {from: compline_troparia}
@@ -249,6 +271,26 @@
         - choir: "@compline.canon.ode.9.irmos"
     kontakion: {from: unit, refs: [tp.lazarus.kontakion]}
 
+# The Annunciation on a Sunday of Lent, its leave-taking on Monday (Sunday
+# evening): «повечерие малое, без поклонов, поклоны от Слава в вышних: на
+# немже глаголем канон рядовый минеи» (Типикон, гл. 48, 25 марта) — the 26th's
+# canons in the order of the saints' (lent_menaion_compline.go).
+- id: compline.lent.annunciation_leave
+  service: compline
+  priority: 304
+  when: weekday == 1 && month == 3 && day == 26 && pascha_offset >= -27 && pascha_offset <= -13 && !menaion_litiya
+  slots: *lent_sunday_evening
+
+# A feast or a saint with the litiya in Great Lent, outside Holy Week: the
+# vigil the evening before, no compline (as compline.vigil) — the
+# Annunciation on a Sunday (Palm Sunday too) or a Monday, the local saints
+# of the litiya.
+- id: compline.lent.vigil
+  service: compline
+  priority: 301
+  when: pascha_offset >= -48 && pascha_offset <= -6 && (feast_day || menaion_litiya)
+  unsupported: "Под праздник со всенощным бдением повечерие не совершается"
+
 # Saturday evenings before the Sundays of Great Lent, the 1st to the 5th, and
 # Palm Sunday (dated Sunday): the vigil is served (vespers.triodion.
 # lent_sunday, vespers.triodion.palm), so is no compline — as before any
@@ -269,13 +311,14 @@
 - id: compline.great_friday
   service: compline
   priority: 310
-  # Great Friday evening (the Triodion, sub_vel.hip: «повечерие же поем в
-  # келлиах»; tp.great_fri.compline.*): small compline with the
+  # Great Friday evening, dated Holy Saturday as every compline the next day
+  # (the Triodion, sub_vel.hip: «повечерие же поем в
+  # келлиах»; tp.great_sat.compline.*): small compline with the
   # canon «on the Lament of the Most Holy Theotokos» of Symeon the Logothete
   # (6th tone), sung; after the 6th ode the kontakion «Нас ради распятаго»
   # and the ikos; instead of «Достойно есть» the 9th ode's irmos «Бога
   # человеком невозможно видети»; after the Trisagion the kontakion.
-  when: triodion_day == "great_fri" && !feast_day
+  when: triodion_day == "great_sat" && !feast_day
   slots:
     # The irmos twice, the troparia with «Слава Тебе, Боже наш, слава Тебе»,
     # «Слава» and «И ныне» their own, the irmos «оба лика вкупе».
@@ -364,6 +407,20 @@
 - {id: compline.loaves.theophany, slot: loaves, service: compline, priority: 50, when: "month == 1 && day == 6", fill: {from: unit, refs: [sl.vespers.loaves_prayer]}}
 - {id: compline.loaves.none, slot: loaves, service: compline, priority: 10, when: "true", fill: {from: none}}
 
+# Wednesday evening of the 5th week, before the Great Canon: «повечерие же
+# глаголем малое въ келлiахъ безъ поклонwвъ. По тристомъ кондакъ андреева
+# канwна» (Типикон, гл. 49); no canons (Богослужебные указания 2026). Not
+# when the canon is moved to Tuesday: «минеи же святаго поем на повечерии»
+# (гл. 48, 25 марта; annunciation_compline.go).
+- id: compline.lent.great_canon_eve
+  service: compline
+  priority: 306
+  when: >-
+    triodion_day == "w5_thu" && feast == "" && !feast_day && !menaion_litiya && !(month == 3 && day >= 23 && day <= 26)
+  slots:
+    canon: {from: none}
+    troparia: {from: unit, refs: [tp.w5_thu.great.kontakion]}
+
 - id: compline.great.lent.mon_wed
   service: compline
   priority: 305
@@ -434,16 +491,18 @@
 # evening, the bows in church ceased after the Presanctified: small compline,
 # kontakion «Хлеб прием», «и прочее повечерия малаго по обычаю: и отпуст. И
 # творим поклоны три вси равно косно». Not on the Annunciation (the vigil) nor
-# on the 26th of March (its afterfeast: Типикон, гл. 48 — not yet).
+# on the 26th of March before Monday and Tuesday evenings' own rules
+# (compline.holy_week.*.annunciation).
 - id: compline.holy_week.palm_evening
   service: compline
   priority: 304
-  when: pascha_offset == -6 && !feast_day && !(month == 3 && day == 26)
+  when: pascha_offset == -6 && !feast_day
   slots:
     canon: &holy_week_triode
       # odes: the triode's; end: its last irmos «оба лика вкупе» here, not
-      # for «Достойно» (great compline: the truly_meet slot).
-      let: {odes: "[1, 8, 9]", end: "true"}
+      # for «Достойно» (great compline: the truly_meet slot); sedalen: after
+      # the first ode (none on Thursday evening).
+      let: {odes: "[1, 8, 9]", end: "true", sedalen: "true"}
       seq:
         - each: {var: o, in: "odes"}
           seq:
@@ -483,7 +542,7 @@
               seq:
                 - reader: ch.canon.katavasia
                 - choir: "@compline.canon.ode.${o == 2 ? '2.2' : string(o)}.irmos"
-            - when: o == odes[0]
+            - when: o == odes[0] && sedalen
               seq:
                 - reader: "@compline.sedalen"
     troparia:
@@ -496,11 +555,11 @@
   priority: 304
   when: pascha_offset == -5 && !feast_day && !(month == 3 && day == 26)
   template: great_compline
-  slots:
+  slots: &holy_week_monday
     <<: *lent_slots
     canon:
       <<: *holy_week_triode
-      let: {odes: "[2, 8, 9]", end: "false"}
+      let: {odes: "[2, 8, 9]", end: "false", sedalen: "true"}
     truly_meet: &holy_week_irmos
       seq:
         - choir: "@compline.canon.ode.9.irmos"
@@ -517,28 +576,77 @@
     <<: *lent_tue_thu
     canon:
       <<: *holy_week_triode
-      let: {odes: "[3, 8, 9]", end: "false"}
+      let: {odes: "[3, 8, 9]", end: "false", sedalen: "true"}
     truly_meet: *holy_week_irmos
     day_kontakion: *holy_week_kontakion
+
+# The evening of the Annunciation in Holy Week (Типикон, гл. 48, 25 марта).
+# On Great Monday: «на повечерии, поклонов несть, точию по Слава в вышних, 3
+# поклоны: на тристом 3 поклоны: в конец, три поклоны великия, и 12 малых. На
+# конечном тристом 3 поклоны: поем же трипеснец кир Андреа» — the Monday
+# evening's great compline, those bows only (no prostration after the irmos).
+# On Great Tuesday: «повечерие же поем малое без поклонов: поем же и
+# трипеснец на нем кир Андреа Критскаго». On Great Wednesday: «повечерие же
+# поем по предписанному» (compline.holy_week.wednesday_evening); in the week
+# of Palms no word of it — as usual (compline.holy_week.palm_evening). On Great
+# Thursday: compline.holy_week.thursday_evening.annunciation.
+- id: compline.holy_week.monday_evening.annunciation
+  service: compline
+  priority: 304
+  when: pascha_offset == -5 && month == 3 && day == 26
+  template: great_compline
+  slots: *holy_week_monday
+
+- id: compline.holy_week.tuesday_evening.annunciation
+  service: compline
+  priority: 304
+  when: pascha_offset == -4 && month == 3 && day == 26
+  slots:
+    canon:
+      <<: *holy_week_triode
+      let: {odes: "[3, 8, 9]", end: "true", sedalen: "true"}
+    troparia: *holy_week_kontakion
 
 - id: compline.holy_week.wednesday_evening
   service: compline
   priority: 304
-  when: pascha_offset == -3 && !feast_day && !(month == 3 && day == 26)
+  when: pascha_offset == -3 && !feast_day
   slots:
     canon:
       <<: *holy_week_triode
-      let: {odes: "[4, 8, 9]", end: "true"}
+      let: {odes: "[4, 8, 9]", end: "true", sedalen: "true"}
     troparia: *holy_week_kontakion
 
-# Great Friday evening's compline is dated Great Friday, as its vespers
-# (compline.great_friday); Holy Saturday evening is the midnight office of
-# Pascha.
-- id: compline.holy_week.great_saturday
+# Great Thursday evening (dated Great Friday): «повечерие же глаголем малое:
+# на немже трипеснец поется, глас 8, песнь 5, ирмос: Мрак души моея: по
+# дважды, тропари колико их есть. последи ирмос оба лика вкупе, и по тристом
+# кондак: Нас ради распятаго: и прочее, и отпуст» (Типикон, гл. 49; the
+# Triodion, pt_vel.hip; tp.great_fri.compline.*). The Annunciation on Great
+# Thursday: «повечерие поем малое, с трипеснцем. По тристом кондак дне:
+# Слава, и ныне, праздника» (Типикон, гл. 48, 25 марта).
+- id: compline.holy_week.thursday_evening
   service: compline
   priority: 304
-  when: triodion_day == "great_sat" && !feast_day
-  unsupported: "Повечерие Великого пятка вечером — под датой Великого пятка; в Великую субботу вечером повечерия нет"
+  when: triodion_day == "great_fri" && !feast_day && !(month == 3 && day == 26)
+  slots:
+    canon:
+      <<: *holy_week_triode
+      let: {odes: "[5, 8, 9]", end: "true", sedalen: "false"}
+    troparia: *holy_week_kontakion
+
+- id: compline.holy_week.thursday_evening.annunciation
+  service: compline
+  priority: 304
+  when: triodion_day == "great_fri" && month == 3 && day == 26
+  slots:
+    canon:
+      <<: *holy_week_triode
+      let: {odes: "[5, 8, 9]", end: "true", sedalen: "false"}
+    troparia:
+      seq:
+        - reader: "@kontakion"
+        - reader: common.glory_now
+        - reader: me.03.25.kontakion.1
 
 - id: compline.vigil
   service: compline

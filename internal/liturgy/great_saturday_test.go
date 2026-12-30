@@ -11,7 +11,7 @@ import (
 )
 
 // greatSaturdayCorpus: the Triodion's services of Great Saturday, and
-// Friday's compline (tp.great_fri.compline.*).
+// Friday's compline (tp.great_sat.compline.*).
 func greatSaturdayCorpus(d calendar.JDate) mapCorpus {
 	c := triodionCorpus(d, "great_sat", false)
 	tp := "tp.great_sat."
@@ -26,7 +26,7 @@ func greatSaturdayCorpus(d calendar.JDate) mapCorpus {
 	for _, o := range []int{1, 3, 4, 5, 6, 7, 8, 9} {
 		b := fmt.Sprintf("%scanon.ode.%d.", tp, o)
 		add(b+"irmos", b+"troparion.1", b+"troparion.2")
-		f := fmt.Sprintf("tp.great_fri.compline.canon.ode.%d.", o)
+		f := fmt.Sprintf("tp.great_sat.compline.canon.ode.%d.", o)
 		add(f+"irmos", f+"troparion.1", f+"troparion.2", f+"glory", f+"now")
 	}
 	for n := 1; n <= 8; n++ {
@@ -52,7 +52,7 @@ func greatSaturdayCorpus(d calendar.JDate) mapCorpus {
 		"vespers.song.15.end", "lit.prokeimenon", "lit.prokeimenon.verse", "lit.arise.refrain", "lit.cherubic.1", "lit.cherubic.2", "lit.kinonik"} {
 		add(tp + k)
 	}
-	add("tp.great_fri.compline.kontakion", "tp.great_fri.compline.ikos", "tp.great_fri.kontakion", "tp.great_fri.troparion")
+	add("tp.great_sat.compline.kontakion", "tp.great_sat.compline.ikos", "tp.great_fri.kontakion", "tp.great_fri.troparion")
 	c.tones[tp+"matins.prokeimenon.1"], c.tones[tp+"matins.prokeimenon.2"], c.tones[tp+"lit.prokeimenon"] = 4, 7, 5
 	c.tones[tp+"matins.alleluia.verse.1"] = 5
 	return c
@@ -66,18 +66,21 @@ func planGreatSaturday(t *testing.T, service string, priest bool, offset int) (*
 }
 
 func TestGreatFridayCompline(t *testing.T) {
-	p, err := planGreatSaturday(t, "compline", true, -2)
+	p, err := planGreatSaturday(t, "compline", true, -1) // Friday evening
 	if err != nil {
 		t.Fatal(err)
 	}
 	if p.Rule != "compline.great_friday" || p.Template != "" { // the service's own template
 		t.Fatalf("rule %s, template %s", p.Rule, p.Template)
 	}
-	f := "tp.great_fri.compline."
+	f := "tp.great_sat.compline."
 	check(t, p, map[string]string{
 		"truly_meet": f + "canon.ode.9.irmos",
 		"troparia":   f + "kontakion",
 	})
+	if !strings.Contains(planRefs(t, p), "sl.dismissal.prefix.passion,sl.dismissal.daily") {
+		t.Error("no «Иже оплевания» at the dismissal")
+	}
 	c := refs(p.Slots["canon"])
 	if !strings.HasPrefix(c, "ch.canon.ode.1,"+f+"canon.ode.1.irmosx2,common.glory_to_thee_our_god,"+f+"canon.ode.1.troparion.1,") ||
 		!strings.Contains(c, f+"canon.ode.6.now,ch.canon.katavasia,"+f+"canon.ode.6.irmos,"+f+"kontakion,"+f+"ikos,ch.canon.ode.7,") ||

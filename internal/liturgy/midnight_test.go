@@ -103,7 +103,6 @@ func TestMidnightOfficeNotServed(t *testing.T) {
 	}{
 		{calendar.MustJDate(2026, time.September, 8), nil, "midnight.vigil"},
 		{calendar.MustJDate(2026, time.November, 13), []string{"vespers.great", "gvespers.paremia.1", "gvespers.litiya.sticheron.1"}, "midnight.vigil"},
-		{calendar.MustJDate(2027, time.March, 3), nil, "midnight.triodion"},
 	} {
 		_, err := planMidnight(t, midnightCorpus(c.d, c.extra...), c.d)
 		var ue *UnsupportedError

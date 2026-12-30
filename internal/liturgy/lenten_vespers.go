@@ -88,6 +88,8 @@ func lentenVespersSlot(sel SlotSelector, f Facts) ([]SlotItem, error) {
 		return holyWeekGospel("lect." + f.LentVespersDay + ".vespers.gospel"), nil
 	case "presanctified_lic":
 		return presanctifiedLIC(f, list)
+	case "andrew_lic":
+		return andrewLIC(f, list)
 	case "prokeimenon_1", "prokeimenon_2":
 		n := 1
 		if sel.Part == "prokeimenon_2" {
@@ -209,6 +211,39 @@ var rePodoben = regexp.MustCompile(`(?i)подо́бенъ|поⷣ:`)
 
 // presanctifiedLIC: «Господи, воззвах» on 10 at the Presanctified, with
 // «Слава, и ныне».
+// andrewLIC: «Господи, воззвах» of Wednesday of the 5th week (the vespers
+// of the Thursday of the Great Canon; Триодь; Богослужебные указания, 25
+// March 2026): from «Падут во мрежу» the idiomelon twice, the martyricon
+// and three prosomoia; from «Погибе бегство» the 24 alphabetical stichera
+// of St Andrew of Crete, each with its own verse (the 24th, «Ѡ», is the
+// «Слава»); «И ныне» the Triodion's theotokion.
+func andrewLIC(f Facts, list func(string) []string) ([]SlotItem, error) {
+	lu := func(k string) string { return f.LentVespers[k] }
+	idiom, mart, pros := list("lic.idiomelon"), lu("lic.martyricon"), list("lic.prosomoion")
+	if len(idiom) == 0 || mart == "" || len(pros) != 3 {
+		return nil, fmt.Errorf("Triodion %s: the stichera at «Господи, воззвах» incomplete (%d idiomela, martyricon %q, %d prosomoia)",
+			f.LentVespersDay, len(idiom), mart, len(pros))
+	}
+	refs := append([]string{idiom[0], idiom[len(idiom)-1], mart}, pros...)
+	var items []SlotItem
+	for i, st := range refs {
+		items = append(items, reader(fmt.Sprintf("ch.vespers.lic.verse.%d", 12+i)), SlotItem{Ref: st})
+	}
+	n := 0
+	for ; lu(fmt.Sprintf("lic.andrew.%d", n+1)) != ""; n++ {
+		st, v := lu(fmt.Sprintf("lic.andrew.%d", n+1)), lu(fmt.Sprintf("lic.andrew.%d.verse", n+1))
+		if v == "" {
+			return nil, fmt.Errorf("Triodion %s: no verse of St Andrew's sticheron %d", f.LentVespersDay, n+1)
+		}
+		items = append(items, reader(v), SlotItem{Ref: st})
+	}
+	g, now := lu("lic.glory"), lu("lic.now")
+	if n != 23 || g == "" || now == "" {
+		return nil, fmt.Errorf("Triodion %s: %d stichera of St Andrew (want 23, «Слава» %q, «И ныне» %q)", f.LentVespersDay, n, g, now)
+	}
+	return append(items, reader("common.glory"), SlotItem{Ref: g}, reader("common.and_now"), SlotItem{Ref: now}), nil
+}
+
 func presanctifiedLIC(f Facts, list func(string) []string) ([]SlotItem, error) {
 	const places = 10
 	lu := func(k string) string { return f.LentVespers[k] }

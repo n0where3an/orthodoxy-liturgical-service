@@ -3,11 +3,20 @@
 # Господи, в надежди воскресения», «Преславная Приснодево», «Упование мое»,
 # отпуст, ектения.
 nodes:
+  # Великий пост: «Приидите поклонимся: поклоны 3… трисвятое: поклоны 3».
+  - id: lent_bows_come
+    if_slot: lent
+    children:
+      - {id: lent_metania_come, rubric: metania_three, audience: kliros}
   - {id: come, include: come_let_us_worship}
   - {id: psalms_rubric_2, rubric: psalms}
   - {id: psalm_120, ref: ch.midnight.psalm.120, performer: reader}
   - {id: psalm_133, ref: ch.midnight.psalm.133, performer: reader}
   - {id: glory_now_ps, ref: common.glory_now, performer: reader}
+  - id: lent_bows_trisagion_2
+    if_slot: lent
+    children:
+      - {id: lent_metania_trisagion_2, rubric: metania_three, audience: kliros}
   - {id: trisagion_2, include: trisagion_to_our_father}
   - id: festal_kontakion
     if_slot: festal_kontakion

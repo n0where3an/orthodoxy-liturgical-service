@@ -182,9 +182,7 @@ func TestGreatCompline(t *testing.T) {
 	}{
 		{-40, "compline.great.lent.mon_wed"}, // Tuesday of the 2nd week (Monday evening)
 		{-39, "compline.great.lent.tue_thu"},
-		// Holy Week: TestHolyWeekCompline; Friday evening's is dated Great
-		// Friday (compline.great_friday), so Holy Saturday has none.
-		{-1, "compline.holy_week.great_saturday"},
+		// Holy Week: TestHolyWeekCompline, TestGreatFridayCompline.
 	} {
 		d := pascha.AddDays(c.offset)
 		p, err := plan(d, complineCorpus(d))

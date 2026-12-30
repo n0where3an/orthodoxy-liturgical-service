@@ -21,6 +21,9 @@ import (
 //	lic.prosomoion.<K>   the Triodion's prosomoia there
 //	lic.own.<K>          the stichera of the Friday's feast instead of the
 //	                     Menaion's (St Theodore, the Theotokos, Lazarus)
+//	lic.andrew.<K>       (.verse) the Great Canon's 24 stichera by the
+//	                     alphabet, St Andrew's (Wednesday of the 5th week),
+//	                     with their verses
 //	lic.glory, lic.now, lic.glory_now   their own «Слава», «И ныне»
 //	prokeimenon.<N>      (.verse) the two prokeimena, N = 1, 2
 //	reading.<N>          (.title) Genesis, Proverbs
@@ -122,6 +125,18 @@ func parseLentVespers(d *Doc, week int, file string) ([]corpus.Unit, []string) {
 				kind = ""
 			case "glory", "now", "glory_now":
 				add("lic."+kind, "sticheron", text, tone)
+				kind = ""
+			case "andrew":
+				counts["andrew"]++
+				add(fmt.Sprintf("lic.andrew.%d", counts["andrew"]), "sticheron", text, tone)
+			case "andrew_verse":
+				add(fmt.Sprintf("lic.andrew.%d.verse", counts["andrew"]+1), "verse", text, 0)
+				kind = "andrew"
+			case "andrew_glory":
+				add("lic.glory", "sticheron", text, tone)
+				kind = "andrew"
+			case "andrew_now":
+				add("lic.now", "sticheron", text, tone)
 				kind = ""
 			}
 		case "aposticha":
@@ -227,6 +242,10 @@ func parseLentVespers(d *Doc, week int, file string) ([]corpus.Unit, []string) {
 // kind of the next hymns (its text may follow inline), a hymn is stored.
 func licPara(text, plain string, kind *string, hymn func(string)) {
 	lp := strings.TrimSpace(strings.TrimPrefix(strings.TrimPrefix(plain, "таже"), ","))
+	if strings.HasPrefix(*kind, "andrew") {
+		andrewPara(text, plain, lp, kind, hymn)
+		return
+	}
 	for _, p := range []string{"и поем ", "поем "} {
 		lp = strings.TrimPrefix(lp, p)
 	}
@@ -288,7 +307,7 @@ func licPara(text, plain string, kind *string, hymn func(string)) {
 			return
 		}
 	case strings.Contains(label, "по алфавиту"):
-		*kind = "skip" // the Great Canon's stichera (Wednesday of the 5th week)
+		*kind = "andrew" // the Great Canon's stichera (Wednesday of the 5th week)
 		return
 	case reTVMartyr.MatchString(label):
 		if strings.Contains(label, "октоих") || strings.Contains(label, "гласа") {
@@ -315,6 +334,41 @@ func licPara(text, plain string, kind *string, hymn func(string)) {
 	// hymn inline.
 	if b := inline(); b != "" && !strings.HasPrefix(lp, "подобен") {
 		hymn(b)
+	}
+}
+
+// andrewPara handles a paragraph of the Great Canon's stichera at «Господи,
+// воззвах» (Wednesday of the 5th week): «Стих: …» before each, «И творим на
+// кийждо стих по 3 поклоны», «Слава…» and «И ныне, богородичен: …».
+func andrewPara(text, plain, lp string, kind *string, hymn func(string)) {
+	after := func() string { // the text after the first colon
+		i := strings.Index(plain, ":")
+		if i < 0 {
+			return ""
+		}
+		_, pos := hip.Plain(text)
+		return strings.TrimSpace(uni(text, pos, plain, i+1, len(plain)))
+	}
+	switch {
+	case strings.HasPrefix(lp, "стих") || strings.HasPrefix(lp, "припеваем"):
+		if v := after(); v != "" {
+			*kind = "andrew_verse"
+			hymn(v)
+		}
+	case strings.HasPrefix(lp, "и творим") || strings.HasPrefix(lp, "подобен"):
+	case strings.HasPrefix(lp, "слава оцу") || strings.HasPrefix(lp, "слава отцу"):
+		*kind = "andrew_glory"
+	case strings.HasPrefix(lp, "и ныне"):
+		if h := after(); h != "" {
+			*kind = "andrew_now"
+			hymn(h)
+		}
+	case len(strings.Fields(plain)) >= 12:
+		// The initial of the alphabet («{А} Все житие мое…»).
+		if f := strings.Fields(text); len(f) > 1 && len([]rune(f[0])) == 1 {
+			text = strings.Join(f[1:], " ")
+		}
+		hymn(text)
 	}
 }
 

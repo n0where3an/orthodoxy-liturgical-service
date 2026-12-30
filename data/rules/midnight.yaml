@@ -7,8 +7,9 @@
 # дневными» (the Typikon's calendar).
 #
 # Not served after an all-night vigil (a twelve feast, a saint with a vigil).
-# Recognised but not yet implemented: the Triodion (Lent, the Pentecostarion),
-# except Great Saturday.
+# Great Lent (midnight.lent*, midnight.lazarus; a saint with the polyeleos —
+# lent_polyeleos.yaml), Holy Week (midnight.holy_week*). Recognised but not
+# yet implemented: the rest of the Pentecostarion.
 
 - id: midnight.great_saturday
   service: midnight_office
@@ -27,10 +28,132 @@
       seq:
         - reader: "@kontakion"
 
+# The Annunciation on Great Saturday: on Friday evening «повечерие поем в
+# келлии: Кондак дне: Слава, и ныне, праздника» (Типикон, гл. 48); the
+# midnight office likewise, the feast's hymns at «Слава, и ныне».
+- id: midnight.great_saturday.annunciation
+  service: midnight_office
+  priority: 310
+  when: triodion_day == "great_sat" && feast_day
+  template: holy_saturday_midnight
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
+    troparion:
+      seq:
+        - reader: "@troparion"
+        - reader: common.glory_now
+        - reader: me.03.25.troparion.1
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+        - reader: common.glory_now
+        - reader: me.03.25.kontakion.1
+
+# Palm Sunday: after the vigil (vespers.triodion.palm) no midnight office.
+- id: midnight.palm
+  service: midnight_office
+  priority: 305
+  when: triodion_day == "palm"
+  unsupported: "После всенощного бдения полунощница не совершается"
+
+# The Annunciation on Great Monday to Thursday: its eve has great vespers
+# (on Palm Sunday evening) or great compline with the litiya, the vigil
+# (Типикон, гл. 48; compline.annunciation.saturday).
+- id: midnight.holy_week.annunciation
+  service: midnight_office
+  priority: 305
+  when: feast_day && pascha_offset in [-6, -5, -4, -3]
+  unsupported: "После всенощного бдения полунощница не совершается"
+
+# Holy Week, Monday to Wednesday: the Lenten weekday office, «полунощницу
+# всю с поклоны» (Типикон, гл. 49: the bows at the Trisagia, «Приидите», the
+# «Слава» of the kathisma, the prayer of St Ephrem; the template's slot lent).
+# The Typikon says nothing of its own for these days.
+- id: midnight.holy_week
+  service: midnight_office
+  priority: 305
+  when: pascha_offset in [-6, -5, -4] && !feast_day
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
+    lent: {from: unit, refs: [ch.midnight.title]}
+
+# Great Thursday and Friday: after the Presanctified of Wednesday «упраждняются
+# совершенно в церкви бываемыя поклоны»; «от сего святаго дне полунощница не
+# поется в церкви до седмицы Фомины. В соборных же храмах и мирских поют в
+# церквах» (Типикон, гл. 49); on Thursday evening «полунощницу же поем в
+# келлиах». The weekday office, without the bows. The Annunciation on Great
+# Friday changes nothing: on Thursday evening the liturgy, small compline,
+# matins «при часе 1-м нощи» (Типикон, гл. 48).
+- id: midnight.holy_week.thursday_friday
+  service: midnight_office
+  priority: 305
+  when: pascha_offset == -3 && !feast_day || pascha_offset == -2
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
+
+# Lazarus Saturday: «На полунощнице, по 1-м трисвятом, и по Отче наш,
+# глаголем вместо, Се Жених: Тропарь: Общее воскресение: По 2-м трисвятом,
+# и по Отче наш, глаголем кондак: Всех радость Христос: Господи, помилуй,
+# 12. и отпуст. Молитвы же, Помяни Господи, не глаголем» (Типикон, гл. 49):
+# the Saturday office (kathisma 9), the order of Great Saturday's.
+- id: midnight.lazarus
+  service: midnight_office
+  priority: 302
+  when: triodion_day == "lazarus" && !feast_day && !menaion_litiya
+  template: holy_saturday_midnight
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
+    troparion:
+      seq:
+        - reader: "@troparion"
+    kontakion:
+      seq:
+        - reader: "@kontakion"
+
+# Great Lent, the weekdays (Monday to Friday of weeks 1–6): «Въ прочыя же
+# дни стагw и великагw поста поемъ полунощницу всю съ поклоны» (Типикон,
+# гл. 49) — the slot lent, as in Holy Week (midnight.holy_week). A vigil
+# (the Annunciation, a church's feast): not served (midnight.vigil).
+- id: midnight.lent
+  service: midnight_office
+  priority: 301
+  when: triodion_day.matches("^w[1-6]_") && !feast_day && !menaion_litiya
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
+    lent: {from: unit, refs: [ch.midnight.title]}
+
+# Monday of the first week: «поемъ полунощницу безъ поклонwвъ: точiю по
+# Чстнjьйшую херувiмъ, г поклоны великiя, съ млтвою: Гдси и влдко живота
+# моегw: Сiе же бываетъ въ а-й день точiю» (Типикон, гл. 49; the
+# template's three_bows).
+- id: midnight.lent.first_monday
+  service: midnight_office
+  priority: 302
+  when: triodion_day == "w1_mon" && !feast_day && !menaion_litiya
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
+
+# Thursday of the fifth week (the Great Canon; on Tuesday when the
+# Annunciation falls on Thursday or Wednesday — matins.triodion.great_canon):
+# on Wednesday evening «повечерие же глаголем малое въ келлiахъ безъ
+# поклонwвъ… Такожде и полунощницу» (Типикон, гл. 49).
+- id: midnight.lent.great_canon
+  service: midnight_office
+  priority: 302
+  when: >-
+    (triodion_day == "w5_thu" && feast == "" || triodion_day == "w5_tue" && month == 3 && day in [23, 24]) &&
+    !feast_day && !menaion_litiya
+  slots:
+    kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
+
 - id: midnight.triodion
   service: midnight_office
   priority: 300
-  when: "!octoechos_day && !(triodion_day in ['publican', 'prodigal', 'meatfare', 'cheesefare', 'sat_meatfare', 'sat_cheesefare'])"
+  # Great Lent's Saturdays and Sundays: the offices of the Octoechos
+  # (midnight.saturday, midnight.sunday; midnight.vigil before them).
+  when: >-
+    !octoechos_day && !(triodion_day in ['publican', 'prodigal', 'meatfare', 'cheesefare', 'sat_meatfare', 'sat_cheesefare']) &&
+    !(pascha_offset >= -48 && pascha_offset <= -8)
   unsupported: "Полунощница в дни Триоди ещё не реализована"
 
 - id: midnight.vigil
@@ -71,6 +194,7 @@
     kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
 
 # «Молитвы сия глаголются от 22-го септемвриа мцса, до недели ваий» (Часослов):
-# the prayers of St Basil, «Господи Вседержителю» and «Тя благословим».
-- {id: midnight.basil_prayers, slot: basil_prayers, service: midnight_office, priority: 50, when: "(month == 9 && day >= 22) || month >= 10 || month <= 4", fill: {from: unit, refs: [ch.midnight.prayer.basil, ch.midnight.prayer.we_bless]}}
+# the prayers of St Basil, «Господи Вседержителю» and «Тя благословим»; from
+# January on only before the week of Palms.
+- {id: midnight.basil_prayers, slot: basil_prayers, service: midnight_office, priority: 50, when: "(month == 9 && day >= 22) || month >= 10 || (month <= 4 && pascha_offset < -7)", fill: {from: unit, refs: [ch.midnight.prayer.basil, ch.midnight.prayer.we_bless]}}
 - {id: midnight.basil_prayers.none, slot: basil_prayers, service: midnight_office, priority: 10, when: "true", fill: {from: none}}

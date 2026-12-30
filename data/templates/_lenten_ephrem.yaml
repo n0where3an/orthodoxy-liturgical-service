@@ -1,0 +1,20 @@
+# Молитва св. Ефрема в Великий пост: три великих поклона, двенадцать малых
+# («Боже, очисти мя грешнаго»), и паки вся с великим поклоном (Типикон, гл.
+# 49).
+nodes:
+  - {id: le_rubric, rubric: ephrem_prostrations, audience: kliros}
+  - {id: le_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+  - {id: le_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+  - {id: le_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+  - {id: le_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+  - {id: le_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+  - {id: le_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}
+  - {id: le_small_rubric, rubric: ephrem_small_bows, audience: kliros}
+  - {id: le_cleanse_me, ref: ch.lent.o_god_cleanse_me, performer: people, repeat: 12}
+  - {id: le_again_rubric, rubric: ephrem_again, audience: kliros}
+  - {id: le_again_1, ref: ch.gcompline.ephrem.1, performer: priest, voice: aloud, when: priest}
+  - {id: le_again_2, ref: ch.gcompline.ephrem.2, performer: priest, voice: aloud, when: priest}
+  - {id: le_again_3, ref: ch.gcompline.ephrem.3, performer: priest, voice: aloud, when: priest}
+  - {id: le_again_1_reader, ref: ch.gcompline.ephrem.1, performer: reader, when: "!priest"}
+  - {id: le_again_2_reader, ref: ch.gcompline.ephrem.2, performer: reader, when: "!priest"}
+  - {id: le_again_3_reader, ref: ch.gcompline.ephrem.3, performer: reader, when: "!priest"}

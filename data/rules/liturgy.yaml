@@ -182,8 +182,7 @@
 # 6th weeks of Great Lent and Thursday of the 5th (templates/presanctified,
 # internal/liturgy/lenten_vespers.go). Its vespers belong to the next day:
 # lent_polyeleos.yaml handles 24 February and 9 March, including the
-# preceding evening. Wednesday of week five (the Great Canon) and other
-# unhandled festal combinations are excluded below. Another
+# preceding evening. Other unhandled festal combinations are excluded below. Another
 # polyeleos saint of the day itself (St Alexis, 12 February) is moved to a
 # Saturday in parish practice (Богослужебные указания, 12 February 2026):
 # the ordinary Presanctified.
@@ -222,6 +221,25 @@
     reading_2: {from: lent_vespers, part: reading_2}
     feast_readings: {from: ann_vigil, part: lent_eve}
 
+# Wednesday of the 5th week (Thursday of the Great Canon): kathisma 7; at
+# «Господи, воззвах» from «Падут во мрежу» the Triodion's six stichera, from
+# «Погибе бегство» the 24 stichera of St Andrew of Crete with their own
+# verses (Триодь; Богослужебные указания, 25 March 2026).
+- id: liturgy.presanctified.w5_wed
+  service: liturgy
+  priority: 403
+  when: >-
+    lent_vespers == "w5_wed" && !next_festal && !feast_day &&
+    !(month == 2 && day == 24) && !(month == 3 && day == 9)
+  template: presanctified
+  slots:
+    kathisma: {from: lent_vespers, part: kathisma}
+    lord_i_call: {from: lent_vespers, part: andrew_lic}
+    prokeimenon_1: {from: lent_vespers, part: prokeimenon_1}
+    reading_1: {from: lent_vespers, part: reading_1}
+    prokeimenon_2: {from: lent_vespers, part: prokeimenon_2}
+    reading_2: {from: lent_vespers, part: reading_2}
+
 - id: liturgy.presanctified
   service: liturgy
   priority: 402
@@ -241,7 +259,7 @@
   service: liturgy
   priority: 401
   when: lent_vespers != ""
-  unsupported: "Литургия Преждеосвященных Даров в среду 5-й седмицы (стихиры св. Андрея Критского), при данном сочетании служб с полиелейным или бдённым святым в тот или на следующий день (паремии, Апостол и Евангелие) ещё не реализована"
+  unsupported: "Литургия Преждеосвященных Даров при данном сочетании служб с полиелейным или бдённым святым в тот или на следующий день (паремии, Апостол и Евангелие) ещё не реализована"
 
 - id: liturgy.lenten_weekday
   service: liturgy

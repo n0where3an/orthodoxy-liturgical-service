@@ -51,13 +51,27 @@
 - id: polyeleos.compline
   service: compline
   priority: 425
-  when: *weekday
+  when: lent_saint && weekday >= 2 && weekday <= 5
   template: great_compline
   slots:
     troparia_1: {from: lent_saint}
     troparia_2: {from: unit, refs: [ch.gcompline.have_mercy.1, common.glory, ch.gcompline.have_mercy.2, common.and_now, ch.gcompline.have_mercy.3]}
     canon: {from: none}
     kontakion: {from: lent_saint}
+
+# Sunday evening (dated Monday): «на малом повечерии в Неделю вечером
+# поется служба» of the saint moved there; «канон Богородицы (Октоиха) не
+# поется, так как накануне совершалось всенощное бдение. По Трисвятом —
+# кондак Предтечи» (Богослужебные указания, 9 марта 2026) — as on the other
+# Sunday evenings (compline.lent.sunday_evening).
+- id: polyeleos.sunday_evening_compline
+  service: compline
+  priority: 425
+  when: lent_saint && weekday == 1
+  slots:
+    canon: {from: none}
+    troparia: {from: compline_troparia}
+    lent: {from: unit, refs: [ch.compline.title]}
 
 - id: polyeleos.typika
   service: typika

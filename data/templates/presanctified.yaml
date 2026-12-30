@@ -56,7 +56,8 @@ nodes:
       - {id: small_amen_3, ref: common.amen, performer: choir}
 
       # --- Господи, воззвах, на 10; вход с кадильницею, в Страстную седмицу с Евангелием ---
-  - {id: lic_rubric, rubric: presanctified_lic, audience: kliros, when: "pascha_offset < -6 && !(rule in ['liturgy.presanctified.annunciation_wednesday', 'liturgy.presanctified.annunciation_eve'])"}
+  - {id: lic_rubric, rubric: presanctified_lic, audience: kliros, when: "pascha_offset < -6 && !(rule in ['liturgy.presanctified.annunciation_wednesday', 'liturgy.presanctified.annunciation_eve', 'liturgy.presanctified.w5_wed'])"}
+  - {id: lic_rubric_andrew, rubric: presanctified_lic_andrew, audience: kliros, when: "rule == 'liturgy.presanctified.w5_wed'"}
   - {id: lic_rubric_annunciation, rubric: presanctified_lic_annunciation, audience: kliros, when: "rule in ['liturgy.presanctified.annunciation_wednesday', 'liturgy.presanctified.annunciation_eve']"}
   - {id: holy_week_lic, rubric: holy_week_lic, audience: kliros, when: "pascha_offset in [-6, -5, -4]"}
   - {id: lic_verse_1, ref: ch.vespers.lic.verse.1, performer: choir}
@@ -73,15 +74,15 @@ nodes:
       - {id: lic_verses_9_c, ref: ch.vespers.lic.verse.9, performer: choir}
       - {id: lic_verses_10_c, ref: ch.vespers.lic.verse.10, performer: choir}
       - {id: lic_verses_11_c, ref: ch.vespers.lic.verse.11, performer: choir}
-      - {id: lic_verses_12_c, ref: ch.vespers.lic.verse.12, performer: choir}
-      - {id: lic_verses_13_c, ref: ch.vespers.lic.verse.13, performer: choir}
-      - {id: lic_verses_14_c, ref: ch.vespers.lic.verse.14, performer: choir}
-      - {id: lic_verses_15_c, ref: ch.vespers.lic.verse.15, performer: choir}
-      - {id: lic_verses_16_c, ref: ch.vespers.lic.verse.16, performer: choir}
-      - {id: lic_verses_17_c, ref: ch.vespers.lic.verse.17, performer: choir}
-      - {id: lic_verses_18_c, ref: ch.vespers.lic.verse.18, performer: choir}
-      - {id: lic_verses_19_c, ref: ch.vespers.lic.verse.19, performer: choir}
-      - {id: lic_verses_20_c, ref: ch.vespers.lic.verse.20, performer: choir}
+      - {id: lic_verses_12_c, ref: ch.vespers.lic.verse.12, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_13_c, ref: ch.vespers.lic.verse.13, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_14_c, ref: ch.vespers.lic.verse.14, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_15_c, ref: ch.vespers.lic.verse.15, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_16_c, ref: ch.vespers.lic.verse.16, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_17_c, ref: ch.vespers.lic.verse.17, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_18_c, ref: ch.vespers.lic.verse.18, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_19_c, ref: ch.vespers.lic.verse.19, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_20_c, ref: ch.vespers.lic.verse.20, performer: choir, when: "rule != 'liturgy.presanctified.w5_wed'"}
   - id: lic_verses_read
     when: psalmody == "read"
     children:
@@ -93,15 +94,15 @@ nodes:
       - {id: lic_verses_9_r, ref: ch.vespers.lic.verse.9, performer: reader}
       - {id: lic_verses_10_r, ref: ch.vespers.lic.verse.10, performer: reader}
       - {id: lic_verses_11_r, ref: ch.vespers.lic.verse.11, performer: reader}
-      - {id: lic_verses_12_r, ref: ch.vespers.lic.verse.12, performer: reader}
-      - {id: lic_verses_13_r, ref: ch.vespers.lic.verse.13, performer: reader}
-      - {id: lic_verses_14_r, ref: ch.vespers.lic.verse.14, performer: reader}
-      - {id: lic_verses_15_r, ref: ch.vespers.lic.verse.15, performer: reader}
-      - {id: lic_verses_16_r, ref: ch.vespers.lic.verse.16, performer: reader}
-      - {id: lic_verses_17_r, ref: ch.vespers.lic.verse.17, performer: reader}
-      - {id: lic_verses_18_r, ref: ch.vespers.lic.verse.18, performer: reader}
-      - {id: lic_verses_19_r, ref: ch.vespers.lic.verse.19, performer: reader}
-      - {id: lic_verses_20_r, ref: ch.vespers.lic.verse.20, performer: reader}
+      - {id: lic_verses_12_r, ref: ch.vespers.lic.verse.12, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_13_r, ref: ch.vespers.lic.verse.13, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_14_r, ref: ch.vespers.lic.verse.14, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_15_r, ref: ch.vespers.lic.verse.15, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_16_r, ref: ch.vespers.lic.verse.16, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_17_r, ref: ch.vespers.lic.verse.17, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_18_r, ref: ch.vespers.lic.verse.18, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_19_r, ref: ch.vespers.lic.verse.19, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
+      - {id: lic_verses_20_r, ref: ch.vespers.lic.verse.20, performer: reader, when: "rule != 'liturgy.presanctified.w5_wed'"}
   - {id: entrance_prayer, ref: sl.vespers.entrance_prayer, performer: priest, voice: secret, title: vespers_entrance_prayer, during: lic}
   - {id: lic, slot: lord_i_call, performer: choir, title: lic_stichera}
   - {id: wisdom_aright, ref: lit.wisdom_aright, performer: litanist, voice: aloud}

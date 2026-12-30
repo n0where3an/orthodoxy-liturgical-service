@@ -27,7 +27,7 @@ func TestLentFridayCompline(t *testing.T) {
 			"troparia_1":  "me.02.17.troparion.1,common.glory_now,ch.theotokion.dismissal.2.sat",
 			"canon":       "ch.canon.ode.1,oc.4.sat.matins.canon.2.ode.1.irmos,ch.canon.refrain.departed",
 			"kontakion":   "tp.sat_lent1.kontakion",
-			"moved_saint": "ch.canon.ode.1,me.02.16.matins.canon.1.ode.1.irmos",
+			"moved_saint": "ch.canon.ode.1,me.02.16.compline.refrain,me.02.16.matins.canon.1.ode.1.troparion.1",
 		}, []string{"ch.lit.it_is_truly_meet"}, []string{"ch.gcompline.ephrem.1", "ch.gcompline.lord_of_hosts", "ch.gcompline.prayer.enemies"}},
 		{calendar.MustJDate(2026, time.March, 8), "compline.lent.friday", map[string]string{
 			"troparia_1":  "ch.troparion.day.sat,common.glory,ch.troparion.day.sat.2,common.and_now,tp.sat_lent2.matins.troparion.theotokion",
@@ -36,7 +36,7 @@ func TestLentFridayCompline(t *testing.T) {
 		}, []string{"ch.lit.it_is_truly_meet"}, []string{"ch.gcompline.ephrem.1", "ch.gcompline.lord_of_hosts"}},
 		{calendar.MustJDate(2026, time.March, 15), "compline.lent.akathist_eve", map[string]string{
 			"canon":       "ch.canon.ode.1,oc.8.sat.matins.canon.2.ode.1.irmos",
-			"moved_saint": "ch.canon.ode.1,me.03.16.matins.canon.1.ode.1.irmos",
+			"moved_saint": "", // the 5th Sunday's saint on Tuesday evening (lent_menaion_compline.go)
 			"troparia":    "ch.troparion.day.sat",
 		}, nil, []string{"ch.gcompline.ephrem.1"}},
 		{calendar.MustJDate(2026, time.March, 22), "compline.lent.lazarus_eve", map[string]string{

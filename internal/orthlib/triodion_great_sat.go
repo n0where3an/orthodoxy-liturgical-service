@@ -11,8 +11,8 @@ import (
 )
 
 // Great Saturday (Триодь постная, sub_vel.hip; Типикон, гл. 49, «во святую
-// и великую субботу»). Friday's compline, under tp.great_fri (the day it is
-// planned for):
+// и великую субботу»). Friday evening's compline (it belongs to the next day,
+// as every compline):
 //
 //	compline.canon.ode.N.irmos, .troparion.K, .glory, .now  Symeon the Logothete's canon «on the
 //	                                       Lament of the Theotokos» (odes 1, 3–9)
@@ -73,10 +73,8 @@ func ImportGreatSaturday(root string) ([]corpus.Unit, []string, error) {
 	var warnings []string
 	seen := map[string]bool{}
 	tp := func(key, kind, body string, tone int, meta map[string]any) string {
+		// Friday evening's compline too: it belongs to the next day.
 		id := "tp.great_sat." + key
-		if strings.HasPrefix(key, "compline.") { // Friday's compline: the day it is planned for
-			id = "tp.great_fri." + key
-		}
 		body = CleanText(body)
 		if seen[id] || body == "" && meta["copy"] == nil {
 			return id
@@ -403,9 +401,6 @@ func ImportGreatSaturday(root string) ([]corpus.Unit, []string, error) {
 		"lit.cherubic.1", "lit.cherubic.2", "lit.kinonik"}
 	for _, k := range need {
 		id := "tp.great_sat." + k
-		if strings.HasPrefix(k, "compline.") {
-			id = "tp.great_fri." + k
-		}
 		if !seen[id] {
 			warnings = append(warnings, "sub_vel.hip: no "+id)
 		}

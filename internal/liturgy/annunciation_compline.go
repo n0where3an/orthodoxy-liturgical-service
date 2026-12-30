@@ -31,11 +31,10 @@ import (
 func (p *Planner) annunciationCompline(ctx context.Context, f Facts, slots map[string][]SlotItem) error {
 	_, m, dd := f.Day.Date.Date()
 	if m == time.March && dd == 24 && f.Day.Menaion == (calendar.MonthDay{Month: time.March, Day: 23}) {
-		saint := readSaintCanon(f, false)
-		if len(saint) == 0 {
+		if len(readSaintCanon(f, false)) == 0 {
 			return fmt.Errorf("Menaion 03.23: no canon of the saint for compline")
 		}
-		slots["moved_saint"] = saint
+		setComplineSaints(f, slots, []Facts{f})
 	}
 	// The forefeast on the Akathist Saturday: «четверопеснец же триоди поем
 	// на повечерии» — Friday evening's (compline.lent.akathist_eve).

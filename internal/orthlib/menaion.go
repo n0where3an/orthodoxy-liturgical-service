@@ -525,6 +525,19 @@ func parseServiceDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error
 	if prefix == "me.09.13" {
 		units = append(units, renewalSunday(whole)...)
 	}
+	// The refrain of the saint's canon at compline (with the canon of the
+	// Theotokos): the saint addressed by rank and name, the name as the
+	// day's hymns have it.
+	if strings.HasPrefix(prefix, "me.") && title != "" {
+		texts := make([]string, len(units))
+		for i, u := range units {
+			texts[i] = u.Body
+		}
+		if r := complineRefrain(title, texts); r != "" {
+			units = append(units, corpus.Unit{ID: prefix + ".compline.refrain", Book: "menaion", Kind: "refrain", Lang: "cu",
+				Body: r, SourceID: "orthlib.mineya", Meta: map[string]any{"file": filepath.Base(path), "generated": true}})
+		}
+	}
 	return units, nil
 }
 
@@ -831,7 +844,9 @@ func dayTitle(paras []hip.Paragraph) string {
 	started := false
 	for _, p := range paras {
 		pl := hip.PlainString(p.Text())
-		if strings.HasPrefix(pl, "месяца") || strings.HasPrefix(pl, "мцса") {
+		// «Въ а-й день» (1 April) for «Месяца … в 1-й день».
+		if strings.HasPrefix(pl, "месяца") || strings.HasPrefix(pl, "мцса") ||
+			!started && strings.HasPrefix(pl, "в ") && strings.HasSuffix(strings.TrimRight(pl, " :."), "день") {
 			started = true
 			continue
 		}

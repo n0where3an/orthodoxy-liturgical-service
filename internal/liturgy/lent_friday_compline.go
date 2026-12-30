@@ -3,6 +3,8 @@ package liturgy
 import (
 	"context"
 	"fmt"
+
+	"github.com/n0where3an/orthodoxy-liturgical-service/calendar"
 )
 
 // The compline of Friday evenings in Great Lent (dated Saturday;
@@ -16,44 +18,54 @@ import (
 // feast's days, is read here after the canon, as the saints moved to compline
 // (moved_saint).
 func (p *Planner) lentFridayCompline(ctx context.Context, f Facts, slots map[string][]SlotItem) error {
-	sunday := liturgicalDay(f.Day.Date.AddDays(1))
-	if p.Feasts != nil && p.Feasts.At(sunday) != nil {
-		return nil
-	}
-	men, err := MenaionFacts(ctx, p.Menaion, sunday.Menaion)
-	if err != nil {
+	v, ok, err := p.movedSaint(ctx, f, liturgicalDay(f.Day.Date.AddDays(1)))
+	if err != nil || !ok {
 		return err
 	}
+	setComplineSaints(f, slots, []Facts{v})
+	return nil
+}
+
+// movedSaint: the view of the day's ordinary saint whose service is read at
+// compline (complineSaintCanon): none in a feast's days or with a sign
+// (doxology and higher — sung on the day itself, by the Mark chapters).
+func (p *Planner) movedSaint(ctx context.Context, f Facts, day calendar.DayContext) (Facts, bool, error) {
+	if p.Feasts != nil && p.Feasts.At(day) != nil {
+		return Facts{}, false, nil
+	}
+	men, err := MenaionFacts(ctx, p.Menaion, day.Menaion)
+	if err != nil {
+		return Facts{}, false, err
+	}
 	v := f
-	v.Day, v.Menaion, v.MainPrefix, v.Feast = sunday, men, "", nil
+	v.Day, v.Menaion, v.MainPrefix, v.Feast = day, men, "", nil
 	// The sign of the Menaion's (first) commemoration: 2 March, St Theodotus
 	// without a sign, is moved, though a second commemoration of the day has
 	// the doxology.
+	v.Sign = ""
 	if ml, ok := p.Menaion.(metaLister); ok {
-		signs, err := ml.UnitMeta(ctx, []string{fmt.Sprintf("ty.%02d.%02d.sign.1", int(sunday.Menaion.Month), sunday.Menaion.Day)}, "sign")
+		signs, err := ml.UnitMeta(ctx, []string{fmt.Sprintf("ty.%02d.%02d.sign.1", int(day.Menaion.Month), day.Menaion.Day)}, "sign")
 		if err != nil {
-			return err
+			return Facts{}, false, err
 		}
 		for _, sg := range signs {
 			v.Sign = sg
 		}
 	}
 	if forefeastDays[menaionKey(v)].troparion != "" || v.redSign() {
-		return nil // a saint with a sign: sung on the Sunday itself (the Mark chapters)
+		return Facts{}, false, nil
 	}
-	saint := readSaintCanon(v, false)
-	if len(saint) == 0 {
+	if len(readSaintCanon(v, false)) == 0 {
 		if firstMain(v, "troparion") != "" {
-			return fmt.Errorf("Menaion %v: no canon of the Sunday's saint for compline", sunday.Menaion)
+			return Facts{}, false, fmt.Errorf("Menaion %v: no canon of the saint for compline", day.Menaion)
 		}
-		return nil
+		return Facts{}, false, nil
 	}
-	slots["moved_saint"] = saint
-	return nil
+	return v, true, nil
 }
 
 // lentFridayComplines: the rules of Friday evenings that take the Sunday's
 // saint.
 var lentFridayComplines = map[string]bool{
-	"compline.lent.friday": true, "compline.lent.theodore_eve": true, "compline.lent.akathist_eve": true,
+	"compline.lent.friday": true, "compline.lent.theodore_eve": true,
 }
