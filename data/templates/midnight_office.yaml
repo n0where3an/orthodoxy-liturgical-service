@@ -20,6 +20,10 @@ nodes:
     if_slot: lent
     children:
       - {id: lent_bows_start_rubric, rubric: midnight_lent_bows, audience: kliros}
+  - id: in_cells
+    if_slot: in_cells
+    children:
+      - {id: in_cells_rubric, rubric: midnight_in_cells}
   - {id: beginning, include: usual_beginning}
   - {id: psalms_rubric, rubric: psalms}
   - {id: psalm_50, ref: ch.psalm.50, performer: reader}

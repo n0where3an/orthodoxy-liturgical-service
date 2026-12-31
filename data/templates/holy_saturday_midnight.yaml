@@ -8,6 +8,10 @@
 service: midnight_office
 nodes:
   - {id: title, ref: ch.midnight.saturday.title, heading: true}
+  - id: in_cells
+    if_slot: in_cells
+    children:
+      - {id: in_cells_rubric, rubric: midnight_in_cells}
   - {id: beginning, include: usual_beginning}
   - {id: psalms_rubric, rubric: psalms}
   - {id: psalm_50, ref: ch.psalm.50, performer: reader}

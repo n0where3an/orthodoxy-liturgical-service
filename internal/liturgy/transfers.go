@@ -77,6 +77,22 @@ func liturgicalDay(d calendar.JDate) calendar.DayContext {
 			day.Menaion = calendar.MonthDay{Month: time.March, Day: 23}
 		}
 	}
+	// The day 24 February or 9 March leaves (lentSaintDay) takes the
+	// service of the day that receives it: in the first week the Saturday's
+	// saint («на этот день с субботы переносится служба прп. Прокопия»:
+	// Богослужебные указания, 9 марта 2022); on Wednesday of the Cross
+	// and the Thursday of the Great Canon the Tuesday's, sung at compline
+	// (Типикон, гл. 48, 9 марта; Богослужебные указания, 22 марта 2017
+	// и 2018).
+	john, martyrs := calendar.MonthDay{Month: time.February, Day: 24}, calendar.MonthDay{Month: time.March, Day: 9}
+	switch md := at(o); {
+	case md == john && o > cleanMonday && o <= firstWeekFriday, md == martyrs && o >= cleanMonday && o <= firstWeekFriday:
+		day.Menaion = at(theodoreSaturday)
+	case md == martyrs && o == crossWednesday:
+		day.Menaion = at(crossWeekTuesday)
+	case md == martyrs && o == greatCanonThursday:
+		day.Menaion = at(fifthWeekTuesday)
+	}
 	if o < prodigalSaturday || o > cheesefareFriday {
 		return day
 	}

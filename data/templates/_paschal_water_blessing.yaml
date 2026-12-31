@@ -1,0 +1,182 @@
+# Малое освящение воды в пяток Светлой седмицы, по отпусте Литургии:
+# «Последование малаго освящения воды в пяток Светлыя седмицы»
+# (Богослужебные указания на 2014 год, приложение, с. 896–910). Тексты —
+# sw.* (data/bu/units.yaml, импорт из BU_DIR); чтения — lect.zach.*.
+nodes:
+  - {id: sw_rubric, rubric: small_water_begin}
+  - {id: sw_blessed, ref: sl.exclamation.blessed_is_our_god, performer: priest, voice: aloud}
+  - {id: sw_amen, ref: common.amen, performer: choir}
+  - {id: sw_paschal_opening, include: paschal_opening}
+  # «К Богородице прилежно» единожды; Слава, и ныне — ипакои
+  - {id: sw_theotokos, ref: sw.troparion.theotokos, performer: choir}
+  - {id: sw_gn_1, ref: common.glory_now, performer: choir}
+  - {id: sw_hypakoe, ref: sw.hypakoe, performer: choir}
+  # Тропари, глас 6 («Еже радуйся» — дважды)
+  - {id: sw_trop_1, ref: sw.troparion.1, performer: choir, repeat: 2}
+  - {id: sw_trop_2, ref: sw.troparion.2, performer: choir}
+  - {id: sw_trop_3, ref: sw.troparion.3, performer: choir}
+  - {id: sw_trop_4, ref: sw.troparion.4, performer: choir}
+  - {id: sw_trop_5, ref: sw.troparion.5, performer: choir}
+  - {id: sw_trop_6, ref: sw.troparion.6, performer: choir}
+  - {id: sw_trop_7, ref: sw.troparion.7, performer: choir}
+  - {id: sw_trop_8, ref: sw.troparion.8, performer: choir}
+  - {id: sw_trop_9, ref: sw.troparion.9, performer: choir}
+  - {id: sw_trop_10, ref: sw.troparion.10, performer: choir}
+  - {id: sw_trop_11, ref: sw.troparion.11, performer: choir}
+  - {id: sw_trop_12, ref: sw.troparion.12, performer: choir}
+  - {id: sw_trop_13, ref: sw.troparion.13, performer: choir}
+  - {id: sw_trop_14, ref: sw.troparion.14, performer: choir}
+  - {id: sw_trop_15, ref: sw.troparion.15, performer: choir}
+  - {id: sw_trop_16, ref: sw.troparion.16, performer: choir}
+  - {id: sw_trop_17, ref: sw.troparion.17, performer: choir}
+  - {id: sw_trop_18, ref: sw.troparion.18, performer: choir}
+  - {id: sw_trop_19, ref: sw.troparion.19, performer: choir}
+  - {id: sw_trop_20, ref: sw.troparion.20, performer: choir}
+  - {id: sw_trop_21, ref: sw.troparion.21, performer: choir}
+  - {id: sw_trop_22, ref: sw.troparion.22, performer: choir}
+  - {id: sw_trop_23, ref: sw.troparion.23, performer: choir}
+  - {id: sw_trop_24, ref: sw.troparion.24, performer: choir}
+  - {id: sw_glory_1, ref: common.glory, performer: choir}
+  - {id: sw_glory_1_st, ref: sw.glory.1, performer: choir}
+  - {id: sw_now_1, ref: common.and_now, performer: choir}
+  - {id: sw_now_1_st, ref: sw.now.1, performer: choir}
+  - {id: sw_trop_25, ref: sw.troparion.25, performer: choir}
+  - {id: sw_trop_26, ref: sw.troparion.26, performer: choir}
+  - {id: sw_trop_27, ref: sw.troparion.27, performer: choir}
+  - {id: sw_trop_28, ref: sw.troparion.28, performer: choir}
+  - {id: sw_trop_29, ref: sw.troparion.29, performer: choir}
+  - {id: sw_glory_2, ref: common.glory, performer: choir}
+  - {id: sw_glory_2_st, ref: sw.glory.2, performer: choir}
+  - {id: sw_now_2, ref: common.and_now, performer: choir}
+  - {id: sw_now_2_st, ref: sw.now.2, performer: choir}
+  - {id: sw_mercy, ref: sw.mercy, performer: choir}
+  - {id: sw_pray, ref: lit.let_us_pray_to_the_lord, performer: litanist, voice: aloud}
+  - {id: sw_lhm, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_holy, ref: sw.trisagion_exclamation, performer: priest, voice: aloud}
+  - {id: sw_holy_amen, ref: common.amen, performer: choir}
+  # Тропари, глас 6, и Трисвятое
+  - {id: sw_trop_time, ref: sw.troparion.time, performer: choir}
+  - {id: sw_trop_waters, ref: sw.troparion.waters, performer: choir}
+  - {id: sw_trop_virgin, ref: sw.troparion.virgin, performer: choir}
+  - {id: sw_trop_hands, ref: sw.troparion.hands, performer: choir}
+  - {id: sw_trisagion, ref: common.trisagion, performer: choir, repeat: 3}
+  # Прокимен, Апостол (Евр., зач. 306), аллилуиа, Евангелие (Ин., зач. 14)
+  - {id: sw_pk_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: sw_pk_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: sw_pk_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: sw_pk_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: sw_pk_tone, ref: lit.prokeimenon.tone.3, performer: reader}
+  - {id: sw_pk_1, ref: sw.prokeimenon, performer: reader}
+  - {id: sw_pk_2, ref: sw.prokeimenon, performer: choir}
+  - {id: sw_pk_verse, ref: sw.prokeimenon.verse, performer: reader}
+  - {id: sw_pk_3, ref: sw.prokeimenon, performer: choir}
+  - {id: sw_pk_4, ref: sw.prokeimenon, performer: reader}
+  - {id: sw_pk_5, ref: sw.prokeimenon, performer: choir}
+  - {id: sw_ap_wisdom, ref: lit.wisdom, performer: litanist, voice: aloud}
+  - {id: sw_ap_announce, ref: lect.zach.ap.306.announce, performer: reader}
+  - {id: sw_ap_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: sw_apostle, ref: lect.zach.ap.306, performer: reader}
+  - {id: sw_al_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: sw_al_spirit, ref: lit.response.and_with_thy_spirit, performer: reader}
+  - {id: sw_al_tone, ref: lit.alleluia.tone.6, performer: reader}
+  - {id: sw_al_1, ref: common.alleluia.thrice, performer: choir}
+  - {id: sw_al_verse_1, ref: sw.alleluia.verse.1, performer: reader}
+  - {id: sw_al_2, ref: common.alleluia.thrice, performer: choir}
+  - {id: sw_al_verse_2, ref: sw.alleluia.verse.2, performer: reader}
+  - {id: sw_al_3, ref: common.alleluia.thrice, performer: choir}
+  - {id: sw_gos_wisdom, ref: sl.lit.wisdom_aright_gospel, performer: litanist, voice: aloud}
+  - {id: sw_gos_peace, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: sw_gos_spirit, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: sw_gos_announce, ref: lect.zach.jn.14.announce, performer: priest, voice: aloud}
+  - {id: sw_gos_glory, ref: sl.lit.glory_to_thee_o_lord, performer: choir}
+  - {id: sw_gos_attend, ref: lit.let_us_attend, performer: litanist, voice: aloud}
+  - {id: sw_gospel, ref: lect.zach.jn.14, performer: priest, voice: aloud}
+  - {id: sw_gos_glory_2, ref: sl.lit.glory_to_thee_o_lord, performer: choir}
+  # Мирная ектения с прошениями о воде
+  - {id: sw_peace, ref: sw.litany.peace, performer: litanist, title: water_litany, voice: aloud}
+  - {id: sw_peace_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_peace_from_above, ref: sw.litany.peace_from_above, performer: litanist, voice: aloud}
+  - {id: sw_peace_from_above_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_whole_world, ref: sw.litany.whole_world, performer: litanist, voice: aloud}
+  - {id: sw_whole_world_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_temple, ref: sw.litany.temple, performer: litanist, voice: aloud}
+  - {id: sw_temple_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_hierarchy, ref: sw.litany.hierarchy, performer: litanist, voice: aloud}
+  - {id: sw_hierarchy_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_country, ref: sw.litany.country, performer: litanist, voice: aloud}
+  - {id: sw_country_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_city, ref: sw.litany.city, performer: litanist, voice: aloud}
+  - {id: sw_city_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_seasons, ref: sw.litany.seasons, performer: litanist, voice: aloud}
+  - {id: sw_seasons_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_travellers, ref: sw.litany.travellers, performer: litanist, voice: aloud}
+  - {id: sw_travellers_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_sanctify, ref: sw.litany.sanctify, performer: litanist, voice: aloud}
+  - {id: sw_sanctify_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_descend, ref: sw.litany.descend, performer: litanist, voice: aloud}
+  - {id: sw_descend_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_healing, ref: sw.litany.healing, performer: litanist, voice: aloud}
+  - {id: sw_healing_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_jordan, ref: sw.litany.jordan, performer: litanist, voice: aloud}
+  - {id: sw_jordan_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_needy, ref: sw.litany.needy, performer: litanist, voice: aloud}
+  - {id: sw_needy_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_enlighten, ref: sw.litany.enlighten, performer: litanist, voice: aloud}
+  - {id: sw_enlighten_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_heirs, ref: sw.litany.heirs, performer: litanist, voice: aloud}
+  - {id: sw_heirs_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_deliverance, ref: sw.litany.deliverance, performer: litanist, voice: aloud}
+  - {id: sw_deliverance_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_help, ref: sw.litany.help, performer: litanist, voice: aloud}
+  - {id: sw_help_r, ref: common.lord_have_mercy, performer: choir}
+  - {id: sw_commemorating, ref: sw.litany.commemorating, performer: litanist, voice: aloud}
+  - {id: sw_commemorating_r, ref: lit.response.to_thee_o_lord, performer: choir}
+  - {id: sw_litany_excl, ref: sw.litany.exclamation, performer: priest, voice: aloud}
+  - {id: sw_litany_amen, ref: common.amen, performer: choir}
+  # Молитва «Великий в совете», главопреклонная
+  - {id: sw_prayer, ref: sw.prayer, performer: priest, voice: aloud}
+  - {id: sw_prayer_amen, ref: common.amen, performer: choir}
+  - {id: sw_peace_2, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: sw_spirit_2, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: sw_bow, ref: lit.bow_your_heads, performer: litanist, voice: aloud}
+  - {id: sw_bow_r, ref: lit.response.to_thee_o_lord, performer: choir}
+  - {id: sw_bow_prayer, ref: sw.bow_prayer, performer: priest, voice: secret, title: head_bowing_prayer}
+  - {id: sw_exclamation, ref: sw.exclamation, performer: priest, voice: aloud}
+  - {id: sw_excl_amen, ref: common.amen, performer: choir}
+  # Освящение воды Крестом; целование Креста, кропление
+  - {id: sw_immersion, rubric: small_water_immersion}
+  - {id: sw_trop_cross, ref: sw.troparion.cross, performer: priest, repeat: 3, voice: aloud}
+  - {id: sw_gifts_rubric, rubric: small_water_gifts}
+  - {id: sw_trop_gifts, ref: sw.troparion.gifts, performer: choir}
+  - {id: sw_sprinkling, rubric: small_water_sprinkling}
+  - {id: sw_trop_unmercenaries, ref: sw.troparion.unmercenaries, performer: choir}
+  - {id: sw_trop_behold, ref: sw.troparion.behold, performer: choir}
+  - {id: sw_trop_lady, ref: sw.troparion.lady, performer: choir}
+  # Лития вне храма; по возвращении — сугубая ектения, молитва, отпуст
+  - {id: sw_procession, rubric: small_water_procession}
+  - {id: sw_return, rubric: small_water_return}
+  - {id: sw_have_mercy, ref: sw.litany.have_mercy, performer: litanist, voice: aloud}
+  - {id: sw_have_mercy_r, ref: common.lord_have_mercy, performer: choir, repeat: 3}
+  - {id: sw_city_preserve, ref: sw.litany.city_preserve, performer: litanist, voice: aloud}
+  - {id: sw_city_preserve_r, ref: common.lord_have_mercy, performer: choir, repeat: 40}
+  - {id: sw_litany_excl_2, ref: sw.litany.exclamation.2, performer: priest, voice: aloud}
+  - {id: sw_litany_amen_2, ref: common.amen, performer: choir}
+  - {id: sw_peace_3, ref: lit.peace_be_unto_all, performer: priest, voice: aloud}
+  - {id: sw_spirit_3, ref: lit.response.and_with_thy_spirit, performer: choir}
+  - {id: sw_bow_2, ref: sw.bow_heads, performer: litanist, voice: aloud}
+  - {id: sw_bow_2_r, ref: lit.response.to_thee_o_lord, performer: choir}
+  - {id: sw_final_prayer, ref: sw.final_prayer, performer: priest, voice: aloud}
+  - {id: sw_final_amen, ref: common.amen, performer: choir}
+  - {id: sw_wisdom, ref: lit.wisdom, performer: priest, voice: aloud}
+  - {id: sw_risen_3, ref: tc.pascha.troparion, performer: choir, repeat: 3}
+  - {id: sw_first_half, ref: tc.pascha.first_half, performer: priest, voice: aloud}
+  - {id: sw_second_half, ref: tc.pascha.second_half, performer: choir}
+  - {id: sw_dismissal, ref: sw.dismissal, performer: priest, voice: aloud}
+  - {id: sw_greeting_0, ref: tc.pascha.greeting, performer: priest, voice: aloud}
+  - {id: sw_response_0, ref: tc.pascha.response, performer: choir}
+  - {id: sw_greeting_1, ref: tc.pascha.greeting, performer: priest, voice: aloud}
+  - {id: sw_response_1, ref: tc.pascha.response, performer: choir}
+  - {id: sw_greeting_2, ref: tc.pascha.greeting, performer: priest, voice: aloud}
+  - {id: sw_response_2, ref: tc.pascha.response, performer: choir}
+  - {id: sw_risen_end, ref: tc.pascha.troparion, performer: choir, repeat: 3}
+  - {id: sw_lhm_end, ref: common.lord_have_mercy, performer: choir, repeat: 3}

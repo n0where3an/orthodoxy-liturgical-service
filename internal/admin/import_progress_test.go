@@ -63,11 +63,17 @@ func TestOrthlibTerminalProgress(t *testing.T) {
 	}
 	list := []orthlibImporter{{"first", &units, run}, {"next", &units, run}}
 	_, err := runImporters("", list, terminalProgress{Writer: &out})
-	want := "\rOrthlib: [----------------------------]   0% (0/2)\x1b[K first" +
-		"\rOrthlib: [==============--------------]  50% (1/2)\x1b[K next" +
-		"\rOrthlib: [============================] 100% (2/2)\x1b[K\n"
-	if err != nil || out.String() != want {
-		t.Fatalf("progress %q, err %v", out.String(), err)
+	// The importers run in parallel: each finished one is named, in the
+	// order they finish.
+	got := out.String()
+	if err != nil || !strings.HasPrefix(got, "\rOrthlib: [----------------------------]   0% (0/2)") ||
+		!strings.Contains(got, "\rOrthlib: [==============--------------]  50% (1/2)\x1b[K ") ||
+		!strings.Contains(got, "\x1b[K first") || !strings.Contains(got, "\x1b[K next") ||
+		!strings.HasSuffix(got, "\rOrthlib: [============================] 100% (2/2)\x1b[K\n") {
+		t.Fatalf("progress %q, err %v", got, err)
+	}
+	if len(units) != 2 {
+		t.Fatalf("%d units", len(units))
 	}
 }
 

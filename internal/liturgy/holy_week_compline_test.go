@@ -73,6 +73,18 @@ func TestHolyWeekCompline(t *testing.T) {
 			"canon":    "ch.canon.ode.5,tp.great_fri.compline.canon.ode.5.irmosx2",
 			"troparia": "tp.great_fri.kontakion,common.glory_now,me.03.25.kontakion.1",
 		}, nil, []string{"ch.gcompline.ephrem.1"}},
+		// The Annunciation on Great Friday, Thursday evening's compline: the
+		// same (Типикон, гл. 48).
+		{calendar.MustJDate(2034, time.March, 25), "compline.holy_week.thursday_evening.annunciation", map[string]string{
+			"canon":    "ch.canon.ode.5,tp.great_fri.compline.canon.ode.5.irmosx2",
+			"troparia": "tp.great_fri.kontakion,common.glory_now,me.03.25.kontakion.1",
+		}, nil, []string{"ch.gcompline.ephrem.1"}},
+		// The Annunciation on Holy Saturday: «повечерие поем в келлии:
+		// кондак дне: Слава, и ныне, праздника».
+		{calendar.MustJDate(2029, time.March, 25), "compline.great_friday.annunciation", map[string]string{
+			"canon":    "ch.canon.ode.1,tp.great_sat.compline.canon.ode.1.irmosx2",
+			"troparia": "tp.great_sat.compline.kontakion,common.glory_now,me.03.25.kontakion.1",
+		}, nil, []string{"ch.gcompline.ephrem.1"}},
 	} {
 		var b bytes.Buffer
 		p, err := g.Generate(context.Background(), Request{Date: c.date, Service: "compline", Params: Params{Priest: true}, Mode: "kliros", Lang: "cu"}, &b)

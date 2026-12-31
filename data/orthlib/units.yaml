@@ -73,6 +73,12 @@ sources:
     license: unknown
     note: "Electronic text by orthlib.ru (HIP); terms of use to be verified."
 
+  - id: orthlib.trebnik
+    title: Требник
+    edition: "Требник (orthlib.ru, trebnik/tr)"
+    url: http://orthlib.ru/worship/trebnik/
+    license: unknown
+    note: "Electronic text by orthlib.ru (HIP); terms of use to be verified."
 units:
   # --- Usual beginning and common prayers (Часослов, час третий) ---
   - key: common.amen
@@ -6936,3 +6942,26 @@ units:
     file: mineya/jan/02seraf/02seraf.hip
     after: "на литии стихира храма"
     from: "киими похвальными венцы"
+
+  # --- The artos (Требник, гл. 7, 8) ---
+  - key: tr.artos.blessing
+    book: trebnik
+    kind: prayer
+    source: orthlib.trebnik
+    file: trebnik/tr/35m_artos_paskh.hip
+    from: "бже всесильный и гдси вседержителю"
+    to: "во веки веков."
+  - key: tr.artos.sprinkling
+    book: trebnik
+    kind: exclamation
+    source: orthlib.trebnik
+    file: trebnik/tr/35m_artos_paskh.hip
+    from: "блгословляется и осщается артос сей"
+    to: "аминь."
+  - key: tr.artos.breaking
+    book: trebnik
+    kind: prayer
+    source: orthlib.trebnik
+    file: trebnik/tr/36m_razdr_artos.hip
+    from: "гдси иисе хрсте, бже наш, хлебе"
+    to: "во веки веков."

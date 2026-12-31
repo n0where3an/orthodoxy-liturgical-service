@@ -21,11 +21,16 @@ import (
 //	ps50.sticheron  the sticheron after Psalm 50
 //	praises.on.<N>, praises.sticheron.<N>, praises.glory, praises.now
 var (
-	reFMStart   = regexp.MustCompile(`^на утрени`)
-	reFMSedalen = regexp.MustCompile(`^по (\S+?)-?[ймя]?,? (стихословии|кафисме|стихологии),? седал`)
+	reFMStart = regexp.MustCompile(`^на утрени`)
+	// («По в-й, седален, стаго» without the word, 1 May.)
+	reFMSedalen = regexp.MustCompile(`^по (\S+?)-?[ймя]?,? (?:(?:стихословии|кафисме|стихологии),? )?седал(?:ен|ьны)(?:[,.:\s]|$)`)
+	// «По а-й кафисме, седален праздника.»: the Triodion's, not printed here.
+	reFMFeastSedalen = regexp.MustCompile(`седален праздника\.?$`)
 	// «Слава, мученика: И ныне, предпразднства. По а-й стихологии седален,
 	// глас а» — after the order of «Бог Господь» in one paragraph (07.09).
-	reFMSedalenIn = regexp.MustCompile(`^слава,.*\. по а-?й стихологии,? седал`)
+	// «На утрени, на Бог Господь, тропарь праздника… По а-й кафисме
+	// седален», «Слава, и ныне, праздника. По в-й кафисме седален» (10 May).
+	reFMSedalenIn = regexp.MustCompile(`^(?:слава|на утрени),.*\. по (а|в|г)-?й (?:стихологии|кафисме|стихословии),? седал`)
 	reFMPolySed   = regexp.MustCompile(`^по полиеле[ие]+,? седал`)
 	reFMMagnif    = regexp.MustCompile(`^величание`)
 	reFMPs50      = regexp.MustCompile(`^по (н-м|н) псалме`)
@@ -125,6 +130,13 @@ func parseMenaionFeastMatins(d *Doc, prefix, path string) []corpus.Unit {
 				// «На утрени по а-й стихологии седален, глас д:» (02.04).
 				rest := strings.TrimLeft(strings.TrimPrefix(plain, "на утрени"), " ,.")
 				if !reFMSedalen.MatchString(rest) {
+					if !reFMSedalenIn.MatchString(plain) || reFMFeastSedalen.MatchString(plain) {
+						continue
+					}
+					if i := strings.LastIndex(text, "По "); i >= 0 {
+						heading = text[i:]
+					}
+					section, expect = "k_sedalen.1", "sedalen"
 					continue
 				}
 				section, expect, heading = "k_sedalen.1", "sedalen", text
@@ -154,6 +166,9 @@ func parseMenaionFeastMatins(d *Doc, prefix, path string) []corpus.Unit {
 			case phase == "pre" && reFMPolySed.MatchString(plain):
 				section, expect, heading = "k_sedalen.p", "sedalen", text
 				continue
+			case phase == "pre" && reFMFeastSedalen.MatchString(plain) && (reFMSedalen.MatchString(plain) || reFMSedalenIn.MatchString(plain)):
+				section, expect = "", ""
+				continue
 			case phase == "pre" && reFMSedalen.MatchString(plain):
 				w := strings.Fields(text)
 				k := 0
@@ -165,8 +180,9 @@ func parseMenaionFeastMatins(d *Doc, prefix, path string) []corpus.Unit {
 				}
 				section, expect, heading = fmt.Sprintf("k_sedalen.%d", k), "sedalen", text
 				continue
-			case phase == "pre" && section == "" && reFMSedalenIn.MatchString(plain):
-				section, expect, heading = "k_sedalen.1", "sedalen", text
+			case phase == "pre" && (section == "" || strings.HasPrefix(section, "k_sedalen")) && reFMSedalenIn.MatchString(plain):
+				k := map[string]int{"а": 1, "в": 2, "г": 3}[reFMSedalenIn.FindStringSubmatch(plain)[1]]
+				section, expect, heading = fmt.Sprintf("k_sedalen.%d", k), "sedalen", text
 				if i := strings.LastIndex(text, "По "); i >= 0 {
 					heading = text[i:]
 				}

@@ -411,6 +411,24 @@ nodes:
   - {id: let_us_pray_r, ref: common.lord_have_mercy, performer: choir}
   - {id: ambo_prayer, ref: sl.lit.ambo_prayer, performer: priest, voice: aloud}
   - {id: ambo_amen, ref: common.amen, performer: choir}
+  # Чин артоса (Требник, гл. 7, 8): в Пасху по заамвонной молитве —
+  # молитва на благословение артоса и окропление; в Светлую субботу —
+  # молитва на раздробление (её можно читать и на литургии по заамвонной
+  # молитве, раздавая артос вместе с антидором).
+  - id: artos_blessing_group
+    if_slot: artos_blessing
+    children:
+      - {id: artos_blessing_rubric, rubric: artos_blessing}
+      - {id: artos_blessing, slot: artos_blessing}
+      - {id: artos_sprinkling_rubric, rubric: artos_sprinkling}
+      - {id: artos_sprinkling, slot: artos_sprinkling}
+      - {id: artos_blessing_end, rubric: artos_blessing_end}
+  - id: artos_breaking_group
+    if_slot: artos_breaking
+    children:
+      - {id: artos_breaking_rubric, rubric: artos_breaking}
+      - {id: artos_breaking, slot: artos_breaking}
+      - {id: artos_breaking_end, rubric: artos_breaking_end}
   - id: after_ambo_group
     if_slot: after_ambo
     children:
@@ -451,6 +469,12 @@ nodes:
     if_slot: paschal
     children:
       - {id: paschal_dismissal, include: paschal_dismissal}
+
+  # Пяток Светлой седмицы: малое освящение воды по отпусте Литургии.
+  - id: small_water
+    if_slot: small_water
+    children:
+      - {id: small_water_chin, include: paschal_water_blessing}
 
   # Навечерие Рождества: по отпусте литургии свеча среди церкви, оба лика
   # поют тропарь и кондак праздника. Навечерие Богоявления: великое

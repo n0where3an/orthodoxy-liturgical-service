@@ -162,3 +162,34 @@ func TestLentSaintTransfers(t *testing.T) {
 		}
 	}
 }
+
+// The day 24 February or 9 March leaves takes the service of the day that
+// receives it (liturgicalDay): the Saturday's in the first week, the
+// Tuesday's on Wednesday of the Cross and the Thursday of the Great Canon.
+func TestLentSaintVacatedDay(t *testing.T) {
+	for _, tc := range []struct {
+		month    time.Month
+		date     int
+		from, to int
+	}{
+		{time.February, 24, -46, -43}, {time.March, 9, -45, -43}, {time.March, 9, -25, -26}, {time.March, 9, -17, -19},
+		{time.February, 24, -48, -48}, // Clean Monday: the feast on the Sunday, the day keeps its Menaion
+	} {
+		found := false
+		for y := 2000; y < 2200; y++ {
+			src := calendar.NewDayContext(calendar.Pascha(y).AddDays(tc.from))
+			if src.Menaion.Month != tc.month || src.Menaion.Day != tc.date {
+				continue
+			}
+			found = true
+			want := calendar.NewDayContext(calendar.Pascha(y).AddDays(tc.to)).Menaion
+			if got := liturgicalDay(src.Date).Menaion; got != want {
+				t.Errorf("%v: Menaion %v, want %v", src.Date, got, want)
+			}
+			break
+		}
+		if !found {
+			t.Errorf("no example for %+v", tc)
+		}
+	}
+}

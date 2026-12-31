@@ -90,3 +90,49 @@ func TestMenaionLICToneParagraph(t *testing.T) {
 		t.Errorf("%d stichera of St Meletius, want 3", n)
 	}
 }
+
+// «Аще несть поста, бывает служба праздника… На Гдси, воззвах, стихиры
+// праздника г, и стаго г» (4 February): the heading of «Господи, воззвах»;
+// «Ины стихиры стаго, глас тойже» take the tone before.
+func TestMenaionFastLIC(t *testing.T) {
+	root := extractedRoot(t)
+	us, err := ParseMenaionDay(filepath.Join(root, "mineya/feb/feb/Февраль/04.hip"), 2, "04")
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	for _, u := range us {
+		if strings.HasPrefix(u.ID, "me.02.04.vespers.lic.sticheron.") {
+			n++
+			if u.Tone != 4 {
+				t.Errorf("%s: tone %d", u.ID, u.Tone)
+			}
+		}
+	}
+	if n != 6 {
+		t.Errorf("%d stichera, want 6", n)
+	}
+}
+
+// «Стихиры. глас 8» (14 April) heads «Господи, воззвах» of a service
+// without «на Господи, воззвах»; «Крстобогородичен» spelt out.
+func TestMenaionBareSticheraDot(t *testing.T) {
+	root := extractedRoot(t)
+	us, err := ParseMenaionDay(filepath.Join(root, "mineya/apr/apr/Апрель/14.hip"), 4, "14")
+	if err != nil {
+		t.Fatal(err)
+	}
+	have := map[string]int{}
+	for _, u := range us {
+		have[u.ID] = u.Tone
+	}
+	for _, k := range []string{"sticheron.1", "sticheron.2", "sticheron.3", "theotokion", "cross_theotokion"} {
+		tone, ok := have["me.04.14.vespers.lic."+k]
+		if !ok {
+			t.Errorf("no %s", k)
+		}
+		if strings.HasPrefix(k, "sticheron") && tone != 8 {
+			t.Errorf("%s: tone %d", k, tone)
+		}
+	}
+}

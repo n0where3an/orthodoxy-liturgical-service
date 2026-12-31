@@ -10,6 +10,7 @@ import (
 	"unicode"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/par"
 )
 
 // The civil-script editions of st-sergius.org: Menaion (RussMN), Octoechos
@@ -247,7 +248,23 @@ func (ed *Editions) Edition(converted string) (string, bool) {
 
 // Units returns the civil-script texts of the Slavonic units: from the
 // editions where they have the text (ed may be nil), converted otherwise.
+// The units are converted in parallel, in chunks kept in order.
 func Units(cu []corpus.Unit, ed *Editions) (units []corpus.Unit, fromEditions int) {
+	const chunk = 1000
+	n := (len(cu) + chunk - 1) / chunk
+	parts := make([][]corpus.Unit, n)
+	counts := make([]int, n)
+	par.For(n, func(i int) {
+		parts[i], counts[i] = units1(cu[i*chunk:min((i+1)*chunk, len(cu))], ed)
+	})
+	for i := range parts {
+		units = append(units, parts[i]...)
+		fromEditions += counts[i]
+	}
+	return units, fromEditions
+}
+
+func units1(cu []corpus.Unit, ed *Editions) (units []corpus.Unit, fromEditions int) {
 	for _, u := range cu {
 		if u.Lang != "cu" || u.Body == "" {
 			continue

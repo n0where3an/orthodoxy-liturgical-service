@@ -20,6 +20,7 @@
   when: triodion_day == "great_sat" && !feast_day
   template: holy_saturday_midnight
   slots:
+    in_cells: {from: unit, refs: [ch.midnight.title]}
     kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
     troparion:
       seq:
@@ -37,6 +38,7 @@
   when: triodion_day == "great_sat" && feast_day
   template: holy_saturday_midnight
   slots:
+    in_cells: {from: unit, refs: [ch.midnight.title]}
     kathisma: {from: unit, refs: [ps.kathisma.9.1, ps.kathisma.9.2, ps.kathisma.9.3]}
     troparion:
       seq:
@@ -89,6 +91,11 @@
   priority: 305
   when: pascha_offset == -3 && !feast_day || pascha_offset == -2
   slots:
+    # «От сего святаго дне полунощница не поется в церкви до седмицы Фомины.
+    # В соборных же храмах и мирских поют в церквах» (Типикон, гл. 49, по
+    # повечерии Великой среды; БУ 6 апреля 2018: «Полунощницу пое́м в
+    # ке́ллиях»).
+    in_cells: {from: unit, refs: [ch.midnight.title]}
     kathisma: {from: unit, refs: [ps.kathisma.17.1, ps.kathisma.17.2, ps.kathisma.17.3]}
 
 # Lazarus Saturday: «На полунощнице, по 1-м трисвятом, и по Отче наш,

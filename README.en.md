@@ -159,7 +159,7 @@ come from is told in "Sources and rules".
 
 | Day | Vespers | Compline ⁶ | Midnight<br>Office ⁷ | Matins | Hours | Typika | Liturgy |
 |---|---|---|---|---|---|---|---|
-| Weekday (Mon–Fri), saint without a sign | ✅ daily | ✅ small | ✅ daily | ✅ daily | ✅ | ✅ ²⁰ | ✅ |
+| Weekday (Mon–Fri), saint without a sign | ✅ daily (for Wednesday and Friday «Now and ever» at «Lord, I have cried» and at the aposticha the Menaion’s cross-theotokion) | ✅ small | ✅ daily | ✅ daily | ✅ | ✅ ²⁰ | ✅ |
 | Weekday, saint with a sign (polyeleos, vigil) | ✅ great / vigil ¹ | ✅ / — before a vigil | ✅ / — before a vigil | ✅ festal ² | ✅ | ❌ | ✅ |
 | Weekday in an afterfeast or on the apodosis | ✅ daily | ✅ the feast's kontakion | ✅ daily | ✅ ⁵ | ✅ | ❌ | ⚠️ ⁸ |
 | Fixed twelve feast on a weekday | ✅ vigil | — | — | ✅ festal | ✅ | ❌ | ✅ |
@@ -662,8 +662,12 @@ forefeast's kontakion after «It is truly meet» (ch. 48). The leave-taking of
 the Annunciation on Monday: «канон рядовый минеи» of 26 March on Sunday
 evening.
 
-Not ready: the Annunciation on Great Friday and Saturday (compline with the
-triode; compline in the cells).
+The Annunciation on Great Friday: Small Compline on Thursday evening with
+the triode of Great Friday, after the Trisagion the kontakion of the day,
+«Glory, both now» the feast's kontakion. The Annunciation on Holy Saturday:
+the compline «in the cells» on Friday evening with the canon of the Lament of
+the Theotokos, after the Trisagion the kontakion of the day, «Glory, both
+now» the feast's kontakion (ch. 48).
 
 ¹⁵ Matins of the Nativity and the Theophany by the Menaion, as festal
 matins: «Бог Господь» and the feast's troparion thrice (on the Theophany its
@@ -895,8 +899,7 @@ synaxarion and the Beatitudes. The extraction script also needs
 `hiptexts/zhitia/01mar.rar`. Transfers for the Annunciation and the Menaion
 synaxarion are not implemented.
 
-Not ready: the days of saints with a sign
-(doxology, polyeleos) in Lent; the martyrs' sessional hymn after the 6th ode where the saint has
+Not ready: the martyrs' sessional hymn after the 6th ode where the saint has
 no kontakion; the readings at the kathismata; the prostrations.
 
 Wednesday and Friday of the Cross week (the Triodion, the Богослужебные
@@ -1183,7 +1186,8 @@ Gifts (the Triodion, the Horologion, the Hieratikon, the Typikon, ch. 49).
 Vespers on Monday, Tuesday and Thursday evenings (the vespers of Tuesday,
 Wednesday and Friday): the 18th kathisma (in the 5th week the 10th, the
 19th); «Lord, I have cried» on 6 with prosomoia of the Triodion and the
-Menaion; the prokeimena and readings (Genesis, Proverbs); the aposticha: the
+Menaion (for Wednesday and Friday «Now and ever» the Menaion's
+cross-theotokion, BU, 26 February 2026); the prokeimena and readings (Genesis, Proverbs); the aposticha: the
 idiomelon twice, the martyricon, the Triodion's theotokion; the troparia
 «Rejoice, O Virgin Theotokos», «O Baptist of Christ», «Pray for us», «Beneath
 thy compassion»; «O Heavenly King, confirm the faith», the prayer of St
@@ -1209,7 +1213,16 @@ alphabetical stichera of St Andrew of Crete with their own verses, «Glory»
 снисхождения» (BU, 25 March 2026). A second (Russian) commemoration with the
 doxology or polyeleos sign is not kept on Lenten weekdays: the ordinary
 service (St Alexis on 12 February «may be moved to Saturday», St Cyril on 14
-February; BU, 25 and 27 February, 24 and 30 March 2026). Some festal combinations remain unsupported.
+February; BU, 25 and 27 February, 24 and 30 March 2026); so is a service
+the Menaion prints with great vespers but the Typikon gives no sign (St
+George of Vladimir, 4 February). A parental Saturday displaces a saint
+without the polyeleos, and the Presanctified before it is the ordinary one.
+The afterfeast of the Meeting is not sung in the Fast: of the Menaion's
+«feast 3 and the saint's 3» (3–6 February) only the saint's are taken; a
+«Glory» without a theotokion takes the minor theotokion in its tone, and
+with neither the minor theotokion in the tone of the last sticheron (except
+on Wednesday and Friday); the Menaion's appendix services only in their own
+churches.
 The Typika before the Presanctified end
 with the dismissal, without «Blessed be the name of the Lord».
 
@@ -1266,7 +1279,9 @@ and at the second Trisagion; no prayers of St Basil (they end at Palm Sunday).
 On Thursday and Friday the same weekday office without the bows («упраждняются
 совершенно в церкви бываемыя поклоны»; «в соборных же храмах и мирских поют в
 церквах»), with the dismissals «Иже за превосходящую благость» and «Иже
-оплевания». On Palm Sunday and on the Annunciation from Tuesday to Thursday,
+оплевания». On Thursday, Friday and Saturday it opens with the note
+«Полунощницу поем в келлиях. В соборных же храмах и мирских поют в церквах»
+(ch. 49; BU of 6 April 2018). On Palm Sunday and on the Annunciation from Tuesday to Thursday,
 none after the vigil. Holy Saturday: ²⁶. The Annunciation on Holy Monday: none
 after the vigil on Palm Sunday evening; on Holy Friday the usual office of the
 day; on Holy Saturday the office of Holy Saturday with the feast's troparion
@@ -1326,7 +1341,28 @@ On Thursday the eight verses are divided equally between the resurrectional
 stichera and those of the Spring, repeating the first of the latter. The
 Pentecostarion prints more hymns than the eight verses specified. Saturday
 evening begins Thomas Sunday. Use `-typikon` for twelve troparia per ode with the
-biblical canticles at midnight. For the Annunciation see ³². The Artos rite and the blessing of water are omitted.
+biblical canticles at midnight. For the Annunciation see ³². The Artos rite: the prayers of the Euchologion (ch. 7, 8), the rubrics of
+parish practice (BU of 12 and 18 April 2026). On Pascha, after the prayer
+behind the ambo, the artos is laid on an analogion on the solea before the
+royal doors and censed, «Let us pray to the Lord», the prayer for its
+blessing and the sprinkling with holy water («Благословляется и освящается
+артос сей», thrice); the analogion stands before the icon of the Saviour
+all Bright Week. On Bright Saturday, after the prayer behind the ambo, the
+prayer for its breaking; it is distributed at the end of the Liturgy, at
+the kissing of the Cross. After building, run
+`var/liturgy-admin import -v` (the Euchologion's prayers). On Bright Friday, after
+the dismissal of the Liturgy, the lesser blessing of water follows the
+«Последование малаго освящения воды в пяток Светлыя седмицы» from the
+appendix of the «Богослужебные указания на 2014 год» (pp. 896–910):
+«Blessed is our God», «Christ is risen» with verses, «К Богородице
+прилежно» and the hypakoe, the troparia «Еже радуйся» (tone 6), the Apostle
+(Heb., zach. 306) and Gospel (Jn., zach. 14), the litany with petitions for
+the water, the prayer «Великий в совете», the head-bowing prayer, the
+blessing of the water with the Cross, the sprinkling, the procession outside
+the church, the litany of fervent supplication, the prayer «Владыко
+многомилостиве» and the Paschal dismissal. Texts: `small-water-bright-friday.hip`
+(the scan put into HIP) in `BU_DIR`, addresses in `data/bu/units.yaml`;
+without `BU_DIR` they are not imported.
 
 ³⁰ **Thomas Sunday (Antipascha).** Use Bright Saturday’s date (2027-05-08) for vigil Vespers
 and Sunday’s date (2027-05-09) for Matins and the daytime services.
@@ -1345,8 +1381,21 @@ with vigil and patronal feasts are pending. After rebuilding, run
 day for Vespers. The first Monday in 2027 is May 10. Thomas Sunday evening
 can also be selected by the Sunday date. Mid-Pentecost falls on May 26,
 its leave-taking on June 2 and the leave-taking of Pascha on June 9.
-The latter includes the Ascension forefeast canon at Matins. The Interhours and
-coincidences with polyeleos or patronal feasts are pending.
+The latter includes the Ascension forefeast canon at Matins.
+
+A saint with a polyeleos or vigil on a weekday (Monday to Friday) is
+combined with the Triodion by the Typikon (ch. 50) and the Liturgical
+Instructions. In 2027 this applies to May 13 (St James), May 21 (St John
+the Theologian, vigil), June 3 (Sts Constantine and Helen) and June 7
+(finding of the Forerunner's head). Great Vespers has 3 Triodion stichera
+and 5 of the saint, the readings of the saint and, at a vigil, the litiya.
+Matins sings the saint's sessional hymns with the Triodion's at "Glory, now
+and ever", the Triodion canon on 6 and the saint's on 8, and the Paschal
+katavasia. The Praises have 3 aposticha of the day and 3 of the saint.
+The Hours alternate the kontakia. The Liturgy adds the saint's beatitudes,
+prokeimenon, alleluia, readings and communion verse. No Compline or
+Midnight Office is served before a vigil. Saturdays, Sundays,
+Mid-Pentecost, patronal feasts and second services ("11p") are pending.
 After rebuilding, run `var/liturgy-admin import -v`.
 
 ³⁵ **Ascension and its afterfeast.** In 2027 the forefeast canon is sung
@@ -1387,8 +1436,10 @@ the Forty Martyrs. In 2028 their service moves to 21 March.
 For the Martyrs the Gospel is Matthew §50 per Typikon ch. 48 (the Menaion
 gives §80). When the Finding falls on Tuesday through Friday of week one,
 the selected option is St Theodore’s Saturday. Combined canons on special
-Saturdays and Sundays are partially supported. Check the original day’s
-service after a transfer. After rebuilding, run `var/liturgy-admin import -v`.
+Saturdays and Sundays are partially supported. The day the service leaves
+takes the service of the day that receives it: in week one the Saturday’s
+saint (BU, 9 March 2022), on Wednesday of the Cross and the Thursday of the
+Great Canon the Tuesday’s, at compline (BU, 22 March 2017 and 2018). After rebuilding, run `var/liturgy-admin import -v`.
 
 ³² **Annunciation Mark chapters.** After rebuilding, run `var/liturgy-admin import -v`.
 Use `-service mark_chapters` for the applicable Church Slavonic rubrics
@@ -1407,6 +1458,13 @@ three readings. The feast's own Vespers on Lenten weekdays, Holy Monday to
 Wednesday and Great Friday are joined to its Liturgy, so `-service vespers`
 prints that Liturgy. On Great Thursday and Saturday Vespers are joined to
 St Basil's Liturgy, and the program refers to it (`-service liturgy`).
+With the feast on Holy Saturday, Great Friday's Vespers with the bringing
+out of the Shroud take it in: at «Lord, I have cried» six stichera of the
+Triodion and four of the feast («Совет превечный» twice), «Glory» the
+Triodion's, «Both now» «Послан бысть»; the feast's five readings after the
+Triodion's; at the aposticha «Glory» the feast's, «Both now» the Triodion's;
+the feast's troparion, «Glory, both now» «Благообразный Иосиф» (ch. 48; BU of
+6 April 2018).
 Holy Monday to Wednesday have the festal Matins with the Triodion's
 sessional hymns, kontakion and triodes. Great Thursday has the feast's
 polyeleos Matins without kathismata, its canon joined with the day's.

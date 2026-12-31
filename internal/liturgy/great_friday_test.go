@@ -187,3 +187,34 @@ func TestGreatFridayVespers(t *testing.T) {
 		t.Errorf("the aposticha: %s", a)
 	}
 }
+
+// The Annunciation on Great Saturday (2018): Great Friday's vespers with the
+// feast's stichera, readings, aposticha «Слава» and troparion (Типикон, гл.
+// 48; Богослужебные указания, 6 апреля 2018).
+func TestGreatFridayVespersAnnunciation(t *testing.T) {
+	d := calendar.Pascha(2018).AddDays(-2)
+	p, err := (&Planner{Rules: mustRules(t), Feasts: mustFeasts(t), Menaion: greatFridayCorpus(d)}).
+		Plan(context.Background(), d, "vespers", Params{Priest: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	tp, me := "tp.great_fri.", "me.03.25."
+	lic := refs(p.Slots["lord_i_call"])
+	if !strings.HasPrefix(lic, "ch.vespers.lic.verse.21,"+tp+"vespers.lic.sticheron.1,") ||
+		!strings.HasSuffix(lic, "ch.vespers.lic.verse.27,"+me+"vespers.lic.sticheron.1,ch.vespers.lic.verse.28,"+me+"vespers.lic.sticheron.1,"+
+			"ch.vespers.lic.verse.29,"+me+"vespers.lic.sticheron.2,ch.vespers.lic.verse.30,"+me+"vespers.lic.sticheron.3,"+
+			"common.glory,"+tp+"vespers.lic.glory,common.and_now,"+me+"vespers.lic.glory_now") {
+		t.Errorf("«Господи, воззвах» on 10: %s", lic)
+	}
+	r := refs(p.Slots["paremias"])
+	if !strings.HasSuffix(r, me+"vigil.paremia.4,lit.wisdom,"+me+"vigil.paremia.5.title,lit.let_us_attend,"+me+"vigil.paremia.5,"+
+		"lit.wisdom,"+me+"vigil.paremia.1.title,lit.let_us_attend,"+me+"vigil.paremia.1,lit.wisdom,"+me+"vigil.paremia.2.title,"+
+		"lit.let_us_attend,"+me+"vigil.paremia.2,lit.wisdom,"+me+"vigil.paremia.3.title,lit.let_us_attend,"+me+"vigil.paremia.3") ||
+		strings.Count(r, "lit.wisdom,") != 8 {
+		t.Errorf("the readings, the feast's five after the day's: %s", r)
+	}
+	check(t, p, map[string]string{"troparia": me + "troparion.1,common.glory_now," + tp + "vespers.troparion.1"})
+	if a := refs(p.Slots["aposticha"]); !strings.HasSuffix(a, "common.glory,"+me+"vespers.aposticha.glory_now,common.and_now,"+tp+"vespers.aposticha.glory_now") {
+		t.Errorf("the aposticha: %s", a)
+	}
+}

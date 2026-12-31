@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -377,6 +378,130 @@ func TestLentSecondSign(t *testing.T) {
 		}
 		if !strings.Contains(rule, tc.want) || tc.want == "liturgy.presanctified" && rule != tc.want {
 			t.Errorf("%s/%s: %s, want %s", tc.first, tc.second, rule, tc.want)
+		}
+	}
+}
+
+// The afterfeast of the Meeting is not sung in the Fast: of the Menaion's
+// «стихиры праздника г, и святаго г» (3–6 February) only the saint's; a
+// «Слава» without a theotokion takes the minor theotokion of its tone, not
+// the appendix's «Слава, и ныне» (5 February 2037).
+func TestLentAfterfeastStichera(t *testing.T) {
+	d := lentDay(2, 2)
+	tp := "tp.w2_mon.vespers."
+	c := lentVespersCorpus("w2_mon", []string{"lic.prosomoion.1", "lic.prosomoion.2", "lic.prosomoion.3",
+		"aposticha.idiomelon", "aposticha.martyricon", "aposticha.glory_now"}, d, 1)
+	day := calendar.NewDayContext(d)
+	md := fmt.Sprintf("%02d.%02d", int(day.Menaion.Month), day.Menaion.Day)
+	m := "me." + md + ".vespers."
+	c.heads = map[string]string{}
+	for n := 1; n <= 6; n++ {
+		id := m + "lic.sticheron." + itoa(n)
+		if n > 3 {
+			c.ids = append(c.ids, id)
+			c.heads[id] = "И҆́ны стїхи̑ры ст҃а́гѡ, гла́съ д҃."
+		} else {
+			c.heads[id] = "Стїхи̑ры пра́здника, гла́съ а҃. Подо́бенъ: Нбⷭ҇ныхъ чинѡ́въ:"
+		}
+	}
+	c.ids = slices.DeleteFunc(c.ids, func(id string) bool { return id == m+"lic.theotokion" })
+	app := "me." + md + "p.vespers.lic.glory_now"
+	c.ids = append(c.ids, m+"lic.glory", app)
+	c.tones[m+"lic.glory"], c.tones[app] = 8, 2
+	p, err := planLent(t, c, d, "vespers")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "ch.vespers.lic.verse.28," + m + "lic.sticheron.4,ch.vespers.lic.verse.29," + m + "lic.sticheron.5," +
+		"ch.vespers.lic.verse.30," + m + "lic.sticheron.6,common.glory," + m + "lic.glory,common.and_now,oc.8.thu.vespers.aposticha.theotokion"
+	if lic := refs(p.Slots["lord_i_call"]); !strings.HasSuffix(lic, want) || !strings.Contains(lic, tp+"lic.prosomoion.3") {
+		t.Errorf("lord_i_call:\n got %s\nwant …%s", lic, want)
+	}
+}
+
+// A parental Saturday displaces a saint without the polyeleos: the
+// Presanctified on the Friday before is the ordinary one (1 April 2040: St
+// Euthymius of Suzdal's doxology, his service with great vespers).
+func TestPresanctifiedBeforeParentalSaturday(t *testing.T) {
+	d := lentDay(4, 5)
+	next := calendar.NewDayContext(d.AddDays(1))
+	md := fmt.Sprintf("%02d.%02d", int(next.Menaion.Month), next.Menaion.Day)
+	c := lentVespersCorpus("w4_fri", []string{"lic.idiomelon.1"}, d.AddDays(1), next.Tone)
+	c.signs = map[string]string{"ty." + md + ".sign.1": "none", "ty." + md + ".sign.2": "doxology"}
+	c.ids = append(c.ids, "ty."+md+".sign.1", "ty."+md+".sign.2", "me."+md+".vespers.great", "me."+md+".gvespers.paremia.1")
+	p, err := planLent(t, c, d, "liturgy")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.Rule != "liturgy.presanctified" {
+		t.Errorf("rule %s", p.Rule)
+	}
+}
+
+// Neither «Слава» nor a theotokion in the Menaion («аще есть пост, Слава, и
+// ныне, бгородичен»: 4 February): the minor theotokion in the tone of the
+// last sticheron; on Wednesday (Tuesday evening) the old choice stays.
+func TestLentGloryNowLastTone(t *testing.T) {
+	for _, tc := range []struct {
+		weekday int
+		eve     string
+		want    bool
+	}{{2, "w2_mon", true}, {3, "w2_tue", false}} {
+		d := lentDay(2, tc.weekday)
+		c := lentVespersCorpus(tc.eve, []string{"lic.prosomoion.1", "lic.prosomoion.2", "lic.prosomoion.3",
+			"aposticha.idiomelon", "aposticha.martyricon", "aposticha.glory_now"}, d, 1)
+		day := calendar.NewDayContext(d)
+		m := fmt.Sprintf("me.%02d.%02d.vespers.", int(day.Menaion.Month), day.Menaion.Day)
+		c.ids = slices.DeleteFunc(c.ids, func(id string) bool { return id == m+"lic.theotokion" })
+		for n := 1; n <= 3; n++ {
+			c.tones[m+"lic.sticheron."+itoa(n)] = 4
+		}
+		p, err := planLent(t, c, d, "vespers")
+		if err != nil {
+			if !tc.want && strings.Contains(err.Error(), "no theotokion for the lic") {
+				continue // the old choice: the Octoechos's, not in this corpus
+			}
+			t.Fatal(err)
+		}
+		lic := refs(p.Slots["lord_i_call"])
+		if got := strings.HasSuffix(lic, "common.glory_now,oc.4.thu.vespers.aposticha.theotokion"); got != tc.want {
+			t.Errorf("%s: %s", tc.eve, lic)
+		}
+	}
+}
+
+// The vespers of Wednesday and Friday (Tuesday and Thursday evenings): «И
+// ныне» the Menaion's cross-theotokion, its own or the theotokion headed
+// «бгородичен, или крстобгородичен» (Богослужебные указания, 26 февраля
+// 2026: «"Слава" – преподобного… "И ныне" – Крестобогородичен Минеи…
+// "Агница Агнца"»). Not on Tuesday.
+func TestLentCrossTheotokion(t *testing.T) {
+	for _, tc := range []struct {
+		weekday   int
+		eve       string
+		own, want bool
+	}{{3, "w2_tue", true, true}, {5, "w2_thu", false, true}, {2, "w2_mon", true, false}} {
+		d := lentDay(2, tc.weekday)
+		c := lentVespersCorpus(tc.eve, []string{"lic.prosomoion.1", "lic.prosomoion.2", "lic.prosomoion.3",
+			"aposticha.idiomelon", "aposticha.martyricon", "aposticha.glory_now"}, d, 1)
+		day := calendar.NewDayContext(d)
+		m := fmt.Sprintf("me.%02d.%02d.vespers.", int(day.Menaion.Month), day.Menaion.Day)
+		c.ids = append(c.ids, m+"lic.glory")
+		c.tones[m+"lic.glory"] = 8
+		cross := m + "lic.theotokion"
+		c.heads = map[string]string{cross: "И҆ ны́нѣ, бг҃оро́диченъ, и҆лѝ крⷭ҇тобг҃оро́диченъ. Подо́бенъ: Ѽ пресла́внагѡ чꙋдесѐ!"}
+		if tc.own {
+			cross = m + "lic.cross_theotokion"
+			c.ids = append(c.ids, cross)
+			c.heads = nil
+		}
+		p, err := planLent(t, c, d, "vespers")
+		if err != nil {
+			t.Fatal(err)
+		}
+		lic := refs(p.Slots["lord_i_call"])
+		if got := strings.HasSuffix(lic, "common.glory,"+m+"lic.glory,common.and_now,"+cross); got != tc.want {
+			t.Errorf("%s: %s", tc.eve, lic)
 		}
 	}
 }

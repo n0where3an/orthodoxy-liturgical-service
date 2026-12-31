@@ -186,7 +186,7 @@ ohne Liturgie (nach den Königlichen Stunden, an Werktagen ohne Fest und in der 
 
 | Tag | Vesper | Komplet ⁶ | Mitternachts-<br>gottesdienst ⁷ | Orthros | Stunden | Typika | Liturgie |
 |---|---|---|---|---|---|---|---|
-| Werktag (Mo–Fr), Heiliger ohne Zeichen | ✅ alltägliche | ✅ Kleine | ✅ alltäglicher | ✅ alltäglicher | ✅ | ✅ ²⁰ | ✅ |
+| Werktag (Mo–Fr), Heiliger ohne Zeichen | ✅ alltägliche (für Mittwoch und Freitag «Jetzt» bei «Herr, ich rufe» und bei den Aposticha das Kreuztheotokion des Menaions) | ✅ Kleine | ✅ alltäglicher | ✅ alltäglicher | ✅ | ✅ ²⁰ | ✅ |
 | Werktag, Heiliger mit Zeichen (Polyeleos, Vigil) | ✅ Große / Vigil ¹ | ✅ / — bei Vigil | ✅ / — bei Vigil | ✅ festlicher ² | ✅ | ❌ | ✅ |
 | Werktag in der Nachfeier oder am Abschluss | ✅ alltägliche | ✅ Kondakion des Festes | ✅ alltäglicher | ✅ ⁵ | ✅ | ❌ | ⚠️ ⁸ |
 | Unbewegliches Hochfest (der Zwölf Hochfeste) an einem Werktag | ✅ Vigil | — | — | ✅ festlicher | ✅ | ❌ | ✅ |
@@ -630,8 +630,12 @@ Oktoechos, nach «Würdig ist es» das Kondakion des Vorfests (Kap. 48). Der
 Abschluss der Verkündigung am Montag: am Sonntagabend «канон рядовый минеи»
 des 26. März.
 
-Nicht fertig: die Verkündigung am Großen Freitag und Samstag (Komplet mit
-dem Triodion-Dreioden-Kanon; Komplet in den Zellen).
+Verkündigung am Großen Freitag: am Donnerstagabend Kleine Komplet mit dem
+Dreioden-Kanon des Großen Freitags, nach dem Trisagion das Kontakion des
+Tages, «Ehre, auch jetzt» das Kontakion des Festes. Verkündigung am Großen
+Samstag: am Freitagabend die Komplet «in den Zellen» mit dem Kanon von der
+Klage der Gottesgebärerin, nach dem Trisagion das Kontakion des Tages,
+«Ehre, auch jetzt» das Kontakion des Festes (Kap. 48).
 
 ¹⁵ Orthros der Geburt Christi und der Theophanie — nach dem Menaion, in der Ordnung des festlichen
 Orthros: «Бог Господь» und Troparion des Festes dreimal (an der Theophanie das eigene, nicht
@@ -868,8 +872,7 @@ das Synaxarion des Triodions und die Seligpreisungen. Das Extraktionsskript
 benötigt auch `hiptexts/zhitia/01mar.rar`. Die Verlegung bei Verkündigung
 und das Synaxarion des Menaions fehlen noch.
 
-Nicht fertig: Tage von Heiligen
-mit Zeichen (Große Doxologie, Polyeleos) in der Fastenzeit; Märtyrer-Sedalion nach der 6. Ode, wenn der Heilige kein
+Nicht fertig: Märtyrer-Sedalion nach der 6. Ode, wenn der Heilige kein
 Kondakion hat; Sedalien und Lesungen zu den Kathismen; Metanien.
 
 Mittwoch und Freitag der Kreuzwoche (Triodion, Богослужебные указания
@@ -1067,7 +1070,9 @@ Liturgie ist die übliche, ohne «Воскресый из мертвых».
 vorgeweihten Gaben (Triodion, Horologion, Hieratikon, Typikon, Kap. 49).
 Vesper am Montag-, Dienstag- und Donnerstagabend (Vesper des Dienstags,
 Mittwochs und Freitags): das 18. Kathisma (in der 5. Woche das 10., das 19.);
-«Herr, ich rufe» auf 6 mit Prosomia des Triodions und des Menaions; die
+«Herr, ich rufe» auf 6 mit Prosomia des Triodions und des Menaions (für
+Mittwoch und Freitag «Jetzt» das Kreuztheotokion des Menaions, BU, 26.
+Februar 2026); die
 Prokimena und Lesungen (Genesis, Sprichwörter); die Aposticha: das
 Idiomelon zweimal, das Martyrikon, das Theotokion des Triodions; die
 Troparien «Gottesgebärerin, Jungfrau», «Täufer Christi», «Bittet für uns»,
@@ -1096,7 +1101,15 @@ Gedächtnis mit dem Zeichen der Doxologie oder des Polyeleos wird an
 Werktagen der Fastenzeit nicht gehalten: der gewöhnliche Gottesdienst (hl.
 Alexios am 12. Februar «kann auf Samstag verlegt werden», hl. Kyrill am 14.
 Februar; BU, 25. und 27. Februar, 24. und 30. März 2026).
-Einige Festkombinationen fehlen noch.
+Ebenso ein Gottesdienst, den das Menaion mit Großer Vesper, das Typikon aber
+ohne Zeichen hat (hl. Georg von Wladimir, 4. Februar). Ein Elternsamstag
+verdrängt einen Heiligen ohne Polyeleos; die Vorgeweihte Liturgie davor ist
+die gewöhnliche. Das Nachfest der Begegnung wird in der Fastenzeit nicht
+gesungen: von den Stichiren des Menaions «des Festes 3 und des Heiligen 3»
+(3.–6. Februar) nur die des Heiligen; ein «Ehre» ohne Theotokion erhält das
+kleine Theotokion in seinem Ton, ohne beides das kleine Theotokion im Ton
+der letzten Stichire (außer Mittwoch und Freitag); Gottesdienste aus dem
+Anhang des Menaions nur in ihren eigenen Kirchen.
 Die Typika
 vor den vorgeweihten Gaben enden mit der Entlassung, ohne «Der Name des
 Herrn sei gepriesen».
@@ -1160,7 +1173,9 @@ Trisagion; keine Gebete des hl. Basilius (sie enden am Palmsonntag). Am
 Donnerstag und Freitag derselbe werktägliche Gottesdienst ohne Verneigungen
 («упраждняются совершенно в церкви бываемыя поклоны»; «в соборных же храмах и
 мирских поют в церквах»), mit den Entlassungen «Иже за превосходящую
-благость» und «Иже оплевания». Am Palmsonntag und an der Verkündigung von
+благость» und «Иже оплевания». Am Donnerstag, Freitag und Samstag beginnt
+er mit dem Vermerk «Полунощницу поем в келлиях. В соборных же храмах и
+мирских поют в церквах» (Kap. 49; BU vom 6. April 2018). Am Palmsonntag und an der Verkündigung von
 Dienstag bis Donnerstag keiner nach der Vigil. Großer Samstag: ²⁶. Die
 Verkündigung am Großen Montag: keiner nach der Vigil am Palmsonntagabend; am
 Großen Freitag der übliche Gottesdienst des Tages; am Großen Samstag der des
@@ -1221,7 +1236,28 @@ in dieser Woche das Datum des Abends. Am Ostersonntag wird Joh 20,19–25
 gelesen. Am Donnerstag werden die acht Verse auf vier Auferstehungsstichiren
 und vier Stichiren der Quelle verteilt, deren erste wiederholt wird.
 Am Samstagabend beginnt der Thomassonntag. Mit `-typikon` werden um Mitternacht
-zwölf Troparien je Ode mit den Versen der biblischen Oden gesungen. Zur Verkündigung siehe ³². Artosritus und Wasserweihe fehlen noch.
+zwölf Troparien je Ode mit den Versen der biblischen Oden gesungen. Zur Verkündigung siehe ³². Artosritus: die Gebete des Euchologions (Kap. 7, 8), die Rubriken nach der
+Gemeindepraxis (BU vom 12. und 18. April 2026). An Pascha nach dem Gebet
+hinter dem Ambo wird der Artos auf ein Analogion auf der Solea vor der
+Königstür gelegt und beweihräuchert, «Lasst uns zum Herrn beten», das Gebet
+zu seiner Segnung und die Besprengung mit geweihtem Wasser («Благословляется
+и освящается артос сей», dreimal); das Analogion steht die ganze Lichte
+Woche vor der Ikone des Erlösers. Am Lichten Samstag nach dem Gebet hinter
+dem Ambo das Gebet zum Brechen des Artos; er wird am Ende der Liturgie beim
+Kreuzkuss verteilt. Nach dem Bauen
+`var/liturgy-admin import -v` ausführen (die Gebete des Euchologions). Am Lichten
+Freitag folgt nach der Entlassung der Liturgie die Kleine Wasserweihe nach
+der «Последование малаго освящения воды в пяток Светлыя седмицы» aus dem
+Anhang der «Богослужебные указания на 2014 год» (S. 896–910): «Gepriesen ist
+unser Gott», «Christus ist auferstanden» mit Versen, «К Богородице
+прилежно» und Hypakoe, die Troparien «Еже радуйся» (6. Ton), Apostel
+(Hebr., Zach. 306) und Evangelium (Joh., Zach. 14), die Litanei mit den
+Bitten für das Wasser, das Gebet «Великий в совете», das Gebet der
+Hauptneigung, die Weihe des Wassers mit dem Kreuz, Besprengung, Prozession
+um die Kirche, inständige Litanei, das Gebet «Владыко многомилостиве» und die
+österliche Entlassung. Texte: `small-water-bright-friday.hip` (der Scan in
+HIP) im Verzeichnis `BU_DIR`, Adressen in `data/bu/units.yaml`; ohne
+`BU_DIR` werden sie nicht importiert.
 
 ³⁰ **Thomassonntag (Antipascha).** Für die Vesper der Nachtwache gilt das Datum des
 Lichten Samstags (2027-05-08), für die Matutin und die Gottesdienste am Sonntag
@@ -1243,8 +1279,23 @@ des folgenden liturgischen Tages. Der erste Montag ist 2027 der 10. Mai.
 Die Vesper am Thomassonntag ist auch über das Sonntagsdatum abrufbar.
 Mittpfingsten fällt auf den 26. Mai, sein Abschluss auf den 2. Juni und
 der Abschluss des Paschafestes auf den 9. Juni. An diesem Tag enthält der
-Orthros auch den Kanon der Vorfeier von Christi Himmelfahrt. Kombinationen
-mit Polyeleos- und Patronatsfesten und die Zwischenstunden fehlen noch.
+Orthros auch den Kanon der Vorfeier von Christi Himmelfahrt.
+
+Ein Heiliger mit Polyeleos oder Vigil an einem Wochentag (Montag bis
+Freitag) wird nach dem Typikon (Kap. 50) und den Liturgischen Weisungen
+mit dem Triodion verbunden. 2027 betrifft das den 13. Mai (Apostel
+Jakobus), den 21. Mai (Johannes der Theologe, Vigil), den 3. Juni
+(Konstantin und Helena) und den 7. Juni (Auffindung des Hauptes des
+Vorläufers). Die Große Vesper hat 3 Stichera des Triodions und 5 des
+Heiligen, seine Lesungen und bei der Vigil die Litija. Im Orthros erklingen
+die Sedalen des Heiligen mit denen des Triodions bei „Ehre … jetzt“, der
+Kanon des Triodions auf 6 und der des Heiligen auf 8 sowie die österliche
+Katavasia. Bei den Lobpsalmen stehen 3 Aposticha des Tages und 3 Stichera
+des Heiligen. Die Stunden wechseln die Kontakien ab. Die Liturgie ergänzt
+Seligpreisungen, Prokimenon, Alleluja, Lesungen und Koinonikon des
+Heiligen. Vor einer Vigil entfallen Komplet und Mitternachtsoffizium.
+Samstage, Sonntage, Mittpfingsten, Patronatsfeste und zweite Gottesdienste
+des Tages („11p“) fehlen noch.
 Nach dem Neubau
 `var/liturgy-admin import -v` ausführen.
 
@@ -1291,8 +1342,11 @@ ihr Gottesdienst auf den 21. März verlegt.
 Für die Märtyrer gilt nach Kapitel 48 des Typikons Matthäus §50 (im
 Menaion §80). Fällt die Auffindung auf Dienstag bis Freitag der ersten
 Woche, ist der Theodorsamstag als Variante gewählt. Die Kombination der
-Kanones an besonderen Samstagen und Sonntagen ist teilweise umgesetzt.
-Prüfen Sie bei Verlegungen auch den ursprünglichen Tag. Nach dem Neubau
+Kanones an besonderen Samstagen und Sonntagen ist teilweise umgesetzt. Der
+Tag, den der Gottesdienst verlässt, übernimmt den des aufnehmenden Tages: in
+der ersten Woche den Heiligen des Samstags (BU, 9. März 2022), am Mittwoch
+der Kreuzverehrung und am Donnerstag des Großen Kanons den des Dienstags,
+in der Komplet (BU, 22. März 2017 und 2018). Nach dem Neubau
 aktualisiert `var/liturgy-admin import -v` den Textbestand.
 
 ³² **Markuskapitel zur Verkündigung.** Nach dem Neubau `var/liturgy-admin import -v`
@@ -1315,7 +1369,13 @@ Wochentagen der Fastenzeit, am Großen Montag bis Mittwoch und am Großen
 Freitag mit seiner Liturgie verbunden; `-service vespers` gibt diese Liturgie
 aus. Am Großen Donnerstag und Samstag ist die Vesper mit der
 Basilius-Liturgie verbunden; das Programm verweist auf sie
-(`-service liturgy`). Am Großen Montag bis Mittwoch gibt es den Festorthros
+(`-service liturgy`). Fällt das Fest auf den Großen Samstag, nimmt die
+Vesper des Großen Freitags mit der Grablegung es auf: bei «Herr, ich rufe»
+sechs Stichiren des Triodions und vier des Festes («Совет превечный»
+zweimal), «Ehre» die des Triodions, «Auch jetzt» «Послан бысть»; nach den
+Lesungen des Triodions die fünf des Festes; bei den Aposticha «Ehre» die des
+Festes, «Auch jetzt» die des Triodions; das Troparion des Festes, «Ehre, auch
+jetzt» «Благообразный Иосиф» (Kap. 48; BU vom 6. April 2018). Am Großen Montag bis Mittwoch gibt es den Festorthros
 mit den Sedalen, dem Kondakion und den Triodien des Triodions. Am Großen
 Donnerstag gibt es den Polyeleos-Orthros des Festes ohne Kathismen; sein
 Kanon wird mit dem des Tages verbunden. Am Großen Freitag folgen Prokeimenon

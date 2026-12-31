@@ -42,7 +42,7 @@ func bookOfID(id string) string {
 	for _, p := range []struct{ prefix, book string }{
 		{"me.", "menaion"}, {"om.", "general_menaion"}, {"oc.", "octoechos"}, {"ch.", "chasoslov"},
 		{"common.", "chasoslov"}, {"sl.", "sluzhebnik"}, {"lit.", "sluzhebnik"}, {"ps.", "psalter"},
-		{"ir.", "irmologion"}, {"lect.", "lectionary"}, {"tc.", "triodion"}, {"tp.", "triodion"}, {"ty.", "typikon"},
+		{"ir.", "irmologion"}, {"lect.", "lectionary"}, {"tc.", "triodion"}, {"tp.", "triodion"}, {"ty.", "typikon"}, {"tr.", "trebnik"},
 	} {
 		if strings.HasPrefix(id, p.prefix) {
 			return p.book

@@ -7,10 +7,12 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"unicode"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/par"
 )
 
 var monthDirs = [13][2]string{
@@ -47,42 +49,35 @@ func ImportMenaion(root string) ([]corpus.Unit, []string, error) {
 	return ImportMenaionWithProgress(root, nil)
 }
 
-// ImportMenaionWithProgress calls onMonth before reading each month (1–12).
-func ImportMenaionWithProgress(root string, onMonth func(int)) ([]corpus.Unit, []string, error) {
+// ImportMenaionWithProgress reads the twelve months in parallel and calls
+// onMonth with the number of months read so far as each one is done. The
+// units and warnings come in the order of the months and days.
+func ImportMenaionWithProgress(root string, onMonth func(done int)) ([]corpus.Unit, []string, error) {
+	type month struct {
+		units    []corpus.Unit
+		warnings []string
+		err      error
+	}
+	var months [12]month
+	var mu sync.Mutex
+	done := 0
+	par.For(12, func(i int) {
+		months[i].units, months[i].warnings, months[i].err = importMonth(root, i+1)
+		if onMonth != nil {
+			mu.Lock()
+			done++
+			onMonth(done)
+			mu.Unlock()
+		}
+	})
 	var units []corpus.Unit
 	var warnings []string
-	for m := 1; m <= 12; m++ {
-		if onMonth != nil {
-			onMonth(m)
+	for _, m := range months {
+		warnings = append(warnings, m.warnings...)
+		if m.err != nil {
+			return nil, warnings, m.err
 		}
-		dir := monthDirIn(root, m)
-		entries, err := os.ReadDir(dir)
-		if err != nil {
-			return nil, warnings, fmt.Errorf("month %02d: %w", m, err)
-		}
-		for _, e := range entries {
-			mm := dayFile.FindStringSubmatch(e.Name())
-			if mm == nil {
-				continue
-			}
-			path := filepath.Join(dir, e.Name())
-			d, err := LoadDoc(path)
-			if err != nil {
-				return nil, warnings, err
-			}
-			service := mm[1] + mm[2]
-			us, err := parseDayDoc(d, path, fmt.Sprintf("me.%02d.%s", m, service), service)
-			if err != nil {
-				warnings = append(warnings, err.Error())
-				continue
-			}
-			// «Тропарь праздника» (the leave-taking of the Theophany, 14
-			// January): the day has none of its own.
-			if !hasUnit(us, fmt.Sprintf("me.%02d.%s.troparion.1", m, service)) && !hasUnit(us, fmt.Sprintf("me.%02d.%s.feast_troparion", m, service)) {
-				warnings = append(warnings, fmt.Sprintf("me.%02d.%s: %s", m, service, warnNoTroparion))
-			}
-			units = append(units, us...)
-		}
+		units = append(units, m.units...)
 	}
 	units = resolveGreatVespersRefs(units)
 	rus, err := ImportRussianSaints(root)
@@ -90,6 +85,42 @@ func ImportMenaionWithProgress(root string, onMonth func(int)) ([]corpus.Unit, [
 		return nil, warnings, err
 	}
 	units = append(units, rus...)
+	return units, warnings, nil
+}
+
+// importMonth parses the day files of one month (1–12). A day that fails to
+// parse is a warning; a missing directory or file an error.
+func importMonth(root string, m int) ([]corpus.Unit, []string, error) {
+	var units []corpus.Unit
+	var warnings []string
+	dir := monthDirIn(root, m)
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, warnings, fmt.Errorf("month %02d: %w", m, err)
+	}
+	for _, e := range entries {
+		mm := dayFile.FindStringSubmatch(e.Name())
+		if mm == nil {
+			continue
+		}
+		path := filepath.Join(dir, e.Name())
+		d, err := LoadDoc(path)
+		if err != nil {
+			return nil, warnings, err
+		}
+		service := mm[1] + mm[2]
+		us, err := parseDayDoc(d, path, fmt.Sprintf("me.%02d.%s", m, service), service)
+		if err != nil {
+			warnings = append(warnings, err.Error())
+			continue
+		}
+		// «Тропарь праздника» (the leave-taking of the Theophany, 14
+		// January): the day has none of its own.
+		if !hasUnit(us, fmt.Sprintf("me.%02d.%s.troparion.1", m, service)) && !hasUnit(us, fmt.Sprintf("me.%02d.%s.feast_troparion", m, service)) {
+			warnings = append(warnings, fmt.Sprintf("me.%02d.%s: %s", m, service, warnNoTroparion))
+		}
+		units = append(units, us...)
+	}
 	return units, warnings, nil
 }
 
@@ -216,6 +247,9 @@ func parseDayDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error) {
 	}
 	if heading, ok := secondServices[prefix]; ok {
 		return parseSecondService(d, path, prefix, service, heading)
+	}
+	if heading, ok := leadingSecondServices[prefix]; ok {
+		return parseLeadingSecondService(d, path, prefix, service, heading)
 	}
 	units, err := parseServiceDoc(d, path, prefix, service)
 	if err != nil {
@@ -348,7 +382,9 @@ func parseServiceDoc(d *Doc, path, prefix, service string) ([]corpus.Unit, error
 				kind, of = "troparion", strings.TrimSpace(reTroparion.FindStringSubmatch(plain)[1])
 			case gloryTroparion && reGloryTroparion.MatchString(plain):
 				kind, of = "troparion", strings.TrimSpace(reGloryTroparion.FindStringSubmatch(plain)[1])
-			case reKontakion.MatchString(plain):
+			case reKontakion.MatchString(plain) && !strings.Contains(reKontakion.FindStringSubmatch(plain)[1], "седал"):
+				// («Кондак и икос праздника и седален, апостола, глас г» heads
+				// the saint's sessional hymn, 10 May.)
 				kind, of = "kontakion", strings.TrimSpace(reKontakion.FindStringSubmatch(plain)[1])
 			case prevKind != "" && reGlorySec.MatchString(plain):
 				// "Слава, преподобнаго, глас тойже:" right after a troparion or
@@ -578,14 +614,17 @@ var (
 	reMarkSign = regexp.MustCompile(`^м\\р\s+`)
 	// The Lenten days of the Menaion (March, April): «Стихиры, глас 4.
 	// Подобен…» at the head of the service, without «на Господи, воззвах».
-	// 29 February: «Аще же есть висект, стихиры, глас ѕ…».
-	reBareStichery = regexp.MustCompile(`^(аще же \S+ висект,? )?стихиры,? глас`)
-	reOwnVespers   = regexp.MustCompile(`воззвах|вечерни|^стихиры `)
-	reGlory        = regexp.MustCompile(`^слава`)
-	reAndNow       = regexp.MustCompile(`^и ныне`)
-	reSingOn       = regexp.MustCompile(`на ([ѕдгиз])\x{0483}`)
-	reCrossTheot   = regexp.MustCompile(`^(или )?крстобгородичен`)
-	reTheotokion   = regexp.MustCompile(`бгородичен`)
+	// 29 February: «Аще же есть висект, стихиры, глас ѕ…»; 14 April: «Стихиры. глас 8».
+	reBareStichery = regexp.MustCompile(`^(аще же \S+ висект,? )?стихиры[,.]? глас`)
+	// «Аще несть поста, бывает служба праздника… Аще ли есть пост, точию
+	// стаго. На Гдси, воззвах, стихиры праздника г, и стаго г» (4 February).
+	reFastLIC    = regexp.MustCompile(`^аще несть поста.* на гдси,? воззвах`)
+	reOwnVespers = regexp.MustCompile(`воззвах|вечерни|^стихиры `)
+	reGlory      = regexp.MustCompile(`^слава`)
+	reAndNow     = regexp.MustCompile(`^и ныне`)
+	reSingOn     = regexp.MustCompile(`на ([ѕдгиз])\x{0483}`)
+	reCrossTheot = regexp.MustCompile(`^(или )?крстобо?городичен`)
+	reTheotokion = regexp.MustCompile(`бгородичен`)
 )
 
 // parseMenaionVespers extracts the daily-vespers hymns of a Menaion service:
@@ -595,14 +634,22 @@ var (
 func parseMenaionVespers(d *Doc, prefix, path string) []corpus.Unit {
 	var units []corpus.Unit
 	seen := map[string]bool{}
+	lastTone := 0
 	add := func(key, kind, heading, body string) {
 		body = CleanText(body)
 		if body == "" || seen[key] {
 			return
 		}
 		seen[key] = true
+		tone := toneOf(heading)
+		if tone == 0 && strings.Contains(hip.PlainString(heading), "глас тойже") {
+			tone = lastTone // «Ины стихиры стаго, глас тойже» (4 February)
+		}
+		if tone != 0 {
+			lastTone = tone
+		}
 		units = append(units, corpus.Unit{
-			ID: prefix + ".vespers." + key, Book: "menaion", Kind: kind, Tone: toneOf(heading),
+			ID: prefix + ".vespers." + key, Book: "menaion", Kind: kind, Tone: tone,
 			Podoben: podobenOf(heading), Lang: "cu", Body: body, SourceID: "orthlib.mineya",
 			Meta: map[string]any{"heading": CleanText(heading), "file": filepath.Base(path)},
 		})
@@ -638,7 +685,8 @@ func parseMenaionVespers(d *Doc, prefix, path string) []corpus.Unit {
 				pastVespers = true
 			}
 			switch {
-			case reLIC.MatchString(plain), bare && section == "" && !pastVespers && reBareStichery.MatchString(plain):
+			case reLIC.MatchString(plain), reFastLIC.MatchString(plain),
+				bare && section == "" && !pastVespers && reBareStichery.MatchString(plain):
 				section, part, heading = "lic", "sticheron", text
 				if m := reSingOn.FindStringSubmatch(text); m != nil && !seen["lic.on"] {
 					seen["lic.on"] = true

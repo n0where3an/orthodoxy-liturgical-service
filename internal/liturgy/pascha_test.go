@@ -49,6 +49,17 @@ func TestPaschaAndBrightWeek(t *testing.T) {
 					check("gospels", "lect.zach.lk.54", day == 5)
 					if service == "liturgy" {
 						check("truly_meet", "tc.pascha.angel", true)
+						// Чин артоса (Требник, гл. 7, 8).
+						check("artos_blessing", "tr.artos.blessing", day == 0)
+						check("artos_sprinkling", "tr.artos.sprinkling", day == 0)
+						check("artos_breaking", "tr.artos.breaking", day == 6)
+						// Пяток Светлой седмицы: малое освящение воды по Литургии.
+						check("small_water", "sl.exclamation.blessed_is_our_god", day == 5)
+						for _, ref := range []string{"sw.troparion.1<", "BODY sw.troparion.lady", "sw.litany.heirs", "INC lect.zach.jn.14…", "твори́мъ лїті́ю", "sw.dismissal"} {
+							if strings.Contains(buf.String(), ref) != (day == 5) {
+								t.Errorf("small water blessing: %q presence should be %v", ref, day == 5)
+							}
+						}
 						if strings.Contains(buf.String(), "BODY ch.lit.we_have_seen") || !strings.Contains(buf.String(), "BODY tc.pascha.second_half") {
 							t.Error("wrong liturgy opening or ending")
 						}

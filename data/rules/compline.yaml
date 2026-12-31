@@ -29,8 +29,7 @@
 # annunciation_compline.go), in the full order — with the canon of the
 # Theotokos (saint_canon) or alone (moved_saint), the molebnye refrains, the
 # sessional hymn, kontakion and stichera (compline_saint_canon.go). Not yet:
-# the forefeasts at compline outside Lent; the Annunciation on Great Friday
-# and Saturday.
+# the forefeasts at compline outside Lent.
 
 - id: compline.annunciation.saturday
   service: compline
@@ -319,7 +318,7 @@
   # and the ikos; instead of «Достойно есть» the 9th ode's irmos «Бога
   # человеком невозможно видети»; after the Trisagion the kontakion.
   when: triodion_day == "great_sat" && !feast_day
-  slots:
+  slots: &great_friday_slots
     # The irmos twice, the troparia with «Слава Тебе, Боже наш, слава Тебе»,
     # «Слава» and «И ныне» their own, the irmos «оба лика вкупе».
     canon:
@@ -349,6 +348,22 @@
     troparia:
       seq:
         - reader: "@compline.kontakion"
+
+# The Annunciation on Holy Saturday: «Повечерие поем в келлии: Кондак дне:
+# Слава, и ныне, праздника» (Типикон, гл. 48, 25 марта) — Friday evening's
+# compline with the Lament's canon, after the Trisagion the feast's kontakion
+# too.
+- id: compline.great_friday.annunciation
+  service: compline
+  priority: 310
+  when: triodion_day == "great_sat" && month == 3 && day == 25
+  slots:
+    <<: *great_friday_slots
+    troparia:
+      seq:
+        - reader: "@compline.kontakion"
+        - reader: common.glory_now
+        - reader: me.03.25.kontakion.1
 
 - id: compline.great.feast
   service: compline
@@ -622,8 +637,9 @@
 # дважды, тропари колико их есть. последи ирмос оба лика вкупе, и по тристом
 # кондак: Нас ради распятаго: и прочее, и отпуст» (Типикон, гл. 49; the
 # Triodion, pt_vel.hip; tp.great_fri.compline.*). The Annunciation on Great
-# Thursday: «повечерие поем малое, с трипеснцем. По тристом кондак дне:
-# Слава, и ныне, праздника» (Типикон, гл. 48, 25 марта).
+# Friday: «повечерие поем малое, с трипеснцем. По тристом кондак дне: Слава,
+# и ныне, праздника» (Типикон, гл. 48, 25 марта); the same on the evening of
+# the feast on Great Thursday.
 - id: compline.holy_week.thursday_evening
   service: compline
   priority: 304
@@ -637,7 +653,7 @@
 - id: compline.holy_week.thursday_evening.annunciation
   service: compline
   priority: 304
-  when: triodion_day == "great_fri" && month == 3 && day == 26
+  when: triodion_day == "great_fri" && month == 3 && day in [25, 26]
   slots:
     canon:
       <<: *holy_week_triode

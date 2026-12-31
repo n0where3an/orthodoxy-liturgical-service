@@ -26,7 +26,7 @@ func TestAnnunciationMarkCorpus(t *testing.T) {
 		if (o >= -6 && o < 0) || (o <= -9 && calendar.NewDayContext(d).Weekday != time.Saturday && calendar.NewDayContext(d).Weekday != time.Sunday) {
 			services = append(services, "typika")
 		}
-		if (o <= -8 && calendar.NewDayContext(d).Weekday >= 2) || o >= -5 && o <= -3 {
+		if (o <= -8 && calendar.NewDayContext(d).Weekday >= 2) || o >= -5 && o <= -1 {
 			services = append(services, "compline")
 		}
 		if o == 0 {
@@ -40,6 +40,10 @@ func TestAnnunciationMarkCorpus(t *testing.T) {
 				continue
 			}
 			if s == "liturgy" {
+				if lic := refs(p.Slots["eve_lord_i_call"]); o == -1 && (strings.Contains(lic, "tp.great_sat.vespers.lic.sticheron.6") ||
+					!strings.Contains(lic, "tp.great_sat.vespers.lic.sticheron.8,") || strings.Count(lic, "me.03.25.lent.lic.") != 4) {
+					t.Error(y, o, "«Господи, воззвах»: three Saturday stichera, four of the feast", lic)
+				}
 				readings := refs(p.Slots["gospels"])
 				if !strings.Contains(readings, "me.03.25.lit.gospel") {
 					t.Error(y, o, "no Gospel", p.Rule)

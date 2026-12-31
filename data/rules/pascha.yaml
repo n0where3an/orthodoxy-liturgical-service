@@ -330,3 +330,32 @@
           choir: sl.kinonik.wed
         - choir: common.alleluia.thrice
     let_our_mouths: {from: unit, refs: [tc.pascha.troparion]}
+    # Чин артоса (Требник, гл. 7, 8).
+    artos_blessing:
+      seq:
+        - when: pascha_offset == 0
+          seq:
+            - litanist: lit.let_us_pray_to_the_lord
+            - choir: common.lord_have_mercy
+            - priest: tr.artos.blessing
+            - choir: common.amen
+    artos_sprinkling:
+      seq:
+        - when: pascha_offset == 0
+          priest: tr.artos.sprinkling
+          repeat: 3
+    artos_breaking:
+      seq:
+        - when: pascha_offset == 6
+          seq:
+            - litanist: lit.let_us_pray_to_the_lord
+            - choir: common.lord_have_mercy
+            - priest: tr.artos.breaking
+            - choir: common.amen
+    # Пяток Светлой седмицы: по Литургии малое освящение воды (шаблон
+    # _paschal_water_blessing; слот — только признак).
+    small_water:
+      seq:
+        - when: pascha_offset == 5
+          seq:
+            - priest: sl.exclamation.blessed_is_our_god

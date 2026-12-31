@@ -24,6 +24,39 @@ var secondServices = map[string]string{
 	"me.10.19": "служба стаго",               // of St John of Rila; the day: the prophet Joel and the martyr Varus
 }
 
+// leadingSecondServices: the days whose second service, printed after the
+// day's under its own title, is the day's main one (with the great vespers
+// and the polyeleos); the first one becomes the additional service <day>p.
+// 9 May: the translation of the relics of St Nicholas after the prophet
+// Isaiah and the martyr Christopher (Типикон: «Служба святителя»).
+var leadingSecondServices = map[string]string{
+	"me.05.09": "служба иже во стых оца нашего николаа",
+}
+
+// parseLeadingSecondService parses such a day: the second service as the
+// day's, the first one as <day>p.
+func parseLeadingSecondService(d *Doc, path, prefix, service, heading string) ([]corpus.Unit, error) {
+	n := 0
+	for i, p := range d.Paras {
+		if strings.HasPrefix(strings.ToLower(hip.PlainString(p.Text())), heading) {
+			n = i
+			break
+		}
+	}
+	if n == 0 {
+		return nil, fmt.Errorf("%s: the main service («%s…») not found", filepath.Base(path), heading)
+	}
+	first, err := parseServiceDoc(d.head(n), path, prefix+"p", service+"p")
+	if err != nil {
+		return nil, err
+	}
+	main, err := parseServiceDoc(newDoc(d.Path, d.Paras[n:]), path, prefix, service)
+	if err != nil {
+		return nil, err
+	}
+	return append(main, first...), nil
+}
+
 // parseSecondService parses such a day: its service and the second one.
 func parseSecondService(d *Doc, path, prefix, service, heading string) ([]corpus.Unit, error) {
 	n := 0

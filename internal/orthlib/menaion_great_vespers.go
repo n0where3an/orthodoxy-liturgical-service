@@ -28,6 +28,9 @@ import (
 var (
 	reGVStart = regexp.MustCompile(`на велицей вечерни`)
 	reGVSmall = regexp.MustCompile(`на малей вечерни`)
+	// The Typikon's chapter in a Menaion day: «…оставляется служба праздника
+	// вознесения… в субботу на малей вечерни поем, якоже указася во главе».
+	reGVChapterRef = regexp.MustCompile(`указася во главе|оставляется служба`)
 	// Without «Вход» in some services: «Прокимен дне, и чтения г.» (12.13).
 	reGVEntrance = regexp.MustCompile(`^(вход|и вход|прокимен дне,? и чт)`)
 	// «Бытия чтение.», «Собрнаго послания иоаннова чтение, главы г и д.»
@@ -44,13 +47,15 @@ var (
 	reGVLoaves        = regexp.MustCompile(`^на благословении хлебов`)
 	reGVStop          = regexp.MustCompile(`^(на утрени|на повечерии|на полунощнице|(?:слава, )?тропарь|канон|на литургии|по а-м стихословии)`)
 	// "На велицей вечерни, на Господи, воззвах, стихиры…", "И поем стихиры…"
-	reGVLIC = regexp.MustCompile(`на гдси,? воззвах|^(и )?поем стихиры`)
+	// In the Pentecostarion (10, 25 May): «На вечерни поем Блажен муж, а-й
+	// антифон. Стихиры на и҃: праздника г҃, и апостола е҃».
+	reGVLIC = regexp.MustCompile(`на гдси,? воззвах|^(и )?поем стихиры|^на вечерни поем .*стихиры на \S+[,:]? праздника`)
 	// «Стихиры, глас г. Подобен…» at the head of a service without «на
 	// Господи, воззвах» anywhere (15 June has both: the prophet's first).
 	reGVBareLIC = regexp.MustCompile(`^стихиры,? глас`)
 	reGVTwice   = regexp.MustCompile(`^(дважды|трижды)\.?$`)
 	// «Чтения три. Писаны (ищи) сего месяца в а҃ день»
-	reGVSee = regexp.MustCompile(`(писаны|ищи) сего (месяца|мцса|мсца) во? `)
+	reGVSee = regexp.MustCompile(`(писаны|ищи|чтения три,?) сего (месяца|мцса|мсца) во? `)
 	// «Вход. Прокимен дне: и чтения г҃. Исхода чтение.»
 	reGVTitleTail = regexp.MustCompile(`([^.:]+ чте́нїе)[.:]?\s*$`)
 	reGVChapter   = regexp.MustCompile(`^\s*\[[^\]]*\]\s*`)
@@ -68,7 +73,9 @@ func parseMenaionGreatVespersOf(d, whole *Doc, prefix, path string) []corpus.Uni
 	hasSmall, hasGreat := false, false
 	for _, p := range whole.Paras {
 		plain := hip.PlainString(p.Text())
-		if reGVSmall.MatchString(plain) {
+		// A chapter of St Mark («…в субботу на малей вечерни поем»,
+		// 25 May) does not make the day's vespers small.
+		if reGVSmall.MatchString(plain) && !reGVChapterRef.MatchString(plain) {
 			hasSmall = true
 		}
 		if reGVStart.MatchString(plain) {

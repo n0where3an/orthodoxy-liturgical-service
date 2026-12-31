@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/calendar"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
 )
 
 // Params are the request options that change the service (not its display).
@@ -438,7 +439,10 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	if f.Sign, err = p.lentSecondSign(ctx, day, sign); err != nil {
 		return nil, err
 	}
-	if f.Sign != sign && signRank[f.Sign] < signRank["doxology"] {
+	// So also a service the Typikon gives no sign but the Menaion prints
+	// with great vespers (St George of Vladimir, 4 February).
+	lentWeekday := reLentWeekday.MatchString(lentWeekday(day.PaschaOffset))
+	if (f.Sign != sign || lentWeekday && !f.LentSaint && f.Feast == nil && sign == "none") && signRank[f.Sign] < signRank["doxology"] {
 		// The great vespers and the polyeleos of a second commemoration not
 		// kept (lentSecondSign) are not sung either: St Demetrius of
 		// Priluki (11 February), St Alexis (12 February), St Euthymius of
@@ -606,6 +610,11 @@ func (p *Planner) Plan(ctx context.Context, d calendar.JDate, service string, pa
 	}
 	if service == "compline" && f.Day.Date.Month() == time.March {
 		if err := p.annunciationCompline(ctx, f, slots); err != nil {
+			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+		}
+	}
+	if service == "vespers" && day.PaschaOffset == -2 && day.Date.Month() == time.March && day.Date.Day() == 24 {
+		if err := annGreatFridayVespers(f, slots); err != nil {
 			return nil, fmt.Errorf("rule %s: %w", r.ID, err)
 		}
 	}
@@ -794,6 +803,9 @@ func (p *Planner) greatFeastOf(ctx context.Context, d calendar.JDate, appendix b
 	if signRank[sign] >= signRank["polyeleos"] {
 		return true, nil
 	}
+	if reLentWeekday.MatchString(lentWeekday(day.PaschaOffset)) && !appendix {
+		return false, nil // a great vespers without the sign is not sung in the Fast (above)
+	}
 	// Include supplementary services (e.g. me.10.24p for the icon).
 	ids, err := p.Menaion.ListIDs(ctx, fmt.Sprintf("me.%02d.%02d", int(day.Menaion.Month), day.Menaion.Day))
 	if err != nil {
@@ -926,6 +938,13 @@ func (p *Planner) lentVespers(ctx context.Context, f *Facts, d calendar.JDate, s
 	// own hymns (Theodore, the Akathist and Lazarus), but not the Annunciation.
 	ownSaturday := slices.Contains([]int{theodoreSaturday, akathistSaturday, lazarusSaturday}, next.PaschaOffset)
 	annunciation := next.Menaion.Month == time.March && next.Menaion.Day == 25
+	// So does a parental Saturday a saint without the polyeleos (1 April
+	// 2040: St Euthymius of Suzdal's doxology).
+	if slices.Contains([]int{-36, -29, -22}, next.PaschaOffset) { // the 2nd, 3rd and 4th Saturdays of the Fast
+		if _, polyeleos := lentSaintDay(next); !polyeleos {
+			ownSaturday = true
+		}
+	}
 	if ownSaturday && !annunciation {
 		f.NextFestal = false
 	}
@@ -939,10 +958,46 @@ func (p *Planner) lentHeadings(ctx context.Context, f *Facts, men map[string][]s
 	if !ok {
 		return nil
 	}
-	h, err := ml.UnitMeta(ctx, men["vespers.lic.theotokion"], "heading")
-	f.Headings = h
+	h, err := ml.UnitMeta(ctx, append(slices.Clone(men["vespers.lic.theotokion"]), men["vespers.lic.glory_now"]...), "heading")
+	if f.Headings == nil {
+		f.Headings = map[string]string{}
+	}
+	for k, v := range h {
+		f.Headings[k] = v
+	}
+	if err != nil {
+		return err
+	}
+	// The afterfeast of the Meeting is not sung in the Fast (Feast.
+	// shortenedEnd): of «стихиры праздника г, и святаго г» (3–6 February)
+	// only the saint's.
+	st := men["vespers.lic.sticheron"]
+	sh, err := ml.UnitMeta(ctx, st, "heading")
+	if err != nil {
+		return err
+	}
+	var own []string
+	for _, id := range st {
+		if !reFeastStichera.MatchString(strings.ToLower(hip.PlainString(sh[id]))) {
+			own = append(own, id)
+		}
+	}
+	if len(own) > 0 && len(own) < len(st) {
+		men["vespers.lic.sticheron"] = own
+	}
+	// Their tones: the minor theotokion in the tone of the last
+	// (lentLicGloryNow).
+	tones, err := p.Menaion.UnitTones(ctx, own)
+	for id, t := range tones {
+		f.Tones[id] = t
+	}
 	return err
 }
+
+// reFeastStichera: the heading of the afterfeast's stichera in a Menaion
+// day («Стихиры праздника, глас 1»; «На Господи, воззвах, стихиры
+// праздника…»; «Аще несть поста… На Господи, воззвах, стихиры праздника г»).
+var reFeastStichera = regexp.MustCompile(`(^|воззвах,? )стихиры праздника`)
 
 // commemoration: the feast the day is named after (an id of Lang.Feasts),
 // or else the Menaion's title unit of the day.

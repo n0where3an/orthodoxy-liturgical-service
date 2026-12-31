@@ -4,10 +4,12 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"sync"
 
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/cli"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/corpus"
 	"github.com/n0where3an/orthodoxy-liturgical-service/internal/orthlib"
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/par"
 )
 
 // orthlibImporter reads one part of the orthlib tree into a book list.
@@ -73,38 +75,55 @@ func orthlibImporters(men, oct, psalter, theot *[]corpus.Unit) []orthlibImporter
 	}
 }
 
-// runImporters runs every importer and fails when one returns an error (a
-// source file missing or truncated) or no units at all (a changed layout
-// reported only in warnings): re-import replaces whole books, so a lost
-// part would silently vanish from the database.
+// runImporters runs every importer, in parallel, and fails when one returns
+// an error (a source file missing or truncated) or no units at all (a
+// changed layout reported only in warnings): re-import replaces whole books,
+// so a lost part would silently vanish from the database. The units and
+// warnings are joined in the order of the list, whichever finishes first.
 func runImporters(root string, list []orthlibImporter, progress io.Writer) ([]string, error) {
-	var warnings []string
-	term, interactive := progress.(terminalProgress)
-	if interactive && len(list) > 0 {
-		defer fmt.Fprintln(term)
+	type result struct {
+		units    []corpus.Unit
+		warnings []string
+		err      error
 	}
-	for i, im := range list {
-		if interactive {
-			// Clear the previous name when the next one is shorter.
-			term.bar("Orthlib", i, len(list), "\x1b[K "+im.name)
-		} else if progress != nil {
-			fmt.Fprintln(progress, paintProgress(progress, cli.Msg, fmt.Sprintf("Orthlib %d/%d: %s", i+1, len(list), im.name)))
-		}
+	results := make([]result, len(list))
+	term, interactive := progress.(terminalProgress)
+	var mu sync.Mutex
+	done := 0
+	if interactive && len(list) > 0 {
+		term.bar("Orthlib", 0, len(list), "")
+	}
+	par.For(len(list), func(i int) {
+		im := list[i]
 		units, w, err := im.run(root)
-		warnings = append(warnings, w...)
 		if err == nil && len(units) == 0 {
 			err = fmt.Errorf("no units")
 			if len(w) > 0 {
 				err = fmt.Errorf("no units: %s", strings.Join(w[:min(len(w), 3)], "; "))
 			}
 		}
-		if err != nil {
-			return warnings, fmt.Errorf("import %s from %s: %w", im.name, root, err)
+		results[i] = result{units, w, err}
+		mu.Lock()
+		defer mu.Unlock()
+		done++
+		if interactive {
+			// Clear the previous name when the next one is shorter.
+			term.bar("Orthlib", done, len(list), "\x1b[K "+im.name)
+		} else if progress != nil {
+			fmt.Fprintln(progress, paintProgress(progress, cli.Msg, fmt.Sprintf("Orthlib %d/%d: %s", done, len(list), im.name)))
 		}
-		*im.into = append(*im.into, units...)
-	}
+	})
 	if interactive && len(list) > 0 {
 		term.bar("Orthlib", len(list), len(list), "\x1b[K")
+		fmt.Fprintln(term)
+	}
+	var warnings []string
+	for i, r := range results {
+		warnings = append(warnings, r.warnings...)
+		if r.err != nil {
+			return warnings, fmt.Errorf("import %s from %s: %w", list[i].name, root, r.err)
+		}
+		*list[i].into = append(*list[i].into, r.units...)
 	}
 	return warnings, nil
 }

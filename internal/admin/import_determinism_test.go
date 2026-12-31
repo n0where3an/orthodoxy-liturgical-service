@@ -103,7 +103,7 @@ func (s *recordingStore) DeleteTranslationsExcept(_ context.Context, lang, sourc
 // wherever the order of a map leaks into the corpus.
 func TestImportIsDeterministic(t *testing.T) {
 	if os.Getenv("LITURGY_IMPORT_TEST") == "" {
-		t.Skip("set LITURGY_IMPORT_TEST=1: imports the whole corpus twice (about 5 minutes)")
+		t.Skip("set LITURGY_IMPORT_TEST=1: imports the whole corpus twice (about 3 minutes)")
 	}
 	repo, _ := filepath.Abs("../..")
 	if _, err := os.Stat(filepath.Join(repo, "var/orthlib")); err != nil {

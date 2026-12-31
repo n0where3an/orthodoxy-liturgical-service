@@ -63,6 +63,9 @@ func TestManifestExtracts(t *testing.T) {
 		"ms.after_nativity.kontakion":                  {"веселия днесь двд исполняется", "спасай тебе чтущыя."},
 		"ch.vespers.prokeimenon.great.our_god":         {"бг наш на нбси и на земли", "сотвори."},
 		"ch.vespers.prokeimenon.great.our_god.verse.3": {"что ти есть море", "вспять;"},
+		"tr.artos.blessing":                            {"бже всесильный", "во веки веков."},
+		"tr.artos.sprinkling":                          {"блгословляется", "аминь."},
+		"tr.artos.breaking":                            {"гдси иисе хрсте", "во веки веков."},
 	}
 	for _, u := range units {
 		if w, ok := want[u.ID]; ok {
@@ -167,5 +170,34 @@ func TestMenaionMarch18Vespers(t *testing.T) {
 	}
 	if u := byID["me.03.18.vespers.lic.sticheron.1"]; u.Tone != 4 {
 		t.Errorf("tone %d", u.Tone)
+	}
+}
+
+// The Pentecostarion's services (10 and 25 May): «Стихиры на и҃: праздника
+// г҃, и апостола е҃», the sessional hymns after «Слава, и ныне, праздника»,
+// «Кондак и икос праздника и седален, апостола».
+func TestMenaionPentecostarionHeadings(t *testing.T) {
+	root := extractedRoot(t)
+	for _, day := range []string{"10", "25"} {
+		units, err := ParseMenaionDay(filepath.Join(root, MonthDir(5), day+".hip"), 5, day)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids := map[string]corpus.Unit{}
+		for _, u := range units {
+			ids[u.ID] = u
+		}
+		p := "me.05." + day + "."
+		for _, k := range []string{"gvespers.lic.sticheron.3", "gvespers.lic.glory", "gvespers.aposticha.glory", "matins.k_sedalen.1.1",
+			"matins.k_sedalen.2.1", "matins.k_sedalen.p.1", "matins.sedalen.1"} {
+			if _, ok := ids[p+k]; !ok {
+				t.Errorf("%s%s missing", p, k)
+			}
+		}
+		if day == "10" {
+			if k := ids[p+"kontakion.1"]; k.Tone != 2 {
+				t.Errorf("%skontakion.1: tone %d (the sessional hymn read as the kontakion?)", p, k.Tone)
+			}
+		}
 	}
 }

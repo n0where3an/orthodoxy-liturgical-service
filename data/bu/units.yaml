@@ -1,0 +1,567 @@
+# Последование малаго освящения воды в пяток Светлыя седмицы —
+# «Богослужебные указания на 2014 год» (М.: Изд. Московской Патриархии,
+# 2013), приложение, с. 896–910; набрано в HIP по скану
+# (priest.today/upload/custom/2021/05/1620299047posledovanie_molebna_v_sv_pyatnitsu.pdf)
+# с правописанием Требника orthlib.ru (гл. 21). Текст современного издания,
+# лицензия не выяснена: в репозитории только адреса (doc/texts.ru.md).
+#
+# Пути — относительно BU_DIR (liturgy-admin import -bu). Якоря — как в
+# data/orthlib/units.yaml: гражданским шрифтом, слова под титлами
+# сокращённо. Шаблон: data/templates/_paschal_water_blessing.yaml.
+
+sources:
+  - id: bu.2014.small_water
+    title: Последование малаго освящения воды в пяток Светлыя седмицы
+    edition: "Богослужебные указания на 2014 год. М.: Издательство Московской Патриархии, 2013, с. 896–910; в HIP по правописанию orthlib.ru"
+    url: https://priest.today/upload/custom/2021/05/1620299047posledovanie_molebna_v_sv_pyatnitsu.pdf
+    license: unknown
+    note: "Scanned Church Slavonic text of the Богослужебные указания retyped in HIP (small-water-bright-friday.hip); terms of use to be verified."
+
+units:
+  - key: sw.title
+    book: trebnik
+    kind: title
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "последование малаго осщения"
+
+  # --- Начало: «К Богородице прилежно», ипакои ---
+  - key: sw.troparion.theotokos
+    book: trebnik
+    kind: troparion
+    tone: 4
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "к бцде прилежно"
+    to: "надежду имамы."
+  - key: sw.hypakoe
+    book: trebnik
+    kind: hypakoe
+    tone: 4
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "предварившыя утро"
+    to: "род человеческий."
+
+  # --- Тропари, глас 6 (с. 897–899) ---
+  - key: sw.troparion.1
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    after: "таже поем тропари сия"
+    from: "еже радуйся агглом приимшая,"
+  - key: sw.troparion.2
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "воспеваем сна твоего, бцде,"
+  - key: sw.troparion.3
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "царем, пророком и апслом,"
+  - key: sw.troparion.4
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "язык всяк православных похваляет,"
+  - key: sw.troparion.5
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "даждь, хрсте мой, и"
+  - key: sw.troparion.6
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "на тя моя упования"
+  - key: sw.troparion.7
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "оживи мя, рождшая жизнодавца"
+  - key: sw.troparion.8
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "зиждителя всех во утробе"
+  - key: sw.troparion.9
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "бцде, рождшая словом паче"
+  - key: sw.troparion.10
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "млстива мне судию же"
+  - key: sw.troparion.11
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "по долгу вопием ти:"
+  - key: sw.troparion.12
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "избави мя огня вечнаго,"
+  - key: sw.troparion.13
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "не презри моления твоих"
+  - key: sw.troparion.14
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "недугов, и всяких болезней,"
+  - key: sw.troparion.15
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "странное чудо, еже в"
+  - key: sw.troparion.16
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "храм твой, бцде, показася"
+  - key: sw.troparion.17
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "престая бцде, рождшая спса,"
+  - key: sw.troparion.18
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "избави от всякаго прещения"
+  - key: sw.troparion.19
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "спси всех млтвами твоими,"
+  - key: sw.troparion.20
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "кто притекаяй в храм"
+  - key: sw.troparion.21
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "от всех умоляемь, щедре,"
+  - key: sw.troparion.22
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "пощади, спсе, душы умерших"
+  - key: sw.troparion.23
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "радуйся, мира очистилище дво,"
+  - key: sw.troparion.24
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "поем тя бга единаго"
+  - key: sw.troparion.25
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "млтвами, млстиве, мтре твоея"
+  - key: sw.troparion.26
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "млтвами славных архаггл, и"
+  - key: sw.troparion.27
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "млтвами чстнаго и славнаго"
+  - key: sw.troparion.28
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "млтвами славных апслов и"
+  - key: sw.troparion.29
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "млтвами славных безсребреник, бцде,"
+  - key: sw.glory.1
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о дво, рождшая спса"
+  - key: sw.now.1
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "радуйся, горо, радуйся, купино"
+  - key: sw.glory.2
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "оца, и сна славословим"
+  - key: sw.now.2
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "неизреченно в последняя"
+  - key: sw.mercy
+    book: trebnik
+    kind: troparion
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "млсрдия двери отверзи"
+  - key: sw.trisagion_exclamation
+    book: trebnik
+    kind: exclamation
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "яко ст еси, бже наш"
+    to: "во веки веков."
+  - key: sw.troparion.time
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "ныне наста время"
+  - key: sw.troparion.waters
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "водами одождивый"
+  - key: sw.troparion.virgin
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "два родила еси"
+  - key: sw.troparion.hands
+    book: trebnik
+    kind: troparion
+    tone: 6
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "престая бцде дво, рук наших"
+
+  # --- Прокимен, аллилуиа (чтения — lect.zach.ap.306, lect.zach.jn.14) ---
+  - key: sw.prokeimenon
+    book: trebnik
+    kind: prokeimenon
+    tone: 3
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "гдсь просвещение мое"
+    to: "кого убоюся;"
+  - key: sw.prokeimenon.verse
+    book: trebnik
+    kind: verse
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "гдсь защититель живота"
+  - key: sw.alleluia.verse.1
+    book: trebnik
+    kind: verse
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "отрыгну сердце мое"
+  - key: sw.alleluia.verse.2
+    book: trebnik
+    kind: verse
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "глаголю аз дела моя"
+
+  # --- Мирная ектения с прошениями о воде (с. 902–904) ---
+  - key: sw.litany.peace
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "миром гдсу помолимся"
+  - key: sw.litany.peace_from_above
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о свышнем мире, и спсении"
+  - key: sw.litany.whole_world
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о мире всего мира, блгостоянии"
+  - key: sw.litany.temple
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о стем храме сем, и"
+  - key: sw.litany.hierarchy
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о великом господине и отце"
+  - key: sw.litany.country
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о бгохранимей стране нашей, властех"
+  - key: sw.litany.city
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о граде сем [или: о"
+  - key: sw.litany.seasons
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о блгорастворении воздухов, о изобилии"
+  - key: sw.litany.travellers
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о плавающих, путешествующих, недугующих, страждущих,"
+  - key: sw.litany.sanctify
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о еже оститися водам сим,"
+  - key: sw.litany.descend
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о еже снизходити на воды"
+  - key: sw.litany.healing
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о еже быти воде сей"
+  - key: sw.litany.jordan
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о еже низпослати гдсу бгу"
+  - key: sw.litany.needy
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о всех требующих от бга"
+  - key: sw.litany.enlighten
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о еже просветитися нам просвещением"
+  - key: sw.litany.heirs
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "яко да гдсь бг наш"
+  - key: sw.litany.deliverance
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "о избавитися нам от всякия"
+  - key: sw.litany.help
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "заступи, спси, помилуй и сохрани"
+  - key: sw.litany.commemorating
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "престую, пречстую, преблгословенную, славную влдчцу"
+  - key: sw.litany.exclamation
+    book: trebnik
+    kind: exclamation
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "яко подобает тебе всякая слава, честь"
+    to: "во веки веков."
+
+  # --- Молитва «Великий в совете» (два абзаца: святые и поминовение священноначалия), главопреклонная ---
+  - key: sw.prayer
+    book: trebnik
+    kind: prayer
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "гдси бже наш, великий в совете"
+    to: "во веки веков."
+  - key: sw.bow_prayer
+    book: trebnik
+    kind: prayer
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "приклони, гдси, ухо твое"
+  - key: sw.exclamation
+    book: trebnik
+    kind: exclamation
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "ты бо еси осщение наше"
+
+  # --- Освящение Крестом, кропление ---
+  - key: sw.troparion.cross
+    book: trebnik
+    kind: troparion
+    tone: 1
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "спси, гдси, люди твоя"
+  - key: sw.troparion.gifts
+    book: trebnik
+    kind: troparion
+    tone: 2
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "твоих даров достойны"
+  - key: sw.troparion.unmercenaries
+    book: trebnik
+    kind: troparion
+    tone: 4
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "источник исцелений имуще"
+  - key: sw.troparion.behold
+    book: trebnik
+    kind: troparion
+    tone: 4
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "призри на моления твоих раб"
+  - key: sw.troparion.lady
+    book: trebnik
+    kind: troparion
+    tone: 4
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "влдчце, приими млтвы рабов"
+
+  # --- По возвращении с литии: сугубая ектения, молитва, отпуст (с. 908–910) ---
+  - key: sw.litany.have_mercy
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "помилуй нас, бже, по велицей"
+    to: "услыши и помилуй."
+  - key: sw.litany.city_preserve
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "еще молимся, о еже сохранитися граду"
+  - key: sw.litany.exclamation.2
+    book: trebnik
+    kind: exclamation
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "услыши ны, бже спсителю наш"
+  - key: sw.bow_heads
+    book: trebnik
+    kind: petition
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "главы нашя гдсеви приклоним."
+  - key: sw.final_prayer
+    book: trebnik
+    kind: prayer
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "влдко многомлстиве гдси иисе"
+  - key: sw.dismissal
+    book: trebnik
+    kind: dismissal
+    source: bu.2014.small_water
+    file: small-water-bright-friday.hip
+    from: "хрстос воскрсый из мертвых"

@@ -34,7 +34,9 @@ var (
 	reMTheot      = regexp.MustCompile(`^(слава,?\s*)?(и ныне,?\s*)?(крсто?)?бгородичен`)
 	reMCross      = regexp.MustCompile(`крстобгородичен`)
 	reMTrinity    = regexp.MustCompile(`^(слава,?\s*)?тр(о|ои)?и?чен`)
-	reMSedalen    = regexp.MustCompile(`^(слава,? и ныне,? |и |таже,? (прпдбнаго |стаго |стителя |мученика )?|ин )?(седал(?:ен|ьн)|ипакои)`)
+	// «Кондак и икос праздника и седален, апостола» (10 May: the Triodion's
+	// kontakion, the saint's sessional hymn).
+	reMSedalen = regexp.MustCompile(`^(слава,? и ныне,? |и |таже,? (прпдбнаго |стаго |стителя |мученика )?|ин |кондак (?:и икос )?праздника,? (?:и икос,? )?и )?(седал(?:ен|ьн)|ипакои)`)
 	// «Седален, глас и:» with only its initial in red.
 	reMSedalenText = regexp.MustCompile(`^седален,? (глас|стаго|стых|прпдбн|пророка)[^*]{0,80}[:.]$`)
 	reMForerunner  = regexp.MustCompile(`^и седален прдтечи\. слава, стых`)

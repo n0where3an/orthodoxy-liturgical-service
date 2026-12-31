@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+
+	"github.com/n0where3an/orthodoxy-liturgical-service/internal/hip"
 )
 
 // The vespers of the weekdays of Great Lent from the Triodion («в
@@ -193,24 +195,66 @@ func lentLicGloryNow(f Facts, men, oct map[string][]string) ([]SlotItem, error) 
 	if g, n := lu("lic.glory"), lu("lic.now"); g != "" && n != "" {
 		return []SlotItem{reader("common.glory"), {Ref: g}, reader("common.and_now"), {Ref: n}}, nil
 	}
+	// Not the appendix's (me.02.05p, the icon «Взыскание погибших») or a
+	// local service's: they are sung in their churches only.
+	own := map[string][]string{}
+	for k, ids := range men {
+		for _, id := range ids {
+			if parts := strings.Split(id, "."); len(parts) >= 3 && (strings.HasSuffix(parts[2], "p") || strings.HasSuffix(parts[2], "m")) {
+				continue
+			}
+			// The afterfeast's «Слава, и ныне» (4 February): «аще есть пост,
+			// Слава, и ныне, бгородичен».
+			if k == "vespers.lic.glory_now" && strings.Contains(strings.ToLower(hip.PlainString(f.Headings[id])), "праздника") {
+				continue
+			}
+			own[k] = append(own[k], id)
+		}
+	}
+	men = own
+	// The vespers of Wednesday and Friday (Tuesday and Thursday evenings):
+	// «И ныне» the Menaion's cross-theotokion («аще ли среда или пяток,
+	// крстобгородичен»: 4 February; Богослужебные указания, 26 февраля
+	// 2026: «"И ныне" – Крестобогородичен Минеи… "Агница Агнца"»).
+	cross := strings.HasSuffix(f.LentVespersDay, "_tue") || strings.HasSuffix(f.LentVespersDay, "_thu")
+	ct := first(men, "vespers.lic.cross_theotokion")
+	if t := first(men, "vespers.lic.theotokion"); ct == "" && t != "" &&
+		strings.Contains(strings.ToLower(hip.PlainString(f.Headings[t])), "крстобгородичен") {
+		ct = t // «И ныне, бгородичен, или крстобгородичен» (14 February)
+	}
+	if cross && ct != "" && first(men, "vespers.lic.glory_now") == "" {
+		if g := first(men, "vespers.lic.glory"); g != "" {
+			return []SlotItem{reader("common.glory"), {Ref: g}, reader("common.and_now"), {Ref: ct}}, nil
+		}
+		return []SlotItem{reader("common.glory_now"), {Ref: ct}}, nil
+	}
 	// «Слава» of the saint, a samoglasen, and «и ныне» a prosomoion of the
 	// Menaion («бгородичен, или крстобгородичен. подобен: …», for the day
 	// without a «Слава»): «"И ныне" – Богородичен по гласу "Славы", от
 	// меньших» (the minor theotokia: the Octoechos's Thursday at the
 	// aposticha).
-	if g, t := first(men, "vespers.lic.glory"), first(men, "vespers.lic.theotokion"); g != "" && t != "" &&
-		f.Tones[g] > 0 && rePodoben.MatchString(f.Headings[t]) {
+	// So also for a «Слава» without a theotokion (5 February: St Agatha).
+	if g, t := first(men, "vespers.lic.glory"), first(men, "vespers.lic.theotokion"); g != "" && f.Tones[g] > 0 &&
+		(t == "" && first(men, "vespers.lic.glory_now") == "" || t != "" && rePodoben.MatchString(f.Headings[t])) {
 		return []SlotItem{reader("common.glory"), {Ref: g}, reader("common.and_now"),
 			{Ref: fmt.Sprintf("oc.%d.thu.vespers.aposticha.theotokion", f.Tones[g])}}, nil
 	}
-	return vespersGloryNow("lic", Facts{Day: f.Day, Menaion: men, Octoechos: oct, Tones: f.Tones})
+	// Neither «Слава» nor a theotokion in the Menaion («аще есть пост, Слава,
+	// и ныне, бгородичен»: 4 February): the minor theotokion in the tone of
+	// the last sticheron. Not on Wednesday and Friday (the vespers of Tuesday
+	// and Thursday evenings), which take a cross-theotokion.
+	if st := men["vespers.lic.sticheron"]; len(st) > 0 && !cross && first(men, "vespers.lic.glory") == "" &&
+		first(men, "vespers.lic.glory_now") == "" && first(men, "vespers.lic.theotokion") == "" {
+		if tone := f.Tones[st[len(st)-1]]; tone > 0 {
+			return []SlotItem{reader("common.glory_now"), {Ref: fmt.Sprintf("oc.%d.thu.vespers.aposticha.theotokion", tone)}}, nil
+		}
+	}
+	return vespersGloryNowCross("lic", Facts{Day: f.Day, Menaion: men, Octoechos: oct, Tones: f.Tones}, cross)
 }
 
 // rePodoben: the heading of a prosomoion.
 var rePodoben = regexp.MustCompile(`(?i)подо́бенъ|поⷣ:`)
 
-// presanctifiedLIC: «Господи, воззвах» on 10 at the Presanctified, with
-// «Слава, и ныне».
 // andrewLIC: «Господи, воззвах» of Wednesday of the 5th week (the vespers
 // of the Thursday of the Great Canon; Триодь; Богослужебные указания, 25
 // March 2026): from «Падут во мрежу» the idiomelon twice, the martyricon
@@ -244,6 +288,8 @@ func andrewLIC(f Facts, list func(string) []string) ([]SlotItem, error) {
 	return append(items, reader("common.glory"), SlotItem{Ref: g}, reader("common.and_now"), SlotItem{Ref: now}), nil
 }
 
+// presanctifiedLIC: «Господи, воззвах» on 10 at the Presanctified, with
+// «Слава, и ныне».
 func presanctifiedLIC(f Facts, list func(string) []string) ([]SlotItem, error) {
 	const places = 10
 	lu := func(k string) string { return f.LentVespers[k] }

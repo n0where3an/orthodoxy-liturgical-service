@@ -24,8 +24,10 @@ func annMarkLiturgy(f Facts, slots map[string][]SlotItem) error {
 			return fmt.Errorf("%s: incomplete stichera for Annunciation", f.TriodionDay)
 		}
 		if o == -1 {
-			// Four resurrectional and four of Saturday in the uncombined order.
-			st = append(append([]string{}, st[:3]...), st[4:7]...)
+			// Four resurrectional and four of Saturday (the first twice) in
+			// the uncombined order: three of each, the Saturday's three
+			// different ones (Богослужебные указания, 7 апреля 2018).
+			st = append(append([]string{}, st[:3]...), st[4], st[6], st[7])
 		}
 		var fest []string
 		for i := 1; i <= 3; i++ {
@@ -191,5 +193,36 @@ func annBrightMatins(f Facts, slots map[string][]SlotItem) error {
 		praises = append(praises, reader(v), choir(id))
 	}
 	slots["praises"] = praises
+	return nil
+}
+
+// annGreatFridayVespers: the Annunciation on Great Saturday, Great Friday's
+// vespers (Типикон, гл. 48, «аще случится в субботу великую»: «на гдси
+// воззвах: стихиры самогласны дне на 6, и праздника на 4. Слава, дне: И
+// ныне, праздника… прокимен, и чтение дне, и праздника 5… на стиховне
+// стихиры дне… Слава, праздника: И ныне, дне… тропарь праздника: Слава, и
+// ныне, Благообразный иосиф»). The feast's stichera those of its great
+// vespers, «Совет превечный» twice; its readings in the order of a Lenten
+// Saturday: Exodus, Proverbs, Genesis, Ezekiel, Proverbs (Богослужебные
+// указания, 6 апреля 2018).
+func annGreatFridayVespers(f Facts, slots map[string][]SlotItem) error {
+	st := numbered(f.Triodion, "vespers.lic.sticheron.")
+	glory, now := f.Triodion["vespers.lic.glory"], f.Triodion["vespers.aposticha.glory_now"]
+	if len(st) < 6 || glory == "" || now == "" {
+		return fmt.Errorf("%s: incomplete vespers for the Annunciation", f.TriodionDay)
+	}
+	k := annFeast + "vespers.lic.sticheron."
+	hymns := append(append([]string{}, st[:6]...), k+"1", k+"1", k+"2", k+"3")
+	slots["lord_i_call"] = append(licWithVerses(f, hymns), annEnding(glory, annFeast+"vespers.lic.glory_now")...)
+	for _, n := range []int{4, 5, 1, 2, 3} {
+		id := fmt.Sprintf("%svigil.paremia.%d", annFeast, n)
+		slots["paremias"] = append(slots["paremias"], litanist("lit.wisdom"), reader(id+".title"), litanist("lit.let_us_attend"), reader(id))
+	}
+	ap := slots["aposticha"]
+	if len(ap) < 2 || ap[len(ap)-2].Ref != "common.glory_now" {
+		return fmt.Errorf("%s: no «Слава, и ныне» at the aposticha", f.TriodionDay)
+	}
+	slots["aposticha"] = append(ap[:len(ap)-2:len(ap)-2], annEnding(annFeast+"vespers.aposticha.glory_now", now)...)
+	slots["troparia"] = []SlotItem{choir(annTroparion), reader("common.glory_now"), choir(f.Triodion["vespers.troparion.1"])}
 	return nil
 }

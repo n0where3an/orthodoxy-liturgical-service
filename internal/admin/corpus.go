@@ -48,6 +48,8 @@ func Import(ctx context.Context, args []string) error {
 	localManifest := fs.String("local-menaion-manifest", cli.DataPath("data/menaion/services.yaml"), "the services of -local-menaion and their sources")
 	foma := fs.String("foma", os.Getenv("FOMA_DIR"), "directory with the HIP files of data/foma/units.yaml (the panikhida of foma.ru); empty to skip")
 	fomaManifest := fs.String("foma-manifest", cli.DataPath("data/foma/units.yaml"), "the texts cut out of -foma and their sources")
+	bu := fs.String("bu", os.Getenv("BU_DIR"), "directory with the HIP files of data/bu/units.yaml (orders printed in the Богослужебные указания); empty to skip")
+	buManifest := fs.String("bu-manifest", cli.DataPath("data/bu/units.yaml"), "the texts cut out of -bu and their sources")
 	textsDir := fs.String("texts", cli.DataPath("data/texts"), "texts typed in for the project (HIP)")
 	englishMD := fs.String("english-md", os.Getenv("ENGLISH_MD_DIR"), "english-md checkout (Lambertsen Menaion); empty to skip")
 	coverdale := fs.String("coverdale", "var/english/coverdale.txt", "Coverdale Psalter as text (scripts/extract-english.sh); missing file is skipped")
@@ -67,7 +69,7 @@ func Import(ctx context.Context, args []string) error {
 	ponomar := fs.String("ponomar", os.Getenv("PONOMAR_DIR"), "Ponomar checkout (lectionary table); empty to skip the readings")
 	verbose := fs.Bool("v", false, "print preparation stages, batch progress and warnings")
 	fs.Parse(args)
-	o := importOptions{localMenaion: *localMenaion, localManifest: *localManifest, foma: *foma, fomaManifest: *fomaManifest, root: *root, manifest: *manifest, textsDir: *textsDir, englishMD: *englishMD, coverdale: *coverdale,
+	o := importOptions{localMenaion: *localMenaion, localManifest: *localManifest, foma: *foma, fomaManifest: *fomaManifest, bu: *bu, buManifest: *buManifest, root: *root, manifest: *manifest, textsDir: *textsDir, englishMD: *englishMD, coverdale: *coverdale,
 		stSergius: *stSergius, kjv: *kjv, kjvFixes: *kjvFixes, kjvIncipits: *kjvIncipits,
 		brenton: *brenton, paremias: *paremias, coverdaleVerses: *coverdaleVerses, germanDir: *germanDir, luther: *luther, lutherFixes: *lutherFixes, lutherIncipits: *lutherIncipits,
 		maltzew: *maltzew, germanUnits: *germanUnits, ponomar: *ponomar, verbose: *verbose, out: os.Stdout, color: cli.IsColorTerminal(os.Stdout)}
@@ -115,6 +117,7 @@ type importOptions struct {
 	root, manifest, textsDir, englishMD, coverdale, stSergius, germanDir string
 	localMenaion, localManifest                                          string
 	foma, fomaManifest                                                   string
+	bu, buManifest                                                       string
 	kjv, kjvFixes, kjvIncipits                                           string
 	brenton, paremias, coverdaleVerses                                   string
 	luther, lutherFixes, lutherIncipits, maltzew, germanUnits, ponomar   string
@@ -127,7 +130,7 @@ type importOptions struct {
 // Shells do not expand ~ in paths read from .env or quoted flags.
 func (o *importOptions) expandHome() error {
 	for _, path := range []*string{
-		&o.root, &o.localMenaion, &o.localManifest, &o.foma, &o.fomaManifest, &o.manifest, &o.textsDir, &o.englishMD, &o.coverdale, &o.stSergius,
+		&o.root, &o.localMenaion, &o.localManifest, &o.foma, &o.fomaManifest, &o.bu, &o.buManifest, &o.manifest, &o.textsDir, &o.englishMD, &o.coverdale, &o.stSergius,
 		&o.kjv, &o.kjvFixes, &o.kjvIncipits, &o.brenton, &o.paremias, &o.coverdaleVerses,
 		&o.germanDir, &o.luther, &o.lutherFixes, &o.lutherIncipits, &o.maltzew,
 		&o.germanUnits, &o.ponomar, &o.incipitTodo,
@@ -183,17 +186,18 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 	if err != nil {
 		return err
 	}
-	men, warnings, err := orthlib.ImportMenaionWithProgress(o.root, func(month int) {
+	// The months are read in parallel: done counts the months read.
+	if term, ok := progress.(terminalProgress); ok {
+		term.bar("Menaion", 0, 12, "")
+	}
+	men, warnings, err := orthlib.ImportMenaionWithProgress(o.root, func(done int) {
 		if term, ok := progress.(terminalProgress); ok {
-			term.bar("Menaion", month-1, 12, "")
+			term.bar("Menaion", done, 12, "")
 		} else {
-			stage("Menaion: month %d/12", month)
+			stage("Menaion: %d/12 months", done)
 		}
 	})
 	if term, ok := progress.(terminalProgress); ok {
-		if err == nil {
-			term.bar("Menaion", 12, 12, "")
-		}
 		fmt.Fprintln(term)
 	}
 	if err != nil {
@@ -234,6 +238,22 @@ func importCorpus(ctx context.Context, o importOptions, open func() (corpusStore
 			return fmt.Errorf("%s: %w", o.fomaManifest, err)
 		}
 		manualSrc, manual = append(manualSrc, fm.SourceRecords()...), append(manual, fu...)
+	}
+	// Orders printed in the Богослужебные указания (put into HIP): without
+	// them the lesser blessing of water on Bright Friday cannot be printed.
+	if o.bu == "" {
+		warnings = append(warnings, "BU_DIR is not set: the texts of data/bu/units.yaml (the blessing of water on Bright Friday) are not imported")
+	} else {
+		stage("Reading the orders of the Богослужебные указания...")
+		bm, err := orthlib.LoadManifest(o.buManifest)
+		if err != nil {
+			return err
+		}
+		bu, err := bm.Extract(o.bu)
+		if err != nil {
+			return fmt.Errorf("%s: %w", o.buManifest, err)
+		}
+		manualSrc, manual = append(manualSrc, bm.SourceRecords()...), append(manual, bu...)
 	}
 	var readings []corpus.Unit
 	if o.ponomar != "" {

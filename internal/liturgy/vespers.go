@@ -86,6 +86,16 @@ func first(m map[string][]string, kind string) string {
 }
 
 func vespersGloryNow(section string, f Facts) ([]SlotItem, error) {
+	wd := f.Day.Weekday
+	return vespersGloryNowCross(section, f, wd == time.Wednesday || wd == time.Friday)
+}
+
+// vespersGloryNowCross: cross, the vespers of Wednesday and Friday (Tuesday
+// and Thursday evenings): «И ныне» at «Господи, воззвах» and at the aposticha
+// the Menaion's cross-theotokion (Богослужебные указания, 26 февраля 2026);
+// the Octoechos theotokia of these aposticha are cross-theotokia; a theotokion headed
+// «бгородичен, или крстобгородичен» serves for both.
+func vespersGloryNowCross(section string, f Facts, cross bool) ([]SlotItem, error) {
 	if section != "lic" && section != "aposticha" {
 		return nil, fmt.Errorf("unknown section %q", section)
 	}
@@ -95,6 +105,9 @@ func vespersGloryNow(section string, f Facts) ([]SlotItem, error) {
 		return []SlotItem{doxology("common.glory_now"), {Ref: g}}, nil
 	}
 	theotokion := first(f.Menaion, k+"theotokion")
+	if ct := first(f.Menaion, k+"cross_theotokion"); cross && ct != "" {
+		theotokion = ct
+	}
 	if theotokion == "" {
 		theotokion = first(f.Octoechos, k+"theotokion")
 	}

@@ -228,3 +228,32 @@ func TestVespersPlaceholders(t *testing.T) {
 		t.Error("without a deacon, the priest says the litany")
 	}
 }
+
+// The vespers of Wednesday and Friday (Tuesday and Thursday evenings): «И
+// ныне» the Menaion's cross-theotokion; on Thursday its theotokion
+// (Богослужебные указания, 26 февраля 2026).
+func TestDailyVespersCrossTheotokion(t *testing.T) {
+	for _, day := range []int{22, 23, 24} { // Wednesday, Thursday, Friday 2026-10-22…24 O.S.
+		d := calendar.MustJDate(2026, time.October, day)
+		c := weekdayCorpus(d, "vespers.lic.sticheron.1", "vespers.lic.sticheron.2", "vespers.lic.sticheron.3",
+			"vespers.lic.glory", "vespers.lic.theotokion", "vespers.lic.cross_theotokion",
+			"vespers.aposticha.glory", "vespers.aposticha.theotokion", "vespers.aposticha.cross_theotokion")
+		plan, err := planVespers(t, c, d)
+		if err != nil {
+			t.Fatal(err)
+		}
+		me := "me.10." + itoa(day/10) + itoa(day%10) + ".vespers.lic."
+		want := me + "theotokion"
+		if wd := d.Weekday(); wd == time.Wednesday || wd == time.Friday {
+			want = me + "cross_theotokion"
+		}
+		if got := refs(plan.Slots["lord_i_call_glory_now"]); got != "common.glory,"+me+"glory,common.and_now,"+want {
+			t.Errorf("%v: %s", d.Weekday(), got)
+		}
+		ap := strings.Replace(me, ".lic.", ".aposticha.", 1)
+		want = strings.Replace(want, ".lic.", ".aposticha.", 1)
+		if got := refs(plan.Slots["aposticha_glory_now"]); got != "common.glory,"+ap+"glory,common.and_now,"+want {
+			t.Errorf("aposticha %v: %s", d.Weekday(), got)
+		}
+	}
+}
