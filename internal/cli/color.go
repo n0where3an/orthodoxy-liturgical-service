@@ -13,7 +13,7 @@ const (
 	Err   = "err"   // red: failed
 	MSG   = "MSG"   // blue: worth reading
 	Msg   = "msg"   // cyan: a stage
-	Debug = "debug" // yellow: a warning
+	Debug = "debug" // pink: a warning
 )
 
 const reset = "\x1b[0m"
@@ -30,7 +30,7 @@ func Color(kind string) string {
 	case Msg:
 		return "\x1b[0;36m"
 	case Debug:
-		return "\x1b[0;33m"
+		return "\x1b[38;5;213m"
 	}
 	return "\x1b[1;37m"
 }

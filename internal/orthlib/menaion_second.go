@@ -31,6 +31,9 @@ var secondServices = map[string]string{
 // Isaiah and the martyr Christopher (Типикон: «Служба святителя»).
 var leadingSecondServices = map[string]string{
 	"me.05.09": "служба иже во стых оца нашего николаа",
+	// Мч. Фалалей и обретение мощей свт. Алексия (полиелей): «Служба его
+	// писана по сей службе».
+	"me.05.20": "служба на обретение мощей",
 }
 
 // parseLeadingSecondService parses such a day: the second service as the

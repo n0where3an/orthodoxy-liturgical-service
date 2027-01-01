@@ -139,3 +139,176 @@ func TestPaschalSaintWeekday(t *testing.T) {
 		}
 	}
 }
+
+// A saint with the polyeleos or a vigil on a Saturday of the Pentecostarion
+// (Типикон, гл. 50, «О субботах Пятдесятницы»; Богослужебные указания
+// 2020–2023).
+func TestPaschalSaintSaturday(t *testing.T) {
+	for _, tc := range []struct {
+		date   calendar.JDate
+		litiya bool
+		week   string
+		feast  string
+	}{
+		{calendar.Pascha(2027).AddDays(20), true, "tc.pascha.w3.sat.", "tc.pascha.myrrh."},
+		{calendar.Pascha(2027).AddDays(27), false, "tc.pascha.w4.sat.", "tc.pascha.midfeast."},
+	} {
+		day := calendar.NewDayContext(tc.date)
+		me := "me." + pad(int(day.Menaion.Month)) + "." + pad(day.Menaion.Day) + "."
+		g := Generator{DataDir: dataDir(), Planner: &Planner{Rules: mustRules(t), Feasts: mustFeasts(t), Menaion: withTriodion(paschalSaintCorpus(tc.date, tc.litiya), tc.week, tc.feast)}, Texts: fakeCorpus{}}
+		for _, s := range []string{"vespers", "matins", "first_hour", "liturgy", "compline"} {
+			t.Run(fmt.Sprint(tc.date, s), func(t *testing.T) {
+				var b bytes.Buffer
+				p, e := g.Generate(context.Background(), Request{Date: tc.date, Service: s, Params: Params{Priest: true}, Mode: "kliros", Lang: "cu"}, &b)
+				if s == "compline" {
+					var ue *UnsupportedError
+					if tc.litiya != errors.As(e, &ue) {
+						t.Errorf("compline before a vigil: %v", e)
+					}
+					return
+				}
+				if e != nil {
+					t.Fatal(e)
+				}
+				has := func(slot, key string, want bool) {
+					t.Helper()
+					if got := refs(p.Slots[slot]); strings.Contains(got, key) != want {
+						t.Errorf("%s: %s presence %v in %s", slot, key, want, got)
+					}
+				}
+				want := "paschal_saint_saturday."
+				if s == "first_hour" {
+					want = "paschal_saint."
+				}
+				if !strings.HasPrefix(p.Rule, want) {
+					t.Fatalf("rule %s", p.Rule)
+				}
+				switch s {
+				case "vespers":
+					has("lord_i_call", tc.week+"lic.3", true)
+					has("lord_i_call", me+"gvespers.lic.sticheron.3", true)
+					has("lord_i_call_glory_now", me+"gvespers.lic.glory", true)
+					has("lord_i_call_glory_now", "dogmatikon", true)
+					has("paremias", me+"gvespers.paremia.3", true)
+					has("aposticha", tc.week+"eve.5", true)
+					has("aposticha", ".sun.gvespers.aposticha.verse.", true)
+					has("aposticha", me+"gvespers.aposticha.glory", true)
+					has("aposticha", tc.week+"eve.end", true)
+					has("aposticha", me+"gvespers.aposticha.sticheron", false)
+					has("troparia", "ch.theotokos_rejoice", tc.litiya)
+				case "matins":
+					has("sedalny_1", tc.week+"session.1", true)
+					has("sedalny_2", me, false)
+					has("sedalny_p", me+"matins.k_sedalen.2.1", true)
+					has("sedalny_p", me+"matins.k_sedalen.p.1", true)
+					has("sedalny_p", tc.week+"second", true)
+					has("magnification", me+"matins.magnification", true)
+					has("canon_1_3", me+"matins.canon.1.ode.3.troparion.2", true)
+					has("praises", tc.week+"praise.3", true)
+					has("praises", me+"matins.praises.sticheron.3", true)
+					has("praises", tc.week+"aposticha.", false)
+					has("praises", tc.week+"praise.end", true)
+					has("magnificat", "common.more_honorable", true)
+				case "liturgy":
+					has("antiphon_3", me+"matins.canon.1.ode.6.troparion.2", true)
+					has("antiphon_3", me+"lit.beatitudes", false)
+					has("prokeimena", me+"lit.prokeimenon", true)
+					has("kinonik", me+"lit.kinonik", true)
+				case "first_hour":
+					has("troparion", me+"troparion.1", true)
+				}
+			})
+		}
+	}
+}
+
+// A saint with the polyeleos or a vigil on Mid-Pentecost or its
+// leave-taking (Типикон, 23 апреля, 5-я Маркова глава; 8 мая, 3-я;
+// Богослужебные указания, 21 мая 2025).
+func TestPaschalSaintMidfeast(t *testing.T) {
+	const mf = "tc.pascha.midfeast."
+	for _, tc := range []struct {
+		date   calendar.JDate
+		litiya bool
+	}{
+		{calendar.Pascha(2026).AddDays(24), true},
+		{calendar.Pascha(2025).AddDays(31), false},
+	} {
+		day := calendar.NewDayContext(tc.date)
+		me := "me." + pad(int(day.Menaion.Month)) + "." + pad(day.Menaion.Day) + "."
+		c := withTriodion(paschalSaintCorpus(tc.date, tc.litiya), mf, mf)
+		for _, k := range strings.Fields("first sedalen.now kinonik reading.1 reading.1.title reading.2 reading.2.title reading.3 reading.3.title") {
+			c.ids = append(c.ids, mf+k)
+		}
+		g := Generator{DataDir: dataDir(), Planner: &Planner{Rules: mustRules(t), Feasts: mustFeasts(t), Menaion: c}, Texts: fakeCorpus{}}
+		for _, s := range []string{"vespers", "matins", "first_hour", "third_hour", "liturgy", "compline"} {
+			for _, full := range []bool{false, true} {
+				t.Run(fmt.Sprint(tc.date, s, full), func(t *testing.T) {
+					p, e := g.Generate(context.Background(), Request{Date: tc.date, Service: s, Params: Params{Priest: true, Typikon: full}, Mode: "kliros", Lang: "cu"}, &bytes.Buffer{})
+					if s == "compline" {
+						var ue *UnsupportedError
+						if tc.litiya != errors.As(e, &ue) {
+							t.Errorf("compline before a vigil: %v", e)
+						}
+						return
+					}
+					if e != nil {
+						t.Fatal(e)
+					}
+					if !strings.HasPrefix(p.Rule, "midfeast_saint.") {
+						t.Fatalf("rule %s", p.Rule)
+					}
+					has := func(slot, key string, want bool) {
+						t.Helper()
+						if got := refs(p.Slots[slot]); strings.Contains(got, key) != want {
+							t.Errorf("%s: %s presence %v in %s", slot, key, want, got)
+						}
+					}
+					switch s {
+					case "vespers":
+						has("lord_i_call", mf+"lic.3", true)
+						has("lord_i_call", me+"gvespers.lic.sticheron.3", true)
+						has("lord_i_call_glory_now", me+"gvespers.lic.glory", true)
+						has("paremias", mf+"reading.3", tc.date == calendar.Pascha(2026).AddDays(24))
+						has("paremias", me+"gvespers.paremia.3", true)
+						has("aposticha", mf+"eve.4", true)
+						has("aposticha", me+"gvespers.aposticha.glory", true)
+						has("aposticha", mf+"eve.end", true)
+						has("litiya", mf+"praise.end", tc.litiya)
+						has("troparia", me+"troparion.1", true)
+					case "matins":
+						has("troparia", me+"troparion.1", true)
+						has("sedalny_1", mf+"first", true)
+						has("magnification", me+"matins.magnification", true)
+						has("sedalny_p", me+"matins.k_sedalen.p.1", true)
+						has("gospel", me+"matins.gospel", true)
+						has("canon_1_3", mf+"ode.3.first.", true)
+						has("canon_1_3", me+"matins.canon.1.ode.3.troparion.2", true)
+						has("canon_1_3", mf+"ode.3.second.", true)
+						has("canon_1_3", mf+"ode.3.katavasia", true)
+						has("sedalen", me+"kontakion.1", true)
+						has("sedalen", mf+"sedalen", true)
+						has("kontakion", mf+"kontakion", true)
+						has("magnificat", "common.more_honorable", false)
+						has("exapostilaria", me+"matins.exapostilarion.1", true)
+						has("praises", mf+"praise.3", true)
+						has("praises", me+"matins.praises.sticheron.3", true)
+					case "first_hour":
+						has("troparion_first", mf+"troparion", true)
+						has("troparion", me+"troparion.1", true)
+						has("kontakion", mf+"kontakion", true)
+					case "third_hour":
+						has("kontakion", me+"kontakion.1", true)
+					case "liturgy":
+						has("antiphon_3", mf+"ode.", true)
+						has("antiphon_3", me+"matins.canon.1.ode.6.troparion.2", true)
+						has("troparia", me+"kontakion.1", true)
+						has("prokeimena", me+"lit.prokeimenon", true)
+						has("apostles", me+"lit.apostle", true)
+						has("kinonik", me+"lit.kinonik", true)
+					}
+				})
+			}
+		}
+	}
+}

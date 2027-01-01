@@ -147,3 +147,4 @@ enable_testing()
 add_test(NAME go-test
   COMMAND "${GO_EXECUTABLE}" test ${_go_test_flags} ./...
   WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+#EOF

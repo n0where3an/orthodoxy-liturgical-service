@@ -4,7 +4,7 @@
   priority: 500
   when: &sundays triodion_day in ["myrrh", "paralytic", "samaritan", "blind"]
   template: great_vespers
-  slots:
+  slots: &sunday_vespers
     title: {from: unit, refs: [ch.vigil.title]}
     vigil: {from: unit, refs: [lit.vigil.arise]}
     paschal: &opening {from: unit, refs: [tc.pascha.troparion], repeat: 3}
@@ -81,7 +81,7 @@
   service: compline
   priority: 500
   when: *sundays
-  slots:
+  slots: &sunday_compline
     opening_prayers: *opening
     canon: {from: compline_canon}
     # В Недели о самаряныне и о слепом службу святого переносят на повечерие.
@@ -123,7 +123,7 @@
   priority: 500
   when: *sundays
   template: great_matins
-  slots:
+  slots: &sunday_matins
     plain_beginning: {from: none}
     troparia:
       seq:
@@ -263,7 +263,7 @@
   service: liturgy
   priority: 500
   when: *sundays
-  slots:
+  slots: &sunday_liturgy
     risen_response: {from: unit, refs: [tc.pascha.troparion]}
     antiphon_1: {from: lit_antiphon, section: "1", part: sunday}
     antiphon_2: {from: lit_antiphon, section: "2", part: sunday}
@@ -324,3 +324,322 @@
     apostles: *apostle
     gospels: *gospel
     kontakion: {seq: *own_kontakion}
+
+# --- Святой с полиелеем или бдением в Недели 3–6 Цветной Триоди ---
+# Типикон, 23 апреля, 4-я Маркова глава («Аще случится память святаго
+# великомученика Георгия в Неделю мироносиц, или разслабленнаго, или
+# самаряныни»); 8 мая, 2-я Маркова глава; Богослужебные указания, 2 июня
+# 2024 (Б). Служба Преполовения в Неделю о самаряныне опускается.
+# Вечерня: на «Господи, воззвах» воскресные 3, Триоди 3, святаго 4; «Слава»
+# Триоди, «И ныне» догматик. Паримии святаго. На литии святаго, «Слава»
+# святаго, «И ныне» Триоди. На стиховне воскресная и Пасхи, «Слава» святаго,
+# «И ныне» славник стиховны Триоди (вместо «Воскресения день»). Утреня:
+# «Слава» тропарь святаго, «И ныне» Богородичен по гласу «Славы»;
+# полиелей и величание; по ипакои седальны святаго; канон Пасхи на 6,
+# святаго на 4, Триоди на 4; по 3-й песни кондак, икос и седален святаго,
+# «Слава, и ныне» седален Триоди; по 6-й кондак и икос Триоди;
+# «Честнейшую» не поется; светилен святаго и Триоди; на хвалитех
+# воскресные 4 и святаго 4, «Слава» Триоди.
+- id: paschal_sunday_saint.vespers
+  service: vespers
+  priority: 505
+  when: &sunday_saint triodion_day in ["myrrh", "paralytic", "samaritan", "blind"] && menaion_paremias
+  template: great_vespers
+  slots:
+    <<: *sunday_vespers
+    lord_i_call:
+      let:
+        own: "fill(numbered('lic.'), 3)"
+        saint: "size(main_menaion('gvespers.lic.sticheron')) > 0 ? main_menaion('gvespers.lic.sticheron') : main_menaion('vespers.lic.sticheron')"
+      seq:
+        - assert: size(own) == 3 && size(saint) > 0
+          error: no stichera of the Pentecostarion or of the saint at «Господи, воззвах»
+        - lord_i_call: "ids('oc.' + string(tone) + '.sun.gvespers.lic.sticheron.', [1,2,3]) + own + fill(saint, 4)"
+    paremias: {from: gv_paremias}
+    litiya:
+      let: {st: "main_menaion('gvespers.litiya.sticheron')", glory: "main_menaion('gvespers.litiya.glory')"}
+      seq:
+        - each: {var: s, in: st}
+          seq:
+            - choir: ${s}
+        - when: size(glory) > 0
+          seq:
+            - reader: common.glory
+            - choir: ${glory[0]}
+            - reader: common.and_now
+        - when: size(glory) == 0
+          reader: common.glory_now
+        - choir: "@litiya.glory"
+    loaves: {from: unit, refs: [sl.vespers.loaves_prayer]}
+    aposticha:
+      let:
+        glory: "size(main_menaion('gvespers.aposticha.glory')) > 0 ? main_menaion('gvespers.aposticha.glory') : main_menaion('vespers.aposticha.glory')"
+      seq:
+        - choir: oc.${tone}.sun.gvespers.aposticha.sticheron.1
+        - each: {var: j, in: "ints(1, 4)"}
+          seq:
+            - reader: tc.pascha.verse.${j}
+            - choir: tc.pascha.sticheron.${j}
+        - when: size(glory) > 0
+          seq:
+            - reader: common.glory
+            - choir: ${glory[0]}
+            - reader: common.and_now
+        - when: size(glory) == 0
+          reader: common.glory_now
+        - choir: "@aposticha.glory"
+    # На благословении хлебов «Богородице Дево» трижды; у бденного святаго
+    # дважды и тропарь святаго единожды (2 июня 2024, прим. 10).
+    troparia:
+      let:
+        saint: "main_menaion('troparion')"
+        vigil: "typikon_sign in ['saint_vigil', 'vigil'] || typikon_sign == '' && menaion_litiya"
+      seq:
+        - choir: ch.theotokos_rejoice
+          repeat: "${vigil && size(saint) > 0 ? 2 : 3}"
+        - when: vigil && size(saint) > 0
+          choir: ${saint[0]}
+
+- id: paschal_sunday_saint.matins
+  service: matins
+  priority: 505
+  when: *sunday_saint
+  template: great_matins
+  slots:
+    <<: *sunday_matins
+    # В Неделю мироносиц «Егда снизшел» и «Благообразный Иосиф» по единожды,
+    # «И ныне» «Мироносицам женам»; иначе воскресный дважды, «И ныне»
+    # Богородичен воскресный по гласу тропаря святаго.
+    troparia:
+      let: {saint: "main_menaion('troparion')"}
+      seq:
+        - assert: size(saint) > 0
+          error: no troparion of the saint
+        - when: tone == 2
+          seq:
+            - choir: oc.2.sun.troparion
+            - choir: "@joseph"
+        - when: tone != 2
+          choir: oc.${tone}.sun.troparion
+          repeat: 2
+        - reader: common.glory
+        - choir: ${saint[0]}
+        - reader: common.and_now
+        - choir: "${tone == 2 ? tp('women') : 'ch.theotokion.dismissal.' + string(tone(saint[0]) > 0 ? tone(saint[0]) : tone) + '.sun'}"
+    kathisma_17: {from: none}
+    magnification: {from: gm_magnification}
+    # По ипакои седальны святаго по 1-м и 2-м стихословии, «Слава» седален
+    # по полиелее, «И ныне» Богородичен Минеи.
+    sedalny_p:
+      let:
+        h: "fill(main_menaion('matins.k_sedalen.1'), 1) + fill(main_menaion('matins.k_sedalen.2'), 1)"
+        p: "main_menaion('matins.k_sedalen.p')"
+        t: "size(main_menaion('matins.k_sedalen.p.theotokion')) > 0 ? main_menaion('matins.k_sedalen.p.theotokion') : main_menaion('matins.k_sedalen.2.theotokion')"
+      seq:
+        - each: {var: s, in: h}
+          seq:
+            - choir: ${s}
+        - when: size(p) > 0
+          seq:
+            - reader: common.glory
+            - choir: ${p[0]}
+            - reader: common.and_now
+        - when: size(p) == 0
+          reader: common.glory_now
+        - when: size(t) > 0
+          choir: ${t[0]}
+    canon_1_3: &sunday_saint_odes
+      let: {odes: "[1, 3]"}
+      seq:
+        - each:
+            var: o
+            in: odes
+            let:
+              pascha: "ids('tc.pascha.ode.' + string(o) + '.troparion.', ints(1, o in [4,7,8] ? 3 : 2))"
+              saint: "main_menaion('matins.canon.1.ode.' + string(o) + '.troparion')"
+              dh: "numbered('ode.' + string(o) + '.troparion.')"
+              # Составной канон Триоди на 4: воскресный, праздника,
+              # Троичен и Богородичен (в Неделю разслабленнаго за
+              # праздничным — тропари архангелу).
+          seq:
+            - reader: ch.canon.ode.${o}
+            - choir: tc.pascha.ode.${o}.irmos
+              repeat: 2
+            - each: {var: h, in: "typikon ? fill(pascha, 2) : pascha"}
+              seq:
+                - reader: tc.pascha.refrain
+                - choir: ${h}
+            - each: {var: t, in: "['glory','now']"}
+              seq:
+                - reader: sl.vespers.most_holy_theotokos_save_us
+                - choir: tc.pascha.ode.${o}.${t}
+            - each: {var: h, in: "typikon ? fill(saint, 4) : saint"}
+              seq:
+                - choir: ${h}
+            - each:
+                var: h
+                index: i
+                in: "typikon && size(dh) >= 4 ? [dh[0], dh[size(dh) - (tone == 3 ? 5 : 3)], dh[size(dh) - 2], dh[size(dh) - 1]] : dh"
+                let: {n: "typikon && size(dh) >= 4 ? 4 : size(dh)"}
+              seq:
+                - reader: "${i == n ? 'common.and_now' : i == n - 1 ? 'common.glory' : 'common.glory_to_thee_our_god'}"
+                - choir: ${h}
+            - when: o in [3,6,8,9]
+              seq:
+                - reader: ch.canon.katavasia
+                - choir: tc.pascha.ode.${o}.irmos
+    canon_4_6: {<<: *sunday_saint_odes, let: {odes: "[4, 5, 6]"}}
+    canon_7_8: {<<: *sunday_saint_odes, let: {odes: "[7, 8]"}}
+    canon_9: {<<: *sunday_saint_odes, let: {odes: "[9]"}}
+    sedalen:
+      let:
+        k: "main_menaion('kontakion')"
+        i: "main_menaion('matins.ikos')"
+        h: "main_menaion('matins.sedalen')"
+        g: "main_menaion('matins.sedalen.glory')"
+      seq:
+        - assert: size(k) > 0
+          error: no kontakion of the saint
+        - choir: ${k[0]}
+        - when: size(i) > 0
+          reader: ${i[0]}
+        - each: {var: s, in: h}
+          seq:
+            - choir: ${s}
+              repeat: "${size(h) == 1 && size(g) == 0 ? 2 : 1}"
+        - when: size(g) > 0
+          seq:
+            - reader: common.glory
+            - choir: ${g[0]}
+            - reader: common.and_now
+        - when: size(g) == 0
+          reader: common.glory_now
+        - choir: "@sedalen"
+    exapostilaria:
+      let: {ex: "main_menaion('matins.exapostilarion')"}
+      seq:
+        - choir: tc.pascha.light
+        - when: size(ex) > 0
+          seq:
+            - reader: common.glory
+            - choir: ${ex[0]}
+            - reader: common.and_now
+        - when: size(ex) == 0
+          reader: common.glory_now
+        - choir: "@light"
+    # Воскресные 4 и святаго 4 с его припевами со стиховны великой вечерни.
+    praises:
+      let:
+        st: "main_menaion('matins.praises.sticheron')"
+        vs: "main_menaion('gvespers.aposticha.verse')"
+      seq:
+        - assert: size(st) > 0
+          error: no praises of the saint
+        - each: {var: i, in: "ints(1,8)"}
+          seq:
+            - reader: "${i >= 7 && size(vs) >= 2 ? vs[i - 7] : praises_verses[i - 1]}"
+            - choir: "${i <= 4 ? 'oc.' + string(tone) + '.sun.matins.praises.sticheron.' + string(i) : fill(st, 4)[i - 5]}"
+        - reader: common.glory
+        - choir: "@praise.glory"
+        - reader: common.and_now
+        - choir: oc.sun.praises.now
+
+- id: paschal_sunday_saint.hours
+  services: [first_hour, third_hour, sixth_hour, ninth_hour]
+  priority: 505
+  when: *sunday_saint
+  slots:
+    troparion_first:
+      seq:
+        - reader: oc.${tone}.sun.troparion
+    troparion:
+      let: {saint: "main_menaion('troparion')"}
+      seq:
+        - reader: ${saint[0]}
+    # Кондаки Триоди и святаго попеременно.
+    kontakion:
+      let: {k: "main_menaion('kontakion')"}
+      seq:
+        - reader: "${service in ['first_hour', 'sixth_hour'] || size(k) == 0 ? '@kontakion' : k[0]}"
+
+# Литургия: блаженны гласа 4, Триоди песнь 3-я 4, святаго песнь 6-я 4; по
+# входе тропари воскресный и святаго, «Слава» кондак святаго, «И ныне»
+# Триоди; прокимен, аллилуиа, Апостол, Евангелие Недели и святаго;
+# причастен воскресный и святаго.
+- id: paschal_sunday_saint.liturgy
+  service: liturgy
+  priority: 505
+  when: *sunday_saint
+  slots:
+    <<: *sunday_liturgy
+    antiphon_3:
+      let:
+        hymns: "ids('oc.' + string(tone) + '.sun.lit.beatitudes.', ints(1,4)) + fill(numbered('ode.3.troparion.'), 4) + fill(main_menaion('matins.canon.1.ode.6.troparion'), 4)"
+      seq:
+        - assert: size(main_menaion('matins.canon.1.ode.6.troparion')) > 0
+          error: no 6th ode of the saint's canon
+        - each: {var: i, in: "ints(0, 12)"}
+          seq:
+            - when: i <= 10
+              choir: ch.typika.beatitudes.${i}
+            - when: i == 11
+              choir: common.glory
+            - when: i == 12
+              choir: common.and_now
+            - when: i >= 1
+              choir: ${hymns[i - 1]}
+    troparia:
+      let: {saint: "main_menaion('troparion')", k: "main_menaion('kontakion')"}
+      seq:
+        - choir: oc.${tone}.sun.troparion
+        - when: tone == 2
+          choir: "@joseph"
+        - choir: ${saint[0]}
+        - reader: common.glory
+        - choir: ${k[0]}
+        - reader: common.and_now
+        - choir: "@kontakion"
+    prokeimena:
+      let: {p: "main_menaion('lit.prokeimenon')"}
+      seq:
+        - prokeimenon: {tone_default: 1, ref: "@prok", verse: "@verse"}
+        - when: size(p) > 0 && tone(p[0]) > 0
+          seq:
+            - reader: lit.prokeimenon.tone.${tone(p[0])}
+            - reader: ${p[0]}
+            - choir: ${p[0]}
+    apostles:
+      seq:
+        - readings: {part: apostle, extra: "main_menaion('lit.apostle')"}
+    alleluia:
+      let: {v: "main_menaion('lit.alleluia.verse')"}
+      seq:
+        - reader: "lit.alleluia.tone.${[8,5,4,8][tone - 2]}"
+        - choir: common.alleluia.thrice
+        - reader: "@alleluia.1"
+        - choir: common.alleluia.thrice
+        - reader: "@alleluia.2"
+        - choir: common.alleluia.thrice
+        - when: size(v) > 0
+          seq:
+            - reader: ${v[0]}
+            - choir: common.alleluia.thrice
+    gospels:
+      seq:
+        - readings: {part: gospel, extra: "main_menaion('lit.gospel')"}
+    kinonik:
+      let: {k: "main_menaion('lit.kinonik')"}
+      seq:
+        - choir: sl.kinonik.sun
+        - when: size(k) > 0
+          choir: ${k[0]}
+        - choir: common.alleluia.thrice
+
+# Святой уже пет на бдении: на повечерие его службу не переносят.
+- id: paschal_sunday_saint.compline
+  service: compline
+  priority: 505
+  when: *sunday_saint
+  slots:
+    <<: *sunday_compline
+    transferred_saint: {from: none}

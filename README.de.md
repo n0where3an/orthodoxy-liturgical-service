@@ -1270,9 +1270,31 @@ mit `var/liturgy-admin import -v` einlesen.
 gilt jeweils das Datum des Sonntags. 2027 sind das der 16., 23. und 30. Mai
 sowie der 6. Juni. Am Sonntag der Samariterin kommen Gesänge von Mittpfingsten
 hinzu. An den letzten beiden Sonntagen enthält die Komplet die verfügbaren
-Stichiren und Kanones des Tagesheiligen. Sonderfälle mit Vigil- und
-Patronatsfesten fehlen noch. Nach dem Neubau `var/liturgy-admin import -v`
-ausführen.
+Stichiren und Kanones des Tagesheiligen.
+
+Ein Heiliger mit Polyeleos oder Vigil an diesen Sonntagen wird nach dem
+Typikon (23. April, 4. Markuskapitel; 8. Mai, 2.) und den Liturgischen
+Weisungen zum 2. Juni 2024 mit dem Sonntagsgottesdienst verbunden. 2027
+betrifft das den 23. Mai (Apostel Simon der Zelot) und den 6. Juni
+(Nikita der Stylit), 2029 den 6. Mai (Großmärtyrer Georg am Sonntag der
+Samariterin). Der Gottesdienst von Mittpfingsten entfällt dann. Bei „Herr,
+ich rufe“ erklingen 3 Auferstehungsstichiren, 3 des Triodions und 4 des
+Heiligen, „Ehre“ die des Triodions, „Auch jetzt“ das Dogmatikon; es folgen
+die Lesungen des Heiligen. Die Litija hat die Stichiren des Heiligen,
+„Auch jetzt“ die des Triodions. Bei den Aposticha steht „Ehre“ die des
+Heiligen und „Auch jetzt“ das Doxastikon des Triodions statt „Tag der
+Auferstehung“. Bei der Brotsegnung wird „Gottesgebärerin, Jungfrau“ dreimal
+gesungen, bei einem Vigil-Heiligen zweimal mit seinem Troparion. Der Orthros
+hat Polyeleos und Megalynarion und nach dem Hypakoë die Sedalen des
+Heiligen. Der Kanon des Paschafestes erklingt auf 6, der des Heiligen auf 4
+und der des Triodions auf 4. Nach der 3. Ode folgen Kondakion, Ikos und
+Sedalen des Heiligen, nach der 6. das Kondakion des Triodions. „Die du
+geehrter bist“ entfällt. Bei den Lobpsalmen stehen 4 Auferstehungsstichiren
+und 4 des Heiligen. Die Stunden wechseln die Kontakien des Triodions und
+des Heiligen ab. Die Liturgie hat Seligpreisungen des Tones, des Triodions
+(3. Ode) und des Heiligen (6. Ode). Prokimenon, Alleluja, Lesungen und
+Koinonikon sind die des Sonntags und des Heiligen. Patronatsfeste fehlen
+noch. Nach dem Neubau `var/liturgy-admin import -v` ausführen.
 
 ³⁴ **Wochentage nach dem Thomassonntag.** Für die Vesper gilt das Datum
 des folgenden liturgischen Tages. Der erste Montag ist 2027 der 10. Mai.
@@ -1294,8 +1316,47 @@ Katavasia. Bei den Lobpsalmen stehen 3 Aposticha des Tages und 3 Stichera
 des Heiligen. Die Stunden wechseln die Kontakien ab. Die Liturgie ergänzt
 Seligpreisungen, Prokimenon, Alleluja, Lesungen und Koinonikon des
 Heiligen. Vor einer Vigil entfallen Komplet und Mitternachtsoffizium.
-Samstage, Sonntage, Mittpfingsten, Patronatsfeste und zweite Gottesdienste
-des Tages („11p“) fehlen noch.
+Sonntage: siehe ³³.
+
+An einem Samstag wird der Heilige nach dem Typikon (Kap. 50, „Über die
+Samstage der Pentekoste“) und den Liturgischen Weisungen 2020–2023 mit dem
+Triodion verbunden. 2027 betrifft das den 22. Mai (Überführung der Reliquien
+des hl. Nikolaus). Bei „Herr, ich rufe“ erklingen 8 Stichiren, 4 des
+Triodions und 4 des Heiligen, „Ehre“ die des Heiligen, „Auch jetzt“ das
+Dogmatikon des Tones. Die Aposticha sind die Auferstehungsstichiren des
+Triodions mit den Sonntagsversen, „Ehre“ die des Heiligen, „Auch jetzt“ die
+des Triodions. Bei der Brotsegnung wird das Troparion des Heiligen zweimal
+gesungen, dann „Gottesgebärerin, Jungfrau“. Im Orthros kommen die Sedalen
+nach den Kathismen nur aus dem Triodion. Nach dem Polyeleos folgen die
+Sedalen des Heiligen, „Auch jetzt“ das des Triodions. Bei den Lobpsalmen
+stehen 3 Stichiren des Triodions und 3 des Heiligen. Die Seligpreisungen
+haben die Ode des Triodions und die 6. Ode des Heiligen. Das Theotokion
+der Entlassung folgt am Samstag dem laufenden Ton. Ein zweiter Heiliger
+des Tages (21. Mai 2022, hl. Arsenios) fehlt.
+
+An Mittpfingsten und seinem Abschluss wird der Heilige nach dem Typikon
+(23. April, 5. Markuskapitel; 8. Mai, 3.) und den Liturgischen Weisungen
+zum 21. Mai 2025 mit dem Fest verbunden. 2026 betrifft das den 6. Mai
+(Großmärtyrer Georg an Mittpfingsten) und den 13. Mai (Apostel Jakobus am
+Abschluss). Eine Vigil wird einem Heiligen mit dem Vigil-Zeichen des
+Typikons gefeiert, dessen Menäen-Gottesdienst Litija-Stichiren hat; sonst
+ist der Gottesdienst ein Polyeleos. Das gilt für alle Heiligen des
+Pentekostarions. Bei „Herr, ich rufe“ erklingen je 3 Stichiren des Festes
+und des Heiligen (bei der Vigil je 4), „Ehre“ die des Heiligen, „Auch
+jetzt“ die des Festes. Auf die
+Lesungen des Festes (nicht am Abschluss) folgen die des Heiligen. Die
+Aposticha sind die des Festes mit ihren Versen. Der Orthros hat die Sedalen
+des Festes, den Polyeleos und die Sedalen des Heiligen. „Auch jetzt“ nach
+dem Polyeleos ist das Sedalen des Triodions, bei der Vigil das Theotokion
+der Menäen. Der erste Kanon des Festes erklingt auf 6, der des Heiligen auf
+4 (bei der Vigil auf 4 und 6) und der zweite des Festes auf 4, mit der
+Katavasia des Festes. Nach der
+3. Ode folgen Kondakion und Sedalen des Heiligen, nach der 6. das Kondakion
+des Festes. „Die du geehrter bist“ entfällt. Bei den Lobpsalmen stehen 3
+Stichiren des Festes und 3 des Heiligen. Die Seligpreisungen haben den
+ersten Kanon des Festes (3. Ode, am Abschluss 9.) und die 6. Ode des
+Heiligen. Patronatsfeste und zweite Gottesdienste des Tages („11p“) fehlen
+noch.
 Nach dem Neubau
 `var/liturgy-admin import -v` ausführen.
 

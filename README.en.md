@@ -1373,9 +1373,30 @@ run `var/liturgy-admin import -v` again to load the new Pentecostarion texts.
 ³³ **Sundays 3–6 of Pascha.** Use the Sunday date for both Great Vespers
 and Matins. In 2027 the dates are May 16, 23, 30 and June 6. The Samaritan
 Woman service includes Mid-Pentecost. Compline on the last two Sundays
-includes the available stichera and canons of the saint. Special combinations
-with vigil and patronal feasts are pending. After rebuilding, run
-`var/liturgy-admin import -v`.
+includes the available stichera and canons of the saint.
+
+A saint with a polyeleos or vigil on these Sundays is combined with the
+Sunday service by the Typikon (April 23, 4th Mark chapter; May 8, 2nd)
+and the Liturgical Instructions for June 2, 2024. In 2027 this applies to
+May 23 (St Simon the Zealot) and June 6 (St Nikita the Stylite), in 2029 to
+May 6 (St George on the Sunday of the Samaritan Woman). The Mid-Pentecost
+service is then omitted. "Lord, I have cried" has 3 resurrection stichera,
+3 of the Triodion and 4 of the saint, "Glory" of the Triodion and "Now
+and ever" the dogmatikon, followed by the saint's readings. The litiya
+has the saint's stichera, "Now and ever" of the Triodion. The aposticha
+have "Glory" of the saint and the Triodion's doxastikon instead of "The day
+of Resurrection". At the blessing of loaves "Rejoice, O Virgin" is sung
+three times; for a vigil saint twice, followed by the saint's troparion.
+Matins has the polyeleos and magnification and the saint's sessional hymns
+after the hypakoe. The canon of Pascha is sung on 6, the saint's on 4 and
+the Triodion's on 4. After Ode 3 come the saint's kontakion, ikos and
+sessional hymn, after Ode 6 the Triodion's kontakion. "More honourable"
+is not sung. The Praises have 4 resurrection stichera and 4 of the saint.
+The Hours alternate the kontakia of the Triodion and the saint. The
+Liturgy has beatitudes of the tone, of the Triodion (Ode 3) and of the
+saint (Ode 6). The prokeimenon, alleluia, readings and communion verse are
+those of the Sunday and the saint. Patronal feasts are pending. After
+rebuilding, run `var/liturgy-admin import -v`.
 
 ³⁴ **Weekdays after Thomas Sunday.** Use the date of the coming liturgical
 day for Vespers. The first Monday in 2027 is May 10. Thomas Sunday evening
@@ -1394,8 +1415,44 @@ and ever", the Triodion canon on 6 and the saint's on 8, and the Paschal
 katavasia. The Praises have 3 aposticha of the day and 3 of the saint.
 The Hours alternate the kontakia. The Liturgy adds the saint's beatitudes,
 prokeimenon, alleluia, readings and communion verse. No Compline or
-Midnight Office is served before a vigil. Saturdays, Sundays,
-Mid-Pentecost, patronal feasts and second services ("11p") are pending.
+Midnight Office is served before a vigil. Sundays: see note ³³.
+
+On a Saturday the saint is combined with the Triodion by the Typikon
+(ch. 50, "On the Saturdays of Pentecost") and the Liturgical Instructions
+of 2020–2023. In 2027 this applies to May 22 (translation of the relics of
+St Nicholas). "Lord, I have cried" has 8 stichera, 4 of the Triodion and 4
+of the saint, "Glory" of the saint and "Now and ever" the dogmatikon of
+the tone. The aposticha are the Triodion's resurrection stichera with the
+Sunday verses, "Glory" of the saint and "Now and ever" of the Triodion.
+At the blessing of loaves the saint's troparion is sung twice, then
+"Rejoice, O Virgin". At Matins the sessional hymns after the kathismata
+come only from the Triodion. After the polyeleos come the saint's sessional
+hymns, "Now and ever" the Triodion's. The Praises have 3 Triodion stichera
+and 3 of the saint. The beatitudes have the Triodion ode and the saint's
+Ode 6. The dismissal theotokion on Saturday follows the current tone. A
+second saint of the day (May 21, 2022, St Arsenius) is not included.
+
+On Mid-Pentecost and its leave-taking the saint is combined with the feast
+by the Typikon (April 23, 5th Mark chapter; May 8, 3rd) and the Liturgical
+Instructions for May 21, 2025. In 2026 this applies to May 6 (St George on
+Mid-Pentecost) and May 13 (St James on the leave-taking). A vigil is
+served for a saint with the Typikon's vigil sign whose Menaion service has
+litiya stichera; otherwise the service is a polyeleos. This applies to all
+saints of the Pentecostarion. "Lord, I have cried" has 3 stichera of the
+feast and 3 of the saint (4 and 4 at a vigil), "Glory" of the saint and
+"Now and ever" of the feast. The feast's readings (not on the
+leave-taking) are followed by the saint's. The aposticha are the feast's
+with their own verses. Matins has the feast's sessional hymns, the
+polyeleos and the saint's sessional hymns. "Now and ever" after the
+polyeleos is the Triodion's sessional hymn, at a vigil the Menaion
+theotokion. The first canon of the feast is sung on 6, the saint's on 4
+(at a vigil on 4 and 6) and the second canon of the feast on 4, with the
+feast's katavasia. After Ode 3 come the
+saint's kontakion and sessional hymn, after Ode 6 the feast's kontakion.
+"More honourable" is not sung. The Praises have 3 stichera of the feast
+and 3 of the saint. The beatitudes have the feast's first canon (Ode 3,
+on the leave-taking Ode 9) and the saint's Ode 6. Patronal feasts and
+second services ("11p") are pending.
 After rebuilding, run `var/liturgy-admin import -v`.
 
 ³⁵ **Ascension and its afterfeast.** In 2027 the forefeast canon is sung

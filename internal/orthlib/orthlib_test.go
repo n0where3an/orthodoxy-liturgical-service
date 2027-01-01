@@ -178,7 +178,7 @@ func TestMenaionMarch18Vespers(t *testing.T) {
 // «Кондак и икос праздника и седален, апостола».
 func TestMenaionPentecostarionHeadings(t *testing.T) {
 	root := extractedRoot(t)
-	for _, day := range []string{"10", "25"} {
+	for _, day := range []string{"10", "20", "25"} {
 		units, err := ParseMenaionDay(filepath.Join(root, MonthDir(5), day+".hip"), 5, day)
 		if err != nil {
 			t.Fatal(err)
@@ -197,6 +197,18 @@ func TestMenaionPentecostarionHeadings(t *testing.T) {
 		if day == "10" {
 			if k := ids[p+"kontakion.1"]; k.Tone != 2 {
 				t.Errorf("%skontakion.1: tone %d (the sessional hymn read as the kontakion?)", p, k.Tone)
+			}
+		}
+		// 20 May: St Alexius' service (the polyeleos) is the day's, the
+		// martyr Thalelaeus' the additional one.
+		if day == "20" {
+			for _, k := range []string{"me.05.20.kontakion.1", "me.05.20.matins.canon.1.ode.1.irmos", "me.05.20p.matins.canon.1.ode.1.irmos"} {
+				if _, ok := ids[k]; !ok {
+					t.Errorf("%s missing", k)
+				}
+			}
+			if k := ids["me.05.20.kontakion.1"]; k.Tone != 8 {
+				t.Errorf("me.05.20.kontakion.1: tone %d, want St Alexius' (8)", k.Tone)
 			}
 		}
 	}
